@@ -1,3 +1,4 @@
+import { RULES } from './rules';
 import type { PlacedStem } from './types';
 
 export type Lean = NonNullable<PlacedStem['lean']>;
@@ -41,7 +42,7 @@ export function scoreSpiral(leans: readonly Lean[]) {
   );
   const spread = leans.length === 1 ? 1 : 1 - pull / leans.length;
 
-  return { score: 0.6 * consistency + 0.4 * spread, crossedCount };
+  return { score: RULES.spiral.consistencyWeight * consistency + RULES.spiral.spreadWeight * spread, crossedCount };
 }
 
 /** Packs stems as discs at the binding point: pull everything inward, then push overlapping pairs apart. */

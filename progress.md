@@ -189,3 +189,7 @@ None.
 **2026-12-24, Task 44: Researched sizes and varieties**
 - Added seven kinds of flower, more colors, sourced sizes and fuller pet warnings.
 - Task 45 (vases, paper, ribbon) and Task 46 (3D models) are in the same commit, because the models draw the new vases and paper.
+
+**2026-12-24, Task 49: Floral rules**
+- Wrote docs/research-notes.md and docs/floral-rules.md, and moved stems and lessons into data/ (this also finishes Task 48).
+- New shape check for flowers cut level. A test found that one lesson could be passed with a single kind of flower, so it gained a step.

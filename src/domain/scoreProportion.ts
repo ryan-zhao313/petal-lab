@@ -1,8 +1,8 @@
 import { band, type PlacedHead } from './geometry';
+import { RULES } from './rules';
 import type { Range } from './types';
 
-const HEIGHT_FALLOFF = 0.8;
-const WIDTH_FALLOFF = 0.6;
+const { heightWeight, widthWeight, heightFalloff, widthFalloff } = RULES.proportion;
 
 export function scoreProportion(
   heads: readonly PlacedHead[],
@@ -20,7 +20,7 @@ export function scoreProportion(
 
   return {
     score:
-      0.7 * band(heightRatio, idealHeightRatio, HEIGHT_FALLOFF) + 0.3 * band(widthRatio, idealWidthRatio, WIDTH_FALLOFF),
+      heightWeight * band(heightRatio, idealHeightRatio, heightFalloff) + widthWeight * band(widthRatio, idealWidthRatio, widthFalloff),
     heightRatio,
     widthRatio,
   };

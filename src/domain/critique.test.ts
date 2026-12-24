@@ -2,7 +2,7 @@ import { expect, test, vi } from 'vitest';
 import { rewordTip } from './critique';
 import type { ScoreReport } from './types';
 
-const report: ScoreReport = { total: 60, parts: [{ part: 'color', score: 0.4, weight: 24, tip: 'Swap it.' }], topTip: 'Swap it.' };
+const report: ScoreReport = { total: 60, parts: [{ part: 'color', score: 0.4, weight: 24, stems: [0], tip: 'Swap it.' }], topTip: 'Swap it.' };
 const URL = 'https://critique.test/reword';
 const reply = (body: unknown, status = 200) => vi.fn(async () => new Response(JSON.stringify(body), { status }));
 

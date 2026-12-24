@@ -296,8 +296,8 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 
 ### Phase 12: Rules from research
 
-- [ ] **Task 48: Research notes.** Sources, takeaways and gaps on proportion, balance, mechanics, color and conditioning. *Done when:* `docs/research-notes.md` links every source.
-- [ ] **Task 49: Floral rules.** `docs/floral-rules.md`, plus stem and lesson data files that use the same rule ids. *Done when:* tests prove the document, the data and the scoring agree and every lesson can be passed.
+- [x] **Task 48: Research notes.** Sources, takeaways and gaps on proportion, balance, mechanics, color and conditioning. *Done when:* `docs/research-notes.md` links every source.
+- [x] **Task 49: Floral rules.** `docs/floral-rules.md`, plus stem and lesson data files that use the same rule ids. *Done when:* tests prove the document, the data and the scoring agree and every lesson can be passed.
 
 ### Phase 13: The studio
 

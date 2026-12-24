@@ -90,6 +90,8 @@ export interface ScoreReport {
     /** Share of the total, after leaving out parts that don't apply. */
     weight: number;
     tip: string | null;
+    /** Places in `bouquet.stems` of the stems this part is about: the ones to fix, or all it looked at when it passes. */
+    stems: number[];
   }[];
   /** Tip for the part that costs the most marks, or null when nothing needs fixing. */
   topTip: string | null;

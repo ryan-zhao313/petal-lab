@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PetalLab stems",
+  "description": "Every stem a player can put in a bouquet. Lengths and widths are for one typical shop stem.",
+  "type": "object",
+  "required": ["stems"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "stems": { "type": "array", "minItems": 18, "items": { "$ref": "#/$defs/stem" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
+    "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "stem": {
+      "type": "object",
+      "required": ["id", "name", "role", "colorHex", "headDiameterCm", "headCount", "stemDiameterMm", "minLengthCm", "maxLengthCm"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "enum": ["focal", "secondary", "filler", "greenery"] },
+        "colorHex": { "$ref": "#/$defs/hex", "description": "The color it is most often sold in." },
+        "otherColors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "hex"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "name": { "type": "string", "minLength": 1 },
+              "hex": { "$ref": "#/$defs/hex" }
+            }
+          }
+        },
+        "headDiameterCm": { "type": "number", "exclusiveMinimum": 0, "maximum": 30, "description": "Width of one bloom or one leaf cluster." },
+        "headCount": { "type": "integer", "minimum": 1, "description": "Blooms or leaf clusters on one stem." },
+        "stemDiameterMm": { "type": "number", "exclusiveMinimum": 0 },
+        "minLengthCm": { "type": "number", "exclusiveMinimum": 0, "description": "Shortest sensible cut." },
+        "maxLengthCm": { "type": "number", "exclusiveMinimum": 0, "description": "Length as bought." }
+      }
+    }
+  }
+}

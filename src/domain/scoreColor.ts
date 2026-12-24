@@ -1,15 +1,15 @@
 import { visualMass, type PlacedHead } from './geometry';
+import { RULES } from './rules';
 
 /** Below this, a color reads as white, cream or grey. */
-export const NEUTRAL_CHROMA = 0.04;
-const ZERO_SCORE_ERROR_DEGREES = 30;
+export const NEUTRAL_CHROMA = RULES.color.neutralChroma;
 
 /** `centres` are hues relative to a base hue. `reach` is how far from a centre a hue still fits perfectly. */
 export const HARMONIES = [
-  { name: 'monochrome', centres: [0], reach: 15 },
-  { name: 'analogous', centres: [0], reach: 30 },
-  { name: 'complementary', centres: [0, 180], reach: 15 },
-  { name: 'triadic', centres: [0, 120, 240], reach: 15 },
+  { name: 'monochrome', centres: [0], reach: RULES.color.tightReach },
+  { name: 'analogous', centres: [0], reach: RULES.color.analogousReach },
+  { name: 'complementary', centres: [0, 180], reach: RULES.color.tightReach },
+  { name: 'triadic', centres: [0, 120, 240], reach: RULES.color.tightReach },
 ] as const;
 
 export type Harmony = (typeof HARMONIES)[number]['name'] | 'neutral';
@@ -73,7 +73,7 @@ export function scoreColor(heads: readonly PlacedHead[]): {
   }
 
   return {
-    score: Math.max(0, 1 - best!.error / ZERO_SCORE_ERROR_DEGREES),
+    score: Math.max(0, 1 - best!.error / RULES.color.zeroAtDegrees),
     harmony: best!.harmony,
     outlier: best!.outlier,
   };

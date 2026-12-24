@@ -1,7 +1,6 @@
 import { band, visualMass, type PlacedHead } from './geometry';
+import { RULES } from './rules';
 import { STEM_ROLES, type Range, type StemRole } from './types';
-
-const SHARE_FALLOFF = 0.2;
 
 export function scoreBalance(heads: readonly PlacedHead[], idealRoleShare: Record<StemRole, Range>) {
   const mass: Record<StemRole, number> = { focal: 0, secondary: 0, filler: 0, greenery: 0 };
@@ -14,7 +13,7 @@ export function scoreBalance(heads: readonly PlacedHead[], idealRoleShare: Recor
   let score = 0;
   for (const role of STEM_ROLES) {
     shares[role] = mass[role] / total;
-    score += band(shares[role], idealRoleShare[role], SHARE_FALLOFF) / STEM_ROLES.length;
+    score += band(shares[role], idealRoleShare[role], RULES.balance.shareFalloff) / STEM_ROLES.length;
   }
   return { score, shares };
 }
