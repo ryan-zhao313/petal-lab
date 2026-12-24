@@ -1,6 +1,8 @@
 import { expect, test } from 'vitest';
+import { arrangeDome } from './arrange';
 import { catalog } from './catalog';
 import { isLessonPassed, lessonForDate, lessons } from './lessons';
+import { scoreBouquet } from './scoreBouquet';
 import { findPassingBouquet } from './testSolver';
 
 test('everyone gets the same lesson all day, in UTC', () => {
@@ -22,4 +24,11 @@ test.each(lessons.map((lesson) => [lesson.id, lesson] as const))('%s can be pass
   const limits = Object.fromEntries(lesson.stemIds.map((id) => [id, 6]));
   const isDone = (report: Parameters<typeof isLessonPassed>[1]) => isLessonPassed(lesson, report, catalog.rubrics[0]!.passScore);
   expect(findPassingBouquet(limits, lesson.vaseId, isDone)).not.toBeNull();
+});
+
+test('the three-color lesson can be passed with all three colors in the vase', () => {
+  const lesson = lessons.find(({ id }) => id === 'three-of-a-kind')!;
+  const mix = ['amaryllis', 'amaryllis', 'goldenrod', 'goldenrod', 'delphinium', 'delphinium', 'babys-breath', 'ruscus', 'ruscus', 'olive'];
+  expect(mix.filter((id) => !lesson.stemIds.includes(id))).toEqual([]);
+  expect(isLessonPassed(lesson, scoreBouquet(arrangeDome(lesson.vaseId, mix), catalog, catalog.rubrics[0]!), 70)).toBe(true);
 });

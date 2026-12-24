@@ -281,7 +281,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 
 - [x] **Task 37: Five new flowers.** Amaryllis, lisianthus, delphinium, hypericum berries and noble fir, so winter has more to offer. *Done when:* each has a drawing, sizes, a guide entry and any pet warning.
 - [x] **Task 38: Six designs with the new flowers.** Winter tables, tall blues and berries. *Done when:* every design scores 85 or more.
-- [ ] **Task 39: Four more free lessons.** Winter greens, tall flowers, one accent color, and three colors at once. *Done when:* the solver can pass each one with only the stems it offers.
+- [x] **Task 39: Four more free lessons.** Winter greens, tall flowers, one accent color, and three colors at once. *Done when:* the solver can pass each one with only the stems it offers.
 - [ ] **Task 40: Lessons in groups.** Sort the free lessons into short groups with a count of how many are passed. *Done when:* every free lesson is in exactly one group and passing one raises the count.
 - [ ] **Task 41: Three winter shop challenges.** Holiday bunches and briefs. *Done when:* the solver can pass each one within its budget.
 - [ ] **Task 42: Name that flower.** A short quiz that shows a drawing and asks for its name, then gives one fact. *Done when:* a round never repeats a flower, every question has one right answer, and a browser test plays it to the end.

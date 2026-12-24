@@ -177,3 +177,7 @@ None.
 **2026-12-24, Task 38: Six designs with the new flowers**
 - Added six designs, for 22 in total. Each scores 95 or more.
 - Swapped the first mixes for two of them, because flowers were hidden or drooped into the vase.
+
+**2026-12-24, Task 39: Four more free lessons**
+- Added winter greens, tall flowers, one accent color and three colors at once, for 20 lessons in total.
+- A test proves the three-color lesson can be passed with red, yellow and blue in the vase.
