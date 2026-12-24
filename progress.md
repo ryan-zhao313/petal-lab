@@ -181,3 +181,7 @@ None.
 **2026-12-24, Task 39: Four more free lessons**
 - Added winter greens, tall flowers, one accent color and three colors at once, for 20 lessons in total.
 - A test proves the three-color lesson can be passed with red, yellow and blue in the vase.
+
+**2026-12-24, Task 41: Three winter shop challenges**
+- Added three bunches and three challenges, for 13 challenges in total.
+- The solver can pass each one within its budget.

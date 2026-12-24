@@ -75,6 +75,14 @@ export const storeBunches: readonly StoreBunch[] = [
     priceCents: 449,
     contents: [{ stemId: 'salal', count: 3 }, { stemId: 'olive', count: 3 }],
   },
+  { id: 'amaryllis', name: 'Amaryllis pair', priceCents: 999, contents: [{ stemId: 'amaryllis', count: 2 }] },
+  {
+    id: 'holiday-greens',
+    name: 'Fir and berries',
+    priceCents: 599,
+    contents: [{ stemId: 'noble-fir', count: 4 }, { stemId: 'hypericum', count: 4 }],
+  },
+  { id: 'lisianthus', name: 'Lisianthus bunch', priceCents: 749, contents: [{ stemId: 'lisianthus', count: 5 }] },
   {
     id: 'blue-mix',
     name: 'Blue cottage mix',
@@ -168,6 +176,30 @@ export const budgetChallenges: readonly BudgetChallenge[] = [
     budgetCents: 4000,
     maxBunches: 5,
     bunchIds: ['peonies', 'roses', 'spray-roses', 'ranunculus', 'carnations', 'babys-breath', 'spring-green', 'greens', 'hedgerow'],
+  },
+  {
+    id: 'holiday-host',
+    title: 'Holiday host',
+    brief: 'You are due at dinner in an hour. Bring something that smells of winter.',
+    budgetCents: 2000,
+    maxBunches: 3,
+    bunchIds: ['roses', 'carnations', 'mums', 'holiday-greens', 'amaryllis', 'babys-breath', 'greens'],
+  },
+  {
+    id: 'new-year-table',
+    title: 'New Year table',
+    brief: 'White, green and a touch of purple. The tree is down and the room looks empty.',
+    budgetCents: 2500,
+    maxBunches: 4,
+    bunchIds: ['mums', 'hydrangeas', 'lisianthus', 'babys-breath', 'greens', 'hedgerow', 'holiday-greens'],
+  },
+  {
+    id: 'one-big-bloom',
+    title: 'One big bloom',
+    brief: 'The amaryllis takes nearly half your money. Spend the rest on what helps it.',
+    budgetCents: 2200,
+    maxBunches: 3,
+    bunchIds: ['amaryllis', 'carnations', 'mums', 'babys-breath', 'holiday-greens', 'greens', 'hedgerow'],
   },
 ];
 
