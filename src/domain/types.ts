@@ -65,3 +65,18 @@ export interface Catalog {
   vases: readonly VasePreset[];
   rubrics: readonly GradingRubric[];
 }
+
+export interface ScoreReport {
+  /** From 0 to 100. */
+  total: number;
+  parts: {
+    part: ScorePart;
+    /** From 0 to 1. */
+    score: number;
+    /** Share of the total, after leaving out parts that don't apply. */
+    weight: number;
+    tip: string | null;
+  }[];
+  /** Tip for the part that costs the most marks, or null when nothing needs fixing. */
+  topTip: string | null;
+}

@@ -1,0 +1,81 @@
+import { expect, test } from 'vitest';
+import { catalog } from './catalog';
+import { scoreBouquet } from './scoreBouquet';
+import type { Bouquet, PlacedStem } from './types';
+
+const rubric = catalog.rubrics[0]!;
+const put = (stemId: string, tiltDeg: number, cutLengthCm: number, lean?: 'cw' | 'ccw'): PlacedStem => ({
+  stemId,
+  rimX: tiltDeg / 20,
+  tiltDeg,
+  cutLengthCm,
+  lean,
+});
+
+const pinkBouquet: Bouquet = {
+  vaseId: 'classic-cylinder',
+  stems: [
+    put('rose', 0, 46),
+    put('rose', -22, 42),
+    put('rose', 22, 42),
+    put('carnation', -10, 43),
+    put('carnation', 10, 43),
+    put('carnation', -34, 40),
+    put('waxflower', 34, 40),
+    put('waxflower', -48, 40),
+    put('ruscus', 48, 40),
+    put('ruscus', -50, 42),
+  ],
+};
+const partOf = (bouquet: Bouquet, name: string) =>
+  scoreBouquet(bouquet, catalog, rubric).parts.find(({ part }) => part === name);
+
+test('a well-made vase bouquet passes', () => {
+  expect(scoreBouquet(pinkBouquet, catalog, rubric).total).toBeGreaterThanOrEqual(85);
+});
+
+test('vase bouquets leave out the spiral and share its weight among the other parts', () => {
+  const { parts } = scoreBouquet(pinkBouquet, catalog, rubric);
+  expect(parts.map(({ part }) => part)).toEqual(['proportion', 'balance', 'color', 'silhouette']);
+  expect(parts.reduce((sum, { weight }) => sum + weight, 0)).toBeCloseTo(100);
+});
+
+test('hand-tied bouquets are scored on the spiral', () => {
+  const tied: Bouquet = { vaseId: null, stems: pinkBouquet.stems.map((s, i) => ({ ...s, lean: i < 3 ? 'ccw' : 'cw' })) };
+  expect(partOf(tied, 'spiral')?.tip).toBe('3 of 10 stems lean the other way. Lean every stem in the same direction.');
+});
+
+test('the total is the weighted average of the parts', () => {
+  const { total, parts } = scoreBouquet({ ...pinkBouquet, stems: pinkBouquet.stems.slice(0, 4) }, catalog, rubric);
+  expect(total).toBe(Math.round(parts.reduce((sum, { score, weight }) => sum + score * weight, 0)));
+});
+
+test('a stem that is too tall gets a measured tip with the amount to trim', () => {
+  const tall = { ...pinkBouquet, stems: [put('sunflower', 0, 65), ...pinkBouquet.stems.slice(1)] };
+  expect(partOf(tall, 'proportion')?.tip).toBe(
+    'Your bouquet stands 2.5 times the vase height. Aim for 1.3 to 1.7: trim the tallest stem by about 17 cm.',
+  );
+});
+
+test('a missing role gets a tip that names it', () => {
+  const noLeaves = { ...pinkBouquet, stems: pinkBouquet.stems.slice(0, 8) };
+  expect(partOf(noLeaves, 'balance')?.tip).toBe('Greenery makes up 0% of the bouquet. Aim for 15 to 35%: add some.');
+});
+
+test('the top tip comes from the part that costs the most marks', () => {
+  const { topTip, parts } = scoreBouquet({ ...pinkBouquet, stems: [put('rose', 0, 46)] }, catalog, rubric);
+  expect(topTip).toBe(parts.find(({ part }) => part === 'balance')?.tip);
+});
+
+test('an empty bouquet scores 0 and says what to do', () => {
+  expect(scoreBouquet({ vaseId: null, stems: [] }, catalog, rubric)).toEqual({
+    total: 0,
+    parts: [],
+    topTip: 'Add your first stem.',
+  });
+});
+
+test('hand-tied tips talk about the handle, not a vase', () => {
+  const tied: Bouquet = { vaseId: null, stems: [put('sunflower', 0, 65, 'cw')] };
+  expect(partOf(tied, 'proportion')?.tip).toContain('times the handle length');
+});
