@@ -197,3 +197,7 @@ None.
 **2026-12-24, Task 57: Eucalyptus and branches**
 - Drew baby blue, gunnii, seeded and willow eucalyptus, plus curly willow, red dogwood, pussy willow, forsythia, quince, cherry blossom and winterberry.
 - Birch was drawn and dropped, because it looked like dogwood without the color. Leaf sizes are estimates.
+
+**2026-12-24: 3D view dropped**
+- Took out the 3D models and their library, because the flat drawings are easier on the eyes.
+- The code is still in commit c314ace if it is ever wanted.

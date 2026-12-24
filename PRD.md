@@ -291,15 +291,15 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 
 - [x] **Task 44: Researched sizes and varieties.** Seven more kinds, more colors, sourced sizes and fuller pet warnings. *Done when:* a test proves each flower with a sourced size is drawn inside it.
 - [x] **Task 45: More vases, paper and ribbon.** Five vase shapes, five papers and six ribbons. *Done when:* paper and ribbon survive a gift link and every vase has an example that passes.
-- [x] **Task 46: 3D flowers.** Each flower, vase and wrap as a solid model, with depth worked out from the front view. *Done when:* bouquets are round in a test and every flower has a model.
-- [ ] **Task 47: Turn it around.** A 3D view in the builder, designs, gifts and flower pages. *Done when:* it turns by dragging and by keyboard, and falls back to the flat drawing.
+- [x] **Task 46: 3D flowers.** Built, then taken out again on 24 December 2026, because flat drawings are easier on the eyes. The code is in commit `c314ace`.
+- **Task 47 was dropped** with the 3D view.
 
 ### Phase 12: Rules from research
 
 - [x] **Task 48: Research notes.** Sources, takeaways and gaps on proportion, balance, mechanics, color and conditioning. *Done when:* `docs/research-notes.md` links every source.
 - [x] **Task 49: Floral rules.** `docs/floral-rules.md`, plus stem and lesson data files that use the same rule ids. *Done when:* tests prove the document, the data and the scoring agree and every lesson can be passed.
 
-- [x] **Task 57: Eucalyptus and branches.** Four more eucalyptus types and seven branches, flat and in 3D. *Done when:* each has its own leaf or twig shape, a guide entry and a model.
+- [x] **Task 57: Eucalyptus and branches.** Four more eucalyptus types and seven branches. *Done when:* each has its own leaf or twig shape and a guide entry.
 
 ### Phase 13: The studio
 

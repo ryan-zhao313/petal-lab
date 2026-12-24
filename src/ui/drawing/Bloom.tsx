@@ -514,7 +514,7 @@ const BUDS: Record<string, Head> = {
   ),
 };
 const BARK: Record<string, string> = { 'curly-willow': '#8a6f4a', 'red-dogwood': '#a5333a' };
-export const barkOf = (stemId: string) => BARK[stemId] ?? '#76594a';
+const barkOf = (stemId: string) => BARK[stemId] ?? '#76594a';
 export const stalkColor = (stem: StemAsset) => {
   if (isBranch(stem.id)) return barkOf(stem.id);
   return stem.role === 'greenery' ? darken(stem.colorHex, 0.12) : STEM_GREEN;
