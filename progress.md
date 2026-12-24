@@ -69,3 +69,7 @@ None.
 **2026-12-24, Task 13: Budget challenges**
 - Added ten store bunches, three challenges, a basket with bunch and budget limits, and a tray limited to what was bought.
 - Prices are examples. Tests prove each challenge can be passed within its budget.
+
+**2026-12-24, Task 14: Share payload codec**
+- Added gift link packing and strict checks on everything that comes back out of a link.
+- Round trips keep accents and emoji. A 25-stem gift with a full note stays under 2,000 characters.

@@ -1,0 +1,41 @@
+import { expect, test } from 'vitest';
+import { arrangeDome } from './arrange';
+import { decodeGift, encodeGift, type Gift } from './gift';
+
+const bouquet = arrangeDome('classic-cylinder', ['rose', 'rose', 'rose', 'carnation', 'babys-breath', 'silver-dollar-eucalyptus']);
+const gift: Gift = { bouquet, to: 'Zoë', from: '李雷', note: 'Happy birthday 🎉\nSee you soon!' };
+
+/** Packs any value the way a real link is packed, to test links that were tampered with. */
+const pack = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url');
+
+test('a gift survives the round trip, with accents, emoji and line breaks', () => {
+  expect(decodeGift(encodeGift(gift))).toEqual(gift);
+});
+
+test('a hand-tied gift keeps its spiral', () => {
+  const tied = { ...gift, bouquet: arrangeDome(null, ['rose', 'tulip', 'ruscus']) };
+  expect(decodeGift(encodeGift(tied))).toEqual(tied);
+});
+
+test('a 25-stem gift with a full note stays under 2,000 characters', () => {
+  const big = arrangeDome('classic-cylinder', Array.from({ length: 25 }, (_, i) => ['silver-dollar-eucalyptus', 'alstroemeria', 'rose'][i % 3]!));
+  const link = encodeGift({ bouquet: big, to: 'a'.repeat(40), from: 'b'.repeat(40), note: 'c'.repeat(280) });
+  expect(link.length).toBeLessThan(2000);
+  expect(link).toMatch(/^[\w-]+$/);
+});
+
+test.each([
+  ['nothing', ''],
+  ['random text', 'not a gift!'],
+  ['a link cut short', encodeGift(gift).slice(0, 60)],
+  ['a future version', pack([2, null, ['rose'], [[0, 0, 40]], '', '', ''])],
+  ['an unknown flower', pack([1, null, ['triffid'], [[0, 0, 40]], '', '', ''])],
+  ['a stem that points at no flower', pack([1, null, ['rose'], [[4, 0, 40]], '', '', ''])],
+  ['a tilt that is not a number', pack([1, null, ['rose'], [[0, 'x', 40]], '', '', ''])],
+  ['no stems', pack([1, null, [], [], '', '', ''])],
+  ['a note that is not text', pack([1, null, ['rose'], [[0, 0, 40]], '', '', { a: 1 }])],
+  ['a note that is too long', pack([1, null, ['rose'], [[0, 0, 40]], '', '', 'x'.repeat(281)])],
+  ['a huge link', 'A'.repeat(20_000)],
+])('rejects %s', (_name, link) => {
+  expect(decodeGift(link)).toBeNull();
+});
