@@ -26,9 +26,13 @@ const LAYOUTS: Record<string, Layout> = {
   delphinium: 'spike',
   snapdragon: 'spike',
   lavender: 'spike',
+  stock: 'spike',
+  cymbidium: 'spike',
+  pine: 'sprig',
+  'bells-of-ireland': 'spike',
 };
 
-const BARK: Record<string, string> = { 'curly-willow': '#96713f', 'red-dogwood': '#b3303a' };
+const BARK: Record<string, string> = { 'curly-willow': '#96713f', 'red-dogwood': '#b3303a', pine: '#8d6a50' };
 const barkOf = (stemId: string) => BARK[stemId] ?? '#7d5946';
 /** Branches that open their first leaves with their flowers. The others are sold bare. */
 const LEAFY_BRANCHES = ['quince', 'cherry-blossom'];
@@ -36,7 +40,7 @@ const LEAFY_BRANCHES = ['quince', 'cherry-blossom'];
 export const hasDrawing = (stemId: string) => stemId in HEADS || isBranch(stemId);
 
 const stalkColor = (stem: StemAsset) => {
-  if (isBranch(stem.id)) return barkOf(stem.id);
+  if (isBranch(stem.id) || stem.id in BARK) return barkOf(stem.id);
   return stem.role === 'greenery' ? deepen(leafColor(stem.colorHex), 0.2) : STEM_GREEN;
 };
 
@@ -74,6 +78,8 @@ function placeHeadOnStem(index: number, diameter: number, layout: Layout) {
 
 /** One long frond, so it loses leaflets near the rim where other stems lose whole heads. */
 const FERN = 'leatherleaf-fern';
+/** One leaf far longer than it is wide, so its portrait needs more room. */
+const BLADE = 'aspidistra';
 
 const headsOf = (stem: StemAsset) =>
   Array.from({ length: stem.headCount }, (_, index) => ({ index, ...placeHeadOnStem(index, stem.headDiameterCm, LAYOUTS[stem.id] ?? 'spray') }));
@@ -161,7 +167,7 @@ export function portraitFrame(stem: StemAsset) {
   const xs = [...heads.flatMap(({ x }) => [x - radius, x + radius]), ...pointsOf(leaves?.pieces ?? []).map(([x]) => x)];
   const isWide = isBranch(stem.id) || leaves === undefined || heads.length === 1;
   const [left, right] = isWide ? [-1, 1].map((side) => side * Math.max(...xs.map(Math.abs))) : [Math.min(...xs), Math.max(...xs)];
-  const closeUp = isBranch(stem.id) ? 20 : heads.length === 1 ? stem.headDiameterCm : stem.role === 'greenery' ? Math.max(9, stem.headDiameterCm * 2.6) : 9;
+  const closeUp = isBranch(stem.id) ? 20 : heads.length === 1 ? stem.headDiameterCm * (stem.id === BLADE ? 1.7 : 1) : stem.role === 'greenery' ? Math.max(9, stem.headDiameterCm * 2.6) : 9;
   const size = Math.max(closeUp * 1.25, (right! - left!) * 1.05, radius + (leaves ? lowestOf(leaves) + 0.9 : 0));
   return { x: (left! + right! - size) / 2, y: -radius - size * 0.04, size };
 }

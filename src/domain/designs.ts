@@ -198,4 +198,29 @@ export const designs: readonly Design[] = [
     ['gerbera', 'sunflower', 'gerbera', 'sunflower', 'snapdragon', 'ranunculus', 'snapdragon', 'ranunculus', 'snapdragon', 'ranunculus', 'hypericum:peach', 'goldenrod', 'hypericum:peach', 'goldenrod', 'seeded-eucalyptus', 'olive', 'seeded-eucalyptus', 'olive'],
     'Tall spikes stop a wide shape looking flat.',
   ),
+  design(
+    'garden-spires', 'Garden spires', 'A hall table for guests', ['At home', 'Birthday'], 'classic-cylinder',
+    ['stock', 'iris', 'iris', 'lisianthus', 'lisianthus', 'iris', 'craspedia', 'craspedia', 'bells-of-ireland', 'bells-of-ireland', 'olive'],
+    'Tall spires draw the lines. Round flowers fill in low.',
+  ),
+  design(
+    'cottage-gate', 'Cottage gate', 'Flowers picked on a walk', ['At home', 'Thank you'], 'jam-jar',
+    ['garden-rose', 'sweet-pea', 'sweet-pea', 'astilbe', 'astilbe', 'sweet-pea', 'sweet-pea', 'olive', 'silver-dollar-eucalyptus'],
+    'Nothing matches exactly, and everything looks picked today.',
+  ),
+  design(
+    'old-master', 'Old master', 'A big evening', ['Dinner table', 'Romance'], 'urn',
+    ['peony', 'garden-rose', 'tulip:red', 'tulip:red', 'astilbe', 'astilbe', 'camellia', 'ranunculus', 'tulip:red', 'hypericum', 'hypericum', 'salal', 'salal', 'salal', 'leatherleaf-fern'],
+    'Many kinds of flower, held together by one warm color.',
+  ),
+  design(
+    'sunny-buttons', 'Sunny buttons', 'A desk that needs cheering up', ['Birthday', 'Thank you'], 'jam-jar',
+    ['rose:yellow', 'craspedia', 'craspedia', 'chrysanthemum', 'chrysanthemum', 'rose:yellow', 'craspedia', 'chrysanthemum', 'olive', 'olive', 'silver-dollar-eucalyptus'],
+    'Little yellow balls lead your eye around.',
+  ),
+  design(
+    'winter-camellia', 'Winter camellia', 'New Year at home', ['Holiday', 'At home'], 'moon-jar',
+    ['camellia', 'carnation:red', 'carnation:red', 'camellia', 'babys-breath', 'babys-breath', 'carnation:red', 'camellia', 'pine', 'pine', 'carnation:red'],
+    'Pine for a long life, camellia for the cold months.',
+  ),
 ];

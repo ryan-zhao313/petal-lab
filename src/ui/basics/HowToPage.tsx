@@ -5,6 +5,7 @@ import { IdeasTopic } from './IdeasTopic';
 import { IkebanaTopic } from './IkebanaTopic';
 import { PageHead } from '../PageHead';
 import { PaperIcon, type PaperIconName } from '../PaperIcon';
+import { StylesTopic } from './StylesTopic';
 import { ToolsTopic } from './ToolsTopic';
 import { VasesTopic } from './VasesTopic';
 
@@ -14,6 +15,7 @@ const topics: readonly { id: string; name: string; icon: PaperIconName; title: s
   { id: 'ideas', name: 'Five ideas', icon: 'bulb', title: 'Five ideas behind every good bouquet', lead: 'These are the things the coach looks at. Learn them first, then break them on purpose.', body: <IdeasTopic /> },
   { id: 'fresh', name: 'Stay fresh', icon: 'drop', title: 'Pick them fresh, keep them fresh', lead: 'What to look for in the bucket, and what to do once you are home.', body: <FreshTopic /> },
   { id: 'vases', name: 'Vases', icon: 'jug', title: 'Choose the vase first', lead: 'It decides how tall, how wide and how many.', body: <VasesTopic /> },
+  { id: 'styles', name: 'Styles', icon: 'painting', title: 'Five ways to see a bouquet', lead: 'There is no single right look. Try one style at a time and keep the one that feels like you.', body: <StylesTopic /> },
   { id: 'ikebana', name: 'Ikebana', icon: 'branch', title: 'Your first ikebana', lead: 'Three stems, one shallow basin and a lot of open space. Each Japanese school has its own measurements.', body: <IkebanaTopic /> },
 ];
 

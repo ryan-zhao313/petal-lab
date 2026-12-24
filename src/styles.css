@@ -573,7 +573,8 @@ svg {
   height: 9rem;
 }
 
-.tiles a > .passed-mark:not(.tile-picture) {
+.tiles a > .passed-mark:not(.tile-picture),
+div.passed > .passed-mark {
   display: flex;
   align-items: center;
   gap: var(--s1);
@@ -2028,6 +2029,24 @@ details ul {
   margin-top: var(--s12);
 }
 
+.style-picture + div {
+  display: grid;
+  justify-items: start;
+  gap: var(--s3);
+}
+
+.style-picture {
+  padding: var(--s4);
+  border-radius: 12px;
+  background: var(--tint);
+}
+
+.style-picture svg {
+  display: block;
+  width: 100%;
+  height: clamp(16rem, 34vw, 24rem);
+}
+
 .idea details p {
   margin-bottom: var(--s2);
   color: var(--ink-soft);
@@ -2354,7 +2373,7 @@ details ul {
 
   .topics {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     margin: 0 0 var(--s4);
   }
 

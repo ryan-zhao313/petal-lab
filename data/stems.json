@@ -678,6 +678,188 @@
       "stemDiameterMm": 5,
       "minLengthCm": 20,
       "maxLengthCm": 60
+    },
+    {
+      "id": "iris",
+      "name": "Iris",
+      "role": "focal",
+      "colorHex": "#5a55b8",
+      "otherColors": [
+        { "id": "white", "name": "White", "hex": "#f6f3ea" },
+        { "id": "yellow", "name": "Yellow", "hex": "#f2c93f" }
+      ],
+      "headDiameterCm": 8,
+      "headCount": 1,
+      "stemDiameterMm": 6,
+      "minLengthCm": 15,
+      "maxLengthCm": 55
+    },
+    {
+      "id": "calla-lily",
+      "name": "Calla lily",
+      "role": "focal",
+      "colorHex": "#f6f2e6",
+      "otherColors": [
+        { "id": "pink", "name": "Pink", "hex": "#d9799c" },
+        { "id": "yellow", "name": "Yellow", "hex": "#f0c548" },
+        { "id": "purple", "name": "Purple", "hex": "#5b2a45" }
+      ],
+      "headDiameterCm": 8,
+      "headCount": 1,
+      "stemDiameterMm": 9,
+      "minLengthCm": 15,
+      "maxLengthCm": 60
+    },
+    {
+      "id": "cymbidium",
+      "name": "Cymbidium orchid",
+      "role": "focal",
+      "colorHex": "#dfe2a0",
+      "otherColors": [
+        { "id": "white", "name": "White", "hex": "#f8f4ea" },
+        { "id": "pink", "name": "Pink", "hex": "#e6a3b4" }
+      ],
+      "headDiameterCm": 7,
+      "headCount": 6,
+      "stemDiameterMm": 7,
+      "minLengthCm": 20,
+      "maxLengthCm": 60
+    },
+    {
+      "id": "stock",
+      "name": "Stock",
+      "role": "secondary",
+      "colorHex": "#e3b5d3",
+      "otherColors": [
+        { "id": "white", "name": "White", "hex": "#f8f4ea" },
+        { "id": "purple", "name": "Purple", "hex": "#7b4a9a" },
+        { "id": "peach", "name": "Peach", "hex": "#f3c3a0" }
+      ],
+      "headDiameterCm": 3,
+      "headCount": 11,
+      "stemDiameterMm": 6,
+      "minLengthCm": 20,
+      "maxLengthCm": 70
+    },
+    {
+      "id": "sweet-pea",
+      "name": "Sweet pea",
+      "role": "secondary",
+      "colorHex": "#e79ab8",
+      "otherColors": [
+        { "id": "white", "name": "White", "hex": "#f8f4ea" },
+        { "id": "purple", "name": "Purple", "hex": "#8d6bb5" },
+        { "id": "red", "name": "Red", "hex": "#c5354a" }
+      ],
+      "headDiameterCm": 4,
+      "headCount": 4,
+      "stemDiameterMm": 2,
+      "minLengthCm": 12,
+      "maxLengthCm": 36
+    },
+    {
+      "id": "hellebore",
+      "name": "Hellebore",
+      "role": "secondary",
+      "colorHex": "#c9a1ac",
+      "otherColors": [
+        { "id": "white", "name": "White", "hex": "#f4f1e2" },
+        { "id": "green", "name": "Green", "hex": "#c6d49a" },
+        { "id": "purple", "name": "Purple", "hex": "#6b3a55" }
+      ],
+      "headDiameterCm": 6,
+      "headCount": 2,
+      "stemDiameterMm": 4,
+      "minLengthCm": 12,
+      "maxLengthCm": 36
+    },
+    {
+      "id": "craspedia",
+      "name": "Billy buttons",
+      "role": "filler",
+      "colorHex": "#efc22e",
+      "headDiameterCm": 2.5,
+      "headCount": 1,
+      "stemDiameterMm": 3,
+      "minLengthCm": 15,
+      "maxLengthCm": 60
+    },
+    {
+      "id": "allium",
+      "name": "Allium",
+      "role": "focal",
+      "colorHex": "#9a6cc0",
+      "otherColors": [
+        { "id": "white", "name": "White", "hex": "#f4f2e4" }
+      ],
+      "headDiameterCm": 13,
+      "headCount": 1,
+      "stemDiameterMm": 6,
+      "minLengthCm": 25,
+      "maxLengthCm": 75
+    },
+    {
+      "id": "astilbe",
+      "name": "Astilbe",
+      "role": "filler",
+      "colorHex": "#e59ab0",
+      "otherColors": [
+        { "id": "white", "name": "White", "hex": "#f7f4ea" },
+        { "id": "red", "name": "Red", "hex": "#b8324d" }
+      ],
+      "headDiameterCm": 8,
+      "headCount": 1,
+      "stemDiameterMm": 3,
+      "minLengthCm": 15,
+      "maxLengthCm": 50
+    },
+    {
+      "id": "camellia",
+      "name": "Camellia",
+      "role": "focal",
+      "colorHex": "#cf3b50",
+      "otherColors": [
+        { "id": "white", "name": "White", "hex": "#f8f3e8" },
+        { "id": "pink", "name": "Pink", "hex": "#eba3b5" }
+      ],
+      "headDiameterCm": 8,
+      "headCount": 1,
+      "stemDiameterMm": 6,
+      "minLengthCm": 15,
+      "maxLengthCm": 45
+    },
+    {
+      "id": "pine",
+      "name": "Pine",
+      "role": "greenery",
+      "colorHex": "#4d7a50",
+      "headDiameterCm": 6,
+      "headCount": 6,
+      "stemDiameterMm": 7,
+      "minLengthCm": 15,
+      "maxLengthCm": 60
+    },
+    {
+      "id": "aspidistra",
+      "name": "Aspidistra leaf",
+      "role": "greenery",
+      "colorHex": "#3f7045",
+      "headDiameterCm": 10,
+      "headCount": 1,
+      "stemDiameterMm": 5,
+      "minLengthCm": 20,
+      "maxLengthCm": 60
+    },
+    {
+      "id": "bells-of-ireland",
+      "name": "Bells of Ireland",
+      "role": "greenery",
+      "colorHex": "#8fbf5a",
+      "headDiameterCm": 3,
+      "headCount": 11,
+      "stemDiameterMm": 6,
+      "minLengthCm": 20,
+      "maxLengthCm": 65
     }
   ]
 }

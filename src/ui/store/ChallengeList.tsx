@@ -1,7 +1,7 @@
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
 import { challenges, findBunch } from '../../domain/store';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
-import { PassedMark } from '../lessons/LessonList';
+import { PassedMark } from '../PassedMark';
 import { PageHead } from '../PageHead';
 import { useFinished } from '../savedIds';
 

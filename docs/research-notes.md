@@ -4,6 +4,8 @@ Looked up on 24 December 2026. The rules built from these notes are in [floral-r
 
 Web search and page reading both worked. Some pages refused to load, and they are listed at the end.
 
+A second round the same day read 189 more pages on 99 sites. They are all listed in [sources.md](sources.md), and what they changed is in "What the second round added" below.
+
 ## Proportion
 
 - Mississippi State Extension says flowers should stand about 1.5 to 2 times the height of the jar ([floral design coloring book](https://extension.msstate.edu/publications/floral-design-coloring-book)).
@@ -55,6 +57,16 @@ Web search and page reading both worked. Some pages refused to load, and they ar
 - Blossom branches flower before their leaves open: forsythia, quince and cherry ([Floral Design Institute](https://www.floraldesigninstitute.com/blogs/resources-flower-library/blooming-spring-branches)). Most last about a week ([Garden Therapy](https://gardentherapy.ca/flowering-branches-for-vase/)).
 - Pussy willow tips are about 60 cm long and last at least 12 days ([FiftyFlowers](https://fiftyflowers.com/products/pussy-willow-bulk-filler-flower)).
 
+## What the second round added
+
+- **Teach in this order: a simple bouquet, then color, then line, then ikebana.** Longwood Gardens puts foundations before color, line and ikebana. National Garden Clubs covers line, line-mass and mass designs in its first course. This became the five lesson levels.
+- **Taking away is a skill of its own.** Tea-room notes from the Ueda school say to stop early and remove what is not needed. Team Flower has students build with only 15 stems. This became the "Less is more" level.
+- **Short practice, spread out, is what sticks.** A review by Dunlosky and others rates testing yourself and spacing it out as the two most useful study habits. "Up next" now picks the next lesson, and a spaced quiz is on the ideas list.
+- **There is no single right style.** Round, line and mass, loose garden, Dutch painting and tea-room flowers each follow their own idea. The Styles page shows one bouquet for each.
+- **Old Dutch bouquets were never real.** The Rijksmuseum says the flowers in one famous painting bloom in different seasons, and the vase would topple.
+- **Height rules disagree more than we thought.** Sources give the longest stem as anything from 1.5 to 3 times the vase. We kept our range.
+- **Victorian flower meanings are shaky.** Historians disagree on how much was made up at the time, so meanings were taken off the Flowers page.
+
 ## Gaps, and what we assumed instead
 
 | Gap | What we did |
@@ -65,6 +77,9 @@ Web search and page reading both worked. Some pages refused to load, and they ar
 | No source gives a share for each job that others agree with. | Wide ranges that every design in the app was checked against. |
 | No source ranks the rules. | The weights are ours. Proportion and balance count most, because sources mention them most. |
 | Leaf and branch sizes are described in words. | Estimates. Flower sizes with a source are listed in `src/domain/flowerFacts.ts`. |
+| Vase life for cut allium, astilbe, camellia and pine. | Allium, astilbe and camellia come from search summaries, not opened pages, and sources disagree widely on astilbe and camellia. Pine is our estimate, matched to fir. |
+| Seasons for cymbidium, hellebore and sweet pea as cut flowers. | General garden seasons. A florist should confirm them. |
+| Width of iris, calla, sweet pea and hellebore blooms. | Estimates. The Flowers page shows a size source only where we have one. |
 
 A working florist has not reviewed these rules yet.
 

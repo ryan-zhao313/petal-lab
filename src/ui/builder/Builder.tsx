@@ -90,7 +90,7 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
       {/* Focusable, so a keyboard can scroll it on a short window. */}
       <div className="side" tabIndex={0}>
         {isGifting && !isEmpty && <GiftForm bouquet={bouquet} onClose={() => setIsGifting(false)} />}
-        {style && <SchoolGuide bouquet={bouquet} style={style} onChange={setStyleId} />}
+        {style && <SchoolGuide bouquet={bouquet} style={style} isGoodEnough={report.total >= rubric.passScore} onChange={setStyleId} />}
         {renderGuide?.(report, bouquet, () => dispatch({ type: 'load', bouquet: start }))}
         <ScorePanel bouquet={bouquet} report={report} passScore={rubric.passScore} hasTip={!guideGivesTips} onPoint={setPointedPart} />
         {!isEmpty && (

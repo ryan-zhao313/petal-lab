@@ -34,7 +34,7 @@ Accounts, cloud saves, public galleries, flower delivery, real store price feeds
 
 ### Play loop
 
-1. Pick a mode: free play, daily lesson, or budget challenge.
+1. Pick a mode: free play, the lesson path, or a challenge.
 2. Pick a vase, then add stems from the tray.
 3. Move, tilt and trim each stem.
 4. Read the live score and its top fix.
@@ -285,7 +285,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 40: Lessons in groups.** Sort the free lessons into short groups with a count of how many are passed. *Done when:* every free lesson is in exactly one group and passing one raises the count.
 - [x] **Task 41: Three winter shop challenges.** Holiday bunches and briefs. *Done when:* the solver can pass each one within its budget.
 - [ ] **Task 42: Name that flower.** A short quiz that shows a drawing and asks for its name, then gives one fact. *Done when:* a round never repeats a flower, every question has one right answer, and a browser test plays it to the end.
-- [ ] **Task 43: Flower search.** Meanings are on the Flowers page. Add a search box. *Done when:* searching a name or a meaning narrows the list, and an empty result says what to do.
+- [ ] **Task 43: Flower search.** Add a search box to the Flowers page. *Done when:* searching a name narrows the list, and an empty result says what to do.
 
 ### Phase 11: Real flowers, all the way round
 
@@ -320,16 +320,30 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 
 - [x] **Task 59: First ikebana.** Three styles from two schools, drawn to scale, with sources in `docs/ikebana.md`. *Done when:* a test proves the stem lengths.
 - [x] **Task 60: Ikebana you can build.** A shallow basin and pin holder in the Bouquet bar, scored by the chosen school's own rules. *Done when:* the same bowl passes under one school and gets advice under the other.
-- [ ] **Task 61: Remove one thing.** A lesson that starts with a crowded bouquet and asks the learner to take stems away. *Done when:* the solver can pass it only by removing stems.
+- [x] **Task 61: Remove one thing.** A lesson that starts with a crowded bouquet and asks the learner to take stems away. *Done when:* the solver can pass it only by removing stems.
 - [x] **Task 62: One art style, with real leaves.** Redraw every flower with its own stem and leaves in the style the user picked, simple cut paper. *Done when:* every stem in the catalog has leaves that match its plant. Gerbera, amaryllis and most branches stay bare, as shops sell them.
 - [x] **Task 63: A calmer Bouquet bar.** Four colored sections, a season switch in plain words and a score flower. *Done when:* every section fits on one screen at both sizes.
 - [x] **Task 64: Match the other pages.** Bring the new color, icons and shorter text to the menu, Lessons, Challenges, Designs, Flowers and How to.
+
+### Phase 16: A path to follow
+
+- [x] **Task 65: Five levels.** One path from the first jar to ikebana, with "Up next". *Done when:* every free lesson and ikebana shape is on the path once, and passing one leads to the next.
+- [x] **Task 66: Less is more.** Two lessons on taking away and on three stems. *Done when:* the first can only be solved by taking stems out.
+- [x] **Task 67: Styles page.** Five ways to see a bouquet, each with one picture, one idea and one thing to try.
+- [x] **Task 68: Thirteen more stems.** Iris, calla lily, cymbidium, stock, sweet pea, hellebore, billy buttons, allium, astilbe, camellia, pine, aspidistra and bells of Ireland, with five designs that use them.
+- [x] **Task 69: Cut what does not help.** Out: the lesson of the day, flower meanings and three lessons that repeated others.
+- [ ] **Task 70: Which bloom together?** Show a painted bouquet and ask which flowers share a season. *Done when:* every answer follows the season data.
+- [ ] **Task 71: Fifteen stems.** A challenge with only 15 stems for a wide vase. *Done when:* a design with 15 stems can pass it.
+- [ ] **Task 72: A quick look back.** A few days after a lesson, ask one short question about it. *Done when:* a passed lesson comes back once, and never blocks the next one.
+- [ ] **Task 73: Start without a pin holder.** Pictures for a sponge, a bottle, tape and chicken wire.
+- [ ] **Task 74: The tall ikebana vase.** The step between the bowl and free work. A teacher should check the numbers first.
+- [ ] **Task 75: Decide on packs.** The paid lessons are built but hidden. Make them free or take them out.
 
 ## 6. Monetization and distribution
 
 ### Free
 
-Free play, the basic lessons, the budget challenges, and unlimited gift links. One free lesson is featured each day. The others stay open, because locking them until their day would only get in a learner's way.
+Free play, the basic lessons, the budget challenges, and unlimited gift links. Lessons form a path of five levels. None of them is locked.
 
 ### Paid, optional
 
@@ -342,7 +356,6 @@ Workshop and recipe packs sold as one-time purchases, for example "Supermarket t
 ### Distribution
 
 - **Gift links.** Each one opens a finished bouquet and invites the recipient to build their own.
-- **Daily seed.** `YYYY-MM-DD` in UTC picks the lesson, so everyone can compare the same one.
 - **Recipe view.** Budget results list what to buy, which suits photos of the real bouquet.
 
 ### What to measure

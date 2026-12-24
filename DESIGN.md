@@ -53,6 +53,8 @@ import '@fontsource-variable/dm-sans';
 - **The shelf** has four sections (Flowers, Leaves, Vases, Wrap), each with its own color and a row of chips. Nine pictures to a page, always on white, because green leaves vanish on a green panel. It never scrolls. Long lists get pages.
 - **The coach** shows the score as a potted peony that grows and opens fully at 90, with the number on the pot, one thing to do next, and one icon per rule. Clicking a rule opens the reason. Under a lesson or the gift form the plant gets small. It always says what to add, never what to take out unless blooms are hidden. Pointing at a rule lights up its stems on the stage.
 - **Hand-tied stems** sweep one way below the tie. A crossed stem kicks out on the other side, and keeps its clay ring while selected, so Flip always changes the picture.
+- **Lessons** follow one path of five numbered levels. "Up next" is the first stop not passed yet, and nothing is locked.
+- **A lesson about taking away** opens with a full vase and shows how many stems are left to take out.
 - **A lesson** opens one step at a time, in order. Each step says what to add, with a live count, and gives the only tip on the page. A finished step stays checked, whatever happens to the bouquet later. On phones the current step stays at the bottom of the screen.
 - **A challenge** never ends by itself. From 70 points the player can press Finish challenge, and can keep arranging afterwards. The coach only asks for stems still left in the bunches, or points to Change bunches.
 - **Actions are buttons.** Only a source or citation inside a sentence is underlined.
@@ -85,6 +87,7 @@ import '@fontsource-variable/dm-sans';
 | `.tiles` | `src/styles.css` | A picture on a tinted box with a name and one line |
 | `Chips` | `src/ui/Chips.tsx` | One choice from a few. Used in place of a dropdown |
 | `.button`, `.button.primary` | `src/styles.css` | Actions. One primary button per screen |
+| `PassedMark` | `src/ui/PassedMark.tsx` | A finished lesson, bowl or challenge |
 | `SkillSteps` | `src/ui/basics/stepParts.tsx` | Teaching one job in a row of pictures |
 | `BouquetDrawing`, `StemPortrait`, `VasePortrait` | `src/ui/drawing/` | Every picture of a flower or vase |
 

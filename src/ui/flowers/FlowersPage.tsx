@@ -110,14 +110,6 @@ function FlowerDetail({ stem }: { stem: StemAsset }) {
           </dt>
           <dd>{facts?.acrossCm ? toRange(facts.acrossCm) : `About ${stem.headDiameterCm}`} cm across</dd>
         </div>
-        {facts?.meaning && (
-          <div>
-            <dt>
-              <Icon name="heart" /> Meaning
-            </dt>
-            <dd>{facts.meaning}</dd>
-          </div>
-        )}
         <div>
           <dt>
             <Icon name="paw" /> Pets

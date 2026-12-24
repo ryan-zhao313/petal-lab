@@ -132,32 +132,6 @@
       "packId": null
     },
     {
-      "id": "meadow-jar",
-      "title": "A meadow in a jar",
-      "goal": "Make a bouquet look picked, not placed.",
-      "steps": [
-        {"title": "Give the eye one resting place", "text": "A single sunflower is enough. Trim it to suit the jar.", "needs": {"sunflower": 1}, "rule": "height"},
-        {"title": "Scatter small flowers", "text": "Meadows are airy. Keep every bloom in its own patch of air.", "needs": {"secondary": 1, "filler": 1}},
-        {"title": "Add wispy leaves", "text": "Olive and fern look loose, like grass.", "needs": {"greenery": 2}, "rule": "balance"}
-      ],
-      "stemIds": ["sunflower", "chrysanthemum", "goldenrod", "babys-breath", "olive", "leatherleaf-fern"],
-      "vaseId": "jam-jar",
-      "packId": null
-    },
-    {
-      "id": "evening-blues",
-      "title": "Evening blues",
-      "goal": "Use cool colors without losing them in the shadows.",
-      "steps": [
-        {"title": "Set a hydrangea low", "text": "It sits near the middle of the bowl. Keep it short.", "needs": {"hydrangea": 1}, "rule": "height"},
-        {"title": "Add blue and purple", "text": "They are neighbors, so they blend softly.", "needs": {"hydrangea": 1, "anemone": 2}, "rule": "color"},
-        {"title": "Lift it with pale stems", "text": "Cool colors fade in dim light. White and pale leaves keep the shape visible.", "needs": {"filler": 2, "greenery": 2}, "rule": "balance"}
-      ],
-      "stemIds": ["hydrangea", "anemone", "lavender", "thistle", "statice", "babys-breath", "silver-dollar-eucalyptus", "olive"],
-      "vaseId": "low-bowl",
-      "packId": null
-    },
-    {
       "id": "winter-greens",
       "title": "Winter greens",
       "goal": "Make a festive bouquet from very few flowers and a lot of texture.",
@@ -198,16 +172,30 @@
       "packId": null
     },
     {
-      "id": "three-of-a-kind",
-      "title": "Three colors at once",
-      "goal": "Use three colors that sit evenly around the wheel.",
+      "id": "take-some-away",
+      "title": "Take some away",
+      "goal": "Make a busy bouquet calmer without adding a single flower.",
       "steps": [
-        {"title": "Let red lead", "text": "One amaryllis is the star. Trim it to suit the vase.", "needs": {"amaryllis": 1}, "rule": "height"},
-        {"title": "Add yellow and blue", "text": "The three sit evenly around the wheel, so they feel lively and still belong together.", "needs": {"goldenrod": 1, "delphinium": 2}, "rule": "color"},
-        {"title": "Calm it down", "text": "White and leaves let three strong colors rest.", "needs": {"babys-breath": 1, "greenery": 2}, "rule": "balance"}
+        {"title": "Pick one color to keep", "text": "A bit of everything went in here. Keep the pinks. Click any other flower, then press Remove.", "atMost": {"sunflower": 0, "anemone": 0, "gerbera": 0, "statice": 0}, "rule": "color"},
+        {"title": "Now lose some leaves", "text": "Keep three. Leaves are the frame, not the picture.", "atMost": {"greenery": 3}, "rule": "balance"},
+        {"title": "Stop at ten stems", "text": "Take out whatever hides something better. Then even up the sides.", "atMost": {"any": 10}, "rule": "silhouette"}
       ],
-      "stemIds": ["amaryllis", "goldenrod", "delphinium", "babys-breath", "ruscus", "olive"],
+      "stemIds": ["rose", "carnation", "waxflower", "ruscus"],
+      "start": ["rose", "rose", "rose", "carnation", "carnation", "waxflower", "waxflower", "sunflower", "anemone", "gerbera", "statice", "anemone", "sunflower", "carnation", "ruscus", "ruscus", "ruscus", "salal", "salal", "salal"],
       "vaseId": "classic-cylinder",
+      "packId": null
+    },
+    {
+      "id": "three-stems-only",
+      "title": "Three stems, that's all",
+      "goal": "Give one flower the room to be looked at.",
+      "steps": [
+        {"title": "Choose one star", "text": "With this little in the vase, every part shows. Pick a bloom you want to look at.", "needs": {"focal": 1}, "atMost": {"any": 3}, "rule": "height"},
+        {"title": "Add one quiet friend", "text": "Set it lower and to one side.", "needs": {"focal": 1, "secondary": 1}, "atMost": {"any": 3}},
+        {"title": "Finish with one leaf", "text": "Then stop, even if your hands want to add more. The empty space is doing work.", "needs": {"greenery": 1}, "atMost": {"any": 3}, "rule": "balance"}
+      ],
+      "stemIds": ["gerbera", "rose", "chrysanthemum", "lisianthus", "silver-dollar-eucalyptus", "olive"],
+      "vaseId": "bud-vase",
       "packId": null
     },
     {

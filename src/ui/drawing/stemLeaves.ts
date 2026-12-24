@@ -93,7 +93,7 @@ const tulipLeaves = (start: number): LeafNode[] => [
 
 /**
  * How leaves grow on each plant. `start` is the first place below the bloom with room for one.
- * Gerbera and amaryllis stems are bare, and the greenery draws its own leaves.
+ * Gerbera, amaryllis, calla lily, orchid, craspedia and allium stems are bare, and the greenery draws its own leaves.
  */
 const LEAVES: Record<string, (start: number) => LeafNode[]> = {
   rose: roseLeaves,
@@ -129,6 +129,12 @@ const LEAVES: Record<string, (start: number) => LeafNode[]> = {
   goldenrod: alternate(simple(4.8, 0.52, DEEP, { lean: 56 }), 1.6, 8),
   thistle: alternate(simple(4.6, 0.8, GRAY, { teeth: 0.55, lean: 60 }), 2.8, 5),
   hypericum: pairs(simple(3.8, 1, DEEP, { lean: 58 }), 2.8, 4),
+  iris: (start) => [{ joinY: start + 7, pieces: [leaf([0, start + 7], [3.4, start - 5], 0.8, FRESH[1], { bend: -0.7 }), leaf([0, start + 7], [-3.8, start - 3], 0.85, FRESH[0], { bend: 0.8 })] }],
+  stock: alternate(simple(5, 0.6, GRAY, { lean: 48, peak: 0.6 }), 1.9, 6),
+  'sweet-pea': pairs(simple(3, 0.85, FRESH, { lean: 54 }), 4, 2),
+  hellebore: alternate(hand(4.2, 5, 0.62, 130, DEEP), 3.2, 3),
+  astilbe: alternate(feather(0.85, 1, 0.8, FRESH, 0.12), 3.4, 3),
+  camellia: alternate(simple(6.4, 1.9, DEEP, { lean: 62 }), 2.4, 5),
 };
 
 /** Leaves on the stem, the highest first. `firstJoinY` is where the lowest side stem of a spray joins, or 0 for one bloom. */

@@ -1,6 +1,6 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { catalog } from '../../domain/catalog';
-import { countNeeds, isStepDone, nextLesson, tipForStep, type Lesson } from '../../domain/lessons';
+import { countExtras, countNeeds, hasRightStems, isStepDone, nextStop, startOf, tipForStep, type Lesson, type LessonStep } from '../../domain/lessons';
 import { packs } from '../../domain/packs';
 import type { Bouquet, ScoreReport, StemRole } from '../../domain/types';
 import { Builder } from '../builder/Builder';
@@ -9,7 +9,7 @@ import { ROLE_NAMES } from '../builder/StemTray';
 import { PackOffer } from '../packs/PackOffer';
 import { markFinished, useFinished, useUnlockedPacks } from '../savedIds';
 import { Icon } from '../Icon';
-import { PassedMark } from './LessonList';
+import { PassedMark } from '../PassedMark';
 import { loadDoneCount, saveDoneCount } from './savedSteps';
 
 const rubric = catalog.rubrics[0]!;
@@ -17,6 +17,7 @@ const rubric = catalog.rubrics[0]!;
 export function LessonPage({ lesson }: { lesson: Lesson }) {
   const unlocked = useUnlockedPacks();
   const pack = packs.find(({ id }) => id === lesson.packId);
+  const start = useMemo(() => startOf(lesson), [lesson]);
 
   if (pack && !unlocked.has(pack.id)) {
     return (
@@ -34,7 +35,7 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
       key={lesson.id}
       slot={`lesson:${lesson.id}`}
       rubric={rubric}
-      start={{ vaseId: lesson.vaseId, stems: [] }}
+      start={start}
       stemIds={lesson.stemIds}
       guideGivesTips
       renderGuide={(report, bouquet, restart) => <LessonGuide lesson={lesson} report={report} bouquet={bouquet} onRestart={restart} />}
@@ -76,9 +77,9 @@ function LessonGuide({ lesson, report, bouquet, onRestart }: GuideProps) {
     onRestart();
   }
 
-  const hasAll = !step || countNeeds(step, bouquet).every(({ count, wanted }) => count >= wanted);
+  const hasAll = !step || hasRightStems(step, bouquet);
   const tip = isPassed || isReady || !hasAll ? null : step ? tipForStep(step, report) : report.topTip;
-  const next = isPassed ? nextLesson(lesson.id, finished) : undefined;
+  const next = isPassed ? nextStop(finished, lesson.id) : undefined;
   const titles = [...steps.map(({ title }) => title), `Reach ${rubric.passScore} points`];
   return (
     <section className="guide">
@@ -102,7 +103,7 @@ function LessonGuide({ lesson, report, bouquet, onRestart }: GuideProps) {
                 {isNow && (
                   <>
                     <p>{step ? step.text : `Your bouquet is at ${report.total}.`}</p>
-                    {step && <StepNeeds needs={countNeeds(step, bouquet)} />}
+                    {step && <StepNeeds step={step} bouquet={bouquet} />}
                     {tip && <p className="step-tip">{tip}</p>}
                   </>
                 )}
@@ -118,7 +119,7 @@ function LessonGuide({ lesson, report, bouquet, onRestart }: GuideProps) {
         <div className="passed" role="status">
           <p>Lesson passed. Lovely work!</p>
           {next && (
-            <a className="button primary" href={`#/lessons/${next.id}`}>
+            <a className="button primary" href={next.href}>
               Next: {next.title}
             </a>
           )}
@@ -136,14 +137,14 @@ function LessonGuide({ lesson, report, bouquet, onRestart }: GuideProps) {
         {isPassed ? (
           <>
             <strong>Lesson passed</strong>
-            <a className="button primary" href={next ? `#/lessons/${next.id}` : '#/lessons'}>{next ? 'Next lesson' : 'All lessons'}</a>
+            <a className="button primary" href={next?.href ?? '#/lessons'}>{next ? 'Next lesson' : 'All lessons'}</a>
           </>
         ) : (
           <>
             <strong>
               {doneCount + 1}. {titles[doneCount]}
             </strong>
-            {tip ? <span>{tip}</span> : step && <StepNeeds needs={countNeeds(step, bouquet)} />}
+            {tip ? <span>{tip}</span> : step && <StepNeeds step={step} bouquet={bouquet} />}
           </>
         )}
       </StepBar>
@@ -154,16 +155,20 @@ function LessonGuide({ lesson, report, bouquet, onRestart }: GuideProps) {
 /** Phones only: the steps scroll away while the player picks stems, so the current one stays at the bottom. */
 const StepBar = ({ children }: { children: ReactNode }) => <div className="step-bar">{children}</div>;
 
-function StepNeeds({ needs }: { needs: ReturnType<typeof countNeeds> }) {
-  if (needs.length === 0) return null;
+const nameOf = (id: string) => (id === 'any' ? 'Stems' : id in ROLE_NAMES ? ROLE_NAMES[id as StemRole] : findStem(id)?.name);
+
+function StepNeeds({ step, bouquet }: { step: LessonStep; bouquet: Bouquet }) {
+  const items = [
+    // Only worth a line once there is something to take out.
+    ...countExtras(step, bouquet).flatMap(({ id, extra }) => (extra > 0 ? [{ id, isMet: false, text: `${extra} to take out` }] : [])),
+    ...countNeeds(step, bouquet).map(({ id, count, wanted }) => ({ id, isMet: count >= wanted, text: `${Math.min(count, wanted)} of ${wanted}` })),
+  ];
+  if (items.length === 0) return null;
   return (
     <ul className="step-needs">
-      {needs.map(({ id, count, wanted }) => (
-        <li key={id} className={count >= wanted ? 'met' : undefined}>
-          {id in ROLE_NAMES ? ROLE_NAMES[id as StemRole] : findStem(id)?.name}{' '}
-          <span>
-            {Math.min(count, wanted)} of {wanted}
-          </span>
+      {items.map(({ id, isMet, text }) => (
+        <li key={id} className={isMet ? 'met' : undefined}>
+          {nameOf(id)} <span>{text}</span>
         </li>
       ))}
     </ul>

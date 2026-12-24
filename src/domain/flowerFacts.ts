@@ -7,7 +7,10 @@ export const sources = {
   ncState: { name: 'NC State Extension Plant Toolbox', url: 'https://plants.ces.ncsu.edu/' },
   fiftyFlowers: { name: 'FiftyFlowers, king protea', url: 'https://fiftyflowers.com/products/King-Protea-Flower' },
   tulips: { name: 'Gardening Know How, tulip types', url: 'https://www.gardeningknowhow.com/ornamental/bulbs/tulips/different-varieties-of-tulip.htm' },
-  almanac: { name: 'The Old Farmer’s Almanac, flower meanings', url: 'https://www.almanac.com/flower-meanings-language-flowers' },
+  floralife: { name: 'FloraLife, cymbidium', url: 'https://floralife.com/flowers/orchid-cymbidium/' },
+  clemson: { name: 'Clemson Extension, camellia', url: 'https://hgic.clemson.edu/factsheet/camellia/' },
+  wisconsin: { name: 'Wisconsin Extension, bells of Ireland', url: 'https://hort.extension.wisc.edu/articles/bells-of-ireland-molucella-laevis/' },
+  flowerShop: { name: 'Flower Shop Network, craspedia', url: 'https://www.flowershopnetwork.com/blog/flower-dictionary/craspedia/' },
   aspca: { name: 'ASPCA, toxic and non-toxic plants', url: 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants' },
 } as const;
 export type SourceId = keyof typeof sources;
@@ -22,8 +25,6 @@ interface FlowerFacts {
   /** Width of one bloom across the kinds you can buy. Left out when no source gives one. */
   acrossCm?: Range;
   sizeSource?: SourceId;
-  /** Traditional meaning. Books disagree, so this is one tradition and not a fixed code. */
-  meaning?: string;
   /** True when the ASPCA lists it as non-toxic to both cats and dogs. */
   isPetSafe?: boolean;
   kinds?: readonly Kind[];
@@ -51,7 +52,6 @@ export const flowerFacts: Record<string, FlowerFacts> = {
   rose: {
     acrossCm: [2.5, 8],
     sizeSource: 'thursd',
-    meaning: 'Red means love. Yellow once meant jealousy, and today it means friendship.',
     kinds: [
       { name: 'Premium', acrossCm: [7, 8], text: 'The florist rose, on a long stem.' },
       { name: 'Supermarket', acrossCm: [4, 5], text: 'Smaller. Use more of them, or treat them as support.' },
@@ -61,35 +61,32 @@ export const flowerFacts: Record<string, FlowerFacts> = {
     ],
     kindsSource: 'thursd',
   },
-  'garden-rose': { meaning: 'White roses stand for a new beginning.' },
-  'spray-rose': { meaning: 'Like other roses, the color carries the message.' },
-  sunflower: { acrossCm: [10, 15], sizeSource: 'johnnys', meaning: 'Adoration for the short ones. Pride for the tall ones.' },
-  hydrangea: { meaning: 'Boasting, in the old books. Most people now send it as a thank-you.' },
-  gerbera: { acrossCm: [8, 15], sizeSource: 'ncState', meaning: 'Daisies stand for innocence.', isPetSafe: true },
-  lily: { meaning: 'White lilies mean purity. Yellow ones mean good cheer, or a fib.' },
-  peony: { meaning: 'Bashfulness.' },
-  dahlia: { acrossCm: [3, 30], sizeSource: 'dahliaSociety', meaning: 'A change of heart.', kinds: dahliaKinds, kindsSource: 'dahliaSociety' },
-  'pompon-dahlia': { acrossCm: [3, 5], sizeSource: 'dahliaSociety', meaning: 'A change of heart.', kinds: dahliaKinds, kindsSource: 'dahliaSociety' },
-  amaryllis: { acrossCm: [13, 20], sizeSource: 'ncState', meaning: 'Pride and splendid beauty.' },
+  sunflower: { acrossCm: [10, 15], sizeSource: 'johnnys' },
+  gerbera: { acrossCm: [8, 15], sizeSource: 'ncState', isPetSafe: true },
+  dahlia: { acrossCm: [3, 30], sizeSource: 'dahliaSociety', kinds: dahliaKinds, kindsSource: 'dahliaSociety' },
+  'pompon-dahlia': { acrossCm: [3, 5], sizeSource: 'dahliaSociety', kinds: dahliaKinds, kindsSource: 'dahliaSociety' },
+  amaryllis: { acrossCm: [13, 20], sizeSource: 'ncState' },
   'king-protea': { acrossCm: [15, 25], sizeSource: 'fiftyFlowers' },
-  carnation: { acrossCm: [3, 8], sizeSource: 'ncState', meaning: 'Deep red means a sore heart. Yellow means disdain, so choose with care.' },
+  carnation: { acrossCm: [3, 8], sizeSource: 'ncState' },
   alstroemeria: { acrossCm: [3, 8], sizeSource: 'ncState', isPetSafe: true },
-  tulip: { meaning: 'Red is a declaration of love. Yellow is love without hope.', kinds: tulipKinds, kindsSource: 'tulips' },
-  'parrot-tulip': { meaning: 'Red is a declaration of love. Yellow is love without hope.', kinds: tulipKinds, kindsSource: 'tulips' },
-  ranunculus: { acrossCm: [3, 8], sizeSource: 'johnnys', meaning: 'You are radiant with charm.' },
-  snapdragon: { meaning: 'Presumption.', isPetSafe: true },
-  chrysanthemum: { meaning: 'White means truth. Red means love.' },
-  daffodil: { meaning: 'Regard, and the promise of a fresh start.' },
-  anemone: { acrossCm: [3, 8], sizeSource: 'ncState', meaning: 'Forsaken, or waiting for someone.' },
+  tulip: { kinds: tulipKinds, kindsSource: 'tulips' },
+  'parrot-tulip': { kinds: tulipKinds, kindsSource: 'tulips' },
+  ranunculus: { acrossCm: [3, 8], sizeSource: 'johnnys' },
+  snapdragon: { isPetSafe: true },
+  anemone: { acrossCm: [3, 8], sizeSource: 'ncState' },
   lisianthus: { acrossCm: [5, 8], sizeSource: 'johnnys' },
-  delphinium: { meaning: 'Lightness of heart.' },
-  zinnia: { acrossCm: [8, 15], sizeSource: 'ncState', meaning: 'Thoughts of absent friends.', isPetSafe: true },
+  zinnia: { acrossCm: [8, 15], sizeSource: 'ncState', isPetSafe: true },
   cosmos: { acrossCm: [5, 10], sizeSource: 'ncState' },
   scabiosa: { acrossCm: [5, 8], sizeSource: 'ncState' },
   'babys-breath': { isPetSafe: true },
-  lavender: { meaning: 'Distrust, oddly. Send it for the scent.' },
-  goldenrod: { meaning: 'Take care.' },
-  'leatherleaf-fern': { meaning: 'Fascination.' },
+  cymbidium: { acrossCm: [5, 8], sizeSource: 'floralife', isPetSafe: true },
+  stock: { acrossCm: [2.5, 7.5], sizeSource: 'ncState', isPetSafe: true },
+  'sweet-pea': { isPetSafe: true },
+  craspedia: { acrossCm: [1.5, 2.5], sizeSource: 'flowerShop' },
+  allium: { acrossCm: [13, 15], sizeSource: 'ncState' },
+  camellia: { acrossCm: [8, 13], sizeSource: 'clemson', isPetSafe: true },
+  aspidistra: { acrossCm: [8, 15], sizeSource: 'ncState', isPetSafe: true },
+  'bells-of-ireland': { acrossCm: [2, 3], sizeSource: 'wisconsin' },
 };
 
 /** Everyday things to hold a flower against. */

@@ -2,36 +2,48 @@ import { expect, test } from 'vitest';
 import { arrangeDome } from './arrange';
 import { catalog } from './catalog';
 import { visualMass } from './geometry';
-import { countNeeds, isStepDone, lessonForDate, lessonGroups, lessons, type Lesson } from './lessons';
+import { ikebanaStyles } from './ikebana';
+import { countExtras, countNeeds, isStepDone, lessons, levels, nextStop, type Lesson } from './lessons';
 import { tiltStem } from './placement';
 import { scoreBouquet } from './scoreBouquet';
 
-test('everyone gets the same lesson all day, in UTC', () => {
-  const morning = lessonForDate(new Date('2026-12-24T00:00:00Z'));
-  expect(lessonForDate(new Date('2026-12-24T23:59:59Z'))).toBe(morning);
-  expect(lessonForDate(new Date('2026-12-25T00:00:00Z'))).not.toBe(morning);
+test('every free lesson and every ikebana shape is on the path once', () => {
+  const free = lessons.filter(({ packId }) => packId === null).map(({ id }) => id);
+  expect(levels.flatMap(({ ids }) => ids).sort()).toEqual([...free, ...ikebanaStyles.map(({ id }) => id)].sort());
 });
 
-test('the daily lesson is always a free one', () => {
-  const month = Array.from({ length: 31 }, (_, i) => lessonForDate(new Date(Date.UTC(2027, 0, i + 1))));
-  expect(month.every(({ packId }) => packId === null)).toBe(true);
+test('the path carries on into ikebana, then back to anything skipped', () => {
+  const path = levels.flatMap(({ ids }) => ids);
+  expect(nextStop(new Set())?.id).toBe('right-height');
+  expect(nextStop(new Set(), 'three-stems-only')?.href).toBe('#/ikebana/sogetsu-upright');
+  expect(nextStop(new Set(path.filter((id) => id !== 'opposites-attract')), 'ohara-upright')?.id).toBe('opposites-attract');
+  expect(nextStop(new Set(path))).toBeUndefined();
 });
 
-test('every free lesson is in one group', () => {
-  const grouped = lessonGroups.flatMap(({ lessonIds }) => lessonIds);
-  expect([...grouped].sort()).toEqual(lessons.filter(({ packId }) => packId === null).map(({ id }) => id).sort());
+test('a step with a limit is done only once the extra stems are out', () => {
+  const isDone = (stemIds: string[]) => {
+    const bouquet = arrangeDome('classic-cylinder', stemIds);
+    return isStepDone({ title: '', text: '', atMost: { greenery: 1 } }, bouquet, scoreBouquet(bouquet, catalog, catalog.rubrics[0]!));
+  };
+  expect(isDone(['rose', 'ruscus', 'salal'])).toBe(false);
+  expect(isDone(['rose', 'ruscus'])).toBe(true);
 });
 
 test('lesson ids are unique', () => {
   expect(new Set(lessons.map(({ id }) => id)).size).toBe(lessons.length);
 });
 
-/** Gathers exactly the stems a lesson has asked for by each step, and nothing more. */
-function stemsByStep({ steps, stemIds }: Lesson) {
-  const chosen: string[] = [];
+/** Gathers exactly the stems a lesson has asked for by each step, and takes out only what it says. */
+function stemsByStep({ steps, stemIds, start = [] }: Lesson) {
+  const chosen: string[] = [...start];
+  const matches = (stemId: string, id: string) => id === 'any' || stemId === id || catalog.stems.find((stem) => stem.id === stemId)!.role === id;
+  const bouquet = () => ({ vaseId: null, stems: chosen.map((stemId) => ({ stemId, rimX: 0, tiltDeg: 0, cutLengthCm: 40 })) });
   return steps.map((step) => {
-    for (const { id, count, wanted } of countNeeds(step, { vaseId: null, stems: chosen.map((stemId) => ({ stemId, rimX: 0, tiltDeg: 0, cutLengthCm: 40 })) })) {
-      const options = stemIds.filter((stemId) => stemId === id || catalog.stems.find((stem) => stem.id === stemId)!.role === id);
+    for (const { id, extra } of countExtras(step, bouquet())) {
+      for (let i = 0; i < extra; i++) chosen.splice(chosen.findLastIndex((stemId) => matches(stemId, id)), 1);
+    }
+    for (const { id, count, wanted } of countNeeds(step, bouquet())) {
+      const options = stemIds.filter((stemId) => matches(stemId, id));
       for (let i = count; i < wanted; i++) chosen.push(options[i % options.length]!);
     }
     return { step, ids: [...chosen] };

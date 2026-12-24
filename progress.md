@@ -265,3 +265,12 @@ None.
 **2026-12-24: Leaves may reach wider**
 - Width was measured over every stem with one limit, so leaves framing the flowers set off "Very wide". Leaves now get 1.4 times the room (our own estimate), and the tip says whether the flowers or the leaves are too wide.
 - Lint, types, 411 unit tests, build and 80 browser runs pass.
+
+**2026-12-24, Tasks 61 and 65 to 69: A path to follow**
+- Read 189 more pages on 99 sites (14 are videos, read as descriptions or transcripts). The list is in docs/sources.md.
+- Lessons are now five levels that end in ikebana, with "Up next". Two new lessons are about using less.
+- Added 13 stems, five designs and a Styles page. Fatsia was drawn and dropped, because no care facts were found.
+- Took out the lesson of the day, flower meanings, and the lessons Three of a kind, Evening blues and Meadow jar.
+- Assumption: nothing is locked, so people can skip ahead. Checks already earned stay.
+- Assumption: paid packs stay in the code and hidden until someone decides (Task 75).
+- Lint, types, 440 unit tests, build and 88 browser runs pass.

@@ -76,6 +76,15 @@ const PICTURES = {
       <path d="M6 2.5h11.5L16 8c2 3 2 9-.5 14h-8C5 17 5 11 7 8Z" fill="#4aa68a" />
     </>
   ),
+  painting: (
+    <>
+      <path d="M2.5 2.5h19v19h-19Z" fill="#c98a3c" />
+      <path d="M5.5 5.5h13v13h-13Z" fill="#fff6e2" />
+      <path d="M11.4 11h1.2v5h-1.2Z" fill="#74b87a" />
+      <circle cx="12" cy="9.8" r="2.7" fill="#ee7f9b" />
+      <path d="M9.5 14h5l-.7 4.5h-3.6Z" fill="#5fa9cf" />
+    </>
+  ),
   branch: (
     <>
       <path d="M12 18C11 12 8 9 4 6M10.5 11.5C11 8 13 5 17 3" fill="none" stroke="#94713f" strokeWidth="1.5" />

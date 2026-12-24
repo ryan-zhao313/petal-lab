@@ -43,7 +43,7 @@ test('leaves sit behind flowers, whatever order they were added in', () => {
   expect(drawnOrder).toEqual(['ruscus', 'carnation', 'rose']);
 });
 
-const BARE_IN_SHOPS = ['gerbera', 'amaryllis'];
+const BARE_IN_SHOPS = ['gerbera', 'amaryllis', 'calla-lily', 'cymbidium', 'craspedia', 'allium'];
 
 test.each(catalog.stems.filter(({ id, role }) => role !== 'greenery' && !BARE_IN_SHOPS.includes(id) && !isBranch(id)))('$id has leaves of its own', (stem) => {
   expect(leafNodes(stem, 0).length).toBeGreaterThan(0);

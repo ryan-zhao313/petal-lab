@@ -371,6 +371,103 @@ const cherry: Head = (tones, index) => [
 
 const berry: Head = (tones, index) => [sheet(round(CENTER, 0.47), tones(index % 3 ? 1 : 1.5), 0.1), sheet(round([-0.14, -0.16], 0.11), tones(-1.2), 0)];
 
+/** Three petals stand up and three fall, each fall with a yellow flash. */
+const iris: Head = (tones) => {
+  const fall = (angle: number, reach: number, width: number, depth: number) => [
+    sheet(petalPath([0, -0.02], polar(reach, angle, [0, -0.02]), width, { peak: 0.68 }), tones(depth)),
+    sheet(petalPath([0, 0], polar(reach * 0.62, angle), width * 0.32, { peak: 0.6 }), '#ffcf3f', 0),
+  ];
+  return [
+    sheet(petalPath([0, 0.06], [0, -0.5], 0.17, { peak: 0.62 }), tones(1.9)),
+    ...fall(116, 0.5, 0.17, 1.3),
+    ...fall(-116, 0.5, 0.17, 1.3),
+    sheet(petalPath([0.02, 0.05], [0.24, -0.46], 0.13, { peak: 0.6, bend: 0.05 }), tones(0.7)),
+    sheet(petalPath([-0.02, 0.05], [-0.24, -0.46], 0.13, { peak: 0.6, bend: -0.05 }), tones(0.4)),
+    ...fall(180, 0.5, 0.2, 0.8),
+  ];
+};
+
+/** One rolled petal around a yellow spike. */
+const calla: Head = (tones) => place([
+  sheet(smooth([[0, 0.78], [-0.13, 0.4], [-0.38, 0.02], [-0.42, -0.26], [-0.16, -0.38], [0.2, -0.6], [0.43, -0.42], [0.4, -0.1], [0.16, 0.34]]), tones(1.5)),
+  sheet(smooth([[-0.36, -0.2], [-0.12, -0.31], [0.2, -0.5], [0.36, -0.36], [0.3, -0.12], [0.04, 0.1], [-0.24, 0.02]]), tones(2.5), 0),
+  sheet(petalPath([0.03, 0.12], [0.1, -0.36], 0.05, { peak: 0.5 }), '#f6c23c', 0.02),
+  sheet(smooth([[0, 0.78], [-0.13, 0.4], [-0.4, -0.02], [-0.4, -0.2], [-0.2, 0], [0.06, 0.09], [0.32, -0.12], [0.4, -0.12], [0.16, 0.34]]), tones(0.5)),
+], { y: 0.05, scale: 0.88 });
+
+const orchid: Head = (tones) => [
+  ...[0, 128, 232].map((angle) => sheet(petalPath(CENTER, polar(0.5, angle), 0.13, { peak: 0.56 }), tones(1.4))),
+  ...[66, 294].map((angle) => sheet(petalPath(CENTER, polar(0.5, angle), 0.15, { peak: 0.58 }), tones(0.5))),
+  sheet(smooth([[0, -0.02], [0.13, 0.06], [0.17, 0.24], [0, 0.36], [-0.17, 0.24], [-0.13, 0.06]]), '#c9406b'),
+  sheet(round([0, 0.03], 0.07, 0.09), '#ffd257', 0.02),
+];
+
+const stock: Head = (tones, index) => (index < 2 ? [sheet(round(CENTER, 0.36), '#a3bf5c'), sheet(round([0, -0.08], 0.2), tones(0.6))] : [sheet(frill(CENTER, 0.62, 6, 0.2), tones(index % 2 ? 1.5 : 1.1)), sheet(frill([0, -0.02], 0.4, 5, 0.22), tones(0.4)), sheet(round(CENTER, 0.1), '#e6e08a', 0)]);
+
+const sweetPea: Head = (tones, index) => {
+  const lean = index % 2 ? 0.05 : -0.05;
+  return [
+    sheet(smooth([[0, 0.34], [-0.3, 0.2], [-0.5, -0.08], [-0.4, -0.4], [-0.14, -0.38], [lean, -0.48], [0.18, -0.38], [0.42, -0.38], [0.5, -0.06], [0.3, 0.2]]), tones(0.5)),
+    sheet(smooth([[0, 0.36], [-0.24, 0.16], [-0.2, -0.12], [0, -0.04], [0.2, -0.12], [0.24, 0.16]]), tones(1.6)),
+    sheet(petalPath([0, 0.38], [0, 0], 0.09, { peak: 0.5 }), tones(0), 0.02),
+  ];
+};
+
+const hellebore: Head = (tones) => [
+  ...broad(5, 0.5, 0.3, 0.6, tones, 0),
+  sheet(range(9).map((i) => petalPath(polar(0.06, i * 40), polar(0.2, i * 40), 0.04)).join(''), '#a9c46a', 0.02),
+  ...stamens(9, 0.13, '#f3efc6', '#f6dc7a', 20),
+];
+
+const craspedia: Head = (tones) => [sheet(round(CENTER, 0.49, 0.48), tones(1.5)), sheet(dots(spiral(34, 0.43), 0.055), tones(0.2), 0.02)];
+
+const allium: Head = (tones) => [
+  sheet(round(CENTER, 0.4), tones(2)),
+  ...[1.4, 0.4].map((depth, half) =>
+    sheet(
+      spiral(46, 0.45)
+        .filter((_, i) => i % 2 === half)
+        .map((center) => frill(center, 0.085, 5, 0.52, true))
+        .join(''),
+      tones(depth),
+      0.02,
+    ),
+  ),
+];
+
+/** A soft plume of tiny flowers, wide at the foot. */
+const astilbe: Head = (tones) => {
+  const sprays = range(7).flatMap((i) => [-1, 1].map((side) => ({ side, y: 0.62 - i * 0.16, reach: 0.4 - i * 0.052 })));
+  const fluff = sprays.flatMap(({ side, y, reach }) => range(4).map((k): Pt => [(side * reach * (k + 0.6)) / 4, y - k * 0.045]));
+  return [
+    strip('M0 0.95L0 -0.3', STEM_GREEN, 0.03),
+    ...[1.6, 1, 0.3].map((depth, third) => sheet(fluff.filter((_, i) => i % 3 === third).map((point, i) => round(point, 0.085 - (i % 2) * 0.015)).join(''), tones(depth), 0.03)),
+    sheet(petalPath([0, -0.2], [0, -0.5], 0.06, { peak: 0.4 }), tones(0.6), 0.03),
+  ];
+};
+
+const camellia: Head = (tones) => [
+  ...broad(6, 0.5, 0.29, 1, tones, 0),
+  ...broad(4, 0.32, 0.23, 0.2, tones, 40),
+  sheet(round(CENTER, 0.14), '#fff3d0', 0.03),
+  sheet(dots(spiral(13, 0.11), 0.026), '#f0b32c', 0),
+];
+
+/** A tuft of long needles. */
+const pineTuft: Head = (tones, index) => [
+  sheet(range(11).map((i) => petalPath([0, 0.3], polar(0.86 - Math.abs(i - 5) * 0.035, (i - 5) * 17, [0, 0.3]), 0.026)).join(''), tones(index % 2 ? 0.5 : 1.2), 0.03),
+  sheet(round([0, 0.28], 0.07, 0.12), '#a58468', 0.03),
+];
+
+/** One long, broad leaf that tips over a little at the end. */
+const blade: Head = (tones) => [{ ...leaf([0, 1.3], [0.12, -0.5], 0.42, tones(0.9), { bend: -0.12, peak: 0.52 }), lift: 0.05 }];
+
+/** Green cups that open sideways, each with a speck of white inside. */
+const bell: Head = (tones, index) => {
+  if (index === 0) return [sheet(round(CENTER, 0.34), tones(1.5))];
+  return [sheet(smooth([[0, 0.42], [-0.5, 0.02], [-0.44, -0.42], [0, -0.52], [0.44, -0.42], [0.5, 0.02]]), tones(index % 2 ? 1.3 : 0.8), 0.07), sheet(round([0, -0.12], 0.3, 0.26), tones(2), 0), sheet(round([0, -0.08], 0.1), '#fffaf0', 0)];
+};
+
 export const HEADS: Record<string, Head> = {
   rose,
   'garden-rose': gardenRose,
@@ -415,6 +512,19 @@ export const HEADS: Record<string, Head> = {
   olive: foliage([0, 0.7], [0, -1], 0.17, [0.2, 1.4]),
   'leatherleaf-fern': fern,
   'noble-fir': firTwig,
+  iris,
+  'calla-lily': calla,
+  cymbidium: orchid,
+  stock,
+  'sweet-pea': sweetPea,
+  hellebore,
+  craspedia,
+  allium,
+  astilbe,
+  camellia,
+  pine: pineTuft,
+  aspidistra: blade,
+  'bells-of-ireland': bell,
   // What grows on each branch, facing up.
   'pussy-willow': catkin,
   forsythia: blossom(4, 0.13, '#c98a12'),

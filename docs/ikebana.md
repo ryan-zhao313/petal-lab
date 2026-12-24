@@ -96,6 +96,14 @@ The recommendation is to **keep the Warm Editorial layout, fonts and sage accent
 
 Avoid scattered cherry petals, decorative kanji, rising suns and pagodas, which one design writer names as stock shorthand ([Creative Boom](https://www.creativeboom.com/work/a-masterclass-in-cross-cultural-branding-why-saint-urbains-designs-for-yoshi-get-everything-right/)). Do not use the 16-petal chrysanthemum crest, which belongs to the imperial family ([Made Good Designs](https://madegooddesigns.com/japanese-family-crests/)). Credit each school by name with a link, and leave its logo and photos alone. Sogetsu's centenary logo, for one, needs an application ([Sogetsu](https://www.sogetsu.or.jp/e/sogetsu100-logo/)).
 
+## What a second round of reading added
+
+- **Order.** Sogetsu teaches four sets of 20 lessons, from the basic forms to free work. One teacher's textbook outline runs upright bowl, upright tall vase, slanting in both, then variations. The app's last level follows that as far as it can: upright, slanting, then another school. The tall vase is still missing.
+- **Numbers.** Teachers differ on the second stem (two thirds or three quarters of the first) and on every angle. The How to page now says so.
+- **Placement.** The pin holder never goes in the exact center of the bowl.
+- **Starting without a pin holder.** Ikenobo's own home videos use a sponge, a bottle or tape. This is on the ideas list.
+- **Left out.** Stories that Rikyu invented the tall-vase style, because sources conflict.
+
 ## Eight lessons and a score that admits its limits
 
 The lesson order is this report's proposal. It starts with two stems, adds a third, then changes the school so learners see that rules differ.

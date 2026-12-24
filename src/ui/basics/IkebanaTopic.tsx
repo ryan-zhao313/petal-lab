@@ -93,6 +93,14 @@ export function IkebanaTopic() {
             <p>Hold the end in a bowl of water while you cut. Push the stem onto the pins upright, then lean it.</p>
           </li>
           <li>
+            <h3>Start upright, then lean</h3>
+            <p>Sogetsu students usually learn the upright bowl first, then the slanting one. Tall vases and free work come after.</p>
+          </li>
+          <li>
+            <h3>Expect different numbers</h3>
+            <p>Teachers do not agree on every length and angle. Use these to begin, then trust the shape you see.</p>
+          </li>
+          <li>
             <h3>Hide the pins last</h3>
             <p>Cover the metal with short leaves or small flowers. These are helper stems, and they stay shorter than the main three.</p>
           </li>
