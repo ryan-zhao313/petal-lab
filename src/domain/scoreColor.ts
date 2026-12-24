@@ -1,11 +1,11 @@
 import { visualMass, type PlacedHead } from './geometry';
 
 /** Below this, a color reads as white, cream or grey. */
-const NEUTRAL_CHROMA = 0.04;
+export const NEUTRAL_CHROMA = 0.04;
 const ZERO_SCORE_ERROR_DEGREES = 30;
 
 /** `centres` are hues relative to a base hue. `reach` is how far from a centre a hue still fits perfectly. */
-const HARMONIES = [
+export const HARMONIES = [
   { name: 'monochrome', centres: [0], reach: 15 },
   { name: 'analogous', centres: [0], reach: 30 },
   { name: 'complementary', centres: [0, 180], reach: 15 },
@@ -34,6 +34,10 @@ export function hexToOklch(hex: string) {
   };
 }
 
+/** How many degrees a hue falls outside a color plan. 0 means it fits. */
+export const missBy = (hue: number, base: number, { centres, reach }: (typeof HARMONIES)[number]) =>
+  Math.max(0, Math.min(...centres.map((centre) => hueDistance(hue, base + centre))) - reach);
+
 function hueDistance(a: number, b: number): number {
   const difference = Math.abs(a - b) % 360;
   return Math.min(difference, 360 - difference);
@@ -55,17 +59,16 @@ export function scoreColor(heads: readonly PlacedHead[]): {
   const totalMass = blooms.reduce((sum, { mass }) => sum + mass, 0);
   let best: { error: number; harmony: Harmony; outlier: string | null } | null = null;
 
-  for (const { name, centres, reach } of HARMONIES) {
+  for (const plan of HARMONIES) {
     for (let base = 0; base < 360; base++) {
       let error = 0;
       let worst = { cost: 0, name: null as string | null };
       for (const bloom of blooms) {
-        const distance = Math.min(...centres.map((centre) => hueDistance(bloom.hue, base + centre)));
-        const cost = Math.max(0, distance - reach) * bloom.mass;
+        const cost = missBy(bloom.hue, base, plan) * bloom.mass;
         error += cost / totalMass;
         if (cost > worst.cost) worst = { cost, name: bloom.name };
       }
-      if (!best || error < best.error - 1e-9) best = { error, harmony: name, outlier: worst.name };
+      if (!best || error < best.error - 1e-9) best = { error, harmony: plan.name, outlier: worst.name };
     }
   }
 

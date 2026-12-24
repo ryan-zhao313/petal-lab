@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { hexToOklch, scoreColor } from './scoreColor';
+import { HARMONIES, missBy, hexToOklch, scoreColor } from './scoreColor';
 import { makeHead } from './testHeads';
 
 const bouquetOf = (...colors: string[]) => colors.map((colorHex, i) => makeHead({ colorHex, name: `Flower ${i + 1}` }));
@@ -46,4 +46,10 @@ test('greenery is not judged as a color', () => {
 
 test('an empty bouquet scores 0', () => {
   expect(scoreColor([]).score).toBe(0);
+});
+
+test('a color plan wraps around the wheel and includes its opposite', () => {
+  const opposites = HARMONIES.find(({ name }) => name === 'complementary')!;
+  expect([350, 10, 170, 190].map((hue) => missBy(hue, 0, opposites))).toEqual([0, 0, 0, 0]);
+  expect(missBy(90, 0, opposites)).toBe(75);
 });

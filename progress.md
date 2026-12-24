@@ -161,3 +161,7 @@ None.
 **2026-12-24, Task 34: Bouquets by occasion**
 - Gave every design one or more moments, such as Birthday or Sympathy, and added a filter.
 - A browser test filters the page on desktop and phone.
+
+**2026-12-24, Task 35: Color wheel**
+- Added a wheel to the Basics page that lights up the flowers that fit a color plan.
+- It shares its hue code with the color score, and a test turns it by keyboard.

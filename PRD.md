@@ -274,7 +274,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 ### Phase 9: Queue
 
 - [x] **Task 34: Bouquets by occasion.** Let people filter the designs by moment, such as birthday, sympathy, thank-you and wedding. *Done when:* every design has at least one occasion and a browser test filters the page.
-- [ ] **Task 35: Color wheel.** An interactive wheel on the Basics page that shows which flowers fit each color plan. *Done when:* the wheel and the color score use the same hue code, and it works by keyboard.
+- [x] **Task 35: Color wheel.** An interactive wheel on the Basics page that shows which flowers fit each color plan. *Done when:* the wheel and the color score use the same hue code, and it works by keyboard.
 - [ ] **Task 36: Hand-tie puzzles.** Add spiral faults to Spot the problem. *Done when:* each new puzzle has one clear fault in the same test.
 
 ## 6. Monetization and distribution

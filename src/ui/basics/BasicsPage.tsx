@@ -3,6 +3,7 @@ import { catalog } from '../../domain/catalog';
 import { handSkills, vaseAdvice } from '../../domain/handSkills';
 import type { Bouquet } from '../../domain/types';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
+import { ColorWheel } from './ColorWheel';
 import { PART_NAMES } from '../builder/ScorePanel';
 import type { ScorePart } from '../../domain/types';
 
@@ -113,6 +114,8 @@ export function BasicsPage() {
           </div>
         </section>
       ))}
+      <ColorWheel />
+
       <section className="vase-guide" aria-labelledby="vases">
         <h2 id="vases">Choose the vase first</h2>
         <p className="lead">The vase decides how tall, how wide and how many. The same flowers need a different cut in each one.</p>
