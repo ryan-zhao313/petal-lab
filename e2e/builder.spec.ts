@@ -53,6 +53,7 @@ test('a flower can change color, and the next one matches it', async ({ page }) 
 });
 
 test('every flower name fits its button', async ({ page }) => {
+  await page.evaluate(() => document.fonts.ready);
   const tooWide = await page.locator('.tray-stem').evaluateAll((buttons) =>
     buttons
       .filter((button) => {
