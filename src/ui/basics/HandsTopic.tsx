@@ -216,7 +216,7 @@ const skills: readonly Skill[] = [
   },
   {
     title: 'Wrap',
-    text: 'A cut-open paper bag works as well as florist paper. Put a damp paper towel round the stem ends first.',
+    text: 'A cut-open paper bag works as well as florist paper. Put a damp paper towel around the stem ends first.',
     steps: [
       {
         caption: 'Lay the paper like a diamond, with the bunch on top.',
@@ -252,7 +252,7 @@ const skills: readonly Skill[] = [
         ),
       },
       {
-        caption: 'Tie a ribbon round the middle and fluff the loops.',
+        caption: 'Tie a ribbon around the middle and fluff the loops.',
         picture: (
           <>
             <path d="M30 2L52 14L47 27L36 40H24L13 27L8 14Z" fill={darken(PAPER, 0.08)} />
@@ -272,7 +272,7 @@ const skills: readonly Skill[] = [
     text: 'A soft bow hides the string. Cut about 80 cm of ribbon, a little longer than your arm.',
     steps: [
       {
-        caption: 'Pass the ribbon round the string and cross the ends in front.',
+        caption: 'Pass the ribbon around the string and cross the ends in front.',
         picture: (
           <>
             <path d="M8 24C20 32 40 32 52 24" fill="none" stroke={RIBBON} strokeWidth={4} />
