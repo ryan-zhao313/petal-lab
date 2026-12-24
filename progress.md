@@ -37,3 +37,7 @@ None.
 **2026-12-24, Task 5: Color harmony score**
 - Added OKLCH conversion and four harmony templates, which also name the flower to swap.
 - Greenery, white and cream are not judged as colors.
+
+**2026-12-24, Task 6: Spiral solver and score**
+- Added fixed-step disc packing and the consistency and spread scores.
+- Repeated runs match exactly. Overlap stays under 0.5 mm in the 24-stem test.
