@@ -4,7 +4,7 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 
 ## Where things stand
 
-- Tasks 1 to 22 are done. **Next: Task 23, the printable recipe card.**
+- Tasks 1 to 25 are done. **Next: Task 26, flowers in season now.**
 - To carry on, take the first unchecked task in the PRD, or run the overnight loop described in the README.
 - Before launch, a person needs to: have a florist check the scoring bands and care notes, have a vet check the pet warnings, choose a web host, and set up a checkout page if packs will be sold.
 
@@ -121,3 +121,7 @@ None.
 **2026-12-24, Task 25: Save as picture**
 - Added a PNG download of the finished bouquet, made in the browser at 1200 by 1200.
 - A browser test checks the file type, the size, and that flowers were really drawn. It shipped in the same commit as Task 23.
+
+**2026-12-24, Task 24: Flower colors**
+- Roses, tulips, carnations and hydrangeas come in 4 or 5 colors, which count in the score, recipe and gift links.
+- Old gift links still open. Lessons and challenges keep usual colors, because choosing between colors is part of the task.

@@ -17,18 +17,19 @@ export function parseBouquet(input: unknown, catalog: Catalog): Bouquet | null {
   const stems: PlacedStem[] = [];
   for (const item of input.stems as unknown[]) {
     if (!isRecord(item)) return null;
-    const { stemId, rimX, tiltDeg, cutLengthCm, lean } = item;
+    const { stemId, rimX, tiltDeg, cutLengthCm, lean, colorId } = item;
     const stem = catalog.stems.find(({ id }) => id === stemId);
     if (
       !stem ||
       !isBetween(rimX, -MAX_RIM_OFFSET_CM, MAX_RIM_OFFSET_CM) ||
       !isBetween(tiltDeg, -MAX_TILT_DEGREES, MAX_TILT_DEGREES) ||
       !isBetween(cutLengthCm, stem.minLengthCm, stem.maxLengthCm) ||
-      (lean !== undefined && lean !== 'cw' && lean !== 'ccw')
+      (lean !== undefined && lean !== 'cw' && lean !== 'ccw') ||
+      (colorId !== undefined && !stem.otherColors?.some(({ id }) => id === colorId))
     ) {
       return null;
     }
-    stems.push({ stemId: stem.id, rimX, tiltDeg, cutLengthCm, ...(lean && { lean }) });
+    stems.push({ stemId: stem.id, rimX, tiltDeg, cutLengthCm, ...(lean && { lean }), ...(colorId !== undefined && { colorId: colorId as string }) });
   }
   return { vaseId: vaseId as string | null, stems };
 }

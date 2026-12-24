@@ -52,6 +52,8 @@ export function moveToVase(stems: readonly PlacedStem[], vase: VasePreset | null
 export function nextStem(stems: readonly PlacedStem[], stem: StemAsset, vase: VasePreset | null): PlacedStem {
   const last = stems.at(-1);
   const tilt = FAN_TILTS[stems.length % FAN_TILTS.length]!;
-  const uncut: PlacedStem = { stemId: stem.id, rimX: 0, tiltDeg: 0, cutLengthCm: stem.maxLengthCm, ...(!vase && { lean: beginnerLean(tilt) }) };
+  // Another stem of the same flower usually comes from the same bunch, so it keeps the color.
+  const colorId = stems.findLast(({ stemId }) => stemId === stem.id)?.colorId;
+  const uncut: PlacedStem = { stemId: stem.id, ...(colorId && { colorId }), rimX: 0, tiltDeg: 0, cutLengthCm: stem.maxLengthCm, ...(!vase && { lean: beginnerLean(tilt) }) };
   return cutStem(tiltStem(uncut, tilt, vase), stem, last?.cutLengthCm ?? stem.maxLengthCm);
 }

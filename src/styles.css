@@ -816,6 +816,52 @@ select {
   font-size: 0.9375rem;
 }
 
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.swatches legend {
+  float: left;
+  margin-right: 0.5rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.swatches label {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.75rem;
+  cursor: pointer;
+}
+
+.swatches input {
+  position: absolute;
+  opacity: 0;
+}
+
+.swatches span {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid #758b92;
+  border-radius: 50%;
+}
+
+.swatches input:checked + span {
+  outline: 3px solid var(--leaf);
+  outline-offset: 2px;
+}
+
+.swatches input:focus-visible + span {
+  outline: 3px solid var(--berry);
+  outline-offset: 2px;
+}
+
 /* Tray */
 
 .tray {
@@ -850,6 +896,7 @@ select {
 
 .tray li {
   display: grid;
+  min-width: 0;
 }
 
 .tray-stem {
@@ -857,6 +904,7 @@ select {
   flex-direction: column;
   align-items: center;
   gap: 0.25rem;
+  min-width: 0;
   padding: 0.375rem 0.25rem 0.5rem;
   border: 0;
   border-radius: 12px;
@@ -864,8 +912,14 @@ select {
   font-size: 0.8125rem;
   line-height: 1.2;
   text-align: center;
+  hyphens: auto;
   cursor: pointer;
   transition: background-color 160ms ease-out;
+}
+
+.tray-stem > span {
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .tray-stem:hover:not(:disabled) {

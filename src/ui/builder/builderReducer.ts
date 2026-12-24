@@ -18,6 +18,7 @@ export type BuilderAction =
   | { type: 'aim'; index: number; target: Point; isNewDrag: boolean }
   | { type: 'nudge'; tiltDeg?: number; lengthCm?: number }
   | { type: 'flipLean' }
+  | { type: 'recolor'; colorId: string | undefined }
   | { type: 'remove' }
   | { type: 'select'; index: number | null }
   | { type: 'setVase'; vaseId: string | null }
@@ -67,6 +68,14 @@ export function builderReducer(state: BuilderState, action: BuilderAction): Buil
       const placed = selected === null ? undefined : bouquet.stems[selected];
       if (selected === null || !placed?.lean) return state;
       return commit(withStem(selected, { ...placed, lean: placed.lean === 'cw' ? 'ccw' : 'cw' }));
+    }
+    case 'recolor': {
+      const placed = selected === null ? undefined : bouquet.stems[selected];
+      if (selected === null || !placed) return state;
+      const recolored = { ...placed };
+      if (action.colorId) recolored.colorId = action.colorId;
+      else delete recolored.colorId;
+      return commit(withStem(selected, recolored));
     }
     case 'remove': {
       if (selected === null || !bouquet.stems[selected]) return state;

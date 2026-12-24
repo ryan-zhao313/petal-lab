@@ -1,4 +1,5 @@
 import { catalog } from './catalog';
+import { resolveStem } from './geometry';
 import type { Bouquet } from './types';
 
 export interface CutListItem {
@@ -9,11 +10,11 @@ export interface CutListItem {
 /** How long to cut each stem, to the nearest centimetre, in the order the flowers were first added. */
 export function cutListOf({ stems }: Bouquet): CutListItem[] {
   const lengthsByName = new Map<string, Map<number, number>>();
-  for (const { stemId, cutLengthCm } of stems) {
-    const name = catalog.stems.find(({ id }) => id === stemId)?.name;
+  for (const placed of stems) {
+    const name = resolveStem(placed, catalog.stems)?.name;
     if (!name) continue;
     const lengths = lengthsByName.get(name) ?? new Map<number, number>();
-    const lengthCm = Math.round(cutLengthCm);
+    const lengthCm = Math.round(placed.cutLengthCm);
     lengths.set(lengthCm, (lengths.get(lengthCm) ?? 0) + 1);
     lengthsByName.set(name, lengths);
   }

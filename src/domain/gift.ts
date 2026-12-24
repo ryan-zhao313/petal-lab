@@ -19,15 +19,15 @@ const LEANS = ['cw', 'ccw'] as const;
 
 /**
  * Packs a gift as `[version, vaseId, stemIds, stems, to, from, note]`, where each stem is
- * `[index into stemIds, tilt, length, lean?]`. The rim position is left out because it follows from the tilt.
+ * `[index into stemIds, tilt, length, lean?]`. A stem id may carry a color, as in `rose:white`. The rim position is left out because it follows from the tilt.
  */
 export function encodeGift({ bouquet, to, from, note }: Gift): string {
-  const stemIds = [...new Set(bouquet.stems.map(({ stemId }) => stemId))];
-  const stems = bouquet.stems.map(({ stemId, tiltDeg, cutLengthCm, lean }) => [
-    stemIds.indexOf(stemId),
-    tiltDeg,
-    cutLengthCm,
-    ...(lean ? [LEANS.indexOf(lean)] : []),
+  const stemIds = [...new Set(bouquet.stems.map(withColor))];
+  const stems = bouquet.stems.map((stem) => [
+    stemIds.indexOf(withColor(stem)),
+    stem.tiltDeg,
+    stem.cutLengthCm,
+    ...(stem.lean ? [LEANS.indexOf(stem.lean)] : []),
   ]);
   const json = JSON.stringify([VERSION, bouquet.vaseId, stemIds, stems, to, from, note]);
   const binary = Array.from(new TextEncoder().encode(json), (byte) => String.fromCharCode(byte)).join('');
@@ -56,9 +56,12 @@ export function decodeGift(link: string): Gift | null {
   const stems = packedStems.map((packed: unknown) => {
     if (!Array.isArray(packed)) return null;
     const [index, tiltDeg, cutLengthCm, lean] = packed as unknown[];
-    if (typeof tiltDeg !== 'number') return null;
+    const packedId: unknown = stemIds[index as number];
+    if (typeof tiltDeg !== 'number' || typeof packedId !== 'string') return null;
+    const [stemId, colorId] = packedId.split(':');
     const placed = {
-      stemId: stemIds[index as number] as unknown,
+      stemId,
+      ...(colorId !== undefined && { colorId }),
       tiltDeg,
       cutLengthCm,
       ...(lean !== undefined && { lean: LEANS[lean as number] ?? 'unknown' }),
@@ -69,6 +72,8 @@ export function decodeGift(link: string): Gift | null {
   const bouquet = parseBouquet({ vaseId, stems }, catalog);
   return bouquet && { bouquet, to, from, note };
 }
+
+const withColor = ({ stemId, colorId }: PlacedStem) => (colorId ? `${stemId}:${colorId}` : stemId);
 
 const isText = (value: unknown, maxLength: number): value is string =>
   typeof value === 'string' && value.length <= maxLength;

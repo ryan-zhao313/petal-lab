@@ -18,13 +18,15 @@ interface Props {
   stemIds?: readonly string[];
   stock?: Stock;
   canChangeVase?: boolean;
+  /** Lessons and challenges keep each flower's usual color, because choosing between colors is part of the task. */
+  canChangeColor?: boolean;
   /** False always begins from `start`, even when this slot has a saved bouquet. */
   isResumed?: boolean;
   /** Shown above the score, such as lesson steps. */
   renderGuide?: (report: ScoreReport, bouquet: Bouquet) => ReactNode;
 }
 
-export function Builder({ slot, rubric, start, stemIds, stock, canChangeVase = true, isResumed = true, renderGuide }: Props) {
+export function Builder({ slot, rubric, start, stemIds, stock, canChangeVase = true, canChangeColor = false, isResumed = true, renderGuide }: Props) {
   const [state, dispatch] = useReducer(builderReducer, null, () => startBuilder((isResumed && loadBouquet(slot)) || start));
   const { bouquet, selected } = state;
   const report = useMemo(() => scoreBouquet(bouquet, catalog, rubric), [bouquet, rubric]);
@@ -41,7 +43,7 @@ export function Builder({ slot, rubric, start, stemIds, stock, canChangeVase = t
           </p>
           <Stage bouquet={bouquet} selected={selected} dispatch={dispatch} />
         </div>
-        <Toolbar state={state} canChangeVase={canChangeVase} dispatch={dispatch} />
+        <Toolbar state={state} canChangeVase={canChangeVase} canChangeColor={canChangeColor} dispatch={dispatch} />
       </div>
       <StemTray
         stemIds={stemIds}

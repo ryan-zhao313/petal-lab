@@ -6,11 +6,19 @@ export type ScorePart = (typeof SCORE_PARTS)[number];
 
 export type Range = readonly [min: number, max: number];
 
+export interface StemColor {
+  id: string;
+  name: string;
+  hex: string;
+}
+
 export interface StemAsset {
   id: string;
   name: string;
   role: StemRole;
   colorHex: string;
+  /** Other colors it is sold in, besides `colorHex`. */
+  otherColors?: readonly StemColor[];
   headDiameterCm: number;
   /** Blooms or leaf clusters per stem. */
   headCount: number;
@@ -44,6 +52,8 @@ export interface GradingRubric {
 
 export interface PlacedStem {
   stemId: string;
+  /** One of the stem's `otherColors`. Left out for its usual color. */
+  colorId?: string;
   /** Centimetres from the rim centre; positive is right. */
   rimX: number;
   /** Degrees from vertical; positive leans right. */

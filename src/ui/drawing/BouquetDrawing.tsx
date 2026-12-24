@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { catalog } from '../../domain/catalog';
-import { placeHeads } from '../../domain/geometry';
+import { placeHeads, resolveStem } from '../../domain/geometry';
 import { recipeOf } from '../../domain/recipe';
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
 import { STEM_ROLES, type Bouquet, type PlacedStem, type StemAsset } from '../../domain/types';
@@ -48,7 +48,7 @@ export function BouquetScene({ bouquet, renderHead = (head) => head }: SceneProp
   const vase = catalog.vases.find(({ id }) => id === bouquet.vaseId);
   const baseHeightCm = (vase ?? HAND_TIED_HANDLE).heightCm;
   const placedStems = bouquet.stems.flatMap((placed, index) => {
-    const stem = catalog.stems.find(({ id }) => id === placed.stemId);
+    const stem = resolveStem(placed, catalog.stems);
     if (!stem) return [];
     return [{ index, stem, props: { placed, stem, baseHeightCm, footLimitCm: vase && footRadiusCm(vase) } }];
   });

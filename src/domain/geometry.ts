@@ -24,13 +24,20 @@ export interface PlacedHead extends Point {
   stem: StemAsset;
 }
 
+/** The catalog stem in the color that was chosen for it. */
+export function resolveStem(placed: PlacedStem, stems: readonly StemAsset[]): StemAsset | undefined {
+  const stem = stems.find(({ id }) => id === placed.stemId);
+  const color = stem?.otherColors?.find(({ id }) => id === placed.colorId);
+  return stem && color ? { ...stem, name: `${stem.name}, ${color.name.toLowerCase()}`, colorHex: color.hex } : stem;
+}
+
 export function placeHeads(
   placed: readonly PlacedStem[],
   stems: readonly StemAsset[],
   vaseHeightCm: number,
 ): PlacedHead[] {
   return placed.flatMap((item) => {
-    const stem = stems.find(({ id }) => id === item.stemId);
+    const stem = resolveStem(item, stems);
     return stem ? [{ stem, ...headPosition(item, vaseHeightCm) }] : [];
   });
 }

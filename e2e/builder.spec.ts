@@ -41,3 +41,20 @@ test('the page never scrolls sideways', async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test('a flower can change color, and the next one matches it', async ({ page }) => {
+  await page.getByRole('button', { name: 'Rose', exact: true }).click();
+  await page.getByTitle('White').click();
+  await page.getByRole('button', { name: 'Rose', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Rose, white, / })).toHaveCount(2);
+
+  await page.getByTitle('White').press('ArrowRight');
+  await expect(page.getByRole('button', { name: /^Rose, red, / })).toHaveCount(1);
+});
+
+test('every flower name fits its button', async ({ page }) => {
+  const tooWide = await page.locator('.tray-stem').evaluateAll((buttons) =>
+    buttons.filter((button) => button.scrollWidth > button.clientWidth).map((button) => button.textContent),
+  );
+  expect(tooWide).toEqual([]);
+});

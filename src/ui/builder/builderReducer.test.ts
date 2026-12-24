@@ -43,6 +43,12 @@ test('redo brings back an undone change until something new happens', () => {
   expect(builderReducer(builderReducer(undone, add('lily')), { type: 'redo' }).bouquet.stems[1]?.stemId).toBe('lily');
 });
 
+test('a new stem of the same flower copies the last color', () => {
+  const state = run(add('rose'), { type: 'recolor', colorId: 'white' }, add('tulip'), add('rose'));
+  expect(state.bouquet.stems.map(({ colorId }) => colorId)).toEqual(['white', undefined, 'white']);
+  expect(builderReducer(state, { type: 'recolor', colorId: undefined }).bouquet.stems[2]).not.toHaveProperty('colorId');
+});
+
 test('removing a stem selects its neighbour', () => {
   const state = run(add('rose'), add('tulip'), { type: 'remove' });
   expect(state.selected).toBe(0);

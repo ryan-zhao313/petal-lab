@@ -1,19 +1,22 @@
 import { catalog } from '../../domain/catalog';
 import { Icon } from '../Icon';
-import { stemLimit, type BuilderAction, type BuilderState } from './builderReducer';
+import { findStem, stemLimit, type BuilderAction, type BuilderState } from './builderReducer';
 
 const HAND_TIED = 'hand-tied';
 
 interface Props {
   state: BuilderState;
   canChangeVase: boolean;
+  canChangeColor: boolean;
   dispatch: (action: BuilderAction) => void;
 }
 
-export function Toolbar({ state, canChangeVase, dispatch }: Props) {
+export function Toolbar({ state, canChangeVase, canChangeColor, dispatch }: Props) {
   const { bouquet, selected, past, future } = state;
   const hasSelection = selected !== null;
   const stemCount = bouquet.stems.length;
+  const placed = selected === null ? undefined : bouquet.stems[selected];
+  const stem = placed && findStem(placed.stemId);
 
   return (
     <div className="toolbar">
@@ -49,6 +52,23 @@ export function Toolbar({ state, canChangeVase, dispatch }: Props) {
         )}
         <Tool icon="remove" label="Remove" disabled={!hasSelection} onClick={() => dispatch({ type: 'remove' })} />
       </div>
+      {canChangeColor && stem?.otherColors && (
+        <fieldset className="swatches">
+          <legend>{stem.name} color</legend>
+          {[{ id: undefined, name: 'Usual', hex: stem.colorHex }, ...stem.otherColors].map(({ id, name, hex }) => (
+            <label key={name} title={name}>
+              <input
+                type="radio"
+                name="stem-color"
+                aria-label={name}
+                checked={placed?.colorId === id}
+                onChange={() => dispatch({ type: 'recolor', colorId: id })}
+              />
+              <span style={{ background: hex }} />
+            </label>
+          ))}
+        </fieldset>
+      )}
       <p className="stem-count">
         {stemCount} of {stemLimit(bouquet.vaseId)} stems
       </p>
