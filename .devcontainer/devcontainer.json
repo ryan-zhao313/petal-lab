@@ -1,0 +1,13 @@
+{
+  "name": "PetalLab",
+  "build": { "dockerfile": "Dockerfile" },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/work,type=bind",
+  "workspaceFolder": "/work",
+  "remoteUser": "node",
+  "mounts": [
+    "source=petal-lab-modules,target=/work/node_modules,type=volume",
+    "source=petal-lab-claude,target=/home/node/.claude,type=volume",
+    "source=petal-lab-cache,target=/home/node/.cache,type=volume"
+  ],
+  "postCreateCommand": "npm ci && npx playwright install chromium"
+}
