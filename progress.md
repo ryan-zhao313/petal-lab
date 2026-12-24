@@ -4,8 +4,8 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 
 ## Where things stand
 
-- Tasks 1 to 33 are done. **Next: Task 34, bouquets by occasion.**
-- To carry on, take the first unchecked task in the PRD, or run the overnight loop described in the README.
+- Tasks 1 to 36 are done, so the PRD has nothing left unchecked.
+- To carry on, add new `- [ ]` tasks to the PRD first, then run the overnight loop described in the README.
 - Before launch, a person needs to: have a florist check the scoring bands and care notes, have a vet check the pet warnings, choose a web host, and set up a checkout page if packs will be sold.
 
 ## Assumptions
@@ -157,3 +157,7 @@ None.
 **2026-12-24, Task 33: Four more shop challenges**
 - Added five bunches and four challenges: autumn, a cool summer lunch, a fifteen-dollar thank-you and a splurge.
 - The solver passes each one within its budget.
+
+**2026-12-24, Task 34: Bouquets by occasion**
+- Gave every design one or more moments, such as Birthday or Sympathy, and added a filter.
+- A browser test filters the page on desktop and phone.
