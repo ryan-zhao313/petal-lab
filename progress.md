@@ -5,8 +5,8 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 ## Where things stand
 
 - Every page follows `DESIGN.md` (Warm Editorial Studio). Read it before touching the UI.
-- Still open in the PRD: 42 (name quiz), 43 (flower search), 56 (freshness game), 61 (remove one thing).
-- Before launch, a person needs to: have a florist check the scoring bands and care notes, have a vet check the pet warnings, have an ikebana teacher check `docs/ikebana.md`, choose a web host, and set up a checkout page if packs will be sold.
+- Still open in the PRD: 42 (name quiz), 43 (flower search), 56 (freshness game), and 70 to 74 (new ideas).
+- Before launch, a person needs to: have a florist check the scoring bands and care notes, have a vet check the pet warnings, have an ikebana teacher check `docs/ikebana.md`, and choose a web host.
 
 ## Assumptions
 
@@ -17,10 +17,10 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 - Lengths and scoring bands are sensible teaching defaults. A florist has not reviewed them.
 - TypeScript stays on 6.0 until `typescript-eslint` supports 7.
 - The user asked for work to continue past Task 2 in this session, so Phase 6 (more flowers, lessons and designs) was added to the PRD.
-- No tracking, checkout page or signing key is set up. Packs show "Coming soon" until a checkout URL and public key are added in `src/domain/packs.ts`.
+- There is no tracking.
 - There is no social preview image, because that needs the final web address.
 - Prices and budgets are gone from the challenges, because money signs made it feel like players had to pay.
-- Paid packs are hidden on the Lessons page until a public key is set. Their code and links still work.
+- Everything is free. The paid packs were never sold, so their code was removed.
 - The 3D view was dropped for flat drawings.
 - Ikebana examples use willow, forsythia and rose, because the common choices are toxic to cats.
 - The ikebana scoring weights and tolerances are our guess. Only the lengths and angles come from the schools.
@@ -274,3 +274,6 @@ None.
 - Assumption: nothing is locked, so people can skip ahead. Checks already earned stay.
 - Assumption: paid packs stay in the code and hidden until someone decides (Task 75).
 - Lint, types, 440 unit tests, build and 88 browser runs pass.
+
+**2026-12-24, Task 75: Every lesson is free**
+- The four paid lessons are now level 4, Occasions. The unlock codes, the buy button and the script that made codes are gone.

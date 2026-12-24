@@ -1585,8 +1585,7 @@ div.passed {
   justify-content: space-between;
 }
 
-.gift-form label,
-.pack-offer label {
+.gift-form label {
   display: grid;
   gap: var(--s1);
   font-size: 0.9375rem;
@@ -1594,8 +1593,7 @@ div.passed {
 }
 
 .gift-form input,
-.gift-form textarea,
-.pack-offer input {
+.gift-form textarea {
   width: 100%;
   min-height: 2.75rem;
   padding: var(--s2) var(--s3);
@@ -1678,18 +1676,6 @@ div.passed {
   from {
     opacity: 0;
   }
-}
-
-.pack-offer form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: var(--s2);
-  margin-top: var(--s4);
-}
-
-.pack-soon {
-  margin-top: var(--s4);
 }
 
 .form-error {

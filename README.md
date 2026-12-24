@@ -22,12 +22,6 @@ npm run dev
 
 Build with `VITE_CRITIQUE_URL` set to your own small server. It receives `{ "report": … }` as a POST and answers `{ "tip": "…" }`. Keep any API key on that server, because everything in this app is public. Without it, or if it fails, players see the built-in tips.
 
-## Sell a pack
-
-1. Run `npm run pack-codes -- keys` once. Back up the private key it saves in `secrets/`, and paste the public key into `src/domain/packs.ts`.
-2. Set the pack's `checkoutUrl` in the same file.
-3. After a sale, run `npm run pack-codes -- sign <packId> <orderId>` and send the buyer the code.
-
 ## Work through the PRD overnight
 
 `scripts/overnight.sh` gives Claude one unchecked PRD task at a time and skips every permission prompt, so it only runs inside the dev container. With Docker running:

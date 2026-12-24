@@ -33,8 +33,6 @@ export interface Lesson {
   start?: readonly string[];
   /** Null means hand-tied. */
   vaseId: string | null;
-  /** Null means free. */
-  packId: string | null;
 }
 
 export const lessons = lessonData.lessons as readonly Lesson[];
@@ -54,6 +52,7 @@ export const levels: readonly Level[] = [
   { title: 'First bouquets', promise: 'Make a bunch from the shop look good in a vase.', ids: ['right-height', 'every-stem-has-a-job', 'round-and-even', 'spiral-hand-tie'] },
   { title: 'Color', promise: 'Choose flowers that look like they belong together.', ids: ['color-neighbours', 'one-color-three-sizes', 'opposites-attract', 'one-bright-note'] },
   { title: 'Shape and line', promise: 'Use tall stems and leaves to give a bouquet its shape.', ids: ['let-the-leaves-work', 'spikes-and-rounds', 'tall-and-slim', 'winter-greens'] },
+  { title: 'Occasions', promise: 'Make something for a table, a gift or a hard week.', ids: ['low-and-lush', 'jam-jar-row', 'autumn-gift-wrap', 'calm-in-white'] },
   { title: 'Less is more', promise: 'Say the same thing with fewer flowers.', ids: ['spring-jar', 'take-some-away', 'three-stems-only'] },
   { title: 'Ikebana', promise: 'Build with three lines and open space.', ids: ikebanaStyles.map(({ id }) => id) },
 ];

@@ -1,13 +1,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { catalog } from '../../domain/catalog';
 import { countExtras, countNeeds, hasRightStems, isStepDone, nextStop, startOf, tipForStep, type Lesson, type LessonStep } from '../../domain/lessons';
-import { packs } from '../../domain/packs';
 import type { Bouquet, ScoreReport, StemRole } from '../../domain/types';
 import { Builder } from '../builder/Builder';
 import { findStem } from '../builder/builderReducer';
 import { ROLE_NAMES } from '../builder/StemTray';
-import { PackOffer } from '../packs/PackOffer';
-import { markFinished, useFinished, useUnlockedPacks } from '../savedIds';
+import { markFinished, useFinished } from '../savedIds';
 import { Icon } from '../Icon';
 import { PassedMark } from '../PassedMark';
 import { loadDoneCount, saveDoneCount } from './savedSteps';
@@ -15,21 +13,8 @@ import { loadDoneCount, saveDoneCount } from './savedSteps';
 const rubric = catalog.rubrics[0]!;
 
 export function LessonPage({ lesson }: { lesson: Lesson }) {
-  const unlocked = useUnlockedPacks();
-  const pack = packs.find(({ id }) => id === lesson.packId);
   const start = useMemo(() => startOf(lesson), [lesson]);
 
-  if (pack && !unlocked.has(pack.id)) {
-    return (
-      <div className="page">
-        <h1>{lesson.title}</h1>
-        <p className="lead">
-          This lesson is part of the {pack.title}. {pack.description}
-        </p>
-        <PackOffer pack={pack} />
-      </div>
-    );
-  }
   return (
     <Builder
       key={lesson.id}

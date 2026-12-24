@@ -10,8 +10,7 @@
         {"title": "Fill in with small flowers and leaves", "text": "They hide the gaps and the rim.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"}
       ],
       "stemIds": ["rose", "carnation", "babys-breath", "ruscus"],
-      "vaseId": "classic-cylinder",
-      "packId": null
+      "vaseId": "classic-cylinder"
     },
     {
       "id": "every-stem-has-a-job",
@@ -23,8 +22,7 @@
         {"title": "Fill and frame", "text": "Small flowers soften the gaps. Leaves draw the edge.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"}
       ],
       "stemIds": ["gerbera", "spray-rose", "carnation", "babys-breath", "leatherleaf-fern", "silver-dollar-eucalyptus"],
-      "vaseId": "classic-cylinder",
-      "packId": null
+      "vaseId": "classic-cylinder"
     },
     {
       "id": "color-neighbours",
@@ -36,8 +34,7 @@
         {"title": "Finish with white and leaves", "text": "They go with everything.", "needs": {"filler": 2, "greenery": 3}, "rule": "balance"}
       ],
       "stemIds": ["sunflower", "lily", "spray-rose", "statice", "babys-breath", "ruscus", "leatherleaf-fern"],
-      "vaseId": "classic-cylinder",
-      "packId": null
+      "vaseId": "classic-cylinder"
     },
     {
       "id": "round-and-even",
@@ -49,8 +46,7 @@
         {"title": "Fill the gaps", "text": "Add a second rose, then tuck small flowers and leaves between the blooms.", "needs": {"focal": 2, "filler": 3, "greenery": 2}, "rule": "balance"}
       ],
       "stemIds": ["alstroemeria", "rose", "carnation", "waxflower", "silver-dollar-eucalyptus", "ruscus"],
-      "vaseId": "low-bowl",
-      "packId": null
+      "vaseId": "low-bowl"
     },
     {
       "id": "spiral-hand-tie",
@@ -62,8 +58,7 @@
         {"title": "Flip every circled stem", "text": "Tap a circled flower and press Flip. When all stems lean one way, the bunch twists into a spiral.", "rule": "spiral"}
       ],
       "stemIds": ["waxflower", "rose", "carnation", "ruscus", "silver-dollar-eucalyptus"],
-      "vaseId": null,
-      "packId": null
+      "vaseId": null
     },
     {
       "id": "opposites-attract",
@@ -75,8 +70,7 @@
         {"title": "Calm it with leaves", "text": "Green gives two strong colors room to breathe.", "needs": {"greenery": 2}, "rule": "balance"}
       ],
       "stemIds": ["sunflower", "tulip", "snapdragon", "carnation", "statice", "goldenrod", "leatherleaf-fern", "ruscus"],
-      "vaseId": "classic-cylinder",
-      "packId": null
+      "vaseId": "classic-cylinder"
     },
     {
       "id": "spring-jar",
@@ -88,8 +82,7 @@
         {"title": "Fill the gaps", "text": "Small flowers and leaves finish the jar.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"}
       ],
       "stemIds": ["peony", "ranunculus", "tulip", "anemone", "waxflower", "olive", "ruscus"],
-      "vaseId": "jam-jar",
-      "packId": null
+      "vaseId": "jam-jar"
     },
     {
       "id": "spikes-and-rounds",
@@ -102,8 +95,7 @@
         {"title": "Open the fan", "text": "Lean the outer stems outward, the same on both sides.", "rule": "silhouette"}
       ],
       "stemIds": ["sunflower", "snapdragon", "chrysanthemum", "goldenrod", "olive", "leatherleaf-fern"],
-      "vaseId": "classic-cylinder",
-      "packId": null
+      "vaseId": "classic-cylinder"
     },
     {
       "id": "one-color-three-sizes",
@@ -115,8 +107,7 @@
         {"title": "Finish tiny", "text": "Waxflower is the smallest size. Leaves give an edge.", "needs": {"waxflower": 1, "greenery": 2}, "rule": "balance"}
       ],
       "stemIds": ["rose", "carnation", "spray-rose", "waxflower", "ruscus", "silver-dollar-eucalyptus"],
-      "vaseId": "classic-cylinder",
-      "packId": null
+      "vaseId": "classic-cylinder"
     },
     {
       "id": "let-the-leaves-work",
@@ -128,8 +119,7 @@
         {"title": "Balance the mix", "text": "Add two small flowers, then top up whatever is missing.", "needs": {"filler": 2}, "rule": "balance"}
       ],
       "stemIds": ["gerbera", "carnation", "babys-breath", "ruscus", "salal", "leatherleaf-fern", "silver-dollar-eucalyptus"],
-      "vaseId": "classic-cylinder",
-      "packId": null
+      "vaseId": "classic-cylinder"
     },
     {
       "id": "winter-greens",
@@ -141,8 +131,7 @@
         {"title": "Surround it with white and berries", "text": "White chrysanthemums calm it. Berries repeat the red.", "needs": {"chrysanthemum": 2, "filler": 1}, "rule": "balance"}
       ],
       "stemIds": ["amaryllis", "chrysanthemum", "hypericum", "babys-breath", "noble-fir", "salal"],
-      "vaseId": "classic-cylinder",
-      "packId": null
+      "vaseId": "classic-cylinder"
     },
     {
       "id": "tall-and-slim",
@@ -155,8 +144,7 @@
         {"title": "Spread the spikes", "text": "Keep the tall stems apart, like fingers on an open hand.", "rule": "silhouette"}
       ],
       "stemIds": ["hydrangea", "delphinium", "lisianthus", "babys-breath", "silver-dollar-eucalyptus", "olive"],
-      "vaseId": "classic-cylinder",
-      "packId": null
+      "vaseId": "classic-cylinder"
     },
     {
       "id": "one-bright-note",
@@ -168,8 +156,7 @@
         {"title": "Finish with leaves", "text": "Top up whatever is still missing.", "needs": {"greenery": 2}, "rule": "balance"}
       ],
       "stemIds": ["gerbera", "chrysanthemum", "babys-breath", "dahlia", "ruscus", "leatherleaf-fern"],
-      "vaseId": "classic-cylinder",
-      "packId": null
+      "vaseId": "classic-cylinder"
     },
     {
       "id": "take-some-away",
@@ -182,8 +169,7 @@
       ],
       "stemIds": ["rose", "carnation", "waxflower", "ruscus"],
       "start": ["rose", "rose", "rose", "carnation", "carnation", "waxflower", "waxflower", "sunflower", "anemone", "gerbera", "statice", "anemone", "sunflower", "carnation", "ruscus", "ruscus", "ruscus", "salal", "salal", "salal"],
-      "vaseId": "classic-cylinder",
-      "packId": null
+      "vaseId": "classic-cylinder"
     },
     {
       "id": "three-stems-only",
@@ -195,8 +181,7 @@
         {"title": "Finish with one leaf", "text": "Then stop, even if your hands want to add more. The empty space is doing work.", "needs": {"greenery": 1}, "atMost": {"any": 3}, "rule": "balance"}
       ],
       "stemIds": ["gerbera", "rose", "chrysanthemum", "lisianthus", "silver-dollar-eucalyptus", "olive"],
-      "vaseId": "bud-vase",
-      "packId": null
+      "vaseId": "bud-vase"
     },
     {
       "id": "low-and-lush",
@@ -208,8 +193,7 @@
         {"title": "Even up both sides", "text": "A table sees every side of the bowl.", "rule": "silhouette"}
       ],
       "stemIds": ["hydrangea", "spray-rose", "alstroemeria", "statice", "waxflower", "silver-dollar-eucalyptus", "leatherleaf-fern"],
-      "vaseId": "low-bowl",
-      "packId": "table-workshop"
+      "vaseId": "low-bowl"
     },
     {
       "id": "jam-jar-row",
@@ -221,8 +205,7 @@
         {"title": "Finish the jar", "text": "Even a tiny jar needs small flowers and leaves.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"}
       ],
       "stemIds": ["rose", "gerbera", "tulip", "spray-rose", "carnation", "babys-breath", "waxflower", "ruscus", "silver-dollar-eucalyptus"],
-      "vaseId": "jam-jar",
-      "packId": "table-workshop"
+      "vaseId": "jam-jar"
     },
     {
       "id": "autumn-gift-wrap",
@@ -234,8 +217,7 @@
         {"title": "Flip every circled stem", "text": "Crossed stems snap when you tie the ribbon.", "rule": "spiral"}
       ],
       "stemIds": ["dahlia", "rose", "carnation", "spray-rose", "waxflower", "salal", "olive"],
-      "vaseId": null,
-      "packId": "gift-recipes"
+      "vaseId": null
     },
     {
       "id": "calm-in-white",
@@ -248,8 +230,7 @@
         {"title": "Check the outline", "text": "With no strong color to look at, shape matters more. Even up both sides.", "rule": "silhouette"}
       ],
       "stemIds": ["rose", "spray-rose", "chrysanthemum", "babys-breath", "silver-dollar-eucalyptus", "olive"],
-      "vaseId": "classic-cylinder",
-      "packId": "gift-recipes"
+      "vaseId": "classic-cylinder"
     }
   ]
 }

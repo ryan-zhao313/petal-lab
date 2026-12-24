@@ -158,7 +158,6 @@ interface Lesson {
   steps: { text: string; focus: ScorePart }[];
   stemIds: string[];                    // the only stems on offer
   vaseId: string | null;
-  packId: string | null;                // null means free
 }
 
 interface StoreBunch {
@@ -337,21 +336,13 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [ ] **Task 72: A quick look back.** A few days after a lesson, ask one short question about it. *Done when:* a passed lesson comes back once, and never blocks the next one.
 - [ ] **Task 73: Start without a pin holder.** Pictures for a sponge, a bottle, tape and chicken wire.
 - [ ] **Task 74: The tall ikebana vase.** The step between the bowl and free work. A teacher should check the numbers first.
-- [ ] **Task 75: Decide on packs.** The paid lessons are built but hidden. Make them free or take them out.
+- [x] **Task 75: Free packs.** The four paid lessons became the Occasions level, and the code for selling them is gone.
 
-## 6. Monetization and distribution
+## 6. Price and distribution
 
-### Free
+### Everything is free
 
-Free play, the basic lessons, the budget challenges, and unlimited gift links. Lessons form a path of five levels. None of them is locked.
-
-### Paid, optional
-
-Workshop and recipe packs sold as one-time purchases, for example "Supermarket to centrepiece" or "Wedding table basics". Each has several lessons, a rubric and a printable shopping list. Free play and scoring are never locked.
-
-**How unlocking works.** A hosted checkout page sells the pack and sends a signed code. The app checks the signature with a built-in public key and remembers it in local storage. The signing key never enters this repo.
-
-**Known limit.** Pack content ships in the static files, so a determined person can read it without paying, and codes can be passed around. That is acceptable for low-priced packs. Stronger protection needs a server.
+The Bouquet bar, every lesson, every challenge and unlimited gift links. Lessons form a path of six levels, and none of them is locked. Paid packs were built, never sold and then removed.
 
 ### Distribution
 
@@ -360,7 +351,7 @@ Workshop and recipe packs sold as one-time purchases, for example "Supermarket t
 
 ### What to measure
 
-There is no tracking in the MVP. When it is added, use a cookie-free tool and count: first stem placed, lesson finished, gift link created, gift link opened, and buy button pressed. Never record notes or names.
+There is no tracking in the MVP. When it is added, use a cookie-free tool and count: first stem placed, lesson finished, gift link created and gift link opened. Never record notes or names.
 
 ## 7. Risks
 

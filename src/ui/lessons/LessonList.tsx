@@ -1,21 +1,18 @@
 import { useState } from 'react';
-import { levels, lessons, nextStop, pathStop, type PathStop } from '../../domain/lessons';
-import { PACK_PUBLIC_KEY, packs } from '../../domain/packs';
+import { levels, nextStop, pathStop, type PathStop } from '../../domain/lessons';
 import { puzzles } from '../../domain/puzzles';
 import { findStem } from '../builder/builderReducer';
 import { Chips } from '../Chips';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
 import { StemPortrait } from '../drawing/StemPortrait';
-import { PackOffer } from '../packs/PackOffer';
 import { PageHead } from '../PageHead';
 import { PassedMark } from '../PassedMark';
-import { useFinished, useUnlockedPacks } from '../savedIds';
+import { useFinished } from '../savedIds';
 
 const levelChoices = levels.map(({ title }, i) => ({ id: title, name: `${i + 1}. ${title}` }));
 
 export function LessonList() {
   const finished = useFinished();
-  const unlocked = useUnlockedPacks();
   const next = nextStop(finished);
   const [levelTitle, setLevelTitle] = useState(() => (levels.find(({ ids }) => next && ids.includes(next.id)) ?? levels[0]!).title);
   const { ids, promise } = levels.find(({ title }) => title === levelTitle)!;
@@ -23,7 +20,7 @@ export function LessonList() {
   return (
     <div className="page">
       <PageHead title="Lessons" stemIds={['tulip', 'gerbera', 'anemone']}>
-        <p className="lead">Five small levels, from your first jar to ikebana.</p>
+        <p className="lead">Six small levels, from your first jar to ikebana.</p>
       </PageHead>
       <div className="feature-cards">
         {next && (
@@ -50,15 +47,6 @@ export function LessonList() {
         </p>
         <LessonTiles items={ids.map(pathStop)} finished={finished} />
       </section>
-      {PACK_PUBLIC_KEY &&
-        packs.map((pack) => (
-          <section key={pack.id} className="lesson-group">
-            <h2>{pack.title}</h2>
-            <p className="lead">{pack.description}</p>
-            <LessonTiles items={lessons.filter(({ packId }) => packId === pack.id).map(({ id }) => pathStop(id))} finished={finished} />
-            {!unlocked.has(pack.id) && <PackOffer pack={pack} />}
-          </section>
-        ))}
     </div>
   );
 }

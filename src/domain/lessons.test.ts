@@ -7,9 +7,8 @@ import { countExtras, countNeeds, isStepDone, lessons, levels, nextStop, type Le
 import { tiltStem } from './placement';
 import { scoreBouquet } from './scoreBouquet';
 
-test('every free lesson and every ikebana shape is on the path once', () => {
-  const free = lessons.filter(({ packId }) => packId === null).map(({ id }) => id);
-  expect(levels.flatMap(({ ids }) => ids).sort()).toEqual([...free, ...ikebanaStyles.map(({ id }) => id)].sort());
+test('every lesson and every ikebana shape is on the path once', () => {
+  expect(levels.flatMap(({ ids }) => ids).sort()).toEqual([...lessons, ...ikebanaStyles].map(({ id }) => id).sort());
 });
 
 test('the path carries on into ikebana, then back to anything skipped', () => {

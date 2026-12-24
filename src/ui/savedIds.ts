@@ -40,12 +40,7 @@ function createSavedIds(key: string) {
 }
 
 const finished = createSavedIds('petal-lab:finished');
-const unlocked = createSavedIds('petal-lab:unlocked');
 
 /** Lessons and challenges this player has passed. */
 export const useFinished = finished.useIds;
 export const markFinished = finished.add;
-
-/** Paid packs opened in this browser. */
-export const useUnlockedPacks = unlocked.useIds;
-export const unlockPack = unlocked.add;
