@@ -99,3 +99,7 @@ None.
 **2026-12-24, Task 20: Example designs**
 - Added ten designs with shopping lists. Each opens on its own bench to rearrange.
 - A test keeps every design at 85 points or more.
+
+**2026-12-24, Task 21: Illustrated basics**
+- Added a before and after picture for each of the five scored ideas, linked from the score panel.
+- All 36 browser runs and 178 unit tests pass.
