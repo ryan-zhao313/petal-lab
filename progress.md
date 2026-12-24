@@ -16,3 +16,7 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 None.
 
 ## Log
+
+**2026-12-24, Task 1: Project scaffold**
+- Added the Vite, React and strict TypeScript app shell, with ESLint, Vitest and `npm run check`.
+- Lint, typecheck, 1 test and build pass. The build uses relative asset paths.

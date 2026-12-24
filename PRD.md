@@ -214,7 +214,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 
 ### Phase 1: Foundation
 
-- [ ] **Task 1: Project scaffold.** Vite, React, strict TypeScript, ESLint, Vitest, an app shell with the PetalLab heading, and `npm run check`. *Done when:* a test renders the shell and the build outputs static files with relative paths.
+- [x] **Task 1: Project scaffold.** Vite, React, strict TypeScript, ESLint, Vitest, an app shell with the PetalLab heading, and `npm run check`. *Done when:* a test renders the shell and the build outputs static files with relative paths.
 - [ ] **Task 2: Domain types and seed catalog.** Types for stems, vases, rubrics and bouquets, 12 or more stems covering all four roles, 4 vases, the default rubric, and an integrity check. *Done when:* tests prove the shipped catalog is valid and that broken data is reported.
 
 ### Phase 2: Scoring engine
