@@ -223,7 +223,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 4: Balance and silhouette scores.** Role shares, symmetry and wedge coverage. *Done when:* tests cover a balanced, a one-sided and a single-role bouquet.
 - [x] **Task 5: Color harmony score.** Hex to OKLCH, neutral handling and template fit. *Done when:* tests cover each harmony, a clashing set, an all-white bouquet and hues either side of 0 degrees.
 - [x] **Task 6: Spiral solver and score.** Disc packing at the binding point, consistency and spread. *Done when:* tests prove repeated runs match exactly, discs don't overlap beyond a small tolerance, and mixed leans score lower.
-- [ ] **Task 7: Score report and template critique.** Combine parts with rubric weights, rescale for vase designs, and write one tip per weak part. *Done when:* tests cover weighting, rescaling, the empty case and tip text.
+- [x] **Task 7: Score report and template critique.** Combine parts with rubric weights, rescale for vase designs, and write one tip per weak part. *Done when:* tests cover weighting, rescaling, the empty case and tip text.
 
 ### Phase 3: Playable builder
 

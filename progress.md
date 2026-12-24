@@ -41,3 +41,7 @@ None.
 **2026-12-24, Task 6: Spiral solver and score**
 - Added fixed-step disc packing and the consistency and spread scores.
 - Repeated runs match exactly. Overlap stays under 0.5 mm in the 24-stem test.
+
+**2026-12-24, Task 7: Score report and template critique**
+- Added the weighted report, one measured tip per weak part, and a top tip.
+- Vase bouquets skip the spiral part. Checks pass with 50 domain tests.
