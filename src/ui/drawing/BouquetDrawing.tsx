@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { catalog } from '../../domain/catalog';
 import { placeHeads } from '../../domain/geometry';
+import { recipeOf } from '../../domain/recipe';
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
 import { STEM_ROLES, type Bouquet, type PlacedStem, type StemAsset } from '../../domain/types';
 import { StemHead, StemLine } from './StemDrawing';
@@ -10,15 +11,12 @@ export const STAGE_WIDTH_CM = 84;
 export const STAGE_HEIGHT_CM = 80;
 const TABLE_MARGIN_CM = 5;
 
-export function describeBouquet({ vaseId, stems }: Bouquet): string {
-  const vase = catalog.vases.find(({ id }) => id === vaseId);
+export function describeBouquet(bouquet: Bouquet): string {
+  const vase = catalog.vases.find(({ id }) => id === bouquet.vaseId);
   const container = vase ? `Bouquet in a ${vase.name.toLowerCase()}` : 'Hand-tied bouquet';
-  const counts = new Map<string, number>();
-  for (const { stemId } of stems) {
-    const name = catalog.stems.find(({ id }) => id === stemId)?.name;
-    if (name) counts.set(name, (counts.get(name) ?? 0) + 1);
-  }
-  const list = [...counts].map(([name, count]) => `${name} (${count})`).join(', ');
+  const list = recipeOf(bouquet)
+    .map(({ name, count }) => `${name} (${count})`)
+    .join(', ');
   return `${container}: ${list || 'no stems yet'}`;
 }
 

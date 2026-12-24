@@ -87,3 +87,7 @@ None.
 **2026-12-24, Task 17: Launch pass**
 - Added page titles, icon, link preview text, a CI workflow, and accessibility scans of every page.
 - All 30 browser runs and 147 unit tests pass, including one that serves the build from a subfolder.
+
+**2026-12-24, Task 18: Flower library**
+- Added 12 flowers for 27 in total, each with its own drawing, plus season, vase life, care and pet warnings.
+- The notes come from general knowledge. A florist should check them, and a vet the pet warnings, before launch.

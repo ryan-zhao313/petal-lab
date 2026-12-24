@@ -7,8 +7,8 @@ type Head = (color: string, index: number) => ReactNode;
 
 interface Drawing {
   head: Head;
-  /** Spray: small blooms on side branches. Sprig: leaves in pairs down the stem. */
-  layout?: 'spray' | 'sprig';
+  /** Spray: small blooms on side branches. Sprig: leaves in pairs down the stem. Spike: blooms packed along the tip. */
+  layout?: 'spray' | 'sprig' | 'spike';
 }
 
 const GOLDEN_ANGLE = 137.5;
@@ -187,8 +187,112 @@ const fern: Head = (color) => (
   </>
 );
 
+const peony: Head = (color) => (
+  <>
+    {ring(8, (i) => <circle cy={-0.29} r={0.21} fill={darken(color, i % 2 ? 0.14 : 0.08)} />)}
+    {ring(7, (i) => <circle cy={-0.19} r={0.17} fill={i % 2 ? color : lighten(color, 0.14)} />, 20)}
+    {ring(5, () => <path d={ruffle(0.12, 5, 0.2)} transform="translate(0 -.1)" fill={lighten(color, 0.32)} />, 10)}
+    <path d={ruffle(0.1, 7, 0.3)} fill={lighten(color, 0.55)} />
+  </>
+);
+
+const dahlia: Head = (color) => (
+  <>
+    {[0.5, 0.4, 0.3, 0.2].map((length, layer) => (
+      <g key={length}>{ring(14 - layer * 2, () => pointedPetal(length, 0.13, mixLayer(color, layer)), layer * 13)}</g>
+    ))}
+    <circle r={0.07} fill={darken(color, 0.25)} />
+  </>
+);
+
+const mixLayer = (color: string, layer: number) => (layer === 0 ? darken(color, 0.12) : lighten(color, (layer - 1) * 0.14));
+
+const ranunculus: Head = (color) => (
+  <>
+    {ring(6, () => <circle cy={-0.22} r={0.27} fill={darken(color, 0.08)} />)}
+    {[0.4, 0.33, 0.26, 0.19, 0.12].map((radius, i) => (
+      <circle key={radius} cx={i % 2 ? 0.015 : -0.015} r={radius} fill={i % 2 ? color : lighten(color, 0.26)} />
+    ))}
+    <circle r={0.055} fill="#8ba35a" />
+  </>
+);
+
+const daisyMum: Head = (color) => (
+  <>
+    {ring(20, () => roundPetal(0.5, 0.11, darken(color, 0.1)), 9)}
+    {ring(20, () => roundPetal(0.42, 0.11, color))}
+    <circle r={0.14} fill="#c9cf62" />
+  </>
+);
+
+const daffodil: Head = (color) => (
+  <>
+    {ring(6, () => pointedPetal(0.5, 0.23, lighten(color, 0.25)))}
+    <path d={ruffle(0.22, 11, 0.14)} fill="#f0983a" />
+    <circle r={0.13} fill="#cf7424" />
+  </>
+);
+
+const anemone: Head = (color) => (
+  <>
+    {ring(4, () => roundPetal(0.5, 0.42, darken(color, 0.12)), 45)}
+    {ring(4, () => roundPetal(0.5, 0.4, color))}
+    <circle r={0.15} fill={lighten(color, 0.62)} />
+    {ring(12, () => <circle cy={-0.15} r={0.018} fill="#23262f" />)}
+    <circle r={0.085} fill="#23262f" />
+  </>
+);
+
+const snapdragon: Head = (color, index) => (
+  <>
+    <ellipse cx={-0.2} cy={-0.12} rx={0.3} ry={0.36} fill={index < 2 ? '#a9bf6b' : lighten(color, 0.3)} />
+    <ellipse cx={0.2} cy={-0.12} rx={0.3} ry={0.36} fill={index < 2 ? '#a9bf6b' : lighten(color, 0.3)} />
+    <ellipse cy={0.2} rx={0.4} ry={0.3} fill={index < 2 ? '#94ac58' : color} />
+  </>
+);
+
+const lavenderBud: Head = (color, index) => (
+  <ellipse rx={0.34} ry={0.5} fill={index % 3 === 0 ? lighten(color, 0.25) : index % 3 === 1 ? color : darken(color, 0.12)} />
+);
+
+const goldenrod: Head = (color) => (
+  <>
+    <path d="M0 .55C0 .1 -.05 -.2 -.35 -.4M0 .55C.05 .1 .15 -.15 .4 -.25" fill="none" stroke={STEM_GREEN} strokeWidth={0.04} />
+    {Array.from({ length: 13 }, (_, i) => {
+      const along = i / 12;
+      const side = i % 2 ? 1 : -1;
+      return <circle key={i} cx={side * (0.04 + along * 0.4)} cy={0.3 - along * 0.68} r={0.115} fill={i % 3 ? color : lighten(color, 0.3)} />;
+    })}
+  </>
+);
+
+const seaHolly: Head = (color) => (
+  <>
+    {ring(9, () => <path d="M-.05 0L0 -.5L.05 0Z" fill={darken(color, 0.15)} />)}
+    {ring(9, () => <path d="M-.05 0L0 -.4L.05 0Z" fill={lighten(color, 0.3)} />, 20)}
+    <ellipse cy={-0.04} rx={0.17} ry={0.22} fill={color} />
+    <path d="M-.1 -.12H.1M-.14 -.02H.14M-.12 .08H.12" stroke={lighten(color, 0.45)} strokeWidth={0.03} />
+  </>
+);
+
+const slimLeaf: Head = (color, index) => (
+  <g transform="translate(0 .7)">{pointedPetal(1.7, 0.26, index % 2 ? color : lighten(color, 0.24))}</g>
+);
+
 const DRAWINGS: Record<string, Drawing> = {
   rose: { head: rose },
+  peony: { head: peony },
+  dahlia: { head: dahlia },
+  ranunculus: { head: ranunculus },
+  snapdragon: { head: snapdragon, layout: 'spike' },
+  chrysanthemum: { head: daisyMum, layout: 'spray' },
+  daffodil: { head: daffodil },
+  anemone: { head: anemone },
+  lavender: { head: lavenderBud, layout: 'spike' },
+  goldenrod: { head: goldenrod, layout: 'spray' },
+  thistle: { head: seaHolly, layout: 'spray' },
+  salal: { head: pointedLeaf, layout: 'sprig' },
+  olive: { head: slimLeaf, layout: 'sprig' },
   sunflower: { head: rayFlower(16, 0.11, '#6b4226', 0.2) },
   hydrangea: { head: hydrangea },
   gerbera: { head: rayFlower(22, 0.07, '#f0c65a', 0.12) },
@@ -212,6 +316,10 @@ function placeHeadOnStem(index: number, diameter: number, layout: Drawing['layou
   if (index === 0) return { x: 0, y: 0, angle: 0, joinY: 0 };
   const side = index % 2 ? -1 : 1;
   const row = Math.ceil(index / 2);
+  if (layout === 'spike') {
+    const y = index * diameter * 0.5;
+    return { x: side * diameter * 0.34, y, angle: side * 18, joinY: y };
+  }
   if (layout === 'sprig') {
     const y = row * diameter * 1.15;
     return { x: side * diameter * 0.6, y, angle: side * 52, joinY: y + diameter * 0.35 };

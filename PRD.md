@@ -246,9 +246,11 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 
 ### Phase 6: More to learn
 
-- [ ] **Task 18: Flower library.** More stems, each with its own drawing, plus a page with season, vase life and care notes per flower. *Done when:* every stem has a complete entry, checked by a test.
+- [x] **Task 18: Flower library.** More stems, each with its own drawing, plus a page with season, vase life and care notes per flower. *Done when:* every stem has a complete entry, checked by a test.
 - [ ] **Task 19: More lessons and challenges.** Lessons on color, shape, seasonal and occasion bouquets, plus more store challenges. *Done when:* a test proves every lesson and challenge can be passed with what it provides.
 - [ ] **Task 20: Example designs.** Ready-made bouquets a player can open, study and remix. *Done when:* a test proves every example passes the default rubric.
+- [ ] **Task 21: Illustrated basics.** A page that explains the five scored ideas, each with a before and after picture, linked from the score. *Done when:* the page passes the accessibility scan at both sizes.
+- [ ] **Task 22: Hidden blooms.** Mark down bouquets where flowers cover each other, and space out the example designs. *Done when:* tests prove a covered bloom costs marks and names the problem, and no example design hides more than one in ten blooms.
 
 ## 6. Monetization and distribution
 
