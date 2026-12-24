@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
-const PAGES = ['#/', '#/lessons', '#/lessons/right-height', '#/lessons/low-and-lush', '#/store', '#/store/corner-shop-trio', '#g=broken'];
+const PAGES = ['#/', '#/lessons', '#/lessons/right-height', '#/lessons/low-and-lush', '#/store', '#/store/corner-shop-trio', '#/designs', '#/flowers', '#/basics', '#g=broken'];
 
 for (const path of PAGES) {
   test(`${path} has no accessibility problems and fits the screen`, async ({ page }) => {

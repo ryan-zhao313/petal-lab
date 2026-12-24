@@ -2,7 +2,10 @@ import { useEffect } from 'react';
 import { catalog } from '../domain/catalog';
 import { lessons } from '../domain/lessons';
 import { budgetChallenges } from '../domain/store';
+import { BasicsPage } from './basics/BasicsPage';
 import { Builder } from './builder/Builder';
+import { DesignsPage } from './designs/DesignsPage';
+import { FlowersPage } from './flowers/FlowersPage';
 import { GiftPage } from './gift/GiftPage';
 import { RemixPage } from './gift/RemixPage';
 import { LessonList } from './lessons/LessonList';
@@ -19,6 +22,9 @@ const NAV = [
   { path: '/', label: 'Free play' },
   { path: '/lessons', label: 'Lessons' },
   { path: '/store', label: 'Store challenges' },
+  { path: '/designs', label: 'Designs' },
+  { path: '/flowers', label: 'Flowers' },
+  { path: '/basics', label: 'Basics' },
 ];
 
 export function App() {
@@ -73,6 +79,12 @@ function Page({ section, id }: { section: string; id?: string }) {
       if (challenge) return <ChallengePage key={challenge.id} challenge={challenge} />;
       return id ? <NotFound /> : <ChallengeList />;
     }
+    case 'designs':
+      return <DesignsPage />;
+    case 'flowers':
+      return <FlowersPage />;
+    case 'basics':
+      return <BasicsPage />;
     case 'remix':
       return <RemixPage link={id ?? ''} />;
     default:

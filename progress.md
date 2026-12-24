@@ -95,3 +95,7 @@ None.
 **2026-12-24, Task 19: More lessons and challenges**
 - Added three free lessons, a second pack with two lessons, six store bunches and three challenges.
 - Every lesson and challenge is proven passable by the test solver.
+
+**2026-12-24, Task 20: Example designs**
+- Added ten designs with shopping lists. Each opens on its own bench to rearrange.
+- A test keeps every design at 85 points or more.

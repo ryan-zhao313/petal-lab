@@ -52,6 +52,11 @@ export function ScorePanel({ bouquet, report, passScore }: Props) {
           </li>
         ))}
       </ul>
+      {parts.length > 0 && (
+        <a className="score-why" href="#/basics">
+          What do these mean?
+        </a>
+      )}
       <DelayedAnnouncement text={summary} />
     </section>
   );
