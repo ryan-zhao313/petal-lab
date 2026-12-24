@@ -277,3 +277,16 @@ None.
 
 **2026-12-24, Task 75: Every lesson is free**
 - The four paid lessons are now level 4, Occasions. The unlock codes, the buy button and the script that made codes are gone.
+
+**2026-12-24, Tasks 70, 71 and 76 to 79: Surprise bunch, opening flowers and a livelier wheel**
+- Surprise bunch deals a vase, three bunches and one twist from a seed in its link. It checks that a passing bouquet exists before showing the set.
+- The Flowers and Vases pages lost their colored panels. A new How to page shows how to open buds, and ten flowers have a short hint.
+- The color wheel was rebuilt: drag, flick or keys, with flowers on springs and four short color lessons.
+- Source links are gone from every page and moved to docs. Text now uses eight sizes.
+- Assumption: the wheel moves even when a computer asks for less motion, because it only moves when the player turns it.
+- Assumption: Support me stays out of the built site until a real link is set.
+- Not confirmed by any page we opened: that hard peony buds and small lisianthus buds stay shut. The tips say "may".
+- Opposites and Three apart now place matching flowers facing each other. No flower is teal, so the closest color stands in.
+- Hydrangea, carnation and zinnia gained a green color. This is common florist stock, not taken from a page we opened.
+- Bugs fixed: starting a challenge could open halfway down the page, the Flowers page had a duplicate key, and the menu was 2 px too wide at 320 px.
+- Color scoring takes about a quarter of the time, and a drag redraws only the stem that moves.

@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { catalog } from '../../domain/catalog';
 import { findBunch, stockFrom, type Challenge } from '../../domain/store';
 import { Builder } from '../builder/Builder';
-import { findStem } from '../builder/builderReducer';
 import { PageHead } from '../PageHead';
 import { markFinished } from '../savedIds';
 import { BunchPicture } from './ChallengeList';
+import { describeContents } from './describeContents';
+import { FinishGuide } from './FinishGuide';
 
 const rubric = catalog.rubrics[0]!;
 const EMPTY_BOUQUET = { vaseId: 'classic-cylinder', stems: [] };
@@ -13,6 +14,10 @@ const EMPTY_BOUQUET = { vaseId: 'classic-cylinder', stems: [] };
 export function ChallengePage({ challenge }: { challenge: Challenge }) {
   const [basket, setBasket] = useState<string[]>([]);
   const [isArranging, setIsArranging] = useState(false);
+  // Both steps share one address, so the page is not scrolled up for us.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [isArranging]);
 
   if (!isArranging) {
     return <Buckets challenge={challenge} basket={basket} onChange={setBasket} onDone={() => setIsArranging(true)} />;
@@ -23,7 +28,16 @@ export function ChallengePage({ challenge }: { challenge: Challenge }) {
       rubric={rubric}
       start={EMPTY_BOUQUET}
       stock={stockFrom(basket)}
-      renderGuide={({ total }) => <ChallengeGuide challenge={challenge} total={total} onBack={() => setIsArranging(false)} />}
+      renderGuide={({ total }) => (
+        <FinishGuide
+          title={challenge.title}
+          brief={challenge.brief}
+          total={total}
+          onFinish={() => markFinished(challenge.id)}
+          next={{ href: '#/store', label: 'Choose a new challenge' }}
+          back={{ label: 'Change bunches', onClick: () => setIsArranging(false) }}
+        />
+      )}
     />
   );
 }
@@ -45,7 +59,7 @@ function Buckets({ challenge: { title, brief, bunchIds, maxBunches }, basket, on
       <ul className="bunches">
         {bunchIds.map((id) => {
           const { name, contents } = findBunch(id)!;
-          const inside = contents.length === 1 ? `${contents[0]!.count} stems` : contents.map(({ stemId, count }) => `${count} ${findStem(stemId)?.name.toLowerCase()}`).join(', ');
+          const inside = describeContents(contents);
           return (
             <li key={id}>
               <button type="button" aria-label={`Add ${name} ${inside}`} disabled={isFull} onClick={() => onChange([...basket, id])}>
@@ -78,49 +92,5 @@ function Buckets({ challenge: { title, brief, bunchIds, maxBunches }, basket, on
         </button>
       </div>
     </div>
-  );
-}
-
-function ChallengeGuide({ challenge, total, onBack }: { challenge: Challenge; total: number; onBack: () => void }) {
-  const [isDone, setIsDone] = useState(false);
-  const isGoodEnough = total >= rubric.passScore;
-
-  function finish() {
-    markFinished(challenge.id);
-    setIsDone(true);
-  }
-
-  return (
-    <section className="guide">
-      <h1>{challenge.title}</h1>
-      <p>{challenge.brief}</p>
-      <div className="guide-actions">
-        {isDone ? (
-          <>
-            <p className="passed" role="status">
-              All done. You finished with {total} points!
-            </p>
-            <a className="button primary" href="#/store">
-              Choose a new challenge
-            </a>
-            <button type="button" className="button" onClick={() => setIsDone(false)}>
-              Keep arranging
-            </button>
-          </>
-        ) : (
-          <>
-            <p className="guide-note">
-              {isGoodEnough ? "Finish whenever you're happy with it." : `You can finish from ${rubric.passScore} points.`} You don't have to use every stem.
-            </p>
-            <button type="button" className="button primary" disabled={!isGoodEnough} onClick={finish}>
-              Finish challenge
-            </button>
-            <button type="button" className="button" onClick={onBack}>
-              Change bunches
-            </button>
-          </>
-        )}
-      </div>
-    </section>
   );
 }

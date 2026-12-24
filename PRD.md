@@ -331,12 +331,16 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 67: Styles page.** Five ways to see a bouquet, each with one picture, one idea and one thing to try.
 - [x] **Task 68: Thirteen more stems.** Iris, calla lily, cymbidium, stock, sweet pea, hellebore, billy buttons, allium, astilbe, camellia, pine, aspidistra and bells of Ireland, with five designs that use them.
 - [x] **Task 69: Cut what does not help.** Out: the lesson of the day, flower meanings and three lessons that repeated others.
-- [ ] **Task 70: Which bloom together?** Show a painted bouquet and ask which flowers share a season. *Done when:* every answer follows the season data.
-- [ ] **Task 71: Fifteen stems.** A challenge with only 15 stems for a wide vase. *Done when:* a design with 15 stems can pass it.
+- [x] **Tasks 70 and 71: folded into Surprise bunch.** Season and stem count are now twists there.
 - [ ] **Task 72: A quick look back.** A few days after a lesson, ask one short question about it. *Done when:* a passed lesson comes back once, and never blocks the next one.
 - [ ] **Task 73: Start without a pin holder.** Pictures for a sponge, a bottle, tape and chicken wire.
 - [ ] **Task 74: The tall ikebana vase.** The step between the bowl and free work. A teacher should check the numbers first.
 - [x] **Task 75: Free packs.** The four paid lessons became the Occasions level, and the code for selling them is gone.
+- [x] **Task 76: Surprise bunch.** A random vase, three bunches and one twist. *Done when:* the same link deals the same set, and every set tested can be passed.
+- [x] **Task 77: Help a flower open.** A How to page and a hint on ten flowers. *Done when:* every tip has a source in docs.
+- [x] **Task 78: A calmer Flowers page.** *Done when:* it fits 320, 390 and 1280 px with no boxes inside boxes.
+- [x] **Task 79: Color wheel.** *Done when:* it can be dragged, flicked and turned by keyboard, and the flowers follow it.
+- [ ] **Task 80: Donation link.** The owner makes the page and pastes its address.
 
 ## 6. Price and distribution
 

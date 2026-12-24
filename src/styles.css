@@ -27,6 +27,14 @@
   --s12: 3rem;
   --s16: 4rem;
 
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-lg: 1.125rem;
+  --title-sm: 1.375rem;
+  --title: 1.625rem;
+  --title-lg: 2.25rem;
+  --title-xl: 2.5rem;
+
   --display: 'Fraunces Variable', serif;
 
   color-scheme: light;
@@ -81,16 +89,16 @@ h2 {
 }
 
 h1 {
-  font-size: 2.5rem;
+  font-size: var(--title-xl);
 }
 
 h2 {
-  font-size: 1.625rem;
+  font-size: var(--title);
 }
 
 h3 {
   font-size: 1rem;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 p {
@@ -183,9 +191,12 @@ svg {
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
   font-family: var(--display);
   font-variation-settings: 'SOFT' 100;
-  font-size: 1.5rem;
+  font-size: var(--title-sm);
   font-weight: 600;
   letter-spacing: -0.02em;
   text-decoration: none;
@@ -203,7 +214,7 @@ svg {
   min-height: 3.25rem;
   padding: 0 var(--s3);
   border-radius: 12px 12px 0 0;
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   white-space: nowrap;
   text-decoration: none;
 }
@@ -214,7 +225,7 @@ svg {
 
 .site-header nav a[aria-current] {
   background: var(--tint);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .bar-end {
@@ -227,7 +238,7 @@ svg {
 
 .stem-count {
   color: var(--ink-soft);
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -329,7 +340,7 @@ svg {
   padding: 0 var(--s3);
   border-radius: 8px;
   color: var(--ink-soft);
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   white-space: nowrap;
 }
 
@@ -340,7 +351,7 @@ svg {
 .chips input:checked + span {
   background: var(--sage-tint);
   color: var(--sage-deep);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .chips input:focus-visible + span {
@@ -363,7 +374,7 @@ svg {
   max-width: 60ch;
   margin-top: var(--s2);
   color: var(--ink-soft);
-  font-size: 1.0625rem;
+  font-size: var(--text-lg);
 }
 
 /* The band reaches both edges of the window, while its text lines up with the page. */
@@ -437,7 +448,7 @@ svg {
 .guide-note,
 .shelf-hint {
   color: var(--ink-soft);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .portrait {
@@ -490,7 +501,7 @@ svg {
 .feature-card strong {
   font-family: var(--display);
   font-variation-settings: 'SOFT' 100;
-  font-size: 1.5rem;
+  font-size: var(--title-sm);
   font-weight: 500;
   line-height: 1.15;
 }
@@ -534,14 +545,14 @@ svg {
 
 .tiles a > span:not(.tile-picture) {
   color: var(--ink-soft);
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   line-height: 1.4;
 }
 
 .tiles strong {
   margin-top: var(--s1);
-  font-size: 1.0625rem;
-  font-weight: 650;
+  font-size: 1rem;
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -579,7 +590,7 @@ div.passed > .passed-mark {
   align-items: center;
   gap: var(--s1);
   color: var(--sage);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 /* Challenges */
@@ -630,7 +641,7 @@ div.passed > .passed-mark {
 
 .bunches span {
   color: var(--ink-soft);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .basket {
@@ -727,7 +738,7 @@ div.passed > .passed-mark {
   margin: 0 auto;
   font-family: var(--display);
   font-variation-settings: 'SOFT' 100;
-  font-size: 1.375rem;
+  font-size: var(--title-sm);
   line-height: 1.3;
   text-align: center;
   text-wrap: balance;
@@ -739,14 +750,14 @@ div.passed > .passed-mark {
   position: absolute;
   top: var(--s3);
   right: var(--s4);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   line-height: 1;
   pointer-events: none;
 }
 
 .stage-score strong {
   font-family: var(--display);
-  font-size: 1.75rem;
+  font-size: var(--title);
   font-variant-numeric: tabular-nums;
   font-weight: 500;
 }
@@ -848,7 +859,7 @@ div.passed > .passed-mark {
 
 .toolbar-hint {
   color: var(--ink-soft);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .tool-group {
@@ -865,7 +876,7 @@ div.passed > .passed-mark {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   cursor: pointer;
 }
 
@@ -970,7 +981,7 @@ div.passed > .passed-mark {
   border: 0;
   border-radius: 12px 12px 0 0;
   background: transparent;
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   cursor: pointer;
 }
 
@@ -980,7 +991,7 @@ div.passed > .passed-mark {
 
 .shelf-tabs button[aria-pressed='true'] {
   background: var(--tint);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .shelf-tabs .portrait {
@@ -1033,7 +1044,7 @@ div.passed > .passed-mark {
   border: 0;
   border-radius: 8px;
   background: rgb(255 255 255 / 55%);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -1045,7 +1056,7 @@ div.passed > .passed-mark {
 .season-button[aria-pressed='true'] {
   background: var(--sage);
   color: #ffffff;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .places {
@@ -1073,15 +1084,16 @@ div.passed > .passed-mark {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   line-height: 1.25;
   text-align: center;
   cursor: pointer;
   transition: background-color 160ms ease-out;
 }
 
+/* One long word may lean a little over both sides. Cut off, it would lean over one. */
 .tray-stem > span {
-  max-width: 100%;
+  max-width: calc(100% + 0.75rem);
 }
 
 .places .portrait {
@@ -1101,7 +1113,7 @@ div.passed > .passed-mark {
 }
 
 .shelf-panel .tray-stem {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .shelf-panel .tray-stem:hover:not(:disabled) {
@@ -1115,7 +1127,7 @@ div.passed > .passed-mark {
 .tray-stem[aria-pressed='true'] {
   background: var(--sage-tint);
   color: var(--sage-deep);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .tray-stem:disabled {
@@ -1134,7 +1146,7 @@ div.passed > .passed-mark {
   border-radius: 8px;
   background: var(--sage);
   color: #ffffff;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .tray-stem:disabled .place-note {
@@ -1153,7 +1165,7 @@ div.passed > .passed-mark {
   display: flex;
   align-items: center;
   margin-left: auto;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1187,14 +1199,14 @@ div.passed > .passed-mark {
 
 .tray h2 {
   padding: 0 var(--s1);
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
 }
 
 .tray h2 span {
   display: block;
   color: var(--ink);
   font-family: 'DM Sans Variable', sans-serif;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   letter-spacing: 0;
 }
 
@@ -1235,7 +1247,7 @@ div.passed > .passed-mark {
 }
 
 .guide h1 {
-  font-size: 1.625rem;
+  font-size: var(--title);
 }
 
 .guide h1 + p {
@@ -1250,7 +1262,7 @@ div.passed > .passed-mark {
 
 .passed {
   color: var(--sage);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .guide-actions {
@@ -1279,6 +1291,18 @@ div.passed > .passed-mark {
   margin-top: var(--s4);
 }
 
+/* A button on a colored band needs its own ground, or it fades into the band. */
+.page-head .button:not(.primary):not(:hover) {
+  border-color: transparent;
+  background: var(--paper);
+}
+
+.head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s3);
+}
+
 div.passed {
   display: grid;
   justify-items: start;
@@ -1304,8 +1328,8 @@ div.passed {
   height: 1.5rem;
   border: 1px solid #978d7e;
   border-radius: 50%;
-  font-size: 0.8125rem;
-  font-weight: 650;
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
 
 .steps > li:not(.now) {
@@ -1334,11 +1358,11 @@ div.passed {
   padding: 0.125rem var(--s2);
   border-radius: 999px;
   background: #ffffff;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .step-needs span {
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .step-needs .met {
@@ -1348,7 +1372,7 @@ div.passed {
 
 .steps .step-tip {
   margin-top: var(--s2);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .step-bar {
@@ -1379,7 +1403,7 @@ div.passed {
   gap: var(--s2);
   font-family: var(--display);
   font-variation-settings: 'SOFT' 100;
-  font-size: 1.375rem;
+  font-size: var(--title-sm);
 }
 
 .score-plant {
@@ -1398,7 +1422,7 @@ div.passed {
   left: 0;
   width: 100%;
   color: #ffffff;
-  font-size: 2rem;
+  font-size: var(--title-lg);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   line-height: 1;
@@ -1409,7 +1433,7 @@ div.passed {
   margin-top: calc(var(--s1) * -1);
   color: var(--ink-soft);
   font-family: 'DM Sans Variable', sans-serif;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 /* Under a lesson or the gift form the score steps back, so the column needs no scrolling. */
@@ -1428,7 +1452,7 @@ div.passed {
 }
 
 .score:not(:first-child) strong {
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
 }
 
 .score-tip {
@@ -1436,7 +1460,7 @@ div.passed {
   padding: var(--s4);
   border-radius: 12px;
   background: var(--honey-tint);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.4;
   text-align: center;
   text-wrap: balance;
@@ -1458,7 +1482,7 @@ div.passed {
   border: 0;
   border-radius: 8px;
   background: none;
-  font-size: 0.8125rem;
+  font-size: var(--text-sm);
   cursor: pointer;
 }
 
@@ -1524,7 +1548,7 @@ div.passed {
   text-wrap: balance;
   margin-top: var(--s2);
   color: var(--ink-soft);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   text-align: center;
 }
 
@@ -1534,7 +1558,7 @@ div.passed {
 
 .rule-why h2 {
   color: var(--ink);
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
 }
 
 .rule-why {
@@ -1542,7 +1566,7 @@ div.passed {
   gap: var(--s2);
   padding: var(--s1) 0 var(--s4);
   color: var(--ink-soft);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .recipe-link {
@@ -1556,7 +1580,7 @@ div.passed {
   align-items: center;
   gap: var(--s3);
   color: var(--ink-soft);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .tie svg {
@@ -1588,7 +1612,7 @@ div.passed {
 .gift-form label {
   display: grid;
   gap: var(--s1);
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
@@ -1607,7 +1631,7 @@ div.passed {
 
 .gift-privacy {
   color: var(--ink-soft);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .gift-actions,
@@ -1649,7 +1673,7 @@ div.passed {
 .gift-note {
   font-family: var(--display);
   font-variation-settings: 'SOFT' 100;
-  font-size: 1.375rem;
+  font-size: var(--title-sm);
   line-height: 1.4;
   white-space: pre-line;
 }
@@ -1718,7 +1742,7 @@ div.passed {
 
 .designs h2 {
   margin-top: var(--s3);
-  font-size: 1.375rem;
+  font-size: var(--title-sm);
 }
 
 .designs p {
@@ -1726,63 +1750,165 @@ div.passed {
   color: var(--ink-soft);
 }
 
-.flower-browser {
+.button.support {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  border-color: transparent;
+  background: var(--rose-tint);
+}
+
+.button.support .icon {
+  fill: #ee7f9b;
+  stroke: #ee7f9b;
+}
+
+.surprise {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--s6) var(--s8);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--s6);
   margin-top: var(--s8);
 }
 
-.flower-browser .places {
-  grid-template-rows: repeat(3, 9.5rem);
+.surprise svg {
+  width: 100%;
+  height: 11rem;
+  border-radius: 12px;
+  background: var(--tint);
+}
+
+.surprise strong {
+  display: block;
+  margin-top: var(--s2);
+}
+
+.surprise span {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.twist {
+  margin-top: var(--s8);
+  padding: var(--s4) var(--s6);
+  border-radius: 12px;
+  background: var(--honey-tint);
+}
+
+.twist h2 {
+  font-size: var(--title-sm);
+}
+
+.twist p {
+  margin-top: var(--s1);
+}
+
+.guide .twist {
+  margin-top: var(--s4);
+  padding: var(--s3) var(--s4);
+}
+
+.surprise-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+
+.feature-cards.single {
+  grid-template-columns: 1fr;
+  margin-bottom: var(--s12);
+}
+
+.feature-cards.single .bunch-picture {
+  height: 100%;
+  max-height: 11rem;
+}
+
+.feature-cards.single .bunch-picture:first-child {
+  transform: rotate(-4deg);
+}
+
+.flower-book {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s12) var(--s16);
+  margin-top: var(--s12);
+}
+
+.flower-book .chips input:checked + span {
+  background: var(--tint);
+}
+
+.flower-book .places {
+  grid-template-rows: repeat(3, 10rem);
+  gap: var(--s2);
+  margin-top: var(--s6);
+}
+
+.flower-book .tray-stem {
+  padding: var(--s2) 0;
+  border-radius: 12px;
+  font-size: var(--text-sm);
+}
+
+.flower-book .tray-stem[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.flower-stage,
+.flower-detail > svg {
+  border-radius: 16px;
+  background: var(--tint);
 }
 
 .flower-detail > svg {
   width: 100%;
   height: 15rem;
-  border-radius: 12px;
-  background: var(--tint);
 }
 
-.flower-detail h2 {
-  margin-top: var(--s4);
-  font-size: 2rem;
-}
-
-.flower-intro {
+.flower-stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 9rem;
-  gap: var(--s4);
+  align-items: end;
+  padding: var(--s6) var(--s6) 0;
+}
+
+.flower-stage > svg {
+  width: 100%;
+  height: 16rem;
 }
 
 .size-picture {
-  margin-top: var(--s4);
-  color: var(--ink-soft);
-  font-size: 0.875rem;
+  padding-bottom: var(--s4);
+  font-size: var(--text-sm);
   text-align: center;
 }
 
 .size-picture svg {
   width: 100%;
-  height: 8rem;
+  height: 7.5rem;
+}
+
+.flower-detail h2 {
+  margin-top: var(--s6);
+  font-size: var(--title-lg);
 }
 
 .flower-detail h2 ~ p {
   margin-top: var(--s2);
 }
 
-.flower-detail dl {
-  margin-top: var(--s4);
+.flower-detail > h2 + p {
+  font-size: 1rem;
 }
 
-.flower-detail dl div {
+.flower-detail dl {
   display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr);
-  gap: var(--s2);
-  padding: var(--s2) 0;
-  border-top: 1px solid var(--line);
-  font-size: 0.9375rem;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s6) var(--s8);
+  margin-top: var(--s8);
 }
 
 .flower-detail dt {
@@ -1790,6 +1916,47 @@ div.passed {
   align-items: center;
   gap: var(--s2);
   color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.flower-detail dd {
+  margin-top: var(--s1);
+}
+
+.flower-detail details,
+.flower-detail dl ~ .row-note {
+  margin-top: var(--s6);
+}
+
+.hint {
+  position: relative;
+  margin-top: var(--s4);
+}
+
+.hint button {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 2.75rem;
+  padding: 0 var(--s4);
+  border: 0;
+  border-radius: 8px;
+  background: var(--rose-tint);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Floats over the facts, so nothing jumps when the answer shows. */
+.hint p.open {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  width: min(24rem, 100%);
+  padding: var(--s3) var(--s4);
+  border-radius: 12px;
+  background: var(--rose-tint);
+  box-shadow: 0 6px 18px rgb(74 42 32 / 14%);
 }
 
 summary {
@@ -1809,7 +1976,7 @@ summary:hover {
 details ul {
   display: grid;
   gap: var(--s1);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 /* How to */
@@ -1830,7 +1997,7 @@ details ul {
 
 .tools h2 {
   margin-top: var(--s3);
-  font-size: 1.375rem;
+  font-size: var(--title-sm);
 }
 
 .tools p {
@@ -1862,7 +2029,7 @@ details ul {
 
 .checks figcaption {
   margin-top: var(--s2);
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
 }
 
 .topics {
@@ -1879,7 +2046,7 @@ details ul {
   min-height: 2.75rem;
   padding: 0 var(--s3);
   border-radius: 8px;
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   white-space: nowrap;
   text-decoration: none;
 }
@@ -1890,11 +2057,11 @@ details ul {
 }
 
 .topics a[aria-current] {
-  font-weight: 650;
+  font-weight: 600;
 }
 
 /* The How to color is green, so pictures with leaves stand on these instead. */
-[data-section='basics'] .flower-browser {
+[data-section='basics'] .flower-book {
   --tint: var(--water-tint);
 }
 
@@ -1955,7 +2122,7 @@ details ul {
 
 .skill li p {
   margin-top: var(--s2);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.4;
 }
 
@@ -1995,7 +2162,7 @@ details ul {
 }
 
 .school-guide table {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   white-space: nowrap;
 }
 
@@ -2040,7 +2207,7 @@ details ul {
 
 .idea-rule {
   margin: var(--s2) 0;
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
   text-wrap: balance;
 }
 
@@ -2064,44 +2231,131 @@ details ul {
 .idea-pictures figcaption {
   margin-top: var(--s1);
   color: var(--ink-soft);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .wheel {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  align-items: center;
-  gap: var(--s6) var(--s12);
   margin-top: var(--s16);
 }
 
-.wheel svg {
+.wheel-top {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: center;
+  gap: var(--s6) var(--s12);
+}
+
+.wheel-picture {
+  position: relative;
+  container-type: inline-size;
   width: 100%;
-  max-width: 24rem;
+  max-width: 32rem;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  outline: none;
+  /* The turning disc is a square, and its corners would widen a phone's page. */
+  overflow: clip;
+}
+
+.wheel-picture > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Each moving part is its own layer, so turning it does not draw it again. */
+[data-moves] {
+  will-change: transform;
+}
+
+.posy-layer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.posy-layer svg {
+  overflow: visible;
+}
+
+/* It swings from its top edge. */
+.wheel-marker {
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.wheel-focus {
+  display: none;
+}
+
+.wheel-picture:focus-visible .wheel-focus {
+  display: block;
+}
+
+/* Only the ring is held, so a phone can still scroll with a finger on the flowers. */
+.wheel-ring {
+  cursor: grab;
+  touch-action: none;
+}
+
+.wheel-ring:active {
+  cursor: grabbing;
 }
 
 .wheel h2 + p {
-  margin: var(--s2) 0 var(--s4);
+  margin: var(--s2) 0 var(--s6);
 }
 
-.wheel > div > label {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-  margin-top: var(--s2);
-  font-weight: 600;
+.wheel-why {
+  min-height: 3rem;
+  margin-top: var(--s4);
+  font-size: var(--text-lg);
 }
 
-.wheel input[type='range'] {
-  flex: 1;
-  min-width: 0;
-  height: 2.75rem;
-}
-
+/* Room for the longest list, so nothing below jumps while the wheel turns. */
 .wheel-fits {
-  min-height: 7.5rem;
+  min-height: 6rem;
   margin-top: var(--s3);
   color: var(--ink-soft);
+}
+
+.wheel-fits strong {
+  display: block;
+  color: var(--ink);
+}
+
+.wheel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+
+.color-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--s8);
+  margin-top: var(--s12);
+}
+
+.color-notes p {
+  margin-top: var(--s1);
+  color: var(--ink-soft);
+}
+
+.color-strip {
+  display: flex;
+  height: 4rem;
+  margin-bottom: var(--s3);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.color-strip i {
+  flex: 1;
 }
 
 .puzzle {
@@ -2123,7 +2377,7 @@ details ul {
 }
 
 .puzzle-why {
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
 }
 
 .puzzle-choices {
@@ -2248,7 +2502,7 @@ details ul {
     justify-content: center;
     gap: 0.125rem;
     padding: var(--s1);
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     line-height: 1.2;
   }
 
@@ -2264,7 +2518,7 @@ details ul {
 
 @media (max-width: 52rem) {
   h1 {
-    font-size: 2rem;
+    font-size: var(--title-lg);
   }
 
   .site-header {
@@ -2278,11 +2532,11 @@ details ul {
 
   .bar-end .button {
     padding: var(--s2) var(--s3);
-    font-size: 0.9375rem;
+    font-size: var(--text-sm);
   }
 
   .brand {
-    font-size: 1.375rem;
+    font-size: var(--title-sm);
   }
 
   .site-header nav {
@@ -2335,8 +2589,13 @@ details ul {
     height: 7rem;
   }
 
-  .feature-card strong {
-    font-size: 1.25rem;
+  .feature-cards.single .tile-picture {
+    height: 10rem;
+  }
+
+  /* The tab below would touch it. */
+  .button.support {
+    background: transparent;
   }
 
   .tiles {
@@ -2368,7 +2627,7 @@ details ul {
     justify-content: center;
     gap: var(--s1);
     padding: var(--s2) 0;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
   }
 
   .builder,
@@ -2446,11 +2705,20 @@ details ul {
   .tray-groups {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--s2) var(--s4);
+    gap: var(--s2);
   }
 
   .tray-groups .tray-group {
     margin: 0;
+    padding-inline: 0.125rem;
+  }
+
+  .tray-groups h2 {
+    padding-inline: var(--s2);
+  }
+
+  .tray-groups .tray-stem {
+    letter-spacing: -0.03em;
   }
 
   .tray-group ul {
@@ -2478,8 +2746,7 @@ details ul {
     display: none;
   }
 
-  .shelf .places,
-  .flower-browser .places {
+  .shelf .places {
     grid-template-rows: repeat(3, 5rem);
   }
 
@@ -2489,7 +2756,7 @@ details ul {
 
   .shelf-panel .tray-stem {
     padding: 0.125rem 0;
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     line-height: 1.15;
   }
 
@@ -2508,7 +2775,7 @@ details ul {
     margin: 0 auto var(--s8);
   }
 
-  .flower-browser,
+  .flower-book,
   .ikebana,
   .idea,
   .puzzle,
@@ -2516,8 +2783,25 @@ details ul {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .flower-detail > svg {
+  .flower-detail > svg,
+  .flower-stage > svg {
     height: 11rem;
+  }
+
+  .flower-stage {
+    grid-template-columns: minmax(0, 1fr) 7rem;
+    padding: var(--s4) var(--s4) 0;
+  }
+
+  .flower-book {
+    gap: var(--s8);
+    margin-top: var(--s6);
+  }
+
+  .flower-book .places {
+    grid-template-rows: repeat(3, 7rem);
+    gap: var(--s1);
+    margin-top: var(--s4);
   }
 
   .tools {
@@ -2536,7 +2820,7 @@ details ul {
   .basket p {
     flex: 1 0 100%;
     order: -1;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
   }
 
   .basket li {
@@ -2561,7 +2845,7 @@ details ul {
   }
 
   .gift-card h1 {
-    font-size: 2.25rem;
+    font-size: var(--title-lg);
   }
 }
 
@@ -2574,12 +2858,13 @@ details ul {
   .tool {
     min-width: 0;
     padding-inline: 0.1875rem;
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
   }
 
   .site-header nav a {
     padding: var(--s1) 1px;
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
+    letter-spacing: -0.03em;
   }
 
   .stem-count {

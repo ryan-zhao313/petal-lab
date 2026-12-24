@@ -1,6 +1,10 @@
-import type { ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { BarEnd } from './barEnd';
 import { findStem } from './builder/builderReducer';
 import { StemPortrait } from './drawing/StemPortrait';
+import { Icon } from './Icon';
+import { supportUrl } from './support';
 
 interface Props {
   title: string;
@@ -13,8 +17,18 @@ interface Props {
 
 /** The colored band at the top of a page, in the color of its menu tab. */
 export function PageHead({ title, menu, stemIds = [], children }: Props) {
+  const barEnd = useContext(BarEnd);
   return (
     <div className="page-head">
+      {barEnd &&
+        supportUrl &&
+        createPortal(
+          <a className="button support" href={supportUrl} target="_blank" rel="noreferrer">
+            <Icon name="heart" />
+            Support me
+          </a>,
+          barEnd,
+        )}
       <div>
         {menu}
         <h1>{title}</h1>

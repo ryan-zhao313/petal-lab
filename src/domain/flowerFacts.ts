@@ -1,19 +1,7 @@
 import type { Range } from './types';
 
-export const sources = {
-  thursd: { name: 'Thursd, rose bud sizes', url: 'https://thursd.com/articles/do-you-know-the-four-different-bud-sizes-in-roses' },
-  dahliaSociety: { name: 'American Dahlia Society, size classes', url: 'https://www.dahlia.org/guide/size.html' },
-  johnnys: { name: "Johnny's Selected Seeds", url: 'https://www.johnnyseeds.com/flowers/' },
-  ncState: { name: 'NC State Extension Plant Toolbox', url: 'https://plants.ces.ncsu.edu/' },
-  fiftyFlowers: { name: 'FiftyFlowers, king protea', url: 'https://fiftyflowers.com/products/King-Protea-Flower' },
-  tulips: { name: 'Gardening Know How, tulip types', url: 'https://www.gardeningknowhow.com/ornamental/bulbs/tulips/different-varieties-of-tulip.htm' },
-  floralife: { name: 'FloraLife, cymbidium', url: 'https://floralife.com/flowers/orchid-cymbidium/' },
-  clemson: { name: 'Clemson Extension, camellia', url: 'https://hgic.clemson.edu/factsheet/camellia/' },
-  wisconsin: { name: 'Wisconsin Extension, bells of Ireland', url: 'https://hort.extension.wisc.edu/articles/bells-of-ireland-molucella-laevis/' },
-  flowerShop: { name: 'Flower Shop Network, craspedia', url: 'https://www.flowershopnetwork.com/blog/flower-dictionary/craspedia/' },
-  aspca: { name: 'ASPCA, toxic and non-toxic plants', url: 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants' },
-} as const;
-export type SourceId = keyof typeof sources;
+/** Where a size was checked. `docs/research-notes.md` has the pages. */
+export type SourceId = 'thursd' | 'dahliaSociety' | 'johnnys' | 'ncState' | 'fiftyFlowers' | 'tulips' | 'floralife' | 'clemson' | 'wisconsin' | 'flowerShop';
 
 interface Kind {
   name: string;

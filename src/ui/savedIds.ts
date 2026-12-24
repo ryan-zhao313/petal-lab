@@ -40,7 +40,12 @@ function createSavedIds(key: string) {
 }
 
 const finished = createSavedIds('petal-lab:finished');
+const surprises = createSavedIds('petal-lab:surprises');
 
 /** Lessons and challenges this player has passed. */
 export const useFinished = finished.useIds;
 export const markFinished = finished.add;
+
+/** Surprise bunches this player has finished. Kept apart, because there is no end to them. */
+export const useSurprisesMade = surprises.useIds;
+export const addSurpriseMade = surprises.add;

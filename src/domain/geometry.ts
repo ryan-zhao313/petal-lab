@@ -24,11 +24,17 @@ export interface PlacedHead extends Point {
   stem: StemAsset;
 }
 
-/** The catalog stem in the color that was chosen for it. */
+const recolored = new Map<string, StemAsset>();
+
+/** The catalog stem in the color that was chosen for it. The same color always gives the same object, so drawings can be reused. */
 export function resolveStem(placed: PlacedStem, stems: readonly StemAsset[]): StemAsset | undefined {
   const stem = stems.find(({ id }) => id === placed.stemId);
   const color = stem?.otherColors?.find(({ id }) => id === placed.colorId);
-  return stem && color ? { ...stem, name: `${stem.name}, ${color.name.toLowerCase()}`, colorHex: color.hex } : stem;
+  if (!stem || !color) return stem;
+  const key = `${stem.id}:${color.id}`;
+  const known = recolored.get(key) ?? { ...stem, name: `${stem.name}, ${color.name.toLowerCase()}`, colorHex: color.hex };
+  recolored.set(key, known);
+  return known;
 }
 
 export function placeHeads(

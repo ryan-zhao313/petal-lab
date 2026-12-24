@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { catalog } from '../../domain/catalog';
-import { flowerFacts, sources } from '../../domain/flowerFacts';
+import { flowerFacts } from '../../domain/flowerFacts';
 import { flowerGuide } from '../../domain/flowerGuide';
+import { openingTips } from '../../domain/openingTips';
 import type { StemAsset } from '../../domain/types';
 import { Chips } from '../Chips';
 import { Bloom, Leaves, Stalk } from '../drawing/Bloom';
 import { stalkGapCm } from '../drawing/branchShapes';
 import { StemPortrait } from '../drawing/StemPortrait';
 import { VaseBack, VaseFront } from '../drawing/Vase';
+import { Hint } from '../Hint';
 import { Icon } from '../Icon';
 import { PageHead } from '../PageHead';
 import { PictureGrid } from '../PictureGrid';
@@ -28,14 +30,18 @@ export function FlowersPage() {
     <div className="page wide">
       <PageHead title="Flowers" stemIds={['dahlia', 'delphinium', 'daffodil']}>
         <p className="lead">Pick one to get to know it.</p>
-        <a className="button" href="#/basics/fresh">
-          Keep flowers fresh
-        </a>
+        <div className="head-actions">
+          <a className="button primary" href="#/basics/fresh">
+            Keep flowers fresh
+          </a>
+          <a className="button" href="#/basics/open">
+            Help a bud open
+          </a>
+        </div>
       </PageHead>
-      <div className="flower-browser">
-        <div className="shelf-panel">
+      <div className="flower-book">
+        <div>
           <Chips label="Kind" options={stemGroups} value={groupId} onChange={openGroup} />
-          <p className="shelf-hint">{group.hint}</p>
           <PictureGrid
             key={groupId}
             items={stems.map((stem) => ({
@@ -70,7 +76,7 @@ function SizePicture({ stem }: { stem: StemAsset }) {
           <Bloom stem={stem} clearCm={20} />
         </g>
       </svg>
-      <figcaption>Size next to a mug</figcaption>
+      <figcaption>Next to a mug</figcaption>
     </figure>
   );
 }
@@ -80,17 +86,15 @@ const toRange = ([low, high]: readonly [number, number]) => (low === high ? `${l
 function FlowerDetail({ stem }: { stem: StemAsset }) {
   const guide = flowerGuide[stem.id]!;
   const facts = flowerFacts[stem.id];
-  const source = facts?.sizeSource && sources[facts.sizeSource];
   return (
     <article className="flower-detail" aria-live="polite">
-      <StemPortrait stem={stem} />
-      <div className="flower-intro">
-        <div>
-          <h2>{stem.name}</h2>
-          <p>{guide.care}</p>
-        </div>
+      <div className="flower-stage">
+        <StemPortrait stem={stem} />
         <SizePicture stem={stem} />
       </div>
+      <h2>{stem.name}</h2>
+      <p>{guide.care}</p>
+      {openingTips[stem.id] && <Hint key={`hint ${stem.id}`} label="How do I open it?" text={openingTips[stem.id]!} />}
       <dl>
         <div>
           <dt>
@@ -114,7 +118,7 @@ function FlowerDetail({ stem }: { stem: StemAsset }) {
           <dt>
             <Icon name="paw" /> Pets
           </dt>
-          <dd>{guide.petWarning ?? (facts?.isPetSafe ? 'Listed as non-toxic to cats and dogs by the ASPCA.' : 'Not checked here. Ask your vet before you bring it home.')}</dd>
+          <dd>{guide.petWarning ?? (facts?.isPetSafe ? 'Listed as non-toxic to cats and dogs.' : 'Not checked here. Ask your vet before you bring it home.')}</dd>
         </div>
       </dl>
       {facts?.kinds && (
@@ -129,14 +133,6 @@ function FlowerDetail({ stem }: { stem: StemAsset }) {
             ))}
           </ul>
         </details>
-      )}
-      {source && (
-        <p className="row-note">
-          Sizes from{' '}
-          <a href={source.url} target="_blank" rel="noreferrer">
-            {source.name}
-          </a>
-        </p>
       )}
     </article>
   );

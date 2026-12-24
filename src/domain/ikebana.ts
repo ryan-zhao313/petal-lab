@@ -5,7 +5,7 @@ export interface IkebanaStyle {
   name: string;
   /** What the player learns from it, for the learning path. */
   goal: string;
-  school: { name: string; url: string };
+  school: string;
   /** The longest stem, as a multiple of the basin's width plus its depth. */
   longest: number;
   /** Longest first. `share` is of the stem before it, down to `leastShare` where teachers differ, and `angle` is degrees from upright. */
@@ -14,8 +14,6 @@ export interface IkebanaStyle {
   keepsOffRim: boolean;
   note: string;
 }
-
-const sogetsu = { name: 'Sogetsu', url: 'https://www.sogetsu.or.jp/e/' };
 
 export const basin = catalog.vases.find(({ pins }) => pins)!;
 
@@ -28,7 +26,7 @@ export const ikebanaStyles: readonly IkebanaStyle[] = [
     id: 'sogetsu-upright',
     name: 'Sogetsu, upright',
     goal: 'Set three stems so the longest one rises and half of the water stays open.',
-    school: sogetsu,
+    school: 'Sogetsu',
     longest: 1.5,
     stems: [
       { name: 'Shin', share: 1, angle: 15, stemId: 'curly-willow' },
@@ -42,7 +40,7 @@ export const ikebanaStyles: readonly IkebanaStyle[] = [
     id: 'sogetsu-slanting',
     name: 'Sogetsu, slanting',
     goal: 'Swap two leans and see the whole mood change.',
-    school: sogetsu,
+    school: 'Sogetsu',
     longest: 1.5,
     stems: [
       { name: 'Shin', share: 1, angle: 45, stemId: 'forsythia' },
@@ -50,13 +48,13 @@ export const ikebanaStyles: readonly IkebanaStyle[] = [
       { name: 'Hikae', share: 0.75, leastShare: 0.5, angle: 75, stemId: 'rose' },
     ],
     keepsOffRim: true,
-    note: 'The two tall stems swap angles. The longest one now reaches out over the water. Our sources give the angles only, so the lengths here are the upright ones.',
+    note: 'The two tall stems swap angles. The longest one now reaches out over the water. The lengths stay the same.',
   },
   {
     id: 'ohara-upright',
     name: 'Ohara, upright',
     goal: 'Build the same idea by another school’s rules.',
-    school: { name: 'Ohara', url: 'https://www.ohararyu.or.jp/' },
+    school: 'Ohara',
     longest: 1,
     stems: [
       { name: 'Shu', share: 1, angle: 0, stemId: 'pussy-willow' },
@@ -64,7 +62,7 @@ export const ikebanaStyles: readonly IkebanaStyle[] = [
       { name: 'Kyaku', share: 3 / 4, angle: 60, stemId: 'rose' },
     ],
     keepsOffRim: false,
-    note: 'Shorter and closer to the water. The Ohara school is known for starting this shallow-bowl style, called moribana. The angles here still need checking with a teacher.',
+    note: 'Shorter and closer to the water. The Ohara school is known for starting this shallow-bowl style, called moribana. Treat the angles as a starting point.',
   },
 ];
 

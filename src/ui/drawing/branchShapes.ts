@@ -20,7 +20,7 @@ interface Habit {
 }
 
 const HABITS: Record<string, Habit> = {
-  'curly-willow': { reach: 24, twigCount: 9, twigLength: 15, spread: 38, curl: 1, budsPerTwig: 0 },
+  'curly-willow': { reach: 25, twigCount: 6, twigLength: 15, spread: 30, curl: 0.62, budsPerTwig: 0 },
   'pussy-willow': { reach: 20, twigCount: 5, twigLength: 13, spread: 20, curl: 0.08, budsPerTwig: 6 },
   forsythia: { reach: 22, twigCount: 6, twigLength: 13, spread: 30, curl: 0.16, budsPerTwig: 6 },
   quince: { reach: 20, twigCount: 6, twigLength: 11, spread: 52, curl: 0.42, budsPerTwig: 3 },

@@ -26,7 +26,7 @@ export function matchMainStems({ stems }: Bouquet, style: IkebanaStyle) {
 export function scoreIkebana(bouquet: Bouquet, style: IkebanaStyle): ScoreReport {
   if (bouquet.stems.length === 0) return { total: 0, parts: [], topTip: 'Add your first stem.' };
 
-  const school = style.school.name;
+  const school = style.school;
   const mains = matchMainStems(bouquet, style);
   const placed = mains.flatMap(({ target, match }) => (match ? [{ target, ...match }] : []));
   const missing = mains.length - placed.length;

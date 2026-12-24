@@ -1,17 +1,34 @@
+import { useState } from 'react';
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
 import { challenges, findBunch } from '../../domain/store';
+import { newSurpriseId } from '../../domain/surprise';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
 import { PassedMark } from '../PassedMark';
 import { PageHead } from '../PageHead';
-import { useFinished } from '../savedIds';
+import { useFinished, useSurprisesMade } from '../savedIds';
 
 export function ChallengeList() {
   const finished = useFinished();
+  const madeCount = useSurprisesMade().size;
+  const [surpriseHref] = useState(() => `#/store/${newSurpriseId()}`);
   return (
     <div className="page">
       <PageHead title="Challenges" stemIds={['sunflower', 'peony', 'thistle']}>
         <p className="lead">Someone needs flowers. Pick a few bunches and make one good bouquet.</p>
       </PageHead>
+      <div className="feature-cards single">
+        <a className="feature-card water" href={surpriseHref}>
+          <span className="tile-picture">
+            <BunchPicture bunchId="garden-mix" />
+            <BunchPicture bunchId="irises" />
+          </span>
+          <span>
+            <strong>Surprise bunch</strong>
+            <span>A random vase, three random bunches and one small twist. Different every time.</span>
+            {madeCount > 0 && <span className="row-note">{madeCount} made so far</span>}
+          </span>
+        </a>
+      </div>
       <ul className="tiles">
         {challenges.map(({ id, title, brief, maxBunches, bunchIds }) => (
           <li key={id}>

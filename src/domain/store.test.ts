@@ -3,7 +3,7 @@ import { arrangeDome } from './arrange';
 import { catalog } from './catalog';
 import { scoreBouquet } from './scoreBouquet';
 import { bunches, challenges, stockFrom, type Challenge } from './store';
-import { findPassingBouquet } from './testSolver';
+import { findPassingBouquet } from './findPassingBouquet';
 
 test('adds up stems when a flower comes in more than one bunch', () => {
   expect(stockFrom(['babys-breath', 'garden-mix'])['babys-breath']).toBe(7);

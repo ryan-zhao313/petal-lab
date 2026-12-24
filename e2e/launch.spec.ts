@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
-const PAGES = ['#/', '#/lessons', '#/lessons/right-height', '#/lessons/low-and-lush', '#/store', '#/store/corner-shop-trio', '#/designs', '#/flowers', '#/basics', '#/basics/tools', '#/basics/ideas', '#/basics/fresh', '#/basics/vases', '#/basics/ikebana', '#/basics/styles', '#/lessons/take-some-away', '#/ikebana', '#/spot', '#g=broken'];
+const PAGES = ['#/', '#/lessons', '#/lessons/right-height', '#/lessons/low-and-lush', '#/store', '#/store/corner-shop-trio', '#/designs', '#/flowers', '#/basics', '#/basics/tools', '#/basics/ideas', '#/basics/fresh', '#/basics/vases', '#/basics/ikebana', '#/basics/styles', '#/basics/open', '#/store/surprise-abc12', '#/lessons/take-some-away', '#/ikebana', '#/spot', '#g=broken'];
 
 for (const path of PAGES) {
   test(`${path} has no accessibility problems and fits the screen`, async ({ page }) => {
@@ -74,12 +74,64 @@ test('designs can be filtered by moment', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Opposites attract' })).toHaveCount(0);
 });
 
-test('the color wheel turns by keyboard', async ({ page }) => {
+test('the color wheel turns by keyboard, by dragging and glides on after a flick', async ({ page }) => {
   await page.goto('./#/basics/ideas');
-  const fits = page.locator('.wheel-fits');
-  await page.getByRole('radio', { name: 'One color' }).focus();
-  await page.keyboard.press('Space');
-  const before = await fits.textContent();
-  await page.getByRole('slider', { name: 'Turn' }).press('End');
-  await expect(fits).not.toHaveText(before!);
+  const wheel = page.getByRole('slider', { name: 'Turn the color wheel' });
+  const hue = async () => Number(await wheel.getAttribute('aria-valuenow'));
+  await wheel.press('ArrowRight');
+  await expect.poll(hue).toBe(45);
+
+  await wheel.blur();
+  await wheel.scrollIntoViewIfNeeded();
+  const box = (await wheel.boundingBox())!;
+  const at = (degrees: number) => {
+    const angle = ((degrees - 90) * Math.PI) / 180;
+    return [box.x + box.width * (0.5 + 0.34 * Math.cos(angle)), box.y + box.height * (0.5 + 0.34 * Math.sin(angle))] as const;
+  };
+  await page.mouse.move(...at(60));
+  await page.mouse.down();
+  for (let degrees = 60; degrees <= 90; degrees += 5) await page.mouse.move(...at(degrees));
+  await expect.poll(async () => Math.abs((await hue()) - 15)).toBeLessThanOrEqual(4);
+  for (let degrees = 90; degrees <= 120; degrees += 5) await page.mouse.move(...at(degrees));
+  await page.mouse.up();
+  await page.waitForTimeout(150);
+  const released = await hue();
+  await expect.poll(hue).not.toBe(released);
+  await expect(wheel).not.toBeFocused();
+});
+
+test('the flower shelf shows its pictures, not only names', async ({ page }) => {
+  await page.goto('./');
+  const picture = page.locator('.shelf .places .portrait').first();
+  expect((await picture.boundingBox())!.height).toBeGreaterThan(30);
+});
+
+test('a surprise set survives a reload, and the twist has to be met', async ({ page }) => {
+  await page.goto('./#/store/surprise-abc12');
+  const set = await page.locator('.surprise').innerText();
+  await page.reload();
+  expect(await page.locator('.surprise').innerText()).toBe(set);
+
+  await page.getByRole('button', { name: 'Start arranging' }).click();
+  await page.locator('.tray-stem').first().click();
+  await expect(page.locator('.twist')).toContainText('11 more to go.');
+  await expect(page.getByRole('button', { name: 'Finish challenge' })).toBeDisabled();
+});
+
+test('the opening hint shows on hover and goes away', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'A phone has no hover.');
+  await page.goto('./#/flowers');
+  const hint = page.getByText(/Stand a soft bud in warm water/);
+  await page.getByRole('button', { name: 'How do I open it?' }).hover();
+  await expect(hint).toBeVisible();
+  await page.mouse.move(0, 0);
+  await expect(hint).toBeHidden();
+});
+
+test('starting a surprise set brings the bench to the top', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 500 });
+  await page.goto('./#/store/surprise-abc12');
+  await page.getByRole('button', { name: 'Start arranging' }).click();
+  await expect(page.locator('.stage')).toBeVisible();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });

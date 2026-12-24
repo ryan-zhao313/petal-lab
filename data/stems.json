@@ -40,7 +40,8 @@
       "otherColors": [
         { "id": "white", "name": "White", "hex": "#f3f4ec" },
         { "id": "pink", "name": "Pink", "hex": "#e3a3bf" },
-        { "id": "purple", "name": "Purple", "hex": "#9d86c8" }
+        { "id": "purple", "name": "Purple", "hex": "#9d86c8" },
+        { "id": "green", "name": "Green", "hex": "#93c79a" }
       ],
       "headDiameterCm": 15,
       "headCount": 1,
@@ -161,7 +162,8 @@
       "otherColors": [
         { "id": "white", "name": "White", "hex": "#faf6ee" },
         { "id": "red", "name": "Red", "hex": "#c02f42" },
-        { "id": "yellow", "name": "Yellow", "hex": "#f1d77a" }
+        { "id": "yellow", "name": "Yellow", "hex": "#f1d77a" },
+        { "id": "green", "name": "Green", "hex": "#a9d39a" }
       ],
       "headDiameterCm": 6,
       "headCount": 1,
@@ -331,7 +333,8 @@
       "otherColors": [
         { "id": "pink", "name": "Pink", "hex": "#e277a0" },
         { "id": "yellow", "name": "Yellow", "hex": "#f2c94a" },
-        { "id": "white", "name": "White", "hex": "#f6f3e6" }
+        { "id": "white", "name": "White", "hex": "#f6f3e6" },
+        { "id": "green", "name": "Green", "hex": "#b3d07a" }
       ],
       "headDiameterCm": 8,
       "headCount": 1,

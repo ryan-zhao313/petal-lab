@@ -3,6 +3,7 @@ import { catalog } from '../domain/catalog';
 import { basin, ikebanaStyles } from '../domain/ikebana';
 import { lessons } from '../domain/lessons';
 import { challenges } from '../domain/store';
+import { dealSurprise } from '../domain/surprise';
 import { HowToPage } from './basics/HowToPage';
 import { BarEnd } from './barEnd';
 import { Builder } from './builder/Builder';
@@ -18,6 +19,7 @@ import { PuzzlePage } from './puzzles/PuzzlePage';
 import { RecipePage } from './recipe/RecipePage';
 import { ChallengeList } from './store/ChallengeList';
 import { ChallengePage } from './store/ChallengePage';
+import { SurprisePage } from './store/SurprisePage';
 import { useRoute } from './useRoute';
 
 const EMPTY_BOUQUET = { vaseId: 'classic-cylinder', stems: [] };
@@ -92,6 +94,8 @@ function Page({ section, id }: { section: string; id?: string }) {
     case 'store': {
       const challenge = challenges.find((item) => item.id === id);
       if (challenge) return <ChallengePage key={challenge.id} challenge={challenge} />;
+      const surprise = id && dealSurprise(id);
+      if (surprise) return <SurprisePage key={surprise.id} surprise={surprise} />;
       return id ? <NotFound /> : <ChallengeList />;
     }
     case 'designs':

@@ -42,7 +42,8 @@ import '@fontsource-variable/dm-sans';
 ```
 
 - **Fraunces**, with `SOFT` at 100, for page titles, section titles and the score. Weight 500. Never for buttons or small text.
-- **DM Sans** for everything else. 16px body, 14px for notes, nothing under 12px.
+- **DM Sans** for everything else. Weight 400, or 600 to stand out.
+- Eight sizes, as variables: `--text-xs` 12, `--text-sm` 14 for labels and notes, 16 for reading, `--text-lg` 18 for a lead line, `--title-sm` 22, `--title` 26, `--title-lg` 36 and `--title-xl` 40 for page titles. The gift card's greeting is the one exception.
 - `font-variant-numeric: tabular-nums` on scores, heights and counts, so numbers do not jump.
 - Lines of text stay under 65 characters.
 
@@ -57,7 +58,11 @@ import '@fontsource-variable/dm-sans';
 - **A lesson about taking away** opens with a full vase and shows how many stems are left to take out.
 - **A lesson** opens one step at a time, in order. Each step says what to add, with a live count, and gives the only tip on the page. A finished step stays checked, whatever happens to the bouquet later. On phones the current step stays at the bottom of the screen.
 - **A challenge** never ends by itself. From 70 points the player can press Finish challenge, and can keep arranging afterwards. The coach only asks for stems still left in the bunches, or points to Change bunches.
-- **Actions are buttons.** Only a source or citation inside a sentence is underlined.
+- **Actions are buttons.** Pages show no source links. The sources are in `docs/`.
+- **A picker page** (Flowers, Vases) puts chips and nine pictures straight on the page, with no panel around them, and one tinted picture beside them.
+- **Surprise bunch** deals a vase, three bunches and one twist. Every set is checked to be passable first, and its link always gives the same set.
+- **The color wheel** follows the hand exactly. Its flowers hang on springs: they trail, swing past and settle, and make room for the pointer. Facing flowers match, so each color is spread evenly. It only moves when the player moves it, so it also moves with reduced motion on.
+- **Support me** sits at the right of the top bar on reading pages, never beside the bench or in a challenge.
 - **Other pages** show one subject at a time. Long subjects are split with a row of chips.
 - At 390px the stage stays on top, the shelf comes under it and the coach comes last.
 

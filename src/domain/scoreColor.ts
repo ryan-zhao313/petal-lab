@@ -35,7 +35,7 @@ export function hexToOklch(hex: string) {
 }
 
 /** How many degrees a hue falls outside a color plan. 0 means it fits. */
-export const missBy = (hue: number, base: number, { centres, reach }: (typeof HARMONIES)[number]) =>
+export const missBy = (hue: number, base: number, { centres, reach }: { centres: readonly number[]; reach: number }) =>
   Math.max(0, Math.min(...centres.map((centre) => hueDistance(hue, base + centre))) - reach);
 
 function hueDistance(a: number, b: number): number {
@@ -50,13 +50,19 @@ export function scoreColor(heads: readonly PlacedHead[]): {
 } {
   if (heads.length === 0) return { score: 0, harmony: null, outlier: null };
 
-  const blooms = heads
-    .filter(({ stem }) => stem.role !== 'greenery')
-    .map(({ stem }) => ({ name: stem.name, mass: visualMass(stem), ...hexToOklch(stem.colorHex) }))
-    .filter(({ chroma }) => chroma >= NEUTRAL_CHROMA);
+  // Ten equal roses are weighed once. This runs on every move of a drag.
+  const kinds = new Map<string, { name: string; mass: number; count: number; hue: number; chroma: number }>();
+  for (const { stem } of heads) {
+    if (stem.role === 'greenery') continue;
+    const key = `${stem.id} ${stem.colorHex}`;
+    const kind = kinds.get(key);
+    if (kind) kind.count++;
+    else kinds.set(key, { name: stem.name, mass: visualMass(stem), count: 1, ...hexToOklch(stem.colorHex) });
+  }
+  const blooms = [...kinds.values()].filter(({ chroma }) => chroma >= NEUTRAL_CHROMA);
   if (blooms.length === 0) return { score: 1, harmony: 'neutral', outlier: null };
 
-  const totalMass = blooms.reduce((sum, { mass }) => sum + mass, 0);
+  const totalMass = blooms.reduce((sum, { mass, count }) => sum + mass * count, 0);
   let best: { error: number; harmony: Harmony; outlier: string | null } | null = null;
 
   for (const plan of HARMONIES) {
@@ -65,7 +71,7 @@ export function scoreColor(heads: readonly PlacedHead[]): {
       let worst = { cost: 0, name: null as string | null };
       for (const bloom of blooms) {
         const cost = missBy(bloom.hue, base, plan) * bloom.mass;
-        error += cost / totalMass;
+        error += (cost * bloom.count) / totalMass;
         if (cost > worst.cost) worst = { cost, name: bloom.name };
       }
       if (!best || error < best.error - 1e-9) best = { error, harmony: plan.name, outlier: worst.name };

@@ -18,6 +18,10 @@ npm run dev
 
 `npm run check` runs lint, types, unit tests and the build. `npm run e2e` runs the browser tests, after `npx playwright install chromium` the first time. The build in `dist/` is plain files that work on any static host, in any folder.
 
+## Add your donation link
+
+Make a page on Ko-fi, Buy Me a Coffee or GitHub Sponsors, then paste its address into `SUPPORT_LINK` in `src/ui/support.ts`. Until then the Support me button shows only while developing, never in the built site.
+
 ## Reword tips with a model (optional)
 
 Build with `VITE_CRITIQUE_URL` set to your own small server. It receives `{ "report": … }` as a POST and answers `{ "tip": "…" }`. Keep any API key on that server, because everything in this app is public. Without it, or if it fails, players see the built-in tips.

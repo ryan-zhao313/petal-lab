@@ -12,8 +12,8 @@ export function VasesTopic() {
   const [low, high] = idealHeightRatio.map((ratio) => Math.round(ratio * heightCm));
   const { bestFor, tip, exampleStemIds } = vaseAdvice[vaseId]!;
   return (
-    <div className="flower-browser">
-      <div className="shelf-panel">
+    <div className="flower-book">
+      <div>
         <PictureGrid
           items={catalog.vases.filter(({ pins }) => !pins).map((vase) => ({
             key: vase.id,

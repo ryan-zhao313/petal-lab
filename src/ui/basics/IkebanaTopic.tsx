@@ -3,7 +3,7 @@ import { basin, ikebanaStyles, measure, SIDES } from '../../domain/ikebana';
 import { findStem } from '../builder/builderReducer';
 import { Chips } from '../Chips';
 import { Bloom, Leaves, Stalk } from '../drawing/Bloom';
-import { stalkGapCm } from '../drawing/branchShapes';
+import { isBranch, stalkGapCm } from '../drawing/branchShapes';
 
 const PIN_X = basin.pins!.x;
 
@@ -25,15 +25,17 @@ export function IkebanaTopic() {
             const turn = angle * SIDES[i]!;
             const along = (length: number) => [PIN_X + Math.sin(toRadians(turn)) * length, -Math.cos(toRadians(turn)) * length] as const;
             const [x, y] = along(lengthCm);
+            // A stem that leans low keeps its leaves out near the bloom, so none dips into the basin.
+            const clearCm = lengthCm - Math.max(5, Math.min(14, 3.6 / Math.cos(toRadians(turn))));
             const gap = Math.min(stalkGapCm(stemId), lengthCm * 0.5);
             const [stalkX, stalkY] = along(lengthCm - gap);
-            const [labelX, labelY] = along(lengthCm + 3.5);
+            const [labelX, labelY] = along(lengthCm + (isBranch(stemId) ? 1.5 : stem.headDiameterCm / 2 + 1.5));
             return (
               <g key={name}>
                 <Stalk stem={stem} d={`M${PIN_X} 2L${stalkX} ${stalkY}`} width={0.6} />
                 <g transform={`translate(${x} ${y}) rotate(${turn})`}>
-                  <Leaves stem={stem} clearCm={lengthCm - 5} />
-                  <Bloom stem={stem} clearCm={lengthCm - 5} />
+                  <Leaves stem={stem} clearCm={clearCm} />
+                  <Bloom stem={stem} clearCm={clearCm} />
                 </g>
                 <text x={labelX} y={labelY} textAnchor={turn < -20 ? 'end' : turn > 20 ? 'start' : 'middle'}>
                   {name}
@@ -66,11 +68,7 @@ export function IkebanaTopic() {
           </table>
           <p>{style.note}</p>
           <p className="row-note">
-            For a basin {basin.rimDiameterCm} cm wide and {basin.heightCm} cm deep, seen flat from the front. In a real bowl the stems lean toward you too. Learn more from the{' '}
-            <a href={style.school.url} target="_blank" rel="noreferrer">
-              {style.school.name} school
-            </a>
-            . PetalLab is not part of any school.
+            For a basin {basin.rimDiameterCm} cm wide and {basin.heightCm} cm deep, seen flat from the front. In a real bowl the stems lean toward you too.
           </p>
           <a className="button" href={`#/ikebana/${styleId}`}>
             Build this one

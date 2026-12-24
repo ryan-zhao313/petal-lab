@@ -90,3 +90,21 @@ A working florist has not reviewed these rules yet.
 - CBC, small, medium and large arrangements (403).
 - FiftyFlowers, curly willow (429). Search results give 90 to 120 cm, sold all year.
 - Penn State Extension, cut flower care, loaded only in part.
+
+## Where flower sizes and pet facts come from
+
+The app shows no source links, so they live here. The first column is the name used in `src/domain/flowerFacts.ts`.
+
+| Name | Page |
+| --- | --- |
+| `thursd` | [Thursd, rose bud sizes](https://thursd.com/articles/do-you-know-the-four-different-bud-sizes-in-roses) |
+| `dahliaSociety` | [American Dahlia Society, size classes](https://www.dahlia.org/guide/size.html) |
+| `johnnys` | [Johnny's Selected Seeds](https://www.johnnyseeds.com/flowers/) |
+| `ncState` | [NC State Extension Plant Toolbox](https://plants.ces.ncsu.edu/) |
+| `fiftyFlowers` | [FiftyFlowers, king protea](https://fiftyflowers.com/products/King-Protea-Flower) |
+| `tulips` | [Gardening Know How, tulip types](https://www.gardeningknowhow.com/ornamental/bulbs/tulips/different-varieties-of-tulip.htm) |
+| `floralife` | [FloraLife, cymbidium](https://floralife.com/flowers/orchid-cymbidium/) |
+| `clemson` | [Clemson Extension, camellia](https://hgic.clemson.edu/factsheet/camellia/) |
+| `wisconsin` | [Wisconsin Extension, bells of Ireland](https://hort.extension.wisc.edu/articles/bells-of-ireland-molucella-laevis/) |
+| `flowerShop` | [Flower Shop Network, craspedia](https://www.flowershopnetwork.com/blog/flower-dictionary/craspedia/) |
+| `aspca` | [ASPCA, toxic and non-toxic plants](https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants) |

@@ -87,6 +87,10 @@ export const bunches: readonly Bunch[] = [
       { stemId: 'silver-dollar-eucalyptus', count: 3 },
     ],
   },
+  { id: 'irises', name: 'Five irises', contents: [{ stemId: 'iris', count: 5 }] },
+  { id: 'stock', name: 'Stock bunch', contents: [{ stemId: 'stock', count: 5 }] },
+  { id: 'sweet-peas', name: 'Sweet peas', contents: [{ stemId: 'sweet-pea', count: 8 }] },
+  { id: 'billy-buttons', name: 'Billy buttons and olive', contents: [{ stemId: 'craspedia', count: 5 }, { stemId: 'olive', count: 3 }] },
 ];
 
 export const challenges: readonly Challenge[] = [

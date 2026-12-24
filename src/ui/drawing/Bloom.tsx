@@ -151,6 +151,9 @@ export function Bloom({ stem, clearCm = Infinity }: Props) {
   return reuse(`${stem.id} ${stem.colorHex} ${shown}`, () => bloomPieces(stem, stem.id === FERN ? shown : clearCm));
 }
 
+/** One flower head without its stem, 1 unit across and centered on 0,0. */
+export const Head = ({ stem }: { stem: StemAsset }) => reuse(`head ${stem.id} ${stem.colorHex}`, () => HEADS[stem.id]!(tonesOf(paperColor(stem.colorHex)), 0));
+
 /** The leaves on a flower's stem. In a bouquet they are drawn before every bloom, so none covers a flower. */
 export function Leaves({ stem, clearCm = Infinity, most = Infinity }: Props & { most?: number }) {
   const nodes = nodesOf(stem)

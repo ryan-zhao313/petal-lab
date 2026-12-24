@@ -1,0 +1,62 @@
+import { useState, type ReactNode } from 'react';
+import { catalog } from '../../domain/catalog';
+
+const { passScore } = catalog.rubrics[0]!;
+
+interface Props {
+  title: string;
+  brief: string;
+  total: number;
+  /** What else has to be fixed before the player may finish. */
+  problem?: string | null;
+  onFinish: () => void;
+  next: { href: string; label: string };
+  back: { label: string; onClick: () => void };
+  children?: ReactNode;
+}
+
+/** The end of a challenge is always the player's own choice, from the pass score on. */
+export function FinishGuide({ title, brief, total, problem = null, onFinish, next, back, children }: Props) {
+  const [isDone, setIsDone] = useState(false);
+  const isGoodEnough = total >= passScore;
+
+  function finish() {
+    onFinish();
+    setIsDone(true);
+  }
+
+  return (
+    <section className="guide">
+      <h1>{title}</h1>
+      <p>{brief}</p>
+      {children}
+      <div className="guide-actions">
+        {isDone ? (
+          <>
+            <p className="passed" role="status">
+              All done. You finished with {total} points!
+            </p>
+            <a className="button primary" href={next.href}>
+              {next.label}
+            </a>
+            <button type="button" className="button" onClick={() => setIsDone(false)}>
+              Keep arranging
+            </button>
+          </>
+        ) : (
+          <>
+            <p className="guide-note">
+              {!isGoodEnough ? `You can finish from ${passScore} points.` : problem ? 'Now sort out the twist.' : "Finish whenever you're happy with it."} You don't have to use every stem.
+            </p>
+            <button type="button" className="button primary" disabled={!isGoodEnough || problem !== null} onClick={finish}>
+              Finish challenge
+            </button>
+            <button type="button" className="button" onClick={back.onClick}>
+              {back.label}
+            </button>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}

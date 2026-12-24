@@ -213,3 +213,12 @@ What we learned from them is in [research-notes.md](research-notes.md).
 - [johnnyseeds.com](https://www.johnnyseeds.com/growers-library/flowers/stock/stock-key-growing-information.html): Stock: 24-28 in stems, 5-10 days, harvest at 1/3 to 1/2 open
 - [plants.ces.ncsu.edu](https://plants.ces.ncsu.edu/plants/pinus-thunbergii/): Japanese black pine: needles 2.5-4.25 in, cones 1.6-2.8 in; no cut-branch or ikebana use
 - [floralife.com](https://floralife.com/flowers/iris/): Iris 3-9 days, 34-38 F. Not used: this is the fourth floralife.com page, over the 3-per-domain limit
+
+## Opening flowers
+
+- [FiftyFlowers, closed flowers](https://fiftyflowers.com/blogs/wedding-flowers/why-your-flowers-arrived-closed-and-how-to-open-them-fast): recut, fresh water, warm water and a loose bag for lilies, fluff carnations gently
+- [Longfield Gardens, tulips](https://www.longfield-gardens.com/blogs/tulip-care/how-to-make-cut-tulips-bloom-and-stay-fresh): lukewarm water, bright room, cold water once open, two hours of drinking before folding petals
+- [Iowa State, peonies](https://yardandgarden.extension.iastate.edu/faq/how-can-i-best-harvest-and-preserve-my-peony-flowers-cut-flowers): cut when the bud is soft and shows color, warm water to open
+- [UMass, cut flowers](https://www.umass.edu/agriculture-food-environment/home-lawn-garden/fact-sheets/care-for-cut-flowers): recut about an inch, warm water, no drafts
+- [Purdue HO-158](https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-158-w.html): warm water, keep away from fruit, aspirin and pennies do not help
+- [Team Flower, reflexing](https://education.teamflower.org/learn/2015/1/21/reflex-a-floral-technique) and [FiftyFlowers, reflexing](https://fiftyflowers.com/blogs/flower-care/flower-hack-how-to-reflex-a-flower): fold petals back from the base, not on cold flowers

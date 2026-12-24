@@ -32,7 +32,7 @@ export function SchoolGuide({ bouquet, style, isGoodEnough, onChange }: Props) {
         <thead>
           <tr>
             <th scope="col">Stem</th>
-            <th scope="col">{style.school.name}</th>
+            <th scope="col">{style.school}</th>
             <th scope="col">Yours</th>
           </tr>
         </thead>
@@ -56,7 +56,7 @@ export function SchoolGuide({ bouquet, style, isGoodEnough, onChange }: Props) {
           </a>
         </div>
       )}
-      <p className="guide-note">Your three longest stems count as the main ones. PetalLab is not part of any school.</p>
+      <p className="guide-note">Your three longest stems count as the main ones.</p>
     </section>
   );
 }

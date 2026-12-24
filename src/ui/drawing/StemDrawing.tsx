@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { headPosition } from '../../domain/geometry';
 import { MAX_TILT_DEGREES } from '../../domain/placement';
 import type { PlacedStem, StemAsset } from '../../domain/types';
@@ -27,8 +28,8 @@ function handTiedStem({ tiltDeg, lean }: PlacedStem, isCrossed: boolean) {
   return { tieX: side * TIE_HALF_WIDTH_CM, freeX: direction * SPIRAL_SWING_CM + side * FOOT_HALF_WIDTH_CM };
 }
 
-/** The stalk, from its cut end to the bloom. */
-export function StemLine({ placed, stem, depthCm, footLimitCm = Infinity, isCrossed = false }: Props & { isCrossed?: boolean }) {
+/** The stalk, from its cut end to the bloom. Remembered, like the parts below, so a drag redraws only the stem that moves. */
+export const StemLine = memo(({ placed, stem, depthCm, footLimitCm = Infinity, isCrossed = false }: Props & { isCrossed?: boolean }) => {
   const head = headPosition(placed, depthCm);
   const tilt = (placed.tiltDeg * Math.PI) / 180;
   const { tieX, freeX } = placed.lean ? handTiedStem(placed, isCrossed) : { tieX: placed.rimX, freeX: placed.rimX - depthCm * Math.tan(tilt) };
@@ -41,7 +42,7 @@ export function StemLine({ placed, stem, depthCm, footLimitCm = Infinity, isCros
       width={Math.max(0.3, stem.stemDiameterMm / 10)}
     />
   );
-}
+});
 
 function StemTop({ placed, stem, depthCm, part: Part }: Props & { part: typeof Bloom }) {
   const head = headPosition(placed, depthCm);
@@ -52,6 +53,6 @@ function StemTop({ placed, stem, depthCm, part: Part }: Props & { part: typeof B
   );
 }
 
-export const StemHead = (props: Props) => <StemTop {...props} part={Bloom} />;
+export const StemHead = memo((props: Props) => <StemTop {...props} part={Bloom} />);
 const TopLeaves = (props: { stem: StemAsset; clearCm?: number }) => <Leaves {...props} most={1} />;
-export const StemLeaves = (props: Props) => <StemTop {...props} part={TopLeaves} />;
+export const StemLeaves = memo((props: Props) => <StemTop {...props} part={TopLeaves} />);
