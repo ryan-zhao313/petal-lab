@@ -77,3 +77,10 @@ test('selecting a flower never resizes the stage, which would make a drag jump',
   await expect(page.getByTitle('White')).toHaveCount(0);
   expect((await stage.boundingBox())!.height).toBe(sizeWhenSelected!.height);
 });
+
+test('the season picker leaves room for the first flowers', async ({ page }) => {
+  await expect(page.getByLabel('Show')).toBeInViewport();
+  for (const name of ['Rose', 'Sunflower', 'Hydrangea']) {
+    await expect(page.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 0.9 });
+  }
+});

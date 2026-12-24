@@ -48,31 +48,33 @@ export function StemTray({ stemIds, stock, used, isFull, onAdd, canFilterBySeaso
           </select>
         </label>
       )}
-      {STEM_ROLES.map((role) => {
-        const stems = available.filter((stem) => stem.role === role);
-        if (stems.length === 0) return null;
-        return (
-          <div key={role} className="tray-group">
-            <h2>
-              {ROLE_NAMES[role]} <span>{ROLE_HINTS[role]}</span>
-            </h2>
-            <ul>
-              {stems.map((stem) => {
-                const left = stock && (stock[stem.id] ?? 0) - used.filter(({ stemId }) => stemId === stem.id).length;
-                return (
-                  <li key={stem.id}>
-                    <button type="button" className="tray-stem" disabled={isFull || left === 0} onClick={() => onAdd(stem.id)}>
-                      <StemPortrait stem={stem} />
-                      <span>{stem.name}</span>{' '}
-                      {left !== undefined && <span className="tray-count">{left} left</span>}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        );
-      })}
+      <div className="tray-groups">
+        {STEM_ROLES.map((role) => {
+          const stems = available.filter((stem) => stem.role === role);
+          if (stems.length === 0) return null;
+          return (
+            <div key={role} className="tray-group">
+              <h2>
+                {ROLE_NAMES[role]} <span>{ROLE_HINTS[role]}</span>
+              </h2>
+              <ul>
+                {stems.map((stem) => {
+                  const left = stock && (stock[stem.id] ?? 0) - used.filter(({ stemId }) => stemId === stem.id).length;
+                  return (
+                    <li key={stem.id}>
+                      <button type="button" className="tray-stem" disabled={isFull || left === 0} onClick={() => onAdd(stem.id)}>
+                        <StemPortrait stem={stem} />
+                        <span>{stem.name}</span>{' '}
+                        {left !== undefined && <span className="tray-count">{left} left</span>}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 }
