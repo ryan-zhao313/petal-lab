@@ -18,9 +18,9 @@ npm run dev
 
 `npm run check` runs lint, types, unit tests and the build. `npm run e2e` runs the browser tests, after `npx playwright install chromium` the first time. The build in `dist/` is plain files that work on any static host, in any folder.
 
-## Add your donation link
+## Donation link
 
-Make a page on Ko-fi, Buy Me a Coffee or GitHub Sponsors, then paste its address into `SUPPORT_LINK` in `src/ui/support.ts`. Until then the Support me button shows only while developing, never in the built site.
+The Support me button opens the address in `src/ui/support.ts`.
 
 ## Reword tips with a model (optional)
 

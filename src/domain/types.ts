@@ -70,6 +70,8 @@ export interface PlacedStem {
   cutLengthCm: number;
   /** Set only on hand-tied bouquets. */
   lean?: 'cw' | 'ccw';
+  /** Set when the player moves it. Left out, `rowOf` gives the usual row for its kind. */
+  row?: 'back' | 'middle' | 'front';
 }
 
 export interface Bouquet {

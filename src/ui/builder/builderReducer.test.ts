@@ -54,3 +54,10 @@ test('removing a stem selects its neighbor', () => {
   expect(state.selected).toBe(0);
   expect(builderReducer(state, { type: 'remove' }).selected).toBeNull();
 });
+
+test('a flower steps between rows, and stops at the front', () => {
+  const state = run(add('tulip'), { type: 'moveRow', step: -1 });
+  expect(state.bouquet.stems[0]?.row).toBe('back');
+  const forward: BuilderAction = { type: 'moveRow', step: 1 };
+  expect([forward, forward, forward].reduce(builderReducer, state).bouquet.stems[0]?.row).toBe('front');
+});

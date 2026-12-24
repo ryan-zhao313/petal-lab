@@ -791,13 +791,17 @@ div.passed > .passed-mark {
   stroke: #978d7e;
 }
 
-.stem[aria-pressed='true'] .stem-ring {
-  stroke: var(--sage);
-  stroke-dasharray: 1.2 0.8;
+.stem.out {
+  pointer-events: none;
 }
 
-.stem.crossed[aria-pressed='true'] .stem-ring {
-  stroke: var(--clay);
+/* Above every flower, so it shows which one is chosen even when others cover it. */
+.chosen-ring {
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 0.4;
+  stroke-dasharray: 1.2 0.8;
+  pointer-events: none;
 }
 
 .stem:focus-visible .stem-ring {
@@ -891,6 +895,67 @@ div.passed > .passed-mark {
 .tool:disabled {
   color: #978d7e;
   cursor: default;
+}
+
+.history {
+  position: absolute;
+  bottom: var(--s1);
+  left: var(--s1);
+  display: flex;
+}
+
+.history button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.history button:hover:not(:disabled) {
+  background: var(--linen);
+}
+
+.history button:disabled {
+  color: #978d7e;
+  cursor: default;
+}
+
+/* The back row on top and the front row below, as they stand in the vase. */
+.rows {
+  position: absolute;
+  right: var(--s2);
+  bottom: var(--s2);
+  display: grid;
+  gap: var(--s1);
+}
+
+.rows button {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  min-width: 6rem;
+  min-height: 2.75rem;
+  padding: 0 var(--s2);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.rows .portrait {
+  width: 2rem;
+  height: 2rem;
+}
+
+.rows button[aria-pressed='true'] {
+  border-color: var(--sage);
+  background: var(--leaf-tint);
+  font-weight: 600;
 }
 
 .swatches {
@@ -2652,6 +2717,34 @@ details ul {
 
   .stage-score {
     display: block;
+  }
+
+  /* Down the side, clear of the tallest bloom and the undo buttons. */
+  .swatches {
+    flex-flow: column wrap;
+    top: 0;
+    left: var(--s1);
+    max-height: calc(100% - 3.25rem);
+  }
+
+  .swatches label {
+    height: 2.5rem;
+  }
+
+  .rows {
+    right: var(--s1);
+    bottom: var(--s1);
+  }
+
+  .rows button {
+    min-width: 0;
+    padding: 0 var(--s2) 0 var(--s1);
+    font-size: var(--text-xs);
+  }
+
+  .rows .portrait {
+    width: 1.5rem;
+    height: 1.5rem;
   }
 
   .guide {

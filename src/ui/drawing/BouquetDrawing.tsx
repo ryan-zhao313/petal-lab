@@ -4,6 +4,7 @@ import { findRibbon, findWrap } from '../../domain/finish';
 import { placeHeads, resolveStem } from '../../domain/geometry';
 import { stemDepthCm } from '../../domain/placement';
 import { recipeOf } from '../../domain/recipe';
+import { ROWS, rowOf, type Row } from '../../domain/rows';
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
 import { mainLean } from '../../domain/scoreSpiral';
 import { STEM_ROLES, type Bouquet, type PlacedStem, type StemAsset } from '../../domain/types';
@@ -31,6 +32,20 @@ export function stageViewBox(baseHeightCm: number): string {
   return `${-STAGE_WIDTH_CM / 2} ${top} ${STAGE_WIDTH_CM} ${STAGE_HEIGHT_CM}`;
 }
 
+const FRAME_STEP_CM = 6;
+const roundUp = (cm: number) => Math.ceil(cm / FRAME_STEP_CM) * FRAME_STEP_CM;
+
+/** A view for the bench that keeps the bouquet large. It grows in steps, so it does not creep with every trim. */
+export function frameAround(bouquet: Bouquet): string {
+  const vase = catalog.vases.find(({ id }) => id === bouquet.vaseId) ?? null;
+  const baseHeightCm = (vase ?? HAND_TIED_HANDLE).heightCm;
+  const heads = placeHeads(bouquet.stems, catalog.stems, stemDepthCm(vase));
+  const top = Math.max(24, ...heads.map(({ y, stem }) => y + stem.headDiameterCm * 0.7));
+  const halfWidth = Math.max(21, (vase?.rimDiameterCm ?? 0) / 2, ...heads.map(({ x, stem }) => Math.abs(x) + stem.headDiameterCm * 0.8));
+  const [width, height] = [roundUp(halfWidth * 2 + 3), roundUp(top + baseHeightCm + TABLE_MARGIN_CM + 2)];
+  return `${-width / 2} ${baseHeightCm + TABLE_MARGIN_CM - height} ${width} ${height}`;
+}
+
 /** A square around the bouquet, so finished designs fill their frame. */
 function croppedViewBox(bouquet: Bouquet, baseHeightCm: number): string {
   const vase = catalog.vases.find(({ id }) => id === bouquet.vaseId) ?? null;
@@ -42,8 +57,17 @@ function croppedViewBox(bouquet: Bouquet, baseHeightCm: number): string {
   return `${-size / 2} ${baseHeightCm + 3 - size} ${size} ${size}`;
 }
 
-/** Leaves go at the back and focal flowers at the front, as in a real bouquet. */
 const depth = (stem: StemAsset) => -STEM_ROLES.indexOf(stem.role);
+
+/** Row by row from the back. In a row, leaves come before big flowers, and stems the player moved there come last. */
+const depthInScene = (placed: PlacedStem, stem: StemAsset) => ROWS.indexOf(rowOf(placed, stem)) * 10 + (placed.row ? 5 : depth(stem));
+
+/** Places in `stems`, the farthest stem first. */
+export const inDepthOrder = (stems: readonly PlacedStem[]) =>
+  stems
+    .map((placed, index) => ({ index, depth: depthInScene(placed, resolveStem(placed, catalog.stems)!) }))
+    .toSorted((a, b) => a.depth - b.depth)
+    .map(({ index }) => index);
 
 /** How many stems still carry leaves, counting greenery. More than this turns into one green lump. */
 const LEAFY_STEMS = 5;
@@ -57,11 +81,13 @@ function keepsLeaves<T extends { stem: StemAsset }>(placedStems: readonly T[]): 
 
 interface SceneProps {
   bouquet: Bouquet;
+  /** Fades the stalks and leaves of the other rows. */
+  row?: Row | null;
   renderHead?: (head: ReactNode, placed: PlacedStem, stem: StemAsset, index: number) => ReactNode;
 }
 
 /** The vase and stems, for use inside an svg. */
-export function BouquetScene({ bouquet, renderHead = (head) => head }: SceneProps) {
+export function BouquetScene({ bouquet, row = null, renderHead = (head) => head }: SceneProps) {
   const vase = catalog.vases.find(({ id }) => id === bouquet.vaseId) ?? null;
   const baseHeightCm = (vase ?? HAND_TIED_HANDLE).heightCm;
   const depthCm = stemDepthCm(vase);
@@ -82,22 +108,28 @@ export function BouquetScene({ bouquet, renderHead = (head) => head }: SceneProp
   const main = mainLean(bouquet.stems.flatMap(({ lean }) => lean ?? []));
   const isCrossed = ({ lean }: PlacedStem) => lean !== undefined && lean !== main;
   const crossedLast = placedStems.toSorted((a, b) => Number(isCrossed(a.props.placed)) - Number(isCrossed(b.props.placed)));
-  const backToFront = placedStems.toSorted((a, b) => depth(a.stem) - depth(b.stem));
+  const backToFront = placedStems.toSorted((a, b) => depthInScene(a.props.placed, a.stem) - depthInScene(b.props.placed, b.stem));
+
+  const fade = (placed: PlacedStem, stem: StemAsset) => (row !== null && rowOf(placed, stem) !== row ? 0.2 : undefined);
 
   return (
     <>
       <ellipse cy={baseHeightCm} rx={vase ? vase.rimDiameterCm * 0.75 : 9} ry={0.9} fill="#2b4149" fillOpacity={0.16} />
       {vase && <VaseBack vase={vase} />}
       {wrap && <WrapBack hex={wrap.hex} size={wrapSize} />}
-      {crossedLast.map(({ index, props }) => (
-        <StemLine key={index} {...props} isCrossed={isCrossed(props.placed)} />
+      {crossedLast.map(({ index, stem, props }) => (
+        <g key={index} opacity={fade(props.placed, stem)}>
+          <StemLine {...props} isCrossed={isCrossed(props.placed)} />
+        </g>
       ))}
       {vase && <VaseFront vase={vase} />}
-      {keepsLeaves(placedStems).map(({ index, props }) => (
-        <StemLeaves key={index} {...props} />
+      {keepsLeaves(placedStems).map(({ index, stem, props }) => (
+        <g key={index} opacity={fade(props.placed, stem)}>
+          <StemLeaves {...props} />
+        </g>
       ))}
       {backToFront.map(({ index, stem, props }, order) => (
-        <g key={index} className="head" style={{ '--order': order } as CSSProperties}>{renderHead(<StemHead {...props} />, props.placed, stem, index)}</g>
+        <g key={index} className="head" style={{ '--order': order } as CSSProperties}>{renderHead(<StemHead {...props} isFar={rowOf(props.placed, stem) === 'back'} />, props.placed, stem, index)}</g>
       ))}
       {wrap && <WrapFront hex={wrap.hex} size={wrapSize} />}
       {!vase && placedStems.length > 0 && <Bow hex={ribbon.hex} isTwine={ribbon.id === 'twine'} />}

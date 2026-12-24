@@ -5,18 +5,23 @@ import { encodeGift } from '../../domain/gift';
 import { ikebanaStyles } from '../../domain/ikebana';
 import { scoreBouquet } from '../../domain/scoreBouquet';
 import { scoreIkebana } from '../../domain/scoreIkebana';
+import type { Row } from '../../domain/rows';
 import type { Bouquet, GradingRubric, PartReport, ScoreReport, Stock } from '../../domain/types';
 import { BarEnd } from '../barEnd';
 import { GiftForm } from '../gift/GiftForm';
-import { builderReducer, findVase, startBuilder, stemLimit } from './builderReducer';
+import { builderReducer, findVase, startBuilder, stemLimit, type BuilderAction } from './builderReducer';
 import { ColorPicker } from './ColorPicker';
 import { SchoolGuide } from './SchoolGuide';
 import { loadBouquet, saveBouquet } from './savedBouquet';
 import { ScorePanel } from './ScorePanel';
 import { Shelf } from './Shelf';
+import { RowPicker } from './RowPicker';
 import { Stage } from './Stage';
 import { StemTray } from './StemTray';
-import { Toolbar } from './Toolbar';
+import { History, Toolbar } from './Toolbar';
+
+/** With fewer, every flower is easy to reach. */
+const MIN_STEMS_FOR_ROWS = 4;
 
 interface Props {
   /** Names the saved copy, so each mode keeps its own bouquet. */
@@ -40,8 +45,9 @@ interface Props {
 }
 
 export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false, canChangeColor = false, isResumed = true, startStyleId = ikebanaStyles[0]!.id, renderGuide, guideGivesTips = false }: Props) {
-  const [state, dispatch] = useReducer(builderReducer, null, () => startBuilder((isResumed && loadBouquet(slot)) || start));
+  const [state, change] = useReducer(builderReducer, null, () => startBuilder((isResumed && loadBouquet(slot)) || start));
   const [pointedPart, setPointedPart] = useState<PartReport['part'] | null>(null);
+  const [row, setRow] = useState<Row | null>(null);
   const [isGifting, setIsGifting] = useState(false);
   const barEnd = useContext(BarEnd);
   const { bouquet, selected } = state;
@@ -50,6 +56,13 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
   const report = useMemo(() => (style ? scoreIkebana(bouquet, style) : scoreBouquet(bouquet, catalog, rubric, stock)), [bouquet, rubric, stock, style]);
   const limit = stemLimit(bouquet.vaseId);
   const isEmpty = bouquet.stems.length === 0;
+
+  function dispatch(action: BuilderAction) {
+    if (action.type === 'add') return change({ ...action, row: row ?? undefined });
+    // The flower could leave the row on show, and undo can empty it.
+    if (action.type !== 'aim' && action.type !== 'nudge' && action.type !== 'select' && action.type !== 'recolor') setRow(null);
+    change(action);
+  }
 
   useEffect(() => saveBouquet(slot, bouquet), [slot, bouquet]);
 
@@ -77,7 +90,9 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
               Score <strong>{report.total}</strong>
             </p>
           )}
-          <Stage bouquet={bouquet} selected={selected} pointedRule={report.parts.find(({ part }) => part === pointedPart)} style={style} dispatch={dispatch} />
+          <Stage bouquet={bouquet} selected={selected} pointedRule={report.parts.find(({ part }) => part === pointedPart)} style={style} row={row} dispatch={dispatch} />
+          <History state={state} dispatch={dispatch} />
+          {bouquet.stems.length >= MIN_STEMS_FOR_ROWS && !style && <RowPicker bouquet={bouquet} row={row} onChange={setRow} />}
           {canChangeColor && <ColorPicker state={state} dispatch={dispatch} />}
         </div>
         <Toolbar state={state} dispatch={dispatch} />

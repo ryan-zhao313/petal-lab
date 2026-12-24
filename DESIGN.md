@@ -60,6 +60,8 @@ import '@fontsource-variable/dm-sans';
 - **A challenge** never ends by itself. From 70 points the player can press Finish challenge, and can keep arranging afterwards. The coach only asks for stems still left in the bunches, or points to Change bunches.
 - **Actions are buttons.** Pages show no source links. The sources are in `docs/`.
 - **A picker page** (Flowers, Vases) puts chips and nine pictures straight on the page, with no panel around them, and one tinted picture beside them.
+- **Flowers stand in three rows**, like a class photo: leaves and small flowers at the back, medium in the middle, big ones low in front. The back row is a little paler, and single blooms in front cast one soft shadow. A new flower goes to the roomiest spot in its row.
+- **Any flower can be reached.** Tap one again for the flower behind it, or show one row at a time. Flowers that cover the chosen one turn see-through.
 - **Surprise bunch** deals a vase, three bunches and one twist. Every set is checked to be passable first, and its link always gives the same set.
 - **The color wheel** follows the hand exactly. Its flowers hang on springs: they trail, swing past and settle, and make room for the pointer. Facing flowers match, so each color is spread evenly. It only moves when the player moves it, so it also moves with reduced motion on.
 - **Support me** sits at the right of the top bar on reading pages, never beside the bench or in a challenge.

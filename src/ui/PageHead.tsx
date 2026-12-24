@@ -21,7 +21,6 @@ export function PageHead({ title, menu, stemIds = [], children }: Props) {
   return (
     <div className="page-head">
       {barEnd &&
-        supportUrl &&
         createPortal(
           <a className="button support" href={supportUrl} target="_blank" rel="noreferrer">
             <Icon name="heart" />

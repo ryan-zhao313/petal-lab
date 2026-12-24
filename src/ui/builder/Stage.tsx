@@ -1,14 +1,17 @@
-import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import type { Point } from '../../domain/geometry';
-import { headPosition } from '../../domain/geometry';
+import { headPosition, placeHeads } from '../../domain/geometry';
 import type { IkebanaStyle } from '../../domain/ikebana';
+import { catalog } from '../../domain/catalog';
 import { stemDepthCm } from '../../domain/placement';
+import { rowOf, type Row } from '../../domain/rows';
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
 import { mainLean } from '../../domain/scoreSpiral';
 import type { Bouquet, PartReport, PlacedStem, Range, StemAsset } from '../../domain/types';
-import { BouquetScene, describeBouquet, stageViewBox } from '../drawing/BouquetDrawing';
+import { BouquetScene, describeBouquet, frameAround, inDepthOrder, stageViewBox } from '../drawing/BouquetDrawing';
 import { findVase, type BuilderAction } from './builderReducer';
 import { SchoolLines } from './SchoolLines';
+import { useFrame } from './useFrame';
 
 const DRAG_THRESHOLD_PX = 4;
 /** Keeps small blooms easy to grab on a touch screen. */
@@ -21,6 +24,8 @@ interface Props {
   pointedRule?: PartReport;
   /** The ikebana shape to draw behind the stems. */
   style?: IkebanaStyle;
+  /** The only row that can be reached. The others fade. */
+  row: Row | null;
   dispatch: (action: BuilderAction) => void;
 }
 
@@ -30,7 +35,11 @@ interface Drag {
   startY: number;
   grabOffset: Point;
   hasMoved: boolean;
+  /** It was already chosen, so another tap means the flower behind it. */
+  isSecondTap: boolean;
 }
+
+const grabRadiusOf = (stem: StemAsset) => Math.max(MIN_GRAB_RADIUS_CM, stem.headDiameterCm / 2 + 0.6);
 
 function describeStem(placed: PlacedStem, stem: StemAsset, isCrossed: boolean): string {
   const tilt = Math.round(Math.abs(placed.tiltDeg));
@@ -39,25 +48,40 @@ function describeStem(placed: PlacedStem, stem: StemAsset, isCrossed: boolean): 
 }
 
 /** Where the tallest bloom should reach, drawn on the stage while the height rule is pointed at. */
-function HeightBand({ heightCm, range: [low, high] }: { heightCm: number; range: Range }) {
+function HeightBand({ heightCm, range: [low, high], left }: { heightCm: number; range: Range; left: number }) {
   const [bottom, top] = [-low * heightCm, -high * heightCm];
   return (
     <g className="height-band">
       <rect x={-300} y={top} width={600} height={bottom - top} />
       <path d={`M-300 ${top}H300M-300 ${bottom}H300`} />
-      <text x={-40} y={top - 1}>
-        The tallest bloom belongs here
+      <text x={left + 1} y={top - 1}>
+        Tallest bloom here
       </text>
     </g>
   );
 }
 
-export function Stage({ bouquet, selected, pointedRule, style, dispatch }: Props) {
+export function Stage({ bouquet, selected, pointedRule, style, row, dispatch }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const dragRef = useRef<Drag | null>(null);
   const base = findVase(bouquet.vaseId) ?? HAND_TIED_HANDLE;
   const baseHeightCm = base.heightCm;
   const depthCm = stemDepthCm(findVase(bouquet.vaseId));
+
+  const frame = style ? stageViewBox(baseHeightCm) : frameAround(bouquet);
+  const setHeld = useFrame(svgRef, frame);
+  /** The flower chosen by hand. Flowers that cover it turn see-through. A flower that was just added covers nothing. */
+  const [peekedAt, setPeekedAt] = useState<number | null>(null);
+  const heads = placeHeads(bouquet.stems, catalog.stems, depthCm);
+  const chosen = selected === null ? undefined : heads[selected];
+  const covering = new Set<number>();
+  if (chosen && peekedAt === selected) {
+    const order = inDepthOrder(bouquet.stems);
+    for (const index of order.slice(order.indexOf(selected!) + 1)) {
+      const { x, y, stem } = heads[index]!;
+      if (Math.hypot(x - chosen.x, y - chosen.y) < ((stem.headDiameterCm + chosen.stem.headDiameterCm) / 2) * 0.85) covering.add(index);
+    }
+  }
 
   const main = mainLean(bouquet.stems.flatMap(({ lean }) => lean ?? []));
 
@@ -69,6 +93,7 @@ export function Stage({ bouquet, selected, pointedRule, style, dispatch }: Props
 
   function startDrag(event: PointerEvent, index: number, placed: PlacedStem) {
     if (event.button !== 0) return;
+    setHeld(true);
     const pointer = toCentimeters(event);
     const head = headPosition(placed, depthCm);
     dragRef.current = {
@@ -77,7 +102,9 @@ export function Stage({ bouquet, selected, pointedRule, style, dispatch }: Props
       startY: event.clientY,
       grabOffset: { x: head.x - pointer.x, y: head.y - pointer.y },
       hasMoved: false,
+      isSecondTap: index === selected && index === peekedAt,
     };
+    setPeekedAt(index);
     svgRef.current!.setPointerCapture(event.pointerId);
     dispatch({ type: 'select', index });
   }
@@ -96,6 +123,19 @@ export function Stage({ bouquet, selected, pointedRule, style, dispatch }: Props
 
   function endDrag() {
     dragRef.current = null;
+    setHeld(false);
+  }
+
+  function release(event: PointerEvent) {
+    const drag = dragRef.current;
+    endDrag();
+    if (!drag || drag.hasMoved || !drag.isSecondTap) return;
+    const under = document.elementsFromPoint(event.clientX, event.clientY).flatMap((element) => element.closest<SVGGElement>('.stem')?.dataset.index ?? []);
+    const stack = [...new Set(under)].map(Number);
+    const next = stack[(stack.indexOf(drag.index) + 1) % stack.length];
+    if (next === undefined) return;
+    dispatch({ type: 'select', index: next });
+    setPeekedAt(next);
   }
 
   function handleKey(event: KeyboardEvent) {
@@ -121,42 +161,48 @@ export function Stage({ bouquet, selected, pointedRule, style, dispatch }: Props
     <svg
       ref={svgRef}
       className="stage"
-      viewBox={stageViewBox(baseHeightCm)}
+      preserveAspectRatio="xMidYMax meet"
       role="group"
       aria-label={describeBouquet(bouquet)}
       onPointerDown={(event) => {
         if (!(event.target as Element).closest('.stem')) dispatch({ type: 'select', index: null });
       }}
       onPointerMove={continueDrag}
-      onPointerUp={endDrag}
+      onPointerUp={release}
       onPointerCancel={endDrag}
     >
       <rect className="stage-table" x={-300} y={baseHeightCm} width={600} height={300} />
-      {pointedRule?.part === 'proportion' && <HeightBand heightCm={baseHeightCm} range={base.idealHeightRatio} />}
+      {pointedRule?.part === 'proportion' && <HeightBand heightCm={baseHeightCm} range={base.idealHeightRatio} left={parseFloat(frame)} />}
       {style && <SchoolLines bouquet={bouquet} style={style} />}
       <BouquetScene
         bouquet={bouquet}
+        row={row}
         renderHead={(head, placed, stem, index) => {
           const { x, y } = headPosition(placed, depthCm);
-          const grabRadius = Math.max(MIN_GRAB_RADIUS_CM, stem.headDiameterCm / 2 + 0.6);
+          const isOut = row !== null && rowOf(placed, stem) !== row;
           const isCrossed = placed.lean !== undefined && placed.lean !== main;
           return (
             <g
-              className={['stem', isCrossed && 'crossed', pointedRule && !pointedRule.stems.includes(index) && 'faded'].filter(Boolean).join(' ')}
+              className={['stem', isCrossed && 'crossed', isOut && 'out', (isOut || covering.has(index) || (pointedRule && !pointedRule.stems.includes(index))) && 'faded'].filter(Boolean).join(' ')}
+              data-index={index}
               role="button"
               tabIndex={0}
               aria-pressed={index === selected}
               aria-label={describeStem(placed, stem, isCrossed)}
               onPointerDown={(event) => startDrag(event, index, placed)}
-              onFocus={() => dispatch({ type: 'select', index })}
+              onFocus={() => {
+                dispatch({ type: 'select', index });
+                setPeekedAt(index);
+              }}
               onKeyDown={handleKey}
             >
-              <circle className="stem-ring" cx={x} cy={-y} r={grabRadius} />
+              <circle className="stem-ring" cx={x} cy={-y} r={grabRadiusOf(stem)} />
               {head}
             </g>
           );
         }}
       />
+      {chosen && <circle className="chosen-ring" cx={chosen.x} cy={-chosen.y} r={grabRadiusOf(chosen.stem)} />}
     </svg>
   );
 }

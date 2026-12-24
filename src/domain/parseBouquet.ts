@@ -1,5 +1,6 @@
 import { ribbons, wraps } from './finish';
 import { maxTilt } from './placement';
+import { ROWS } from './rows';
 import type { Bouquet, Catalog, PlacedStem } from './types';
 
 export const MAX_STEMS = 60;
@@ -23,7 +24,7 @@ export function parseBouquet(input: unknown, catalog: Catalog): Bouquet | null {
   const stems: PlacedStem[] = [];
   for (const item of input.stems as unknown[]) {
     if (!isRecord(item)) return null;
-    const { stemId, rimX, tiltDeg, cutLengthCm, lean, colorId } = item;
+    const { stemId, rimX, tiltDeg, cutLengthCm, lean, colorId, row } = item;
     const stem = catalog.stems.find(({ id }) => id === stemId);
     if (
       !stem ||
@@ -31,11 +32,12 @@ export function parseBouquet(input: unknown, catalog: Catalog): Bouquet | null {
       !isBetween(tiltDeg, -maxTilt(vase), maxTilt(vase)) ||
       !isBetween(cutLengthCm, stem.minLengthCm, stem.maxLengthCm) ||
       (lean !== undefined && lean !== 'cw' && lean !== 'ccw') ||
+      (row !== undefined && !ROWS.some((each) => each === row)) ||
       (colorId !== undefined && !stem.otherColors?.some(({ id }) => id === colorId))
     ) {
       return null;
     }
-    stems.push({ stemId: stem.id, rimX, tiltDeg, cutLengthCm, ...(lean && { lean }), ...(colorId !== undefined && { colorId: colorId as string }) });
+    stems.push({ stemId: stem.id, rimX, tiltDeg, cutLengthCm, ...(lean && { lean }), ...(colorId !== undefined && { colorId: colorId as string }), ...(row !== undefined && { row: row as PlacedStem['row'] }) });
   }
   return {
     vaseId: vaseId as string | null,

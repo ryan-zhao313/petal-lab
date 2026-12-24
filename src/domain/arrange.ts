@@ -1,8 +1,9 @@
 import { catalog } from './catalog';
-import { headPosition, visualMass, type PlacedHead, type Point } from './geometry';
-import { aimStem, nextStem } from './placement';
+import { headPosition, placeHeads, visualMass, type PlacedHead, type Point } from './geometry';
+import { aimStem, beginnerLean, nextStem, stemDepthCm } from './placement';
+import { rowOf, type Row } from './rows';
 import { HAND_TIED_HANDLE } from './scoreBouquet';
-import type { Bouquet, PlacedStem, Range, StemAsset } from './types';
+import type { Bouquet, PlacedStem, Range, StemAsset, VasePreset } from './types';
 
 const TILTS = Array.from({ length: 27 }, (_, i) => (i - 13) * 4);
 /** Layers of the dome, from the outer edge inwards. */
@@ -42,6 +43,45 @@ export function arrangeDome(vaseId: string | null, stemIds: readonly string[]): 
     heads.push({ stem, ...headPosition(placed, heightCm) });
   }
   return { vaseId, stems };
+}
+
+/** How high each row reaches, as a share of the tallest bloom. The front row is short, so it covers less. */
+const ROW_HEIGHTS: Record<Row, readonly number[]> = { back: [1, 0.9], middle: [0.88, 0.76, 0.64], front: [0.72, 0.58, 0.46, 0.36] };
+/** Below this, the tallest bloom is too low to build rows under. */
+const LOWEST_TOP_CM = 12;
+
+const BIG_BLOOM_CM = 7;
+
+/** A lily or amaryllis has a second big bloom, down to the left of the first, which needs room of its own. */
+function bloomsOf(head: PlacedHead, tiltDeg: number): PlacedHead[] {
+  const { x, y, stem } = head;
+  if (stem.headCount < 2 || stem.headDiameterCm < BIG_BLOOM_CM) return [head];
+  const [left, down, angle] = [stem.headDiameterCm * 0.8, stem.headDiameterCm * 0.6, (tiltDeg * Math.PI) / 180];
+  return [head, { stem, x: x - left * Math.cos(angle) - down * Math.sin(angle), y: y + left * Math.sin(angle) - down * Math.cos(angle) }];
+}
+
+/** Keeps blooms from hanging over the rim. */
+const overRim = ({ y, stem }: PlacedHead) => Math.max(0, stem.headDiameterCm / 2 - y);
+
+/** A new stem for the player, in the roomiest spot of its row. */
+export function addStem(stems: readonly PlacedStem[], stem: StemAsset, vase: VasePreset | null, row?: Row): PlacedStem {
+  const fresh: PlacedStem = { ...nextStem(stems, stem, vase), ...(row && { row }) };
+  const depthCm = stemDepthCm(vase);
+  const heads = placeHeads(stems, catalog.stems, depthCm);
+  const top = Math.max(0, ...heads.map(({ y }) => y));
+  if (vase?.pins || top < LOWEST_TOP_CM) return fresh;
+
+  const blooms = heads.flatMap((head, i) => bloomsOf(head, stems[i]!.tiltDeg));
+  let best = { cost: Infinity, placed: fresh };
+  for (const tilt of TILTS) {
+    for (const share of ROW_HEIGHTS[rowOf(fresh, stem)]) {
+      const angle = (tilt * Math.PI) / 180;
+      const placed = aimStem(fresh, stem, { x: Math.sin(angle) * top * share, y: Math.cos(angle) * top * share }, vase);
+      const cost = Math.max(...bloomsOf({ stem, ...headPosition(placed, depthCm) }, placed.tiltDeg).map((bloom) => placementCost(bloom, tilt, 1, stem, blooms) + overRim(bloom)));
+      if (cost < best.cost - 1e-9) best = { cost, placed };
+    }
+  }
+  return { ...best.placed, ...(!vase && { lean: beginnerLean(best.placed.tiltDeg) }) };
 }
 
 const middle = ([min, max]: Range) => (min + max) / 2;

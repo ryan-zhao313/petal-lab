@@ -1,7 +1,9 @@
 import { catalog } from '../../domain/catalog';
+import { addStem } from '../../domain/arrange';
 import type { Point } from '../../domain/geometry';
 import { MAX_STEMS } from '../../domain/parseBouquet';
-import { aimStem, cutStem, moveToVase, nextStem, tiltStem } from '../../domain/placement';
+import { aimStem, cutStem, moveToVase, tiltStem } from '../../domain/placement';
+import { ROWS, rowOf, type Row } from '../../domain/rows';
 import type { Bouquet, PlacedStem } from '../../domain/types';
 
 const MAX_UNDO_STEPS = 100;
@@ -14,9 +16,10 @@ export interface BuilderState {
 }
 
 export type BuilderAction =
-  | { type: 'add'; stemId: string }
+  | { type: 'add'; stemId: string; row?: Row }
   | { type: 'aim'; index: number; target: Point; isNewDrag: boolean }
   | { type: 'nudge'; tiltDeg?: number; lengthCm?: number }
+  | { type: 'moveRow'; step: -1 | 1 }
   | { type: 'flipLean' }
   | { type: 'recolor'; colorId: string | undefined }
   | { type: 'remove' }
@@ -49,7 +52,7 @@ export function builderReducer(state: BuilderState, action: BuilderAction): Buil
     case 'add': {
       const stem = findStem(action.stemId);
       if (!stem || bouquet.stems.length >= stemLimit(bouquet.vaseId)) return state;
-      return commit({ ...bouquet, stems: [...bouquet.stems, nextStem(bouquet.stems, stem, vase)] }, bouquet.stems.length);
+      return commit({ ...bouquet, stems: [...bouquet.stems, addStem(bouquet.stems, stem, vase, action.row)] }, bouquet.stems.length);
     }
     case 'aim': {
       const placed = bouquet.stems[action.index];
@@ -64,6 +67,13 @@ export function builderReducer(state: BuilderState, action: BuilderAction): Buil
       if (selected === null || !stem) return state;
       const tilted = tiltStem(placed, placed.tiltDeg + (action.tiltDeg ?? 0), vase);
       return commit(withStem(selected, cutStem(tilted, stem, placed.cutLengthCm + (action.lengthCm ?? 0))));
+    }
+    case 'moveRow': {
+      const placed = selected === null ? undefined : bouquet.stems[selected];
+      const stem = placed && findStem(placed.stemId);
+      if (selected === null || !stem) return state;
+      const place = Math.max(0, Math.min(ROWS.length - 1, ROWS.indexOf(rowOf(placed, stem)) + action.step));
+      return commit(withStem(selected, { ...placed, row: ROWS[place]! }));
     }
     case 'flipLean': {
       const placed = selected === null ? undefined : bouquet.stems[selected];

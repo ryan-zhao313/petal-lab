@@ -1,6 +1,7 @@
 import { catalog } from './catalog';
 import { MAX_STEMS, parseBouquet } from './parseBouquet';
 import { tiltStem } from './placement';
+import { ROWS } from './rows';
 import type { Bouquet, PlacedStem } from './types';
 
 const VERSION = 1;
@@ -19,7 +20,7 @@ const LEANS = ['cw', 'ccw'] as const;
 
 /**
  * Packs a gift as `[version, vaseId, stemIds, stems, to, from, note, wrapId?, ribbonId?]`, where each stem is
- * `[index into stemIds, tilt, length, lean?]`. A stem id may carry a color, as in `rose:white`. The rim position is left out because it follows from the tilt.
+ * `[index into stemIds, tilt, length, lean?, row?]`, with null for no lean before a row. A stem id may carry a color, as in `rose:white`. The rim position is left out because it follows from the tilt.
  */
 export function encodeGift({ bouquet, to, from, note }: Gift): string {
   const stemIds = [...new Set(bouquet.stems.map(withColor))];
@@ -27,7 +28,8 @@ export function encodeGift({ bouquet, to, from, note }: Gift): string {
     stemIds.indexOf(withColor(stem)),
     stem.tiltDeg,
     stem.cutLengthCm,
-    ...(stem.lean ? [LEANS.indexOf(stem.lean)] : []),
+    ...(stem.lean ? [LEANS.indexOf(stem.lean)] : stem.row ? [null] : []),
+    ...(stem.row ? [ROWS.indexOf(stem.row)] : []),
   ]);
   const finish = bouquet.wrapId || bouquet.ribbonId ? [bouquet.wrapId ?? 0, bouquet.ribbonId ?? 0] : [];
   const json = JSON.stringify([VERSION, bouquet.vaseId, stemIds, stems, to, from, note, ...finish]);
@@ -56,7 +58,7 @@ export function decodeGift(link: string): Gift | null {
   const vase = catalog.vases.find(({ id }) => id === vaseId) ?? null;
   const stems = packedStems.map((packed: unknown) => {
     if (!Array.isArray(packed)) return null;
-    const [index, tiltDeg, cutLengthCm, lean] = packed as unknown[];
+    const [index, tiltDeg, cutLengthCm, lean, row] = packed as unknown[];
     const packedId: unknown = stemIds[index as number];
     if (typeof tiltDeg !== 'number' || typeof packedId !== 'string') return null;
     const [stemId, colorId] = packedId.split(':');
@@ -65,7 +67,8 @@ export function decodeGift(link: string): Gift | null {
       ...(colorId !== undefined && { colorId }),
       tiltDeg,
       cutLengthCm,
-      ...(lean !== undefined && { lean: LEANS[lean as number] ?? 'unknown' }),
+      ...(lean !== undefined && lean !== null && { lean: LEANS[lean as number] ?? 'unknown' }),
+      ...(row !== undefined && { row: ROWS[row as number] ?? 'unknown' }),
     } as PlacedStem;
     return { ...placed, rimX: tiltStem(placed, tiltDeg, vase).rimX };
   });

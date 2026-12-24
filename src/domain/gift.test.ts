@@ -12,6 +12,14 @@ test('a gift survives the round trip, with accents, emoji and line breaks', () =
   expect(decodeGift(encodeGift(gift))).toEqual(gift);
 });
 
+test('a gift keeps the row a flower was moved to, in a vase or hand-tied', () => {
+  for (const vaseId of ['classic-cylinder', null]) {
+    const [first, ...rest] = arrangeDome(vaseId, ['rose', 'tulip']).stems;
+    const moved = { ...gift, bouquet: { vaseId, stems: [{ ...first!, row: 'back' as const }, ...rest] } };
+    expect(decodeGift(encodeGift(moved))).toEqual(moved);
+  }
+});
+
 test('a hand-tied gift keeps its spiral', () => {
   const tied = { ...gift, bouquet: arrangeDome(null, ['rose', 'tulip', 'ruscus']) };
   expect(decodeGift(encodeGift(tied))).toEqual(tied);

@@ -290,3 +290,10 @@ None.
 - Hydrangea, carnation and zinnia gained a green color. This is common florist stock, not taken from a page we opened.
 - Bugs fixed: starting a challenge could open halfway down the page, the Flowers page had a duplicate key, and the menu was 2 px too wide at 320 px.
 - Color scoring takes about a quarter of the time, and a drag redraws only the stem that moves.
+
+**2026-12-24, Tasks 80 and 81: Ko-fi link and rows in the vase**
+- Support me opens the owner's Ko-fi page, now also in the built site.
+- Flowers stand in a back, middle and front row. New ones take the roomiest spot in their row. In a 24-stem test, 8 stems were mostly hidden before and 1 is now.
+- Back and Front move the chosen flower. Tapping again picks the one behind, and the row buttons show one row at a time.
+- The bench view zooms to fit the bouquet, but never while a flower is held.
+- Assumption: the row is saved in the bouquet and in gift links. Old links still open.

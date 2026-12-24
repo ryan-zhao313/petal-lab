@@ -51,7 +51,7 @@ export function aimStem(placed: PlacedStem, stem: StemAsset, target: Point, vase
 }
 
 /** Beginners push each stem in from its own side, which crosses them. Fixing that is the point of the spiral lesson. */
-const beginnerLean = (tiltDeg: number) => (tiltDeg < 0 ? 'ccw' : 'cw');
+export const beginnerLean = (tiltDeg: number) => (tiltDeg < 0 ? 'ccw' : 'cw');
 
 /** Moves every stem to suit a different vase. */
 export function moveToVase(stems: readonly PlacedStem[], vase: VasePreset | null): PlacedStem[] {

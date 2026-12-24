@@ -19,6 +19,8 @@ test('build a bouquet by pointer and see the score change', async ({ page }) => 
   const stem = page.getByRole('button', { name: /^Rose, upright/ });
   const scoreBefore = await page.locator('.score-total strong').textContent();
 
+  // The view glides to fit a new flower.
+  await page.waitForTimeout(400);
   const box = (await stem.boundingBox())!;
   const start = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   await page.mouse.move(start.x, start.y);
@@ -85,7 +87,7 @@ test('selecting a flower never resizes the stage, which would make a drag jump',
   await expect(page.getByTitle('White')).toBeVisible();
   const sizeWhenSelected = await stage.boundingBox();
 
-  await stage.click({ position: { x: 10, y: 150 } });
+  await stage.click({ position: { x: 75, y: 90 } });
   await expect(page.getByTitle('White')).toHaveCount(0);
   expect((await stage.boundingBox())!.height).toBe(sizeWhenSelected!.height);
 });
@@ -120,4 +122,33 @@ test('an ikebana bowl is scored by the chosen school and stays out of the bouque
 
   await page.getByRole('link', { name: 'Bouquet bar' }).click();
   await expect(page.getByText(/^0 of \d+ stems/)).toBeVisible();
+});
+
+test('a flower behind others can be reached by tapping again, or by showing its row', async ({ page }) => {
+  for (const name of ['Rose', 'Sunflower', 'Peony']) await page.getByRole('button', { name, exact: true }).click();
+  await page.getByText('Medium', { exact: true }).click();
+  await page.getByRole('button', { name: 'Carnation', exact: true }).click();
+
+  const carnation = page.getByRole('button', { name: /^Carnation, / });
+  const peony = page.getByRole('button', { name: /^Peony, / });
+  const centerOf = async (stem: typeof peony) => {
+    const box = (await stem.locator('.stem-ring').boundingBox())!;
+    return [box.x + box.width / 2, box.y + box.height / 2] as const;
+  };
+  const hidden = await centerOf(carnation);
+  await page.mouse.move(...(await centerOf(peony)));
+  await page.mouse.down();
+  await page.mouse.move(...hidden, { steps: 5 });
+  await page.mouse.up();
+  await page.waitForTimeout(400);
+
+  const spot = await centerOf(peony);
+  await page.mouse.click(...spot);
+  await expect(carnation).toHaveAttribute('aria-pressed', 'true');
+  await expect(peony).toHaveClass(/faded/);
+
+  await page.getByRole('button', { name: 'Middle', exact: true }).click();
+  await page.mouse.click(...(await centerOf(carnation)));
+  await expect(carnation).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.stem.out')).toHaveCount(3);
 });

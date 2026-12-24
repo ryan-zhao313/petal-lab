@@ -340,7 +340,8 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 77: Help a flower open.** A How to page and a hint on ten flowers. *Done when:* every tip has a source in docs.
 - [x] **Task 78: A calmer Flowers page.** *Done when:* it fits 320, 390 and 1280 px with no boxes inside boxes.
 - [x] **Task 79: Color wheel.** *Done when:* it can be dragged, flicked and turned by keyboard, and the flowers follow it.
-- [ ] **Task 80: Donation link.** The owner makes the page and pastes its address.
+- [x] **Task 80: Donation link.** Support me opens the owner's Ko-fi page.
+- [x] **Task 81: Rows in the vase.** *Done when:* new flowers take the roomiest spot, and every flower can be chosen.
 
 ## 6. Price and distribution
 

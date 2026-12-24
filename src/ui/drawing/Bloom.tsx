@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { StemAsset } from '../../domain/types';
 import { branchShape, isBranch } from './branchShapes';
 import { HEADS, STEM_GREEN } from './flowerHeads';
-import { deepen, leafColor, paperColor } from './mixColor';
+import { deepen, leafColor, mixColor, paperColor } from './mixColor';
 import { Paper } from './Paper';
 import { leaf, place, polar, smooth, strip, tonesOf, type Piece, type Pt } from './paperShapes';
 import { leafNodes, type LeafNode } from './stemLeaves';
@@ -142,13 +142,21 @@ interface Props {
   stem: StemAsset;
   /** Length of stem above the rim, in cm. Leaves and twigs further down are stripped, as they rot in water. */
   clearCm?: number;
+  /** Paler, as things look farther away. */
+  isFar?: boolean;
 }
 
+const HAZE = '#f4efe6';
+const fade = (piece: Piece): Piece => ('stroke' in piece ? { ...piece, stroke: mixColor(piece.stroke, HAZE, 0.2) } : { ...piece, fill: mixColor(piece.fill, HAZE, 0.2) });
+
 /** The flowers at the top of a stem, in cm, pointing up from 0,0. */
-export function Bloom({ stem, clearCm = Infinity }: Props) {
+export function Bloom({ stem, clearCm = Infinity, isFar = false }: Props) {
   const depths = isBranch(stem.id) ? branchShape(stem.id).buds.map(({ at }) => -at[1]).concat(branchShape(stem.id).twigs.map(([start]) => -start![1])) : headsOf(stem).map(({ joinY }) => joinY);
   const shown = stem.id === FERN ? Math.min(12, Math.floor(clearCm)) : depths.filter((depth) => depth < clearCm).length;
-  return reuse(`${stem.id} ${stem.colorHex} ${shown}`, () => bloomPieces(stem, stem.id === FERN ? shown : clearCm));
+  return reuse(`${stem.id} ${stem.colorHex} ${shown} ${isFar}`, () => {
+    const pieces = bloomPieces(stem, stem.id === FERN ? shown : clearCm);
+    return isFar ? pieces.map(fade) : pieces;
+  });
 }
 
 /** One flower head without its stem, 1 unit across and centered on 0,0. */
