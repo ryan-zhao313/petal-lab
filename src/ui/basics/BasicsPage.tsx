@@ -1,4 +1,6 @@
 import { arrangeDome } from '../../domain/arrange';
+import { catalog } from '../../domain/catalog';
+import { handSkills, vaseAdvice } from '../../domain/handSkills';
 import type { Bouquet } from '../../domain/types';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
 import { PART_NAMES } from '../builder/ScorePanel';
@@ -79,6 +81,14 @@ const ideas: readonly Idea[] = [
   },
 ];
 
+const vaseGuide = catalog.vases.map(({ id, name, heightCm, idealHeightRatio: [low, high], maxStems }) => ({
+  id,
+  name,
+  facts: `${heightCm} cm tall. Flowers reach ${Math.round(heightCm * low)} to ${Math.round(heightCm * high)} cm above the rim. Holds up to ${maxStems} stems.`,
+  ...vaseAdvice[id]!,
+  example: arrangeDome(id, vaseAdvice[id]!.exampleStemIds),
+}));
+
 export function BasicsPage() {
   return (
     <div className="page">
@@ -103,9 +113,42 @@ export function BasicsPage() {
           </div>
         </section>
       ))}
-      <a className="button primary" href="#/lessons">
-        Practise in a lesson
-      </a>
+      <section className="vase-guide" aria-labelledby="vases">
+        <h2 id="vases">Choose the vase first</h2>
+        <p className="lead">The vase decides how tall, how wide and how many. The same flowers need a different cut in each one.</p>
+        <ul className="designs">
+          {vaseGuide.map(({ id, name, facts, bestFor, tip, example }) => (
+            <li key={id}>
+              <BouquetDrawing bouquet={example} />
+              <h3>{name}</h3>
+              <p className="design-occasion">{facts}</p>
+              <p>{bestFor}</p>
+              <p>{tip}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="flower-group" aria-labelledby="hand-skills">
+        <h2 id="hand-skills">Six things your hands should know</h2>
+        <ul className="flower-tips">
+          {handSkills.map(({ title, text }) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <p className="puzzle-choices">
+        <a className="button primary" href="#/lessons">
+          Practise in a lesson
+        </a>
+        <a className="button" href="#/spot">
+          Spot the problem
+        </a>
+      </p>
     </div>
   );
 }

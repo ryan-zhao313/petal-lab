@@ -268,8 +268,14 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 30: Choosing and rescuing flowers.** Tips for picking fresh flowers at the shop, and fixes for common problems such as drooping roses. *Done when:* the Flowers page shows both and passes the accessibility scan on desktop and phone.
 
 - [x] **Task 31: Spot the problem.** A short game that shows a flawed bouquet and asks what to change, then shows the fix. *Done when:* tests prove each bouquet has one clear fault, and a browser test plays it to the end.
-- [ ] **Task 32: Vases and hand skills.** A guide to what each vase suits and how to cut, strip, tie and wrap. *Done when:* the Basics page shows it with sizes taken from the catalog.
+- [x] **Task 32: Vases and hand skills.** A guide to what each vase suits and how to cut, strip, tie and wrap. *Done when:* the Basics page shows it with sizes taken from the catalog.
 - [ ] **Task 33: Four more shop challenges.** New bunches and briefs for autumn, summer and small budgets. *Done when:* the solver can pass each one within its budget.
+
+### Phase 9: Queue
+
+- [ ] **Task 34: Bouquets by occasion.** Let people filter the designs by moment, such as birthday, sympathy, thank-you and wedding. *Done when:* every design has at least one occasion and a browser test filters the page.
+- [ ] **Task 35: Color wheel.** An interactive wheel on the Basics page that shows which flowers fit each color plan. *Done when:* the wheel and the color score use the same hue code, and it works by keyboard.
+- [ ] **Task 36: Hand-tie puzzles.** Add spiral faults to Spot the problem. *Done when:* each new puzzle has one clear fault in the same test.
 
 ## 6. Monetization and distribution
 
