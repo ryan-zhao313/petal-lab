@@ -20,13 +20,14 @@ interface Props {
   canChangeVase?: boolean;
   /** Lessons and challenges keep each flower's usual color, because choosing between colors is part of the task. */
   canChangeColor?: boolean;
+  canFilterBySeason?: boolean;
   /** False always begins from `start`, even when this slot has a saved bouquet. */
   isResumed?: boolean;
   /** Shown above the score, such as lesson steps. */
   renderGuide?: (report: ScoreReport, bouquet: Bouquet) => ReactNode;
 }
 
-export function Builder({ slot, rubric, start, stemIds, stock, canChangeVase = true, canChangeColor = false, isResumed = true, renderGuide }: Props) {
+export function Builder({ slot, rubric, start, stemIds, stock, canChangeVase = true, canChangeColor = false, canFilterBySeason = false, isResumed = true, renderGuide }: Props) {
   const [state, dispatch] = useReducer(builderReducer, null, () => startBuilder((isResumed && loadBouquet(slot)) || start));
   const { bouquet, selected } = state;
   const report = useMemo(() => scoreBouquet(bouquet, catalog, rubric), [bouquet, rubric]);
@@ -48,6 +49,7 @@ export function Builder({ slot, rubric, start, stemIds, stock, canChangeVase = t
       <StemTray
         stemIds={stemIds}
         stock={stock}
+        canFilterBySeason={canFilterBySeason}
         used={bouquet.stems}
         isFull={bouquet.stems.length >= stemLimit(bouquet.vaseId)}
         onAdd={(stemId) => dispatch({ type: 'add', stemId })}

@@ -67,7 +67,7 @@ function Page({ section, id }: { section: string; id?: string }) {
       return (
         <>
           <h1 className="visually-hidden">Free play</h1>
-          <Builder slot="free" rubric={catalog.rubrics[0]!} start={EMPTY_BOUQUET} canChangeColor />
+          <Builder slot="free" rubric={catalog.rubrics[0]!} start={EMPTY_BOUQUET} canChangeColor canFilterBySeason />
         </>
       );
     case 'lessons': {

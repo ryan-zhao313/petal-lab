@@ -3,6 +3,8 @@ import type { Range } from './types';
 interface GuideEntry {
   /** When it is cheapest and best. Many are sold all year. */
   season: string;
+  /** First and last month of its season north of the equator. Left out when it is sold all year. */
+  northernMonths?: Range;
   vaseLifeDays: Range;
   care: string;
   petWarning?: string;
@@ -10,8 +12,8 @@ interface GuideEntry {
 
 export const flowerGuide: Record<string, GuideEntry> = {
   rose: { season: 'All year, best in early summer', vaseLifeDays: [7, 10], care: 'Pull off the bruised outer petals. They are there to protect the bud.' },
-  sunflower: { season: 'Summer to autumn', vaseLifeDays: [6, 10], care: 'Very thirsty. Top up the water daily, and use a heavy vase so it does not tip.' },
-  hydrangea: { season: 'Summer', vaseLifeDays: [5, 8], care: 'If it wilts, sink the whole head in cool water for half an hour. It drinks through its petals.' },
+  sunflower: { season: 'Summer to autumn', northernMonths: [6, 10], vaseLifeDays: [6, 10], care: 'Very thirsty. Top up the water daily, and use a heavy vase so it does not tip.' },
+  hydrangea: { season: 'Summer', northernMonths: [6, 9], vaseLifeDays: [5, 8], care: 'If it wilts, sink the whole head in cool water for half an hour. It drinks through its petals.' },
   gerbera: { season: 'All year', vaseLifeDays: [7, 10], care: 'Use only a few centimetres of water. The furry stems rot when they stand deep.' },
   lily: {
     season: 'Summer, sold all year',
@@ -19,33 +21,33 @@ export const flowerGuide: Record<string, GuideEntry> = {
     care: 'Pinch off the pollen tips as each bloom opens, because the pollen stains.',
     petWarning: 'Dangerous to cats. Every part can cause kidney failure, even the pollen. Leave lilies out of a home with a cat.',
   },
-  peony: { season: 'Late spring', vaseLifeDays: [5, 7], care: 'Buy buds that feel like a soft marshmallow. Hard buds may never open.' },
-  dahlia: { season: 'Late summer to autumn', vaseLifeDays: [4, 6], care: 'Buy them open, because the buds do not open after cutting.' },
+  peony: { season: 'Late spring', northernMonths: [4, 6], vaseLifeDays: [5, 7], care: 'Buy buds that feel like a soft marshmallow. Hard buds may never open.' },
+  dahlia: { season: 'Late summer to autumn', northernMonths: [7, 10], vaseLifeDays: [4, 6], care: 'Buy them open, because the buds do not open after cutting.' },
   carnation: { season: 'All year', vaseLifeDays: [14, 21], care: 'Cut between the bumps on the stem, where it drinks best.' },
   alstroemeria: { season: 'All year', vaseLifeDays: [10, 14], care: 'Strip the leaves early. They turn yellow long before the flowers fade.' },
   'spray-rose': { season: 'All year', vaseLifeDays: [7, 10], care: 'Snip off each bloom as it fades and the next ones keep opening.' },
   tulip: {
     season: 'Spring',
-    vaseLifeDays: [5, 7],
+    northernMonths: [3, 5], vaseLifeDays: [5, 7],
     care: 'Tulips keep growing in the vase and bend to the light. Turn them daily and trim them again.',
     petWarning: 'Can upset the stomachs of cats and dogs, most of all the bulb.',
   },
-  ranunculus: { season: 'Spring', vaseLifeDays: [7, 10], care: 'The stems are hollow and bend easily, so use shallow water and give them neighbours to lean on.' },
-  snapdragon: { season: 'Spring to early summer', vaseLifeDays: [7, 10], care: 'Keep it upright. The tip curves towards the light if it lies on its side.' },
+  ranunculus: { season: 'Late winter to spring', northernMonths: [2, 5], vaseLifeDays: [7, 10], care: 'The stems are hollow and bend easily, so use shallow water and give them neighbours to lean on.' },
+  snapdragon: { season: 'Spring to early summer', northernMonths: [4, 6], vaseLifeDays: [7, 10], care: 'Keep it upright. The tip curves towards the light if it lies on its side.' },
   chrysanthemum: { season: 'Autumn, sold all year', vaseLifeDays: [14, 21], care: 'The leaves wilt first. Strip most of them and the flowers look fresh for weeks.', petWarning: 'Can make cats and dogs sick if they chew it.' },
   daffodil: {
     season: 'Early spring',
-    vaseLifeDays: [4, 6],
+    northernMonths: [2, 4], vaseLifeDays: [4, 6],
     care: 'Its sap clogs the stems of other flowers. Stand it alone in water for a few hours first, then do not cut it again.',
     petWarning: 'Poisonous to cats and dogs, most of all the bulb. The vase water is harmful too.',
   },
-  anemone: { season: 'Winter to spring', vaseLifeDays: [5, 8], care: 'Blooms open by day and close at night. That is normal.' },
+  anemone: { season: 'Winter to spring', northernMonths: [11, 4], vaseLifeDays: [5, 8], care: 'Blooms open by day and close at night. That is normal.' },
   'babys-breath': { season: 'All year', vaseLifeDays: [7, 14], care: 'Hang leftovers upside down to dry. They keep for months.' },
-  waxflower: { season: 'Late winter to spring', vaseLifeDays: [10, 14], care: 'Shake it gently before arranging, so loose petals fall outside and not on the table.' },
+  waxflower: { season: 'Late winter to spring', northernMonths: [1, 5], vaseLifeDays: [10, 14], care: 'Shake it gently before arranging, so loose petals fall outside and not on the table.' },
   statice: { season: 'Summer, sold all year', vaseLifeDays: [14, 21], care: 'Dries by itself in an empty vase and keeps its color.' },
-  lavender: { season: 'Summer', vaseLifeDays: [7, 10], care: 'Cut it while only the lower buds are open. That is when the scent is strongest.' },
-  goldenrod: { season: 'Late summer to autumn', vaseLifeDays: [7, 10], care: 'Often blamed for hay fever, but ragweed is the usual cause. Goldenrod pollen is too heavy to blow far.' },
-  thistle: { season: 'Summer', vaseLifeDays: [10, 14], care: 'Wear gloves, or add it last. It dries well.' },
+  lavender: { season: 'Summer', northernMonths: [6, 8], vaseLifeDays: [7, 10], care: 'Cut it while only the lower buds are open. That is when the scent is strongest.' },
+  goldenrod: { season: 'Late summer to autumn', northernMonths: [8, 10], vaseLifeDays: [7, 10], care: 'Often blamed for hay fever, but ragweed is the usual cause. Goldenrod pollen is too heavy to blow far.' },
+  thistle: { season: 'Summer', northernMonths: [6, 9], vaseLifeDays: [10, 14], care: 'Wear gloves, or add it last. It dries well.' },
   'silver-dollar-eucalyptus': { season: 'All year', vaseLifeDays: [14, 21], care: 'Strip the lowest leaves. They turn the water cloudy.' },
   ruscus: { season: 'All year', vaseLifeDays: [14, 21], care: 'One of the toughest greens. Save the stems and use them again next week.' },
   'leatherleaf-fern': { season: 'All year', vaseLifeDays: [14, 21], care: 'Mist it now and then, because it dries out from the tips.' },

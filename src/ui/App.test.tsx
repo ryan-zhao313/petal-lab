@@ -58,3 +58,11 @@ test('screen readers hear the score only after a pause', () => {
   act(() => void vi.advanceTimersByTime(1000));
   expect(screen.getByRole('status').textContent).toContain(`Score ${total()} out of 100`);
 });
+
+test('the season filter hides flowers that are out of season this month', () => {
+  vi.useFakeTimers({ now: new Date(2027, 0, 15) });
+  render(<App />);
+  fireEvent.change(screen.getByLabelText('Show'), { target: { value: 'north' } });
+  expect(screen.queryByRole('button', { name: 'Sunflower' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Anemone' })).toBeTruthy();
+});

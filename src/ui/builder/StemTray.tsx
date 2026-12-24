@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { catalog } from '../../domain/catalog';
+import { isInSeason, type Hemisphere } from '../../domain/season';
 import { STEM_ROLES, type PlacedStem, type StemRole } from '../../domain/types';
 import { StemPortrait } from '../drawing/StemPortrait';
 
@@ -25,13 +27,27 @@ interface Props {
   used: readonly PlacedStem[];
   isFull: boolean;
   onAdd: (stemId: string) => void;
+  canFilterBySeason?: boolean;
 }
 
-export function StemTray({ stemIds, stock, used, isFull, onAdd }: Props) {
-  const available = catalog.stems.filter(({ id }) => (stock ? id in stock : !stemIds || stemIds.includes(id)));
+export function StemTray({ stemIds, stock, used, isFull, onAdd, canFilterBySeason = false }: Props) {
+  const [season, setSeason] = useState<Hemisphere | 'all'>('all');
+  const available = catalog.stems
+    .filter(({ id }) => (stock ? id in stock : !stemIds || stemIds.includes(id)))
+    .filter(({ id }) => season === 'all' || isInSeason(id, new Date().getMonth() + 1, season));
 
   return (
     <section className="tray" aria-label="Stems to add">
+      {canFilterBySeason && (
+        <label className="season-picker">
+          Show
+          <select value={season} onChange={({ target }) => setSeason(target.value as Hemisphere | 'all')}>
+            <option value="all">All flowers</option>
+            <option value="north">In season now, north</option>
+            <option value="south">In season now, south</option>
+          </select>
+        </label>
+      )}
       {STEM_ROLES.map((role) => {
         const stems = available.filter((stem) => stem.role === role);
         if (stems.length === 0) return null;

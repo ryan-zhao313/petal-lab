@@ -20,7 +20,7 @@ for (const path of PAGES) {
 
 test('a finished bouquet with the gift form open has no accessibility problems', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('combobox').selectOption('hand-tied');
+  await page.getByLabel('Vase').selectOption('hand-tied');
   for (const name of ['Rose', 'Carnation', 'Italian ruscus']) {
     await page.getByRole('button', { name, exact: true }).click();
   }

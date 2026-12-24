@@ -4,8 +4,8 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 
 ## Where things stand
 
-- Tasks 1 to 25 are done. **Next: Task 26, flowers in season now.**
-- To carry on, take the first unchecked task in the PRD, or run the overnight loop described in the README.
+- Tasks 1 to 27 are done, so the PRD has nothing left unchecked.
+- To carry on, add new `- [ ]` tasks to the PRD first, then run the overnight loop described in the README.
 - Before launch, a person needs to: have a florist check the scoring bands and care notes, have a vet check the pet warnings, choose a web host, and set up a checkout page if packs will be sold.
 
 ## Assumptions
@@ -125,3 +125,7 @@ None.
 **2026-12-24, Task 24: Flower colors**
 - Roses, tulips, carnations and hydrangeas come in 4 or 5 colors, which count in the score, recipe and gift links.
 - Old gift links still open. Lessons and challenges keep usual colors, because choosing between colors is part of the task.
+
+**2026-12-24, Task 26: In season now**
+- Added season months for each flower and a tray filter for the northern and southern halves of the world.
+- Tests cover both halves and a season that runs over the new year.
