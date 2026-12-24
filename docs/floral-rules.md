@@ -38,6 +38,7 @@ A value inside its range scores 1. Outside the range the score falls in a straig
 | `proportion.widthWeight` | 0.3 | Width counts for the rest. |
 | `proportion.heightFalloff` | 0.8 | Vase heights past the range before height scores 0. |
 | `proportion.widthFalloff` | 0.6 | The same for width, as a share of bouquet height. |
+| `proportion.leafReach` | 1.4 | Leaves frame the flowers, so they may spread this many times wider before it counts as too wide. |
 | `balance.focal` | 0.25 to 0.45 | Share of the room taken up by focal flowers. |
 | `balance.secondary` | 0.15 to 0.35 | Share for secondary flowers. |
 | `balance.filler` | 0.1 to 0.25 | Share for filler. |

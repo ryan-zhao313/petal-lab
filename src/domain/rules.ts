@@ -6,7 +6,7 @@ export const RULES = {
   passScore: 70,
   /** A rule passes at `pass` and clashes below `nudge`. */
   states: { pass: 0.85, nudge: 0.5 },
-  proportion: { heightWeight: 0.7, widthWeight: 0.3, heightFalloff: 0.8, widthFalloff: 0.6 },
+  proportion: { heightWeight: 0.7, widthWeight: 0.3, heightFalloff: 0.8, widthFalloff: 0.6, leafReach: 1.4 },
   balance: {
     focal: [0.25, 0.45],
     secondary: [0.15, 0.35],

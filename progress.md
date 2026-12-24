@@ -261,3 +261,7 @@ None.
 - Underlined actions became buttons on every page. Sources inside sentences keep the underline, so they can be told apart without color.
 - The toolbar no longer runs off a 320 px screen when Flip is shown.
 - Lint, types, 407 unit tests, build and 80 browser runs pass.
+
+**2026-12-24: Leaves may reach wider**
+- Width was measured over every stem with one limit, so leaves framing the flowers set off "Very wide". Leaves now get 1.4 times the room (our own estimate), and the tip says whether the flowers or the leaves are too wide.
+- Lint, types, 411 unit tests, build and 80 browser runs pass.

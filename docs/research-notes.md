@@ -60,7 +60,7 @@ Web search and page reading both worked. Some pages refused to load, and they ar
 | Gap | What we did |
 | --- | --- |
 | Sources give 1.5 to 2 times the vase, but don't all say if that is from the table or the rim. | We measure from the rim up and accept about 1.1 to 1.8, depending on the vase. |
-| No source gives a width rule. | Our own estimate, set for each vase. |
+| No source gives a width rule. | Our own estimate, set for each vase. Leaves get 1.4 times the room, also our estimate. |
 | No source gives the room a bloom needs. | A bloom counts as hidden when its middle is behind another bloom. |
 | No source gives a share for each job that others agree with. | Wide ranges that every design in the app was checked against. |
 | No source ranks the rules. | The weights are ours. Proportion and balance count most, because sources mention them most. |

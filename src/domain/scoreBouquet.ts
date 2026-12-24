@@ -81,11 +81,13 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
     const reachOf = ({ x, stem }: PlacedHead) => Math.abs(x) + stem.headDiameterCm / 2;
     const isHeightRight = band(result.heightRatio, idealHeightRatio, RULES.proportion.heightFalloff) === 1;
     const measure = isHeightRight && result.score < 1 ? reachOf : topOf;
-    const most = Math.max(...heads.map(measure));
+    const areFlowersTooWide = measure === reachOf && result.widthRatio > idealWidthRatio[1] && !result.areLeavesWidest;
+    const measured = heads.filter(({ stem }) => !areFlowersTooWide || stem.role !== 'greenery');
+    const most = Math.max(...measured.map(measure));
     return {
       score: result.score,
       tip: proportionTip(result, heads, bouquet.vaseId === null, heightCm, idealHeightRatio, idealWidthRatio, heads.length < 3 && rolesLeft.length > 0),
-      stems: indexesWhere((head) => measure(head) > most - 1),
+      stems: indexesWhere((head) => measured.includes(head) && measure(head) > most - 1),
     };
   }
 
@@ -166,7 +168,7 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
 
 /** Compares rounded values, so a bouquet a few millimeters off is not called too tall. */
 function proportionTip(
-  { heightRatio, widthRatio }: { heightRatio: number; widthRatio: number },
+  { heightRatio, widthRatio, areLeavesWidest }: ReturnType<typeof scoreProportion>,
   heads: readonly PlacedHead[],
   isHandTied: boolean,
   baseHeightCm: number,
@@ -187,6 +189,6 @@ function proportionTip(
     return `A little short for ${isHandTied ? 'the handle' : 'this vase'}. Make the tallest stem about ${missingCm} cm longer.`;
   }
   if (width < minWidth) return shouldAddMore ? 'A good height. Add more flowers on both sides to make it wider.' : 'A little narrow. Lean the outer stems further out.';
-  if (width > maxWidth) return 'Very wide. Bring the outer stems in.';
+  if (width > maxWidth) return areLeavesWidest ? 'The leaves reach very far out. Lean them in, or trim them.' : 'The flowers spread very wide. Lean the outer ones in.';
   return null;
 }
