@@ -279,10 +279,76 @@ const slimLeaf: Head = (color, index) => (
   <g transform="translate(0 .7)">{pointedPetal(1.7, 0.26, index % 2 ? color : lighten(color, 0.24))}</g>
 );
 
+const amaryllis: Head = (color) => (
+  <>
+    {ring(3, () => pointedPetal(0.5, 0.36, darken(color, 0.14)), 60)}
+    {ring(3, () => pointedPetal(0.5, 0.38, color))}
+    {ring(6, () => pointedPetal(0.22, 0.06, lighten(color, 0.4)))}
+    <circle r={0.07} fill="#b9c98a" />
+    {ring(5, () => (
+      <>
+        <path d="M0 0V-.22" stroke={lighten(color, 0.7)} strokeWidth={0.014} />
+        <ellipse cy={-0.23} rx={0.026} ry={0.016} fill="#f0d074" />
+      </>
+    ), 14)}
+  </>
+);
+
+const lisianthus: Head = (color) => (
+  <>
+    {ring(5, (i) => <ellipse cy={-0.24} rx={0.24} ry={0.26} fill={i % 2 ? color : lighten(color, 0.14)} />)}
+    {ring(4, (i) => <ellipse cy={-0.14} rx={0.17} ry={0.17} fill={lighten(color, i % 2 ? 0.24 : 0.36)} />, 30)}
+    <circle r={0.11} fill={darken(color, 0.2)} />
+    <circle r={0.055} fill="#dfe08c" />
+  </>
+);
+
+const delphinium: Head = (color, index) => (
+  <>
+    {ring(5, (i) => <ellipse cy={-0.25} rx={0.21} ry={0.25} fill={(index + i) % 2 ? color : lighten(color, 0.16)} />)}
+    <circle r={0.13} fill="#fbf8ef" />
+  </>
+);
+
+const hypericum: Head = (color) => (
+  <>
+    <path d="M0 .5L-.26 -.02M0 .5L.27 .04M0 .5V-.2" stroke={STEM_GREEN} strokeWidth={0.05} />
+    {[[-0.27, 0], [0.27, 0.05], [0, -0.26]].map(([x, y]) => (
+      <g key={x} transform={`translate(${x} ${y})`}>
+        {ring(3, () => pointedPetal(0.3, 0.12, '#7f9a5c'), 60)}
+        <ellipse cy={-0.05} rx={0.17} ry={0.21} fill={color} />
+        <ellipse cx={-0.05} cy={-0.12} rx={0.04} ry={0.06} fill={lighten(color, 0.45)} />
+      </g>
+    ))}
+  </>
+);
+
+const firTwig: Head = (color, index) => (
+  <g transform="translate(0 .6)">
+    <path d="M0 0V-1.05" stroke={darken(color, 0.3)} strokeWidth={0.05} strokeLinecap="round" />
+    {Array.from({ length: 9 }, (_, i) =>
+      [-1, 1].map((side) => (
+        <path
+          key={`${i}${side}`}
+          d={`M0 ${-0.05 - i * 0.12}l${side * (0.34 - i * 0.022)} -.2`}
+          stroke={(i + index) % 2 ? color : lighten(color, 0.18)}
+          strokeWidth={0.075}
+          strokeLinecap="round"
+        />
+      )),
+    )}
+  </g>
+);
+
 const DRAWINGS: Record<string, Drawing> = {
   rose: { head: rose },
   peony: { head: peony },
   dahlia: { head: dahlia },
+  amaryllis: { head: amaryllis, layout: 'spray' },
+  lisianthus: { head: lisianthus, layout: 'spray' },
+  delphinium: { head: delphinium, layout: 'spike' },
+  hypericum: { head: hypericum, layout: 'spray' },
+  'noble-fir': { head: firTwig, layout: 'sprig' },
   ranunculus: { head: ranunculus },
   snapdragon: { head: snapdragon, layout: 'spike' },
   chrysanthemum: { head: daisyMum, layout: 'spray' },
