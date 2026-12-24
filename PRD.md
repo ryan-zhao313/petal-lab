@@ -215,7 +215,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 ### Phase 1: Foundation
 
 - [x] **Task 1: Project scaffold.** Vite, React, strict TypeScript, ESLint, Vitest, an app shell with the PetalLab heading, and `npm run check`. *Done when:* a test renders the shell and the build outputs static files with relative paths.
-- [ ] **Task 2: Domain types and seed catalog.** Types for stems, vases, rubrics and bouquets, 12 or more stems covering all four roles, 4 vases, the default rubric, and an integrity check. *Done when:* tests prove the shipped catalog is valid and that broken data is reported.
+- [x] **Task 2: Domain types and seed catalog.** Types for stems, vases, rubrics and bouquets, 12 or more stems covering all four roles, 4 vases, the default rubric, and an integrity check. *Done when:* tests prove the shipped catalog is valid and that broken data is reported.
 
 ### Phase 2: Scoring engine
 
@@ -243,6 +243,12 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [ ] **Task 15: Gift card page.** A note form, copy link, the recipient view and "Build your own". *Done when:* a Playwright test creates a link and opens it in a fresh browser session.
 - [ ] **Task 16: Workshop pack unlock.** Pack labels, one sample paid pack, and offline checks of signed unlock codes. The buy button stays hidden until a checkout URL is set. *Done when:* tests cover valid, altered and wrong-pack codes, and free content never needs a code.
 - [ ] **Task 17: Launch pass.** Keyboard and contrast review, reduced-motion support, page title and social preview, and a GitHub Actions workflow that runs all checks. *Done when:* checks pass in CI and the built site works from a subfolder.
+
+### Phase 6: More to learn
+
+- [ ] **Task 18: Flower library.** More stems, each with its own drawing, plus a page with season, vase life and care notes per flower. *Done when:* every stem has a complete entry, checked by a test.
+- [ ] **Task 19: More lessons and challenges.** Lessons on color, shape, seasonal and occasion bouquets, plus more store challenges. *Done when:* a test proves every lesson and challenge can be passed with what it provides.
+- [ ] **Task 20: Example designs.** Ready-made bouquets a player can open, study and remix. *Done when:* a test proves every example passes the default rubric.
 
 ## 6. Monetization and distribution
 

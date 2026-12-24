@@ -10,6 +10,7 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 - "LLM critique fallback" means the template critique is always available and a model can only reword it, never score.
 - Lengths and scoring bands are sensible teaching defaults. A florist has not reviewed them.
 - TypeScript stays on 6.0 until `typescript-eslint` supports 7.
+- The user asked for work to continue past Task 2 in this session, so Phase 6 (more flowers, lessons and designs) was added to the PRD.
 
 ## Blockers
 
@@ -20,3 +21,7 @@ None.
 **2026-12-24, Task 1: Project scaffold**
 - Added the Vite, React and strict TypeScript app shell, with ESLint, Vitest and `npm run check`.
 - Lint, typecheck, 1 test and build pass. The build uses relative asset paths.
+
+**2026-12-24, Task 2: Domain types and seed catalog**
+- Added the types, 15 stems, 4 vases, the default rubric and a catalog integrity check.
+- Lint, typecheck, 11 tests and build pass. Each integrity rule was seen failing first.
