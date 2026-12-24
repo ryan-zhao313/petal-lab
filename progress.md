@@ -5,8 +5,7 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 ## Where things stand
 
 - Every page follows `DESIGN.md` (Warm Editorial Studio). Read it before touching the UI.
-- Still open in the PRD: 42 (name quiz), 43 (flower search), 56 (freshness game), 61 (remove one thing), 64 (match the other pages to the new style).
-- Task 64 waits for the user's go-ahead.
+- Still open in the PRD: 42 (name quiz), 43 (flower search), 56 (freshness game), 61 (remove one thing).
 - Before launch, a person needs to: have a florist check the scoring bands and care notes, have a vet check the pet warnings, have an ikebana teacher check `docs/ikebana.md`, choose a web host, and set up a checkout page if packs will be sold.
 
 ## Assumptions
@@ -237,3 +236,10 @@ None.
 - The shelf has four colored sections, the score is a flower, and tips start with what to do.
 - Three reviewers critiqued it. Fixed: green on green, page arrows below the screen on phones, an unlabelled phone score and florist words in the coach. Menu and Designs page points are left for Task 64.
 - Lint, types, 393 unit tests, build and 76 browser runs pass.
+
+**2026-12-24, Task 64: The other pages match**
+- The menu has small paper icons and one color per section, which carries into a band at the top of each page. All six items fit on a phone.
+- Lessons show one group at a time, each challenge has its own picture, design notes are one short line, and How to steps stand in colored boxes.
+- The coach never asks for the first flowers to be taken out. It says what to add next, with no percentages. With fewer than five stems, Variety and Shape say "Not yet". The points are the same as before.
+- The score is now a potted peony that grows and opens at 90.
+- Lint, types, 400 unit tests, build and 78 browser runs pass.

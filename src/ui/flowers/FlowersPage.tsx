@@ -8,6 +8,8 @@ import { Bloom, Leaves, Stalk } from '../drawing/Bloom';
 import { stalkGapCm } from '../drawing/branchShapes';
 import { StemPortrait } from '../drawing/StemPortrait';
 import { VaseBack, VaseFront } from '../drawing/Vase';
+import { Icon } from '../Icon';
+import { PageHead } from '../PageHead';
 import { PictureGrid } from '../PictureGrid';
 import { stemGroups } from '../stemGroups';
 
@@ -24,12 +26,13 @@ export function FlowersPage() {
 
   return (
     <div className="page wide">
-      <h1>Flowers</h1>
-      <p className="lead">
-        Pick one to get to know it. For buying and care, see <a href="#/basics/fresh">keeping flowers fresh</a>.
-      </p>
+      <PageHead title="Flowers" stemIds={['dahlia', 'delphinium', 'daffodil']}>
+        <p className="lead">
+          Pick one to get to know it. Then <a href="#/basics/fresh">keep it fresh</a>.
+        </p>
+      </PageHead>
       <div className="flower-browser">
-        <div>
+        <div className="shelf-panel">
           <Chips label="Kind" options={stemGroups} value={groupId} onChange={openGroup} />
           <p className="shelf-hint">{group.hint}</p>
           <PictureGrid
@@ -66,7 +69,7 @@ function SizePicture({ stem }: { stem: StemAsset }) {
           <Bloom stem={stem} clearCm={20} />
         </g>
       </svg>
-      <figcaption>Next to a mug</figcaption>
+      <figcaption>Size next to a mug</figcaption>
     </figure>
   );
 }
@@ -89,25 +92,35 @@ function FlowerDetail({ stem }: { stem: StemAsset }) {
       </div>
       <dl>
         <div>
-          <dt>In season</dt>
+          <dt>
+            <Icon name="season" /> In season
+          </dt>
           <dd>{guide.season}</dd>
         </div>
         <div>
-          <dt>Lasts</dt>
+          <dt>
+            <Icon name="clock" /> Lasts
+          </dt>
           <dd>{toRange(guide.vaseLifeDays)} days</dd>
         </div>
         <div>
-          <dt>{stem.role === 'greenery' ? 'Leaf' : 'Bloom'}</dt>
+          <dt>
+            <Icon name="length" /> Size
+          </dt>
           <dd>{facts?.acrossCm ? toRange(facts.acrossCm) : `About ${stem.headDiameterCm}`} cm across</dd>
         </div>
         {facts?.meaning && (
           <div>
-            <dt>Means</dt>
+            <dt>
+              <Icon name="heart" /> Meaning
+            </dt>
             <dd>{facts.meaning}</dd>
           </div>
         )}
         <div>
-          <dt>Pets</dt>
+          <dt>
+            <Icon name="paw" /> Pets
+          </dt>
           <dd>{guide.petWarning ?? (facts?.isPetSafe ? 'Listed as non-toxic to cats and dogs by the ASPCA.' : 'Not checked here. Ask your vet before you bring it home.')}</dd>
         </div>
       </dl>

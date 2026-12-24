@@ -1,5 +1,6 @@
 import { decodeGift } from '../../domain/gift';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
+import { PageHead } from '../PageHead';
 
 export function GiftPage({ link }: { link: string }) {
   const gift = decodeGift(link);
@@ -7,11 +8,14 @@ export function GiftPage({ link }: { link: string }) {
   if (!gift) {
     return (
       <div className="page">
-        <h1>This gift link doesn't work</h1>
-        <p className="lead">Part of it may be missing. Ask the sender to copy it again.</p>
-        <a className="button primary" href="#/">
-          Build your own
-        </a>
+        <PageHead title="This gift link doesn't work" stemIds={['daffodil']}>
+          <p className="lead">Part of it may be missing. Ask the sender to copy it again.</p>
+        </PageHead>
+        <p className="page-next">
+          <a className="button primary" href="#/">
+            Build your own
+          </a>
+        </p>
       </div>
     );
   }

@@ -23,6 +23,13 @@ test('adding a flower puts it in the vase and changes the score', () => {
   expect(total()).toBeGreaterThan(0);
 });
 
+test('one flower is a lovely start, and the mix is not judged yet', () => {
+  render(<App />);
+  addStem('Sunflower');
+  expect(screen.getByText('A lovely start')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Variety: Not yet' })).toBeTruthy();
+});
+
 test('arrow keys lean and trim a stem, and Delete removes it', () => {
   render(<App />);
   addStem('Rose');

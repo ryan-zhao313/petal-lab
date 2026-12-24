@@ -53,3 +53,9 @@ test('passing a lesson raises the count of its group', () => {
   open('/lessons');
   expect(screen.getByText('1 of 4 passed')).toBeTruthy();
 });
+
+test('lessons open on the first group that is not finished', () => {
+  for (const id of ['right-height', 'every-stem-has-a-job', 'round-and-even', 'spiral-hand-tie']) markFinished(id);
+  open('/lessons');
+  expect(screen.getByRole<HTMLInputElement>('radio', { name: 'Playing with color' }).checked).toBe(true);
+});

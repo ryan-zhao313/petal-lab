@@ -53,13 +53,23 @@ test('the total is the weighted average of the parts', () => {
 test('a stem that is too tall gets a measured tip with the amount to trim', () => {
   const tall = { ...pinkBouquet, stems: [put('sunflower', 0, 65), ...pinkBouquet.stems.slice(1)] };
   expect(partOf(tall, 'proportion')?.tip).toBe(
-    'Your bouquet stands 2.5 times the vase height. Aim for 1.3 to 1.7: trim the tallest stem by about 17 cm.',
+    'Too tall for this vase. Trim the tallest stem by about 17 cm.',
   );
 });
 
 test('a missing role gets a tip that names it', () => {
   const noLeaves = { ...pinkBouquet, stems: pinkBouquet.stems.slice(0, 8) };
-  expect(partOf(noLeaves, 'balance')?.tip).toBe('Add more leaves. They make up 0% now, and 15 to 35% looks best.');
+  expect(partOf(noLeaves, 'balance')?.tip).toBe('Next, add a few leaves. There are none yet.');
+});
+
+test.each(['rose', 'sunflower', 'gerbera', 'waxflower'])('a first %s asks for more, never for something to be taken out', (stemId) => {
+  const tip = partOf({ vaseId: 'classic-cylinder', stems: [put(stemId, 0, 40)] }, 'balance')?.tip;
+  expect(tip).toMatch(/^(Now add|Add one big flower)/);
+});
+
+test('a full vase gets a swap, because nothing more fits', () => {
+  const full: Bouquet = { vaseId: 'bud-vase', stems: [put('rose', -8, 30), put('rose', 0, 32), put('rose', 8, 30)] };
+  expect(partOf(full, 'balance')?.tip).toBe('The vase is full. Swap one or two big flowers for medium flowers.');
 });
 
 test('the top tip comes from the part that costs the most marks', () => {
@@ -79,7 +89,7 @@ test('a height that rounds to the target is not called too tall', () => {
   const stems = [put('rose', 0, 51.2), ...pinkBouquet.stems.slice(1)];
   const proportion = partOf({ ...pinkBouquet, stems }, 'proportion');
   expect(proportion?.score).toBeLessThan(1);
-  expect(proportion?.tip).not.toContain('vase height');
+  expect(proportion?.tip).not.toContain('Too tall');
 });
 
 test('hidden blooms get a tip that counts them', () => {
@@ -89,5 +99,5 @@ test('hidden blooms get a tip that counts them', () => {
 
 test('hand-tied tips talk about the handle, not a vase', () => {
   const tied: Bouquet = { vaseId: null, stems: [put('sunflower', 0, 65, 'cw')] };
-  expect(partOf(tied, 'proportion')?.tip).toContain('times the handle length');
+  expect(partOf(tied, 'proportion')?.tip).toContain('Too tall for the handle');
 });

@@ -22,6 +22,16 @@ for (const path of PAGES) {
   });
 }
 
+test('the menu and the gift button fit at every width', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Rose', exact: true }).click();
+  for (const width of [320, 390, 840, 1000, 1160]) {
+    await page.setViewportSize({ width, height: 760 });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, `at ${width}px`).toBeLessThanOrEqual(0);
+  }
+});
+
 test('a finished bouquet with the gift form open has no accessibility problems', async ({ page }) => {
   await page.goto('./');
   for (const name of ['Vases', 'No vase', 'Flowers', 'Rose', 'Medium', 'Carnation', 'Leaves', 'Italian ruscus']) {

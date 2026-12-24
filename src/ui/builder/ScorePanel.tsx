@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { ruleState, type RuleState } from '../../domain/rules';
+import { catalog } from '../../domain/catalog';
+import { isJustStarted } from '../../domain/scoreBouquet';
 import { mainLean, packStems } from '../../domain/scoreSpiral';
 import type { Bouquet, PartReport, ScoreReport } from '../../domain/types';
+import { ScorePlant } from '../drawing/ScorePlant';
 import { Icon } from '../Icon';
 import { findStem, findVase } from './builderReducer';
 import { useRewordedTip } from './useRewordedTip';
@@ -35,18 +38,23 @@ const WHY: Record<Part, string> = {
   pins: 'Short helper stems cover the metal. They go in last and stay shorter than the main three.',
 };
 
-const STATES: Record<RuleState, { word: string; icon: 'check' | 'nudge' | 'clash' }> = {
+const STATES: Record<RuleState | 'todo', { word: string; icon: 'check' | 'nudge' | 'clash' | 'todo' }> = {
+  todo: { word: 'Not yet', icon: 'todo' },
   pass: { word: 'Good', icon: 'check' },
   nudge: { word: 'Nearly', icon: 'nudge' },
   clash: { word: 'Needs work', icon: 'clash' },
 };
 
-function verdict({ total, parts }: ScoreReport, passScore: number, isIkebana: boolean): string {
+function verdict({ total, parts }: ScoreReport, passScore: number, isIkebana: boolean, isEarly: boolean): string {
   if (parts.length === 0) return 'Ready when you are';
+  if (isEarly) return 'A lovely start';
   if (total >= 90) return 'Beautiful work';
   if (total >= passScore) return isIkebana ? 'Good bowl' : 'Good bouquet';
-  return total >= 45 ? 'Getting there' : 'A lovely start';
+  return 'Getting there';
 }
+
+/** These two can only be judged once there are a few stems in. */
+const NEEDS_MORE_STEMS: readonly Part[] = ['balance', 'silhouette'];
 
 interface Props {
   bouquet: Bouquet;
@@ -62,19 +70,25 @@ export function ScorePanel({ bouquet, report, passScore, onPoint }: Props) {
   const [openPart, setOpenPart] = useState<Part | null>(null);
   const opened = parts.find(({ part }) => part === openPart);
   const shownTip = useRewordedTip(report);
+  const isEarly = !isIkebana && isJustStarted(bouquet, catalog);
+  const stateOf = ({ part, score }: PartReport) => {
+    const state = ruleState(score);
+    return isEarly && state !== 'pass' && NEEDS_MORE_STEMS.includes(part) ? 'todo' : state;
+  };
   const summary = `Score ${total} out of 100. ${topTip ?? 'Nothing to fix.'}`;
 
   return (
     <section className="score" aria-label="Coach">
       <div className="score-total">
-        <ScoreFlower total={total} />
-        <p>{verdict(report, passScore, isIkebana)}</p>
+        <ScorePlant total={total} />
+        <p>{verdict(report, passScore, isIkebana, isEarly)}</p>
         <p className="score-note">Score out of 100</p>
       </div>
       <p className="score-tip">{parts.length === 0 ? (isIkebana ? 'Start with one long branch. The rest will follow it.' : 'Start with one big flower you love. The rest will follow it.') : (shownTip ?? 'Nothing to fix. Send it to someone!')}</p>
       <ul className="rules">
-        {parts.map(({ part, score }) => {
-          const state = ruleState(score);
+        {parts.map((report) => {
+          const { part } = report;
+          const state = stateOf(report);
           return (
             <li key={part} className={state}>
               <button
@@ -102,7 +116,7 @@ export function ScorePanel({ bouquet, report, passScore, onPoint }: Props) {
       {opened ? (
         <div className="rule-why">
           <h2>
-            {PART_NAMES[opened.part]}: {STATES[ruleState(opened.score)].word.toLowerCase()}
+            {PART_NAMES[opened.part]}: {STATES[stateOf(opened)].word.toLowerCase()}
           </h2>
           {opened.tip && opened.tip !== topTip && <p>{opened.tip}</p>}
           <p>
@@ -115,25 +129,6 @@ export function ScorePanel({ bouquet, report, passScore, onPoint }: Props) {
       )}
       <DelayedAnnouncement text={summary} />
     </section>
-  );
-}
-
-const PETALS = 10;
-
-/** One petal for every ten points, with the score in the middle. */
-function ScoreFlower({ total }: { total: number }) {
-  return (
-    <div className="score-flower">
-      <svg viewBox="-50 -50 100 100" aria-hidden="true">
-        {Array.from({ length: PETALS }, (_, i) => (
-          <path key={i} className={total >= (i + 1) * PETALS ? 'full' : undefined} d="M0 -20C-15 -30 -13 -48 0 -48C13 -48 15 -30 0 -20Z" transform={`rotate(${(i * 360) / PETALS})`} />
-        ))}
-        <circle r={24} />
-      </svg>
-      <p>
-        <strong>{total}</strong>
-      </p>
-    </div>
   );
 }
 

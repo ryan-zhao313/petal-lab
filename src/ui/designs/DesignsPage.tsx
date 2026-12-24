@@ -3,6 +3,7 @@ import { designs, MOMENTS, SIZES, sizeOf, type Moment, type Size } from '../../d
 import { encodeGift } from '../../domain/gift';
 import { Chips } from '../Chips';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
+import { PageHead } from '../PageHead';
 
 const sizes = [{ id: 'all' as const, name: 'Any size' }, ...SIZES.map((size) => ({ id: size, name: size }))];
 const choices = [{ id: 'all' as const, name: 'All' }, ...MOMENTS.map((moment) => ({ id: moment, name: moment }))];
@@ -16,16 +17,27 @@ export function DesignsPage() {
   const found = designs.filter(({ moments, bouquet }) => (moment === 'all' || moments.includes(moment)) && (size === 'all' || sizeOf(bouquet) === size));
   return (
     <div className="page wide">
-      <h1>Designs to learn from</h1>
-      <p className="lead">Open one to see how it is built, then change it until it is yours.</p>
-      <Chips label="For" options={choices} value={moment} onChange={(id) => {
-          setMoment(id);
-          setLimit(PER_VIEW);
-        }} />
-      <Chips label="Size" options={sizes} value={size} onChange={(id) => {
-          setSize(id);
-          setLimit(PER_VIEW);
-        }} />
+      <PageHead title="Designs to learn from" stemIds={['peony', 'hydrangea']}>
+        <p className="lead">Open one and make it yours.</p>
+        <Chips
+          label="For"
+          options={choices}
+          value={moment}
+          onChange={(id) => {
+            setMoment(id);
+            setLimit(PER_VIEW);
+          }}
+        />
+        <Chips
+          label="Size"
+          options={sizes}
+          value={size}
+          onChange={(id) => {
+            setSize(id);
+            setLimit(PER_VIEW);
+          }}
+        />
+      </PageHead>
       {found.length === 0 && <p className="designs-empty">None here yet. Try another size.</p>}
       <ul className="designs">
         {found.slice(0, limit).map(({ id, name, lesson, bouquet }) => (

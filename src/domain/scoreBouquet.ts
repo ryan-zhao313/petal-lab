@@ -14,6 +14,7 @@ import {
   type Range,
   type ScorePart,
   type ScoreReport,
+  type StemRole,
   type VasePreset,
 } from './types';
 
@@ -24,11 +25,21 @@ export const HAND_TIED_HANDLE: Pick<VasePreset, 'heightCm' | 'idealHeightRatio' 
   idealWidthRatio: [0.8, 1.2],
 };
 
-const percent = (share: number) => Math.round(share * 100);
+const ROLE_WORDS: Record<StemRole, string> = { focal: 'big flowers', secondary: 'medium flowers', filler: 'small flowers', greenery: 'leaves' };
+
+const STARTING_STEMS = 5;
+
+/** With only a few stems in, the mix and the outline are unfinished rather than wrong. */
+export function isJustStarted({ stems, vaseId }: Bouquet, catalog: Catalog): boolean {
+  const room = catalog.vases.find(({ id }) => id === vaseId)?.maxStems ?? Infinity;
+  return stems.length < Math.min(STARTING_STEMS, room);
+}
+
 const roundToTenth = (value: number) => Math.round(value * 10) / 10;
 
 export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: GradingRubric): ScoreReport {
-  const base = catalog.vases.find(({ id }) => id === bouquet.vaseId) ?? HAND_TIED_HANDLE;
+  const vase = catalog.vases.find(({ id }) => id === bouquet.vaseId);
+  const base = vase ?? HAND_TIED_HANDLE;
   const heads = placeHeads(bouquet.stems, catalog.stems, base.heightCm);
   if (heads.length === 0) return { total: 0, parts: [], topTip: 'Add your first stem.' };
 
@@ -56,29 +67,30 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
     const most = Math.max(...heads.map(measure));
     return {
       score: result.score,
-      tip: proportionTip(result, bouquet.vaseId === null, heightCm, idealHeightRatio, idealWidthRatio),
+      tip: proportionTip(result, heads, bouquet.vaseId === null, heightCm, idealHeightRatio, idealWidthRatio),
       stems: indexesWhere((head) => measure(head) > most - 1),
     };
   }
 
   function gradeBalance() {
     const { score, shares } = scoreBalance(heads, rubric.idealRoleShare);
-    const shortfall = (role: (typeof STEM_ROLES)[number]) => {
-      const [min, max] = rubric.idealRoleShare[role];
-      return Math.max(min - shares[role], shares[role] - max);
-    };
-    const role = STEM_ROLES.reduce((worst, next) => (shortfall(next) > shortfall(worst) ? next : worst));
-    const [min, max] = rubric.idealRoleShare[role];
-    const name = { focal: 'big flowers', secondary: 'medium flowers', filler: 'small flowers', greenery: 'leaves' }[role];
-    const action = shares[role] < min ? `Add more ${name}` : `Take out some ${name}, or add more of the rest`;
-    // With none of a role there is nothing to point at, so point at the role that takes up its room.
+    const missing = (role: StemRole) => rubric.idealRoleShare[role][0] - shares[role];
+    const needed = STEM_ROLES.reduce((most, next) => (missing(next) > missing(most) ? next : most));
     const largest = STEM_ROLES.reduce((most, next) => (shares[next] > shares[most] ? next : most));
-    const shown = shares[role] === 0 ? largest : role;
     return {
       score,
-      tip: `${action}. They make up ${percent(shares[role])}% now, and ${percent(min)} to ${percent(max)}% looks best.`,
-      stems: indexesWhere(({ stem }) => stem.role === shown),
+      tip: balanceTip(needed, largest, shares[needed] === 0),
+      // With none of a role there is nothing to point at, so point at the role that takes up its room.
+      stems: indexesWhere(({ stem }) => stem.role === (shares[needed] === 0 ? largest : needed)),
     };
+  }
+
+  /** Always says what to add, because nobody wants to pull out the flower they just chose. */
+  function balanceTip(needed: StemRole, largest: StemRole, hasNone: boolean) {
+    if (vase && heads.length >= vase.maxStems) return `The vase is full. Swap one or two ${ROLE_WORDS[largest]} for ${ROLE_WORDS[needed]}.`;
+    if (needed === 'focal' && hasNone) return 'Add one big flower to be the star.';
+    if (heads.length <= 2) return `Now add a few ${ROLE_WORDS[needed]} around ${heads.length === 1 ? 'it' : 'them'}.`;
+    return hasNone ? `Next, add a few ${ROLE_WORDS[needed]}. There are none yet.` : `Add a few more ${ROLE_WORDS[needed]} to go with the ${ROLE_WORDS[largest]}.`;
   }
 
   function gradeColor() {
@@ -109,9 +121,10 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
       return { score, tip: `${subject} hidden behind others. ${fix}`, stems: hidden };
     }
     if (costs.uneven === worst) {
+      const lightSide = heavySide === 'left' ? 'right' : 'left';
       return {
         score,
-        tip: `The ${heavySide} side is heavier. Move a flower to the ${heavySide === 'left' ? 'right' : 'left'}.`,
+        tip: isJustStarted(bouquet, catalog) ? `Put the next flower on the ${lightSide} side, to even it out.` : `The ${heavySide} side is heavier. Move a flower to the ${lightSide}.`,
         stems: indexesWhere(({ x }) => (heavySide === 'left' ? x < 0 : x > 0)),
       };
     }
@@ -132,9 +145,10 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
   }
 }
 
-/** Compares rounded values, so a tip never says "1.7 times, aim for 1.7". */
+/** Compares rounded values, so a bouquet a few millimeters off is not called too tall. */
 function proportionTip(
   { heightRatio, widthRatio }: { heightRatio: number; widthRatio: number },
+  heads: readonly PlacedHead[],
   isHandTied: boolean,
   baseHeightCm: number,
   [minHeight, maxHeight]: Range,
@@ -142,17 +156,17 @@ function proportionTip(
 ): string | null {
   const height = roundToTenth(heightRatio);
   const width = roundToTenth(widthRatio);
-  const heightAdvice = `Your bouquet stands ${height} times the ${isHandTied ? 'handle length' : 'vase height'}. Aim for ${minHeight} to ${maxHeight}`;
-  const widthAdvice = `The bouquet is ${width} times as wide as it is tall. Aim for ${minWidth} to ${maxWidth}`;
 
   if (height > maxHeight) {
-    return `${heightAdvice}: trim the tallest stem by about ${Math.ceil((heightRatio - maxHeight) * baseHeightCm)} cm.`;
+    const tooTall = heads.filter(({ y, stem }) => roundToTenth((y + stem.headDiameterCm / 2) / baseHeightCm) > maxHeight).length;
+    const cm = Math.ceil((heightRatio - maxHeight) * baseHeightCm);
+    return `Too tall for ${isHandTied ? 'the handle' : 'this vase'}. ${tooTall === 1 ? `Trim the tallest stem by about ${cm} cm.` : `Trim ${tooTall === heads.length ? `all ${tooTall} stems` : `the ${tooTall} tallest stems`}, by up to ${cm} cm.`}`;
   }
   if (height < minHeight) {
     const missingCm = Math.ceil((minHeight - heightRatio) * baseHeightCm);
-    return `${heightAdvice}: use a stem about ${missingCm} cm longer${isHandTied ? '' : ', or a shorter vase'}.`;
+    return `A little short for ${isHandTied ? 'the handle' : 'this vase'}. Make the tallest stem about ${missingCm} cm longer.`;
   }
-  if (width < minWidth) return `${widthAdvice}: lean the outer stems further out.`;
-  if (width > maxWidth) return `${widthAdvice}: bring the outer stems in.`;
+  if (width < minWidth) return heads.length < 3 ? 'A good height. Add more flowers on both sides to make it wider.' : 'A little narrow. Lean the outer stems further out.';
+  if (width > maxWidth) return 'Very wide. Bring the outer stems in.';
   return null;
 }

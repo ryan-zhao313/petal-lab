@@ -323,7 +323,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [ ] **Task 61: Remove one thing.** A lesson that starts with a crowded bouquet and asks the learner to take stems away. *Done when:* the solver can pass it only by removing stems.
 - [x] **Task 62: One art style, with real leaves.** Redraw every flower with its own stem and leaves in the style the user picked, simple cut paper. *Done when:* every stem in the catalog has leaves that match its plant. Gerbera, amaryllis and most branches stay bare, as shops sell them.
 - [x] **Task 63: A calmer Bouquet bar.** Four colored sections, a season switch in plain words and a score flower. *Done when:* every section fits on one screen at both sizes.
-- [ ] **Task 64: Match the other pages.** Bring the new color, icons and shorter text to the menu, Lessons, Challenges, Designs, Flowers and How to. Waits for the user's go-ahead.
+- [x] **Task 64: Match the other pages.** Bring the new color, icons and shorter text to the menu, Lessons, Challenges, Designs, Flowers and How to.
 
 ## 6. Monetization and distribution
 

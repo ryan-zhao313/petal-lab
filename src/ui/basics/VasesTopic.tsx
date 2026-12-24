@@ -13,7 +13,7 @@ export function VasesTopic() {
   const { bestFor, tip, exampleStemIds } = vaseAdvice[vaseId]!;
   return (
     <div className="flower-browser">
-      <div>
+      <div className="shelf-panel">
         <PictureGrid
           items={catalog.vases.filter(({ pins }) => !pins).map((vase) => ({
             key: vase.id,

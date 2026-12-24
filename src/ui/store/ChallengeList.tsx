@@ -1,35 +1,27 @@
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
 import { challenges, findBunch } from '../../domain/store';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
-import { Icon } from '../Icon';
+import { PassedMark } from '../lessons/LessonList';
+import { PageHead } from '../PageHead';
 import { useFinished } from '../savedIds';
 
 export function ChallengeList() {
   const finished = useFinished();
   return (
     <div className="page">
-      <h1>Challenges</h1>
-      <p className="lead">Someone needs flowers. Choose a few bunches from the buckets and make them into one good bouquet.</p>
-      <ul className="picture-rows">
-        {challenges.map(({ id, title, brief, maxBunches, bunchIds }, i) => (
+      <PageHead title="Challenges" stemIds={['sunflower', 'peony', 'thistle']}>
+        <p className="lead">Someone needs flowers. Pick a few bunches and make one good bouquet.</p>
+      </PageHead>
+      <ul className="tiles">
+        {challenges.map(({ id, title, brief, maxBunches, bunchIds }) => (
           <li key={id}>
             <a href={`#/store/${id}`}>
-              <BunchPicture bunchId={bunchIds[i % bunchIds.length]!} />
-              <span>
-                <strong>{title}</strong>
-                <span>{brief}</span>
-                <span className="row-note">
-                  {finished.has(id) ? (
-                    <span className="passed-mark">
-                      <Icon name="check" /> Passed
-                    </span>
-                  ) : maxBunches === 1 ? (
-                    'Pick 1 bunch'
-                  ) : (
-                    `Pick up to ${maxBunches} bunches`
-                  )}
-                </span>
+              <span className="tile-picture">
+                <BunchPicture bunchId={bunchIds[0]!} />
               </span>
+              <strong>{title}</strong>
+              <span>{brief}</span>
+              {finished.has(id) ? <PassedMark /> : <span className="row-note">{maxBunches === 1 ? '1 bunch' : `Up to ${maxBunches} bunches`}</span>}
             </a>
           </li>
         ))}

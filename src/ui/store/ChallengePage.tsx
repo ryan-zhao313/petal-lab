@@ -3,6 +3,7 @@ import { catalog } from '../../domain/catalog';
 import { findBunch, stockFrom, type Challenge } from '../../domain/store';
 import { Builder } from '../builder/Builder';
 import { findStem } from '../builder/builderReducer';
+import { PageHead } from '../PageHead';
 import { markFinished } from '../savedIds';
 import { BunchPicture } from './ChallengeList';
 
@@ -38,8 +39,9 @@ function Buckets({ challenge: { title, brief, bunchIds, maxBunches }, basket, on
   const isFull = basket.length >= maxBunches;
   return (
     <div className="page">
-      <h1>{title}</h1>
-      <p className="lead">{brief}</p>
+      <PageHead title={title}>
+        <p className="lead">{brief}</p>
+      </PageHead>
       <ul className="bunches">
         {bunchIds.map((id) => {
           const { name, contents } = findBunch(id)!;

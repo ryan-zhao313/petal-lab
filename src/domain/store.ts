@@ -9,6 +9,7 @@ export interface Challenge {
   title: string;
   brief: string;
   maxBunches: number;
+  /** The first one is the challenge's picture in the list. */
   bunchIds: readonly string[];
 }
 
@@ -23,19 +24,16 @@ export const bunches: readonly Bunch[] = [
   {
     id: 'purple-filler',
     name: 'Statice and fern',
-   
     contents: [{ stemId: 'statice', count: 4 }, { stemId: 'leatherleaf-fern', count: 4 }],
   },
   {
     id: 'greens',
     name: 'Mixed greens',
-   
     contents: [{ stemId: 'ruscus', count: 3 }, { stemId: 'silver-dollar-eucalyptus', count: 3 }],
   },
   {
     id: 'garden-mix',
     name: 'Garden mix',
-   
     contents: [
       { stemId: 'gerbera', count: 2 },
       { stemId: 'spray-rose', count: 3 },
@@ -50,7 +48,6 @@ export const bunches: readonly Bunch[] = [
   {
     id: 'meadow',
     name: 'Meadow bunch',
-   
     contents: [
       { stemId: 'sunflower', count: 1 },
       { stemId: 'snapdragon', count: 3 },
@@ -61,7 +58,6 @@ export const bunches: readonly Bunch[] = [
   {
     id: 'spring-green',
     name: 'Waxflower and olive',
-   
     contents: [{ stemId: 'waxflower', count: 4 }, { stemId: 'olive', count: 4 }],
   },
   { id: 'dahlias', name: 'Dahlia five', contents: [{ stemId: 'dahlia', count: 5 }] },
@@ -70,21 +66,18 @@ export const bunches: readonly Bunch[] = [
   {
     id: 'hedgerow',
     name: 'Hedgerow greens',
-   
     contents: [{ stemId: 'salal', count: 3 }, { stemId: 'olive', count: 3 }],
   },
   { id: 'amaryllis', name: 'Amaryllis pair', contents: [{ stemId: 'amaryllis', count: 2 }] },
   {
     id: 'holiday-greens',
     name: 'Fir and berries',
-   
     contents: [{ stemId: 'noble-fir', count: 4 }, { stemId: 'hypericum', count: 4 }],
   },
   { id: 'lisianthus', name: 'Lisianthus bunch', contents: [{ stemId: 'lisianthus', count: 5 }] },
   {
     id: 'blue-mix',
     name: 'Blue cottage mix',
-   
     contents: [
       { stemId: 'hydrangea', count: 1 },
       { stemId: 'anemone', count: 3 },
@@ -114,7 +107,7 @@ export const challenges: readonly Challenge[] = [
     title: 'Birthday gift',
     brief: 'A generous bouquet for a friend who always remembers yours.',
     maxBunches: 4,
-    bunchIds: ['roses', 'sunflowers', 'hydrangeas', 'carnations', 'tulips', 'alstroemeria', 'babys-breath', 'purple-filler', 'greens'],
+    bunchIds: ['tulips', 'roses', 'sunflowers', 'hydrangeas', 'carnations', 'alstroemeria', 'babys-breath', 'purple-filler', 'greens'],
   },
   {
     id: 'one-bunch-rescue',
@@ -156,28 +149,28 @@ export const challenges: readonly Challenge[] = [
     title: 'Thank the teacher',
     brief: 'The whole class helped to choose. Make it bright enough for a classroom.',
     maxBunches: 3,
-    bunchIds: ['sunflowers', 'carnations', 'mums', 'alstroemeria', 'babys-breath', 'purple-filler', 'greens', 'hedgerow', 'garden-mix'],
+    bunchIds: ['alstroemeria', 'sunflowers', 'carnations', 'mums', 'babys-breath', 'purple-filler', 'greens', 'hedgerow', 'garden-mix'],
   },
   {
     id: 'anniversary-bouquet',
     title: 'Anniversary bouquet',
     brief: 'Five bunches for two people. The hard part is knowing when to stop.',
     maxBunches: 5,
-    bunchIds: ['peonies', 'roses', 'spray-roses', 'ranunculus', 'carnations', 'babys-breath', 'spring-green', 'greens', 'hedgerow'],
+    bunchIds: ['ranunculus', 'peonies', 'roses', 'spray-roses', 'carnations', 'babys-breath', 'spring-green', 'greens', 'hedgerow'],
   },
   {
     id: 'holiday-host',
     title: 'Holiday host',
     brief: 'You are due at dinner in an hour. Bring something that smells of winter.',
     maxBunches: 3,
-    bunchIds: ['roses', 'carnations', 'mums', 'holiday-greens', 'amaryllis', 'babys-breath', 'greens'],
+    bunchIds: ['holiday-greens', 'roses', 'carnations', 'mums', 'amaryllis', 'babys-breath', 'greens'],
   },
   {
     id: 'new-year-table',
     title: 'New Year table',
     brief: 'White, green and a touch of purple. The tree is down and the room looks empty.',
     maxBunches: 4,
-    bunchIds: ['mums', 'hydrangeas', 'lisianthus', 'babys-breath', 'greens', 'hedgerow', 'holiday-greens'],
+    bunchIds: ['lisianthus', 'mums', 'hydrangeas', 'babys-breath', 'greens', 'hedgerow', 'holiday-greens'],
   },
   {
     id: 'one-big-bloom',

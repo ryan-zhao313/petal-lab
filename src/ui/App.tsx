@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { catalog } from '../domain/catalog';
 import { basin, ikebanaStyles } from '../domain/ikebana';
 import { lessons } from '../domain/lessons';
@@ -12,6 +12,8 @@ import { GiftPage } from './gift/GiftPage';
 import { RemixPage } from './gift/RemixPage';
 import { LessonList } from './lessons/LessonList';
 import { LessonPage } from './lessons/LessonPage';
+import { PageHead } from './PageHead';
+import { PaperIcon, type PaperIconName } from './PaperIcon';
 import { PuzzlePage } from './puzzles/PuzzlePage';
 import { RecipePage } from './recipe/RecipePage';
 import { ChallengeList } from './store/ChallengeList';
@@ -24,21 +26,24 @@ const EMPTY_BASIN = { vaseId: basin.id, stems: [] };
 
 const GIFT_PREFIX = 'g=';
 
-const NAV = [
-  { path: '/', label: 'Bouquet bar' },
-  { path: '/lessons', label: 'Lessons' },
-  { path: '/store', label: 'Challenges' },
-  { path: '/designs', label: 'Designs' },
-  { path: '/flowers', label: 'Flowers' },
-  { path: '/basics', label: 'How to' },
+const NAV: readonly { section: string; label: string; icon: PaperIconName }[] = [
+  { section: '', label: 'Bouquet bar', icon: 'vase' },
+  { section: 'lessons', label: 'Lessons', icon: 'book' },
+  { section: 'store', label: 'Challenges', icon: 'basket' },
+  { section: 'designs', label: 'Designs', icon: 'frame' },
+  { section: 'flowers', label: 'Flowers', icon: 'tulip' },
+  { section: 'basics', label: 'How to', icon: 'snips' },
 ];
+
+/** Pages without a menu link of their own belong to the menu item that leads to them. */
+const PARENTS: Record<string, string> = { spot: 'lessons', ikebana: 'basics' };
 
 export function App() {
   const route = useRoute();
   const [, section = '', id] = route.split('/');
   const [barEnd, setBarEnd] = useState<HTMLElement | null>(null);
-  const nav = useRef<HTMLElement>(null);
   const isGift = route.startsWith(GIFT_PREFIX);
+  const current = isGift ? undefined : (PARENTS[section] ?? section);
 
   useEffect(() => {
     // The page heading is the best name for the tab, whichever page is showing.
@@ -47,28 +52,23 @@ export function App() {
     window.scrollTo(0, 0);
   }, [route]);
 
-  // On a phone the menu is wider than the screen, so bring the current page's link into view.
-  useEffect(() => {
-    const link = nav.current?.querySelector<HTMLElement>('[aria-current]');
-    if (link) nav.current!.scrollLeft = link.offsetLeft - 48;
-  }, [section]);
-
   return (
     <>
-      <header className="site-header">
+      <header className="site-header" data-section={current}>
         <a className="brand" href="#/">
           PetalLab
         </a>
-        <nav ref={nav} aria-label="Main">
-          {NAV.map(({ path, label }) => (
-            <a key={path} href={`#${path}`} aria-current={!isGift && path === `/${section}` ? 'page' : undefined}>
+        <nav aria-label="Main">
+          {NAV.map(({ section: id, label, icon }) => (
+            <a key={id} href={`#/${id}`} aria-current={id === current ? 'page' : undefined}>
+              <PaperIcon name={icon} />
               {label}
             </a>
           ))}
         </nav>
         <div className="bar-end" ref={setBarEnd} />
       </header>
-      <main>
+      <main data-section={current}>
         <BarEnd value={barEnd}>{isGift ? <GiftPage link={route.slice(GIFT_PREFIX.length)} /> : <Page section={section} id={id} />}</BarEnd>
       </main>
     </>
@@ -122,10 +122,11 @@ function Page({ section, id }: { section: string; id?: string }) {
 function NotFound() {
   return (
     <div className="page">
-      <h1>That page isn't here</h1>
-      <p className="lead">
-        The link may be old. <a href="#/">Build a bouquet instead</a>
-      </p>
+      <PageHead title="That page isn't here" stemIds={['daffodil']}>
+        <p className="lead">
+          The link may be old. <a href="#/">Build a bouquet instead</a>
+        </p>
+      </PageHead>
     </div>
   );
 }

@@ -24,7 +24,9 @@ All of them live at the top of `src/styles.css`. Use the variable, never the raw
 | `--sage-deep` | `#2f4a3b` | Hover on sage |
 | `--sage-tint` | `#e4eae2` | A chosen item |
 | `--clay` | `#a14a32` | Only for a rule that needs work, a crossed stem and an error |
-| `--rose-tint`, `--leaf-tint`, `--water-tint`, `--honey-tint` | see file | One color per shelf section: flowers, leaves, vases, wrap. Honey is also the coach's tip, and the tints mark rule states |
+| `--rose-tint`, `--leaf-tint`, `--water-tint`, `--honey-tint`, `--lilac-tint`, `--peach-tint` | see file | One color per shelf section: flowers, leaves, vases, wrap. Honey is also the coach's tip, and the tints mark rule states |
+
+**Section colors.** Each menu item owns one tint: Bouquet bar rose, Lessons honey, Challenges water, Designs lilac, Flowers peach, How to leaf. `data-section` sets `--tint`, and the menu tab, the band at the top of the page and its tiles all use it. Pictures with leaves never stand on the leaf tint.
 
 **Spacing** is a 4px scale: `--s1` 4, `--s2` 8, `--s3` 12, `--s4` 16, `--s6` 24, `--s8` 32, `--s12` 48, `--s16` 64. More space above a heading than below it.
 
@@ -49,7 +51,7 @@ import '@fontsource-variable/dm-sans';
 - Structure comes from space, scale and hairlines.
 - **The studio** has a top bar (menu, stem count, Send as a gift), a shelf, the stage and one coach panel. Nothing else.
 - **The shelf** has four sections (Flowers, Leaves, Vases, Wrap), each with its own color and a row of chips. Nine pictures to a page, always on white, because green leaves vanish on a green panel. It never scrolls. Long lists get pages.
-- **The coach** shows the score as a flower with one petal for every ten points, one thing to do next, and one icon per rule. Clicking a rule opens the reason. Under a lesson or the gift form the flower gets small. Pointing at a rule lights up its stems on the stage.
+- **The coach** shows the score as a potted peony that grows and opens fully at 90, with the number on the pot, one thing to do next, and one icon per rule. Clicking a rule opens the reason. Under a lesson or the gift form the plant gets small. It always says what to add, never what to take out unless blooms are hidden. Pointing at a rule lights up its stems on the stage.
 - **Other pages** show one subject at a time. Long subjects are split with a row of chips.
 - At 390px the stage stays on top, the shelf comes under it and the coach comes last.
 
@@ -74,6 +76,9 @@ import '@fontsource-variable/dm-sans';
 | Piece | File | For |
 | --- | --- | --- |
 | `PictureGrid` | `src/ui/PictureGrid.tsx` | Any set of flowers, vases or papers to pick from |
+| `PageHead` | `src/ui/PageHead.tsx` | The colored band with the title on every page |
+| `PaperIcon` | `src/ui/PaperIcon.tsx` | Colored icons for menus. `Icon` is for buttons and facts |
+| `.tiles` | `src/styles.css` | A picture on a tinted box with a name and one line |
 | `Chips` | `src/ui/Chips.tsx` | One choice from a few. Used in place of a dropdown |
 | `.button`, `.button.primary` | `src/styles.css` | Actions. One primary button per screen |
 | `SkillSteps` | `src/ui/basics/stepParts.tsx` | Teaching one job in a row of pictures |

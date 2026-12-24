@@ -2,14 +2,14 @@ import { catalog } from '../../domain/catalog';
 import { STEM_ROLES, type PlacedStem, type StemRole } from '../../domain/types';
 import { StemPortrait } from '../drawing/StemPortrait';
 
-export const ROLE_NAMES: Record<StemRole, string> = {
-  focal: 'Focal',
-  secondary: 'Secondary',
-  filler: 'Filler',
-  greenery: 'Greenery',
+const ROLE_NAMES: Record<StemRole, string> = {
+  focal: 'Big flowers',
+  secondary: 'Medium flowers',
+  filler: 'Small flowers',
+  greenery: 'Leaves',
 };
 
-export const ROLE_HINTS: Record<StemRole, string> = {
+const ROLE_HINTS: Record<StemRole, string> = {
   focal: 'The stars',
   secondary: 'Support the stars',
   filler: 'Soft and airy',
@@ -37,7 +37,7 @@ export function StemTray({ stemIds, stock, used, isFull, onAdd }: Props) {
           const stems = available.filter((stem) => stem.role === role);
           if (stems.length === 0) return null;
           return (
-            <div key={role} className="tray-group">
+            <div key={role} className={`tray-group ${role}`}>
               <h2>
                 {ROLE_NAMES[role]} <span>{ROLE_HINTS[role]}</span>
               </h2>

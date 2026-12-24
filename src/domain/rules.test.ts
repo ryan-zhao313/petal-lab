@@ -65,8 +65,8 @@ const changed = (change: (stem: Bouquet['stems'][number], index: number) => obje
 const levelAt = (heightCm: number) => changed(({ tiltDeg }) => ({ cutLengthCm: (heightCm + 20) / Math.cos((tiltDeg * Math.PI) / 180) }));
 
 test.each<[string, ScorePart, Bouquet, string]>([
-  ['Straight from the shop', 'proportion', changed(({ cutLengthCm }) => ({ cutLengthCm: cutLengthCm + 17 })), 'trim the tallest stem'],
-  ['All stars', 'balance', arrangeDome('classic-cylinder', Array<string>(9).fill('rose')), 'add more of the rest'],
+  ['Straight from the shop', 'proportion', changed(({ cutLengthCm }) => ({ cutLengthCm: cutLengthCm + 17 })), 'Trim the'],
+  ['All stars', 'balance', arrangeDome('classic-cylinder', Array<string>(9).fill('rose')), 'add a few medium flowers'],
   ['One odd color', 'color', arrangeDome('classic-cylinder', ['gerbera', 'gerbera', 'delphinium', 'goldenrod', 'snapdragon', 'anemone']), 'pulls away from the other colors'],
   ['Overcrowded', 'silhouette', changed(({ rimX, tiltDeg }) => ({ rimX: rimX / 4, tiltDeg: tiltDeg / 4 })), 'too crowded'],
   ['All one height', 'silhouette', levelAt(26), 'all stand level'],

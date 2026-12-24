@@ -18,7 +18,7 @@
       "goal": "Mix star flowers, supporting flowers, filler and leaves.",
       "steps": [
         { "text": "Start with two or three gerberas, trimmed to suit the vase. They are the stars, so they should take up about a third of the bouquet.", "rule": "proportion" },
-        { "text": "Support them with smaller flowers, then fill the gaps with filler and leaves. Watch Balance rise as each job is filled.", "rule": "balance" }
+        { "text": "Support them with smaller flowers, then fill the gaps with filler and leaves. Watch Variety rise as each job is filled.", "rule": "balance" }
       ],
       "stemIds": [ "gerbera", "spray-rose", "carnation", "babys-breath", "leatherleaf-fern", "silver-dollar-eucalyptus" ],
       "vaseId": "classic-cylinder",
