@@ -29,14 +29,14 @@ export interface VasePreset {
   maxStems: number;
   /** Tallest head above the rim, divided by vase height. */
   idealHeightRatio: Range;
+  /** Arrangement width divided by arrangement height. */
+  idealWidthRatio: Range;
 }
 
 export interface GradingRubric {
   id: string;
   /** Must total 100. */
   weights: Record<ScorePart, number>;
-  /** Arrangement width divided by arrangement height. */
-  idealWidthRatio: Range;
   /** Share of the bouquet's visual mass, from 0 to 1. */
   idealRoleShare: Record<StemRole, Range>;
   passScore: number;

@@ -65,13 +65,13 @@ The bands below are teaching defaults drawn from common floristry rules of thumb
 | Silhouette | 15 | Left-right balance and gaps in the outline |
 | Spiral | 15 | Hand-tied stem technique |
 
-**Proportion.** `heightRatio = tallest head above rim / vase height`, ideal set per vase (1.3 to 1.7 for a standard vase, falloff 0.8). `widthRatio = arrangement width / arrangement height`, ideal 0.8 to 1.2, falloff 0.6. The part is 70% height and 30% width. A hand-tied bouquet uses its 16 cm handle in place of the vase, with an ideal height ratio of 1.3 to 1.9.
+**Proportion.** `heightRatio = tallest head above rim / vase height`, ideal set per vase (1.3 to 1.7 for a standard vase, falloff 0.8). `widthRatio = arrangement width / arrangement height`, also set per vase (0.8 to 1.2 for a standard vase, wider for a low bowl), falloff 0.6. The part is 70% height and 30% width. A hand-tied bouquet uses its 16 cm handle in place of the vase, with an ideal height ratio of 1.3 to 1.9.
 
 **Balance.** Each stem's visual mass is `headCount * headDiameterCm^2`. A role's share is its mass over the total. Default ideal shares: focal 0.25 to 0.45, secondary 0.15 to 0.35, filler 0.10 to 0.25, greenery 0.15 to 0.35, falloff 0.2. The part is the average across the four roles.
 
 **Color.** Convert each bloom color to OKLCH. Skip greenery and near-neutrals (chroma under 0.04), because white and cream go with anything. Weight the remaining hues by visual mass, then compare them with monochrome, analogous (within 60 degrees), complementary and triadic templates. Hues within 15 degrees of a template color fit perfectly. The score is the best template's fit, where fit falls to 0 at a mean hue error of 30 degrees. All-neutral bouquets score 1.
 
-**Silhouette.** Symmetry is `1 - |leftMoment - rightMoment| / (leftMoment + rightMoment)`, where a moment is visual mass times distance from centre. Coverage splits the 140 degrees above the rim into 7 equal wedges and counts how many contain a head, out of 7 or the number of stems, whichever is smaller. That way a single stem in a bud vase isn't marked down. The part is 60% symmetry and 40% coverage. If both moments are 0, symmetry is 1.
+**Silhouette.** Symmetry is `1 - |leftMoment - rightMoment| / (leftMoment + rightMoment)`, where a moment is visual mass times distance from centre. Coverage splits the 140 degrees above the rim into 7 equal wedges and counts how many contain a head, out of 7 or the number of stems, whichever is smaller. That way a single stem in a bud vase isn't marked down. The part is 60% symmetry and 40% coverage, then loses the share of blooms that are hidden. A bloom is hidden when its centre sits inside a bloom of the same size or bigger. Leaves don't count, because they are meant to sit behind. If both moments are 0, symmetry is 1.
 
 **Spiral.** Used only for hand-tied bouquets. For vase designs this part is left out and the other weights are rescaled to 100.
 
@@ -118,6 +118,7 @@ interface VasePreset {
   rimDiameterCm: number;
   maxStems: number;
   idealHeightRatio: Range;
+  idealWidthRatio: Range;
 }
 
 type Range = readonly [min: number, max: number];
@@ -126,7 +127,6 @@ type ScorePart = 'proportion' | 'balance' | 'color' | 'silhouette' | 'spiral';
 interface GradingRubric {
   id: string;
   weights: Record<ScorePart, number>;   // must total 100
-  idealWidthRatio: Range;
   idealRoleShare: Record<StemRole, Range>;
   passScore: number;                    // 0 to 100
 }
@@ -250,7 +250,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 19: More lessons and challenges.** Lessons on color, shape, seasonal and occasion bouquets, plus more store challenges. *Done when:* a test proves every lesson and challenge can be passed with what it provides.
 - [x] **Task 20: Example designs.** Ready-made bouquets a player can open, study and remix. *Done when:* a test proves every example passes the default rubric.
 - [x] **Task 21: Illustrated basics.** A page that explains the five scored ideas, each with a before and after picture, linked from the score. *Done when:* the page passes the accessibility scan at both sizes.
-- [ ] **Task 22: Hidden blooms.** Mark down bouquets where flowers cover each other, and space out the example designs. *Done when:* tests prove a covered bloom costs marks and names the problem, and no example design hides more than one in ten blooms.
+- [x] **Task 22: Hidden blooms.** Mark down bouquets where flowers cover each other, and space out the example designs. *Done when:* tests prove a covered bloom costs marks and names the problem, and no example design hides more than one in ten blooms.
 
 ## 6. Monetization and distribution
 

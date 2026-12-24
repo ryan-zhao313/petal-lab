@@ -308,6 +308,7 @@ export const catalog: Catalog = {
       rimDiameterCm: 3,
       maxStems: 3,
       idealHeightRatio: [1.3, 1.8],
+      idealWidthRatio: [0.2, 0.9],
     },
     {
       id: 'jam-jar',
@@ -316,6 +317,7 @@ export const catalog: Catalog = {
       rimDiameterCm: 7,
       maxStems: 12,
       idealHeightRatio: [1.2, 1.6],
+      idealWidthRatio: [0.8, 1.3],
     },
     {
       id: 'classic-cylinder',
@@ -324,6 +326,7 @@ export const catalog: Catalog = {
       rimDiameterCm: 10,
       maxStems: 25,
       idealHeightRatio: [1.3, 1.7],
+      idealWidthRatio: [0.8, 1.2],
     },
     {
       id: 'low-bowl',
@@ -331,14 +334,14 @@ export const catalog: Catalog = {
       heightCm: 10,
       rimDiameterCm: 18,
       maxStems: 30,
-      idealHeightRatio: [1, 1.5],
+      idealHeightRatio: [1.1, 1.7],
+      idealWidthRatio: [1.5, 2.4],
     },
   ],
   rubrics: [
     {
       id: 'default',
       weights: { proportion: 25, balance: 25, color: 20, silhouette: 15, spiral: 15 },
-      idealWidthRatio: [0.8, 1.2],
       idealRoleShare: {
         focal: [0.25, 0.45],
         secondary: [0.15, 0.35],

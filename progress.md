@@ -103,3 +103,7 @@ None.
 **2026-12-24, Task 21: Illustrated basics**
 - Added a before and after picture for each of the five scored ideas, linked from the score panel.
 - All 36 browser runs and 178 unit tests pass.
+
+**2026-12-24, Task 22: Hidden blooms**
+- Shape now loses marks for flowers covered by others, and ideal width belongs to each vase, because low bowls should be wide.
+- The arranger gives each flower room. All ten designs score 85 or more with at most one in ten blooms hidden.

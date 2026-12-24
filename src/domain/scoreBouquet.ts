@@ -17,9 +17,10 @@ import {
 } from './types';
 
 /** A hand-tied bouquet has no vase, so its handle below the tie takes the vase's place. */
-export const HAND_TIED_HANDLE: Pick<VasePreset, 'heightCm' | 'idealHeightRatio'> = {
+export const HAND_TIED_HANDLE: Pick<VasePreset, 'heightCm' | 'idealHeightRatio' | 'idealWidthRatio'> = {
   heightCm: 16,
   idealHeightRatio: [1.3, 1.9],
+  idealWidthRatio: [0.8, 1.2],
 };
 
 const NO_TIP_ABOVE = 0.95;
@@ -62,9 +63,9 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
   };
 
   function gradeProportion() {
-    const { idealHeightRatio, heightCm } = base;
-    const result = scoreProportion(heads, heightCm, idealHeightRatio, rubric.idealWidthRatio);
-    return { score: result.score, tip: proportionTip(result, bouquet.vaseId === null, heightCm, idealHeightRatio, rubric.idealWidthRatio) };
+    const { idealHeightRatio, idealWidthRatio, heightCm } = base;
+    const result = scoreProportion(heads, heightCm, idealHeightRatio, idealWidthRatio);
+    return { score: result.score, tip: proportionTip(result, bouquet.vaseId === null, heightCm, idealHeightRatio, idealWidthRatio) };
   }
 
   function gradeBalance() {
@@ -89,7 +90,11 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
   }
 
   function gradeSilhouette() {
-    const { score, symmetry, coverage, heavySide } = scoreSilhouette(heads);
+    const { score, symmetry, coverage, hiddenCount, heavySide } = scoreSilhouette(heads);
+    if (hiddenCount / heads.length > 0.6 * (1 - symmetry) && hiddenCount / heads.length > 0.4 * (1 - coverage)) {
+      const subject = hiddenCount === 1 ? '1 bloom is' : `${hiddenCount} blooms are`;
+      return { score, tip: `${subject} hidden behind others. Lean them apart, or cut them to different heights.` };
+    }
     const unevenCostsMore = 0.6 * (1 - symmetry) >= 0.4 * (1 - coverage);
     const tip = unevenCostsMore
       ? `The ${heavySide} side is heavier. Move a flower to the ${heavySide === 'left' ? 'right' : 'left'}.`

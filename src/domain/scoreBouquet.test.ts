@@ -82,6 +82,11 @@ test('a height that rounds to the target is not called too tall', () => {
   expect(proportion?.tip).not.toContain('vase height');
 });
 
+test('hidden blooms get a tip that counts them', () => {
+  const stacked = { ...pinkBouquet, stems: [...pinkBouquet.stems, put('carnation', 0, 46), put('carnation', 1, 45)] };
+  expect(partOf(stacked, 'silhouette')?.tip).toBe('2 blooms are hidden behind others. Lean them apart, or cut them to different heights.');
+});
+
 test('hand-tied tips talk about the handle, not a vase', () => {
   const tied: Bouquet = { vaseId: null, stems: [put('sunflower', 0, 65, 'cw')] };
   expect(partOf(tied, 'proportion')?.tip).toContain('times the handle length');

@@ -29,11 +29,11 @@ export const designs: readonly Design[] = [
   design(
     'late-summer', 'Late summer', 'A kitchen table in August', 'classic-cylinder',
     ['sunflower', 'snapdragon', 'snapdragon', 'goldenrod', 'goldenrod', 'sunflower', 'snapdragon', 'olive', 'olive', 'olive', 'olive'],
-    'Tall spikes lift the eye and stop heavy round sunflowers from looking like a wall.',
+    'Slim spikes between heavy round sunflowers keep the bunch from looking like a wall.',
   ),
   design(
     'grandmas-garden', "Grandma's garden", 'A visit to someone you love', 'low-bowl',
-    ['hydrangea', 'alstroemeria', 'spray-rose', 'statice', 'statice', 'alstroemeria', 'spray-rose', 'leatherleaf-fern', 'silver-dollar-eucalyptus', 'leatherleaf-fern', 'silver-dollar-eucalyptus', 'statice'],
+    ['hydrangea', 'alstroemeria', 'alstroemeria', 'statice', 'statice', 'spray-rose', 'spray-rose', 'leatherleaf-fern', 'leatherleaf-fern', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus'],
     'A single hydrangea gives a full look for the price of one stem.',
   ),
   design(
@@ -44,11 +44,11 @@ export const designs: readonly Design[] = [
   design(
     'white-linen', 'White linen', 'A calm dinner, or a hard week', 'classic-cylinder',
     ['chrysanthemum', 'chrysanthemum', 'chrysanthemum', 'babys-breath', 'babys-breath', 'rose', 'rose', 'rose', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'ruscus'],
-    'White calms a strong color without fighting it. Leaves become part of the palette.',
+    'White daisies cool down pink roses without fighting them. The grey-green leaves join the palette too.',
   ),
   design(
     'harvest', 'Harvest table', 'Autumn dinners', 'low-bowl',
-    ['dahlia', 'dahlia', 'dahlia', 'carnation', 'carnation', 'waxflower', 'waxflower', 'carnation', 'carnation', 'salal', 'salal', 'waxflower'],
+    ['dahlia', 'dahlia', 'carnation', 'carnation', 'carnation', 'waxflower', 'waxflower', 'carnation', 'salal', 'salal'],
     'Deep red in the middle, lighter pinks outside. Dark flowers pull a design together.',
   ),
   design(
@@ -58,7 +58,7 @@ export const designs: readonly Design[] = [
   ),
   design(
     'blue-hour', 'Blue hour', 'An evening by the window', 'classic-cylinder',
-    ['hydrangea', 'anemone', 'anemone', 'lavender', 'lavender', 'anemone', 'anemone', 'thistle', 'thistle', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'olive', 'olive', 'tulip'],
+    ['hydrangea', 'anemone', 'anemone', 'lavender', 'lavender', 'thistle', 'thistle', 'anemone', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'olive', 'olive'],
     'Blue recedes, so this one looks best against a pale wall in good light.',
   ),
   design(

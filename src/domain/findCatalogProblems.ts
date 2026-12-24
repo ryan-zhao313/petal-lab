@@ -28,6 +28,7 @@ export function findCatalogProblems({ stems, vases, rubrics }: Catalog): string[
     ...vases.flatMap((vase) => {
       const problems = findNonPositive(vase, ['heightCm', 'rimDiameterCm', 'maxStems']);
       if (!isValidRange(vase.idealHeightRatio)) problems.push('idealHeightRatio is not a valid range');
+      if (!isValidRange(vase.idealWidthRatio)) problems.push('idealWidthRatio is not a valid range');
       return problems.map((problem) => `vase ${vase.id}: ${problem}`);
     }),
 
@@ -35,7 +36,6 @@ export function findCatalogProblems({ stems, vases, rubrics }: Catalog): string[
       const problems: string[] = [];
       const totalWeight = sum(Object.values(rubric.weights));
       if (totalWeight !== 100) problems.push(`weights total ${totalWeight}, not 100`);
-      if (!isValidRange(rubric.idealWidthRatio)) problems.push('idealWidthRatio is not a valid range');
 
       const shares = Object.values(rubric.idealRoleShare);
       const canTotalOne = sum(shares.map(([min]) => min)) <= 1 && sum(shares.map(([, max]) => max)) >= 1;

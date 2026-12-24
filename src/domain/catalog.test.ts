@@ -21,11 +21,11 @@ const vase: VasePreset = {
   rimDiameterCm: 10,
   maxStems: 20,
   idealHeightRatio: [1.3, 1.7],
+  idealWidthRatio: [0.8, 1.2],
 };
 const rubric: GradingRubric = {
   id: 'default',
   weights: { proportion: 25, balance: 25, color: 20, silhouette: 15, spiral: 15 },
-  idealWidthRatio: [0.8, 1.2],
   idealRoleShare: { focal: [0.25, 0.45], secondary: [0.15, 0.35], filler: [0.1, 0.25], greenery: [0.15, 0.35] },
   passScore: 70,
 };

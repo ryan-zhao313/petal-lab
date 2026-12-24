@@ -28,3 +28,17 @@ test('a single upright flower is not marked down for gaps', () => {
 test('an empty bouquet scores 0, not NaN', () => {
   expect(scoreSilhouette([]).score).toBe(0);
 });
+
+test('a small bloom covered by a big one counts as hidden and costs marks', () => {
+  const covered = scoreSilhouette([...fan, makeHead({ headDiameterCm: 3, x: 0, y: 19 })]);
+  expect(covered.hiddenCount).toBe(1);
+  expect(covered.score).toBeLessThan(scoreSilhouette(fan).score - 0.1);
+});
+
+test('two equal blooms in one spot hide one bloom, not two', () => {
+  expect(scoreSilhouette([makeHead(), makeHead()]).hiddenCount).toBe(1);
+});
+
+test('leaves may sit behind flowers', () => {
+  expect(scoreSilhouette([makeHead(), makeHead({ role: 'greenery' })]).hiddenCount).toBe(0);
+});
