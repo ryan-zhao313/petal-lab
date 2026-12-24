@@ -91,3 +91,7 @@ None.
 **2026-12-24, Task 18: Flower library**
 - Added 12 flowers for 27 in total, each with its own drawing, plus season, vase life, care and pet warnings.
 - The notes come from general knowledge. A florist should check them, and a vet the pet warnings, before launch.
+
+**2026-12-24, Task 19: More lessons and challenges**
+- Added three free lessons, a second pack with two lessons, six store bunches and three challenges.
+- Every lesson and challenge is proven passable by the test solver.

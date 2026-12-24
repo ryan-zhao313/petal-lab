@@ -45,6 +45,27 @@ export const storeBunches: readonly StoreBunch[] = [
       { stemId: 'leatherleaf-fern', count: 3 },
     ],
   },
+  { id: 'mums', name: 'White mums', priceCents: 499, contents: [{ stemId: 'chrysanthemum', count: 5 }] },
+  { id: 'ranunculus', name: 'Ranunculus bunch', priceCents: 799, contents: [{ stemId: 'ranunculus', count: 8 }] },
+  { id: 'peonies', name: 'Peony trio', priceCents: 1199, contents: [{ stemId: 'peony', count: 3 }] },
+  { id: 'anemones', name: 'Blue anemones', priceCents: 699, contents: [{ stemId: 'anemone', count: 6 }] },
+  {
+    id: 'meadow',
+    name: 'Meadow bunch',
+    priceCents: 899,
+    contents: [
+      { stemId: 'sunflower', count: 1 },
+      { stemId: 'snapdragon', count: 3 },
+      { stemId: 'goldenrod', count: 3 },
+      { stemId: 'olive', count: 3 },
+    ],
+  },
+  {
+    id: 'spring-green',
+    name: 'Waxflower and olive',
+    priceCents: 549,
+    contents: [{ stemId: 'waxflower', count: 4 }, { stemId: 'olive', count: 4 }],
+  },
 ];
 
 export const budgetChallenges: readonly BudgetChallenge[] = [
@@ -71,6 +92,30 @@ export const budgetChallenges: readonly BudgetChallenge[] = [
     budgetCents: 2500,
     maxBunches: 4,
     bunchIds: ['roses', 'sunflowers', 'hydrangeas', 'carnations', 'tulips', 'alstroemeria', 'babys-breath', 'purple-filler', 'greens'],
+  },
+  {
+    id: 'one-bunch-rescue',
+    title: 'One-bunch rescue',
+    brief: 'You grabbed one mixed bunch on the way. Cut it, sort it and make it look chosen.',
+    budgetCents: 1000,
+    maxBunches: 1,
+    bunchIds: ['garden-mix', 'meadow'],
+  },
+  {
+    id: 'spring-market',
+    title: 'Spring market',
+    brief: 'Everything is in season and nothing lasts long. Make the most of today.',
+    budgetCents: 2600,
+    maxBunches: 3,
+    bunchIds: ['peonies', 'ranunculus', 'tulips', 'anemones', 'spring-green', 'greens'],
+  },
+  {
+    id: 'white-dinner',
+    title: 'White dinner',
+    brief: 'The host asked for something quiet. Keep it pale and keep it cheap.',
+    budgetCents: 2300,
+    maxBunches: 4,
+    bunchIds: ['mums', 'roses', 'babys-breath', 'greens', 'spring-green', 'hydrangeas'],
   },
 ];
 

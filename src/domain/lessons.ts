@@ -78,6 +78,44 @@ export const lessons: readonly Lesson[] = [
     packId: null,
   },
   {
+    id: 'opposites-attract',
+    title: 'Opposites attract',
+    goal: 'Use two opposite colors without a fight.',
+    steps: [
+      { text: 'Purple and yellow face each other on the color wheel, so each makes the other look brighter. Keep to just those two.', focus: 'color' },
+      { text: 'Let one color lead and the other visit. One sunflower is enough next to several purple stems.', focus: 'balance' },
+    ],
+    stemIds: ['sunflower', 'tulip', 'snapdragon', 'carnation', 'statice', 'goldenrod', 'leatherleaf-fern', 'ruscus'],
+    vaseId: 'classic-cylinder',
+    packId: null,
+  },
+  {
+    id: 'spring-jar',
+    title: 'Spring in a jar',
+    goal: 'Arrange short, soft-stemmed spring flowers.',
+    steps: [
+      { text: 'Spring stems are short and bend easily. A small jar holds them up. Trim to about one and a half times its height.', focus: 'proportion' },
+      { text: 'Pack the stems close so they support each other, and spread them evenly to both sides.', focus: 'silhouette' },
+      { text: 'Let one peony be the star, with ranunculus around it.', focus: 'balance' },
+    ],
+    stemIds: ['peony', 'ranunculus', 'tulip', 'anemone', 'waxflower', 'olive', 'ruscus'],
+    vaseId: 'jam-jar',
+    packId: null,
+  },
+  {
+    id: 'spikes-and-rounds',
+    title: 'Spikes and rounds',
+    goal: 'Mix flower shapes so the eye keeps moving.',
+    steps: [
+      { text: 'A bouquet of only round flowers looks flat. Add snapdragons for height, with their tips highest.', focus: 'proportion' },
+      { text: 'Fill between them with sunflowers low in the middle, and goldenrod in the gaps.', focus: 'balance' },
+      { text: 'Lean the outer spikes outwards to draw the edge of a fan.', focus: 'silhouette' },
+    ],
+    stemIds: ['sunflower', 'snapdragon', 'chrysanthemum', 'goldenrod', 'olive', 'leatherleaf-fern'],
+    vaseId: 'classic-cylinder',
+    packId: null,
+  },
+  {
     id: 'low-and-lush',
     title: 'Low and lush',
     goal: 'Make a centrepiece that guests can see over.',
@@ -102,6 +140,32 @@ export const lessons: readonly Lesson[] = [
     stemIds: ['rose', 'gerbera', 'tulip', 'spray-rose', 'carnation', 'babys-breath', 'waxflower', 'ruscus', 'silver-dollar-eucalyptus'],
     vaseId: 'jam-jar',
     packId: 'table-workshop',
+  },
+  {
+    id: 'autumn-gift-wrap',
+    title: 'An autumn gift',
+    goal: 'Hand-tie a rich, dark bouquet that travels well.',
+    steps: [
+      { text: 'Hold one dahlia upright in the middle. It is the heart of the bouquet.', focus: 'proportion' },
+      { text: 'Add pinks and leaves around it, turning the bunch a little with every stem.', focus: 'balance' },
+      { text: 'Flip any circled stem so the spiral stays open. Crossed stems snap when you tie the ribbon.', focus: 'spiral' },
+    ],
+    stemIds: ['dahlia', 'rose', 'carnation', 'spray-rose', 'waxflower', 'salal', 'olive'],
+    vaseId: null,
+    packId: 'gift-recipes',
+  },
+  {
+    id: 'calm-in-white',
+    title: 'Calm in white',
+    goal: 'Make a quiet bouquet for a hard week.',
+    steps: [
+      { text: 'White goes with everything, so color is the easy part. Shape matters more, because there is nothing to hide behind.', focus: 'silhouette' },
+      { text: 'Use a few pale roses as the stars, with white chrysanthemums around them.', focus: 'balance' },
+      { text: 'Keep it a little lower than usual. Quiet bouquets sit close to the vase.', focus: 'proportion' },
+    ],
+    stemIds: ['rose', 'spray-rose', 'chrysanthemum', 'babys-breath', 'silver-dollar-eucalyptus', 'olive'],
+    vaseId: 'classic-cylinder',
+    packId: 'gift-recipes',
   },
 ];
 

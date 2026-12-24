@@ -13,6 +13,12 @@ export const packs: readonly Pack[] = [
     description: 'Low designs that guests can talk over, for dinners, parties and small weddings.',
     checkoutUrl: null,
   },
+  {
+    id: 'gift-recipes',
+    title: 'Gift recipe pack',
+    description: 'Bouquets for the moments when you want to get it right.',
+    checkoutUrl: null,
+  },
 ];
 
 /** Checks unlock codes. Null until `npm run pack-codes -- keys` has made a key pair, which keeps unlocking switched off. */
