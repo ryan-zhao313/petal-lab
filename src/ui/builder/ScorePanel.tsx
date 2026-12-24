@@ -60,11 +60,12 @@ interface Props {
   bouquet: Bouquet;
   report: ScoreReport;
   passScore: number;
+  hasTip: boolean;
   /** Called with the rule under the pointer or in focus, and with null when it leaves. */
   onPoint: (part: Part | null) => void;
 }
 
-export function ScorePanel({ bouquet, report, passScore, onPoint }: Props) {
+export function ScorePanel({ bouquet, report, passScore, hasTip, onPoint }: Props) {
   const { total, parts, topTip } = report;
   const isIkebana = Boolean(findVase(bouquet.vaseId)?.pins);
   const [openPart, setOpenPart] = useState<Part | null>(null);
@@ -84,7 +85,7 @@ export function ScorePanel({ bouquet, report, passScore, onPoint }: Props) {
         <p>{verdict(report, passScore, isIkebana, isEarly)}</p>
         <p className="score-note">Score out of 100</p>
       </div>
-      <p className="score-tip">{parts.length === 0 ? (isIkebana ? 'Start with one long branch. The rest will follow it.' : 'Start with one big flower you love. The rest will follow it.') : (shownTip ?? 'Nothing to fix. Send it to someone!')}</p>
+      {hasTip && <p className="score-tip">{parts.length === 0 ? (isIkebana ? 'Start with one long branch. The rest will follow it.' : 'Start with one big flower you love. The rest will follow it.') : (shownTip ?? 'Nothing to fix. Send it to someone!')}</p>}
       <ul className="rules">
         {parts.map((report) => {
           const { part } = report;

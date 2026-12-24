@@ -1,15 +1,14 @@
 import { Ajv2020 } from 'ajv/dist/2020';
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import lessonData from '../../data/lessons.json';
 import stemData from '../../data/stems.json';
 import stemSchema from '../../data/stems.schema.json';
 import { arrangeDome } from './arrange';
 import { catalog } from './catalog';
-import { isLessonPassed, lessons } from './lessons';
+import { isStepDone, lessons } from './lessons';
 import { RULES } from './rules';
 import { scoreBouquet } from './scoreBouquet';
-import { SCORE_PARTS, STEM_ROLES, type Bouquet, type ScorePart } from './types';
+import { SCORE_PARTS, STEM_ROLES, type Bouquet, type ScorePart, type StemRole } from './types';
 
 const page = readFileSync('docs/floral-rules.md', 'utf8');
 const tableRows = page
@@ -41,8 +40,9 @@ test('the stem file matches its schema and covers every job', () => {
 
 test('lessons name only rules and stems that exist', () => {
   const stemIds = catalog.stems.map(({ id }) => id);
-  for (const { steps, stemIds: offered } of lessonData.lessons) {
-    expect(steps.filter(({ rule }) => !SCORE_PARTS.includes(rule as ScorePart))).toEqual([]);
+  for (const { steps, stemIds: offered } of lessons) {
+    expect(steps.filter(({ rule }) => rule && rule !== 'height' && !SCORE_PARTS.includes(rule))).toEqual([]);
+    expect(steps.flatMap(({ needs = {} }) => Object.keys(needs)).filter((id) => !offered.includes(id) && !STEM_ROLES.includes(id as StemRole))).toEqual([]);
     expect(offered.filter((id) => !stemIds.includes(id))).toEqual([]);
   }
 });
@@ -53,8 +53,8 @@ const partOf = (bouquet: Bouquet, rule: ScorePart) => grade(bouquet).parts.find(
 test.each(lessons.map((lesson) => [lesson.id, lesson] as const))('%s is not passed by one flower, or by one of a kind packed in', (_id, lesson) => {
   const first = lesson.stemIds[0]!;
   for (const count of [1, lesson.vaseId === 'bud-vase' ? 3 : 9]) {
-    const report = grade(arrangeDome(lesson.vaseId, Array<string>(count).fill(first)));
-    expect(isLessonPassed(lesson, report, RULES.passScore)).toBe(false);
+    const bouquet = arrangeDome(lesson.vaseId, Array<string>(count).fill(first));
+    expect(lesson.steps.every((step) => isStepDone(step, bouquet, grade(bouquet)))).toBe(false);
   }
 });
 

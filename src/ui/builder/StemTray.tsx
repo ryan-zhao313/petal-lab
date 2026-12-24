@@ -2,7 +2,7 @@ import { catalog } from '../../domain/catalog';
 import { STEM_ROLES, type PlacedStem, type StemRole } from '../../domain/types';
 import { StemPortrait } from '../drawing/StemPortrait';
 
-const ROLE_NAMES: Record<StemRole, string> = {
+export const ROLE_NAMES: Record<StemRole, string> = {
   focal: 'Big flowers',
   secondary: 'Medium flowers',
   filler: 'Small flowers',

@@ -33,11 +33,13 @@ interface Props {
   isResumed?: boolean;
   /** The ikebana shape to begin with, for a bowl with a pin holder. */
   startStyleId?: string;
-  /** Shown above the score, such as lesson steps. */
-  renderGuide?: (report: ScoreReport, bouquet: Bouquet) => ReactNode;
+  /** Shown above the score, such as lesson steps. `restart` empties the bench, and Undo brings it back. */
+  renderGuide?: (report: ScoreReport, bouquet: Bouquet, restart: () => void) => ReactNode;
+  /** True when the guide gives its own tips, so the coach does not give a second, different one. */
+  guideGivesTips?: boolean;
 }
 
-export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false, canChangeColor = false, isResumed = true, startStyleId = ikebanaStyles[0]!.id, renderGuide }: Props) {
+export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false, canChangeColor = false, isResumed = true, startStyleId = ikebanaStyles[0]!.id, renderGuide, guideGivesTips = false }: Props) {
   const [state, dispatch] = useReducer(builderReducer, null, () => startBuilder((isResumed && loadBouquet(slot)) || start));
   const [pointedPart, setPointedPart] = useState<PartReport['part'] | null>(null);
   const [isGifting, setIsGifting] = useState(false);
@@ -89,8 +91,8 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
       <div className="side" tabIndex={0}>
         {isGifting && !isEmpty && <GiftForm bouquet={bouquet} onClose={() => setIsGifting(false)} />}
         {style && <SchoolGuide bouquet={bouquet} style={style} onChange={setStyleId} />}
-        {renderGuide?.(report, bouquet)}
-        <ScorePanel bouquet={bouquet} report={report} passScore={rubric.passScore} onPoint={setPointedPart} />
+        {renderGuide?.(report, bouquet, () => dispatch({ type: 'load', bouquet: start }))}
+        <ScorePanel bouquet={bouquet} report={report} passScore={rubric.passScore} hasTip={!guideGivesTips} onPoint={setPointedPart} />
         {!isEmpty && (
           <a className="recipe-link" href={`#/recipe/${encodeGift({ bouquet, to: '', from: '', note: '' })}`}>
             See what to buy

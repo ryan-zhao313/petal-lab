@@ -247,3 +247,10 @@ None.
 **2026-12-24: Flip changes the picture**
 - Flip only changed the score, and the bouquet looked the same. Now a crossed stem kicks out below the tie and Flip tucks it back into the spiral. The points are the same as before.
 - Lint, types, 401 unit tests, build and 78 browser runs pass.
+
+**2026-12-24: Lessons that keep their checks**
+- Checks were worked out from the live score, so they vanished when the next stem lowered it. In a trace, 14 of 20 lessons lost a check while building, and 18 gave one after a single stem.
+- Steps now go in order, count the stems they ask for, and stay checked after a change or a reload. Every lesson ends with "Reach 70 points", then links to the next one. Start over empties the vase, and Undo brings it back.
+- All 20 lessons were rewritten as short tasks. A test does what each step says and proves its check comes.
+- Assumption: a finished step is not taken away if a later change breaks its rule. The pass score at the end covers that.
+- Lint, types, 402 unit tests, build and 80 browser runs pass.

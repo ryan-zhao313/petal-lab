@@ -24,7 +24,7 @@ Sources and guesses are in [research-notes.md](research-notes.md). The numbers l
 | nudge | 0.5 | One thing to change. |
 | clash | 0 | A clear problem. |
 
-A bouquet passes at 70 points. A lesson also needs a pass on each rule its steps name.
+A bouquet passes at 70 points. A lesson is done one step at a time. Each step may ask for some stems, and for a pass on one rule. A finished step stays checked, and the last step is the pass score.
 
 ## Tolerances
 

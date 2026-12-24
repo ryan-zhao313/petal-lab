@@ -59,3 +59,25 @@ test('lessons open on the first group that is not finished', () => {
   open('/lessons');
   expect(screen.getByRole<HTMLInputElement>('radio', { name: 'Playing with color' }).checked).toBe(true);
 });
+
+test('a finished lesson step stays checked when the bouquet changes, and after coming back', async () => {
+  open('/lessons/spiral-hand-tie');
+  for (const name of ['Rose', 'Rose', 'Carnation', 'Carnation']) fireEvent.click(screen.getByRole('button', { name }));
+  await screen.findByText('Done:');
+  fireEvent.click(screen.getByRole('button', { name: 'Remove' }));
+  expect(screen.getByText('Done:')).toBeTruthy();
+
+  cleanup();
+  open('/lessons/spiral-hand-tie');
+  expect(screen.getByText('Done:')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Start over' }));
+  expect(screen.queryByText('Done:')).toBeNull();
+});
+
+test('a later lesson step does not get its check first', async () => {
+  open('/lessons/one-color-three-sizes');
+  fireEvent.click(screen.getByRole('button', { name: 'Carnation' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Spray rose' }));
+  await new Promise((resolve) => setTimeout(resolve, 700));
+  expect(screen.queryByText('Done:')).toBeNull();
+});

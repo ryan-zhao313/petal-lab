@@ -1268,6 +1268,12 @@ svg {
   font-weight: 650;
 }
 
+div.passed {
+  display: grid;
+  justify-items: start;
+  gap: var(--s3);
+}
+
 .steps {
   display: grid;
   gap: var(--s3);
@@ -1287,6 +1293,61 @@ svg {
   height: 1.5rem;
   border: 1px solid #978d7e;
   border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.steps > li:not(.now) {
+  color: var(--ink-soft);
+}
+
+.steps > .now {
+  margin-inline: calc(-1 * var(--s2));
+  padding: var(--s3) var(--s2);
+  border-radius: 12px;
+  background: var(--honey-tint);
+}
+
+.steps p {
+  margin-top: var(--s1);
+}
+
+.step-needs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-top: var(--s2);
+}
+
+.step-needs li {
+  padding: 0.125rem var(--s2);
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.875rem;
+}
+
+.step-needs span {
+  font-weight: 650;
+}
+
+.step-needs .met {
+  background: var(--sage);
+  color: #ffffff;
+}
+
+.steps .step-tip {
+  margin-top: var(--s2);
+  font-weight: 650;
+}
+
+.step-bar {
+  display: none;
+}
+
+.steps .now .step-mark {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
 }
 
 .steps .done .step-mark {
@@ -2322,6 +2383,28 @@ details ul {
     padding: var(--s4);
   }
 
+  .step-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s1) var(--s3);
+    padding: var(--s3) var(--s4);
+    background: var(--honey-tint);
+    box-shadow: 0 -1px 0 var(--line);
+  }
+
+  .step-bar .step-needs {
+    margin-top: 0;
+  }
+
+  .builder:has(.step-bar) {
+    padding-bottom: 6rem;
+  }
+
   .toolbar {
     padding: 0 var(--s2);
     border-bottom: 1px solid var(--line);
@@ -2465,6 +2548,11 @@ details ul {
 }
 
 @media (max-width: 23rem) {
+  .tool {
+    min-width: 0;
+    padding-inline: 0.1875rem;
+  }
+
   .site-header nav a {
     padding: var(--s1) 1px;
     font-size: 0.6875rem;

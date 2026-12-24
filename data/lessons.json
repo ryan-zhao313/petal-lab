@@ -5,10 +5,11 @@
       "title": "Cut to the right height",
       "goal": "Know how long to cut stems for any vase.",
       "steps": [
-        { "text": "Shop flowers come much too long. Add a rose, then trim it until the bouquet is about one and a half times the height of the vase.", "rule": "proportion" },
-        { "text": "Add carnations, filler and leaves around it, each a little shorter toward the edge.", "rule": "balance" }
+        {"title": "Trim one rose", "text": "Shop flowers come much too long. Aim for one and a half times the height of the vase.", "needs": {"rose": 1}, "rule": "height"},
+        {"title": "Add carnations around it", "text": "Cut each one a little shorter than the rose, and put some on each side.", "needs": {"rose": 1, "carnation": 2}, "rule": "height"},
+        {"title": "Fill in with small flowers and leaves", "text": "They hide the gaps and the rim.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"}
       ],
-      "stemIds": [ "rose", "carnation", "babys-breath", "ruscus" ],
+      "stemIds": ["rose", "carnation", "babys-breath", "ruscus"],
       "vaseId": "classic-cylinder",
       "packId": null
     },
@@ -17,10 +18,11 @@
       "title": "Every stem has a job",
       "goal": "Mix star flowers, supporting flowers, filler and leaves.",
       "steps": [
-        { "text": "Start with two or three gerberas, trimmed to suit the vase. They are the stars, so they should take up about a third of the bouquet.", "rule": "proportion" },
-        { "text": "Support them with smaller flowers, then fill the gaps with filler and leaves. Watch Variety rise as each job is filled.", "rule": "balance" }
+        {"title": "Pick the stars", "text": "Two gerberas catch the eye first. Trim them to suit the vase.", "needs": {"gerbera": 2}, "rule": "height"},
+        {"title": "Add support", "text": "Medium flowers repeat the color and make the stars look bigger.", "needs": {"secondary": 2}},
+        {"title": "Fill and frame", "text": "Small flowers soften the gaps. Leaves draw the edge.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"}
       ],
-      "stemIds": [ "gerbera", "spray-rose", "carnation", "babys-breath", "leatherleaf-fern", "silver-dollar-eucalyptus" ],
+      "stemIds": ["gerbera", "spray-rose", "carnation", "babys-breath", "leatherleaf-fern", "silver-dollar-eucalyptus"],
       "vaseId": "classic-cylinder",
       "packId": null
     },
@@ -29,10 +31,11 @@
       "title": "Colors that sit together",
       "goal": "Build a calm bouquet from neighboring colors.",
       "steps": [
-        { "text": "Yellow, orange and peach are neighbors on the color wheel, so they always look settled together. Choose flowers from one side of the wheel.", "rule": "color" },
-        { "text": "One flower here does not belong. If Color drops, swap it out. Finish with leaves and white filler, which go with everything.", "rule": "balance" }
+        {"title": "Start with yellow and orange", "text": "They are neighbors on the color wheel, so they look settled together.", "needs": {"focal": 2}, "rule": "color"},
+        {"title": "Add a third neighbor", "text": "Peach fits here. One flower on the shelf does not, so watch Color.", "needs": {"focal": 2, "secondary": 2}, "rule": "color"},
+        {"title": "Finish with white and leaves", "text": "They go with everything.", "needs": {"filler": 2, "greenery": 3}, "rule": "balance"}
       ],
-      "stemIds": [ "sunflower", "lily", "spray-rose", "statice", "babys-breath", "ruscus", "leatherleaf-fern" ],
+      "stemIds": ["sunflower", "lily", "spray-rose", "statice", "babys-breath", "ruscus", "leatherleaf-fern"],
       "vaseId": "classic-cylinder",
       "packId": null
     },
@@ -41,11 +44,11 @@
       "title": "A round, even shape",
       "goal": "Balance left and right without making both sides match exactly.",
       "steps": [
-        { "text": "Place stems in a fan, from one side to the other. Each bloom should fill its own space.", "rule": "silhouette" },
-        { "text": "A low bowl suits a wide, low shape. Keep the tallest bloom close to the height of the bowl.", "rule": "proportion" },
-        { "text": "Tuck waxflower and leaves between the blooms, so the bowl is not made of one kind of flower.", "rule": "balance" }
+        {"title": "Trim one rose for the bowl", "text": "A low bowl suits a low bouquet. Stay close to the height of the bowl.", "needs": {"rose": 1}, "rule": "height"},
+        {"title": "Fan flowers to both sides", "text": "Add four medium flowers. Each bloom should fill its own space.", "needs": {"secondary": 4}, "rule": "silhouette"},
+        {"title": "Fill the gaps", "text": "Add a second rose, then tuck small flowers and leaves between the blooms.", "needs": {"focal": 2, "filler": 3, "greenery": 2}, "rule": "balance"}
       ],
-      "stemIds": [ "alstroemeria", "rose", "carnation", "waxflower", "silver-dollar-eucalyptus", "ruscus" ],
+      "stemIds": ["alstroemeria", "rose", "carnation", "waxflower", "silver-dollar-eucalyptus", "ruscus"],
       "vaseId": "low-bowl",
       "packId": null
     },
@@ -54,10 +57,11 @@
       "title": "The spiral hand-tie",
       "goal": "Hold a bouquet so the stems spiral and it stands on its own.",
       "steps": [
-        { "text": "Build a mix of flowers, filler and leaves. The stems start criss-crossed, the way most people hold them.", "rule": "balance" },
-        { "text": "Select each circled stem and press Flip. When every stem leans the same way, the bundle twists into a neat spiral.", "rule": "spiral" }
+        {"title": "Gather your flowers", "text": "Two roses and two carnations are a good start.", "needs": {"rose": 2, "carnation": 2}},
+        {"title": "Add small flowers and leaves", "text": "The stems start criss-crossed, the way most people hold them.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"},
+        {"title": "Flip every circled stem", "text": "Tap a circled flower and press Flip. When all stems lean one way, the bunch twists into a spiral.", "rule": "spiral"}
       ],
-      "stemIds": [ "waxflower", "rose", "carnation", "ruscus", "silver-dollar-eucalyptus" ],
+      "stemIds": ["waxflower", "rose", "carnation", "ruscus", "silver-dollar-eucalyptus"],
       "vaseId": null,
       "packId": null
     },
@@ -66,10 +70,11 @@
       "title": "Opposites attract",
       "goal": "Use two opposite colors without a fight.",
       "steps": [
-        { "text": "Purple and yellow face each other on the color wheel, so each makes the other look brighter. Keep to just those two.", "rule": "color" },
-        { "text": "Let one color lead and the other visit. One sunflower is enough next to several purple stems.", "rule": "balance" }
+        {"title": "Lead with purple", "text": "Let one color lead. Purple tulips and statice do it here.", "needs": {"tulip": 3, "statice": 1}, "rule": "color"},
+        {"title": "Add one yellow visitor", "text": "Yellow sits across the wheel, so each color makes the other look brighter. One sunflower is enough.", "needs": {"sunflower": 1}, "rule": "color"},
+        {"title": "Calm it with leaves", "text": "Green gives two strong colors room to breathe.", "needs": {"greenery": 2}, "rule": "balance"}
       ],
-      "stemIds": [ "sunflower", "tulip", "snapdragon", "carnation", "statice", "goldenrod", "leatherleaf-fern", "ruscus" ],
+      "stemIds": ["sunflower", "tulip", "snapdragon", "carnation", "statice", "goldenrod", "leatherleaf-fern", "ruscus"],
       "vaseId": "classic-cylinder",
       "packId": null
     },
@@ -78,11 +83,11 @@
       "title": "Spring in a jar",
       "goal": "Arrange short, soft-stemmed spring flowers.",
       "steps": [
-        { "text": "Spring stems are short and bend easily. A small jar holds them up. Trim to about one and a half times its height.", "rule": "proportion" },
-        { "text": "Pack the stems close so they support each other, and spread them evenly to both sides.", "rule": "silhouette" },
-        { "text": "Let one peony be the star, with ranunculus around it.", "rule": "balance" }
+        {"title": "Trim one peony", "text": "Spring stems bend easily, and a small jar holds them up. Keep it short.", "needs": {"peony": 1}, "rule": "height"},
+        {"title": "Pack in spring flowers", "text": "Set them close on both sides, so they support each other.", "needs": {"secondary": 2}},
+        {"title": "Fill the gaps", "text": "Small flowers and leaves finish the jar.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"}
       ],
-      "stemIds": [ "peony", "ranunculus", "tulip", "anemone", "waxflower", "olive", "ruscus" ],
+      "stemIds": ["peony", "ranunculus", "tulip", "anemone", "waxflower", "olive", "ruscus"],
       "vaseId": "jam-jar",
       "packId": null
     },
@@ -91,11 +96,12 @@
       "title": "Spikes and rounds",
       "goal": "Mix flower shapes so the eye keeps moving.",
       "steps": [
-        { "text": "A bouquet of only round flowers looks flat. Add snapdragons for height, with their tips highest.", "rule": "proportion" },
-        { "text": "Fill between them with sunflowers low in the middle, and goldenrod in the gaps.", "rule": "balance" },
-        { "text": "Lean the outer spikes outward to draw the edge of a fan.", "rule": "silhouette" }
+        {"title": "Stand up the spikes", "text": "Only round flowers would look flat. Let the snapdragon tips be the highest point.", "needs": {"snapdragon": 2}, "rule": "height"},
+        {"title": "Put a round flower between them", "text": "A sunflower low in the middle gives the eye a place to rest.", "needs": {"sunflower": 1}},
+        {"title": "Fill the gaps", "text": "Goldenrod and leaves go in between.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"},
+        {"title": "Open the fan", "text": "Lean the outer stems outward, the same on both sides.", "rule": "silhouette"}
       ],
-      "stemIds": [ "sunflower", "snapdragon", "chrysanthemum", "goldenrod", "olive", "leatherleaf-fern" ],
+      "stemIds": ["sunflower", "snapdragon", "chrysanthemum", "goldenrod", "olive", "leatherleaf-fern"],
       "vaseId": "classic-cylinder",
       "packId": null
     },
@@ -104,10 +110,11 @@
       "title": "One color, three sizes",
       "goal": "Make a single color look rich, not flat.",
       "steps": [
-        { "text": "Pick pink and stay there. Add roses, then the smaller carnations and spray roses in the same family.", "rule": "color" },
-        { "text": "Now let size do the work: large blooms, medium blooms, then tiny waxflower. Finish with leaves.", "rule": "balance" }
+        {"title": "Start with big pink", "text": "Two roses set the color.", "needs": {"rose": 2}, "rule": "color"},
+        {"title": "Add a medium pink", "text": "Stay in the same family. Now size does the work.", "needs": {"secondary": 2}, "rule": "color"},
+        {"title": "Finish tiny", "text": "Waxflower is the smallest size. Leaves give an edge.", "needs": {"waxflower": 1, "greenery": 2}, "rule": "balance"}
       ],
-      "stemIds": [ "rose", "carnation", "spray-rose", "waxflower", "ruscus", "silver-dollar-eucalyptus" ],
+      "stemIds": ["rose", "carnation", "spray-rose", "waxflower", "ruscus", "silver-dollar-eucalyptus"],
       "vaseId": "classic-cylinder",
       "packId": null
     },
@@ -116,10 +123,11 @@
       "title": "Let the leaves work",
       "goal": "Get a full bouquet from only a few flowers.",
       "steps": [
-        { "text": "Begin with leaves, not flowers. Fan them out to both sides to draw the shape first.", "rule": "silhouette" },
-        { "text": "Drop a few flowers into the gaps. Leaves cost less than blooms, and they make each bloom stand out.", "rule": "balance" }
+        {"title": "Fan out the leaves first", "text": "Five stems, spread to both sides, draw the whole shape.", "needs": {"greenery": 5}, "rule": "silhouette"},
+        {"title": "Drop in the flowers", "text": "Leaves make each bloom stand out, so you need only a few.", "needs": {"focal": 2, "secondary": 2}},
+        {"title": "Balance the mix", "text": "Add two small flowers, then top up whatever is missing.", "needs": {"filler": 2}, "rule": "balance"}
       ],
-      "stemIds": [ "gerbera", "carnation", "babys-breath", "ruscus", "salal", "leatherleaf-fern", "silver-dollar-eucalyptus" ],
+      "stemIds": ["gerbera", "carnation", "babys-breath", "ruscus", "salal", "leatherleaf-fern", "silver-dollar-eucalyptus"],
       "vaseId": "classic-cylinder",
       "packId": null
     },
@@ -128,11 +136,11 @@
       "title": "A meadow in a jar",
       "goal": "Make a bouquet look picked, not placed.",
       "steps": [
-        { "text": "Meadows are airy, so use thin stems and small flowers. Keep every bloom in its own patch of air.", "rule": "silhouette" },
-        { "text": "Loose does not mean tall. Trim until the flowers sit about one and a half times the height of the jar.", "rule": "proportion" },
-        { "text": "Give the eye one place to rest. A single sunflower is enough.", "rule": "balance" }
+        {"title": "Give the eye one resting place", "text": "A single sunflower is enough. Trim it to suit the jar.", "needs": {"sunflower": 1}, "rule": "height"},
+        {"title": "Scatter small flowers", "text": "Meadows are airy. Keep every bloom in its own patch of air.", "needs": {"secondary": 1, "filler": 1}},
+        {"title": "Add wispy leaves", "text": "Olive and fern look loose, like grass.", "needs": {"greenery": 2}, "rule": "balance"}
       ],
-      "stemIds": [ "sunflower", "chrysanthemum", "goldenrod", "babys-breath", "olive", "leatherleaf-fern" ],
+      "stemIds": ["sunflower", "chrysanthemum", "goldenrod", "babys-breath", "olive", "leatherleaf-fern"],
       "vaseId": "jam-jar",
       "packId": null
     },
@@ -141,11 +149,11 @@
       "title": "Evening blues",
       "goal": "Use cool colors without losing them in the shadows.",
       "steps": [
-        { "text": "Blue and purple are neighbors, so they blend softly. Keep the whole bowl on that side of the wheel.", "rule": "color" },
-        { "text": "Cool colors fade in dim light. Add white filler and pale leaves so the shape still shows.", "rule": "balance" },
-        { "text": "Keep it low and wide, with the hydrangea near the middle.", "rule": "proportion" }
+        {"title": "Set a hydrangea low", "text": "It sits near the middle of the bowl. Keep it short.", "needs": {"hydrangea": 1}, "rule": "height"},
+        {"title": "Add blue and purple", "text": "They are neighbors, so they blend softly.", "needs": {"hydrangea": 1, "anemone": 2}, "rule": "color"},
+        {"title": "Lift it with pale stems", "text": "Cool colors fade in dim light. White and pale leaves keep the shape visible.", "needs": {"filler": 2, "greenery": 2}, "rule": "balance"}
       ],
-      "stemIds": [ "hydrangea", "anemone", "lavender", "thistle", "statice", "babys-breath", "silver-dollar-eucalyptus", "olive" ],
+      "stemIds": ["hydrangea", "anemone", "lavender", "thistle", "statice", "babys-breath", "silver-dollar-eucalyptus", "olive"],
       "vaseId": "low-bowl",
       "packId": null
     },
@@ -154,10 +162,11 @@
       "title": "Winter greens",
       "goal": "Make a festive bouquet from very few flowers and a lot of texture.",
       "steps": [
-        { "text": "Start with fir and leaves, fanned out to both sides. Winter greens are cheap and last for weeks.", "rule": "silhouette" },
-        { "text": "Add one amaryllis as the star, with white chrysanthemums around it. Berries fill the last gaps and repeat the red.", "rule": "balance" }
+        {"title": "Fan out the greens", "text": "Fir and salal are cheap and last for weeks. Fill both sides.", "needs": {"greenery": 3}, "rule": "silhouette"},
+        {"title": "Add one amaryllis", "text": "It is the star. Trim it to suit the vase.", "needs": {"amaryllis": 1}, "rule": "height"},
+        {"title": "Surround it with white and berries", "text": "White chrysanthemums calm it. Berries repeat the red.", "needs": {"chrysanthemum": 2, "filler": 1}, "rule": "balance"}
       ],
-      "stemIds": [ "amaryllis", "chrysanthemum", "hypericum", "babys-breath", "noble-fir", "salal" ],
+      "stemIds": ["amaryllis", "chrysanthemum", "hypericum", "babys-breath", "noble-fir", "salal"],
       "vaseId": "classic-cylinder",
       "packId": null
     },
@@ -166,11 +175,12 @@
       "title": "Tall and slim",
       "goal": "Use long spikes without making the vase look top-heavy.",
       "steps": [
-        { "text": "Delphiniums come very long. Cut them hard, until the tips stand about one and a half times the height of the vase.", "rule": "proportion" },
-        { "text": "Put one round hydrangea low in the middle. Tall flowers need something heavy at their feet.", "rule": "balance" },
-        { "text": "Keep the spikes apart, like fingers on an open hand.", "rule": "silhouette" }
+        {"title": "Cut the delphiniums hard", "text": "They come very long. Bring the tips down to one and a half times the vase.", "needs": {"delphinium": 2}, "rule": "height"},
+        {"title": "Put a hydrangea at their feet", "text": "Tall flowers need something round and heavy, low in the middle.", "needs": {"hydrangea": 1}},
+        {"title": "Soften the gaps", "text": "Use small flowers and leaves.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"},
+        {"title": "Spread the spikes", "text": "Keep the tall stems apart, like fingers on an open hand.", "rule": "silhouette"}
       ],
-      "stemIds": [ "hydrangea", "delphinium", "lisianthus", "babys-breath", "silver-dollar-eucalyptus", "olive" ],
+      "stemIds": ["hydrangea", "delphinium", "lisianthus", "babys-breath", "silver-dollar-eucalyptus", "olive"],
       "vaseId": "classic-cylinder",
       "packId": null
     },
@@ -179,11 +189,11 @@
       "title": "One bright note",
       "goal": "Make a small amount of color count.",
       "steps": [
-        { "text": "Fill the vase with white flowers and leaves first. White is a rest for the eye.", "rule": "silhouette" },
-        { "text": "Now add one color, and only one. A little of it against white looks brighter than a whole vase of it.", "rule": "color" },
-        { "text": "Check the jobs. Even a white bouquet needs stars, support, filler and leaves.", "rule": "balance" }
+        {"title": "Fill the vase with white", "text": "White is a rest for the eye. Trim the stems and spread them to both sides.", "needs": {"chrysanthemum": 2, "babys-breath": 1}, "rule": "height"},
+        {"title": "Add one bright color", "text": "Choose one, and only one. A little looks brighter than a lot.", "needs": {"focal": 1}, "rule": "color"},
+        {"title": "Finish with leaves", "text": "Top up whatever is still missing.", "needs": {"greenery": 2}, "rule": "balance"}
       ],
-      "stemIds": [ "gerbera", "chrysanthemum", "babys-breath", "dahlia", "ruscus", "leatherleaf-fern" ],
+      "stemIds": ["gerbera", "chrysanthemum", "babys-breath", "dahlia", "ruscus", "leatherleaf-fern"],
       "vaseId": "classic-cylinder",
       "packId": null
     },
@@ -192,10 +202,11 @@
       "title": "Three colors at once",
       "goal": "Use three colors that sit evenly around the wheel.",
       "steps": [
-        { "text": "Red, yellow and blue sit about the same distance apart on the wheel. That is why they feel lively and still belong together.", "rule": "color" },
-        { "text": "Let the red amaryllis lead. Keep yellow and blue to slim, small flowers, and let white and leaves calm things down.", "rule": "balance" }
+        {"title": "Let red lead", "text": "One amaryllis is the star. Trim it to suit the vase.", "needs": {"amaryllis": 1}, "rule": "height"},
+        {"title": "Add yellow and blue", "text": "The three sit evenly around the wheel, so they feel lively and still belong together.", "needs": {"goldenrod": 1, "delphinium": 2}, "rule": "color"},
+        {"title": "Calm it down", "text": "White and leaves let three strong colors rest.", "needs": {"babys-breath": 1, "greenery": 2}, "rule": "balance"}
       ],
-      "stemIds": [ "amaryllis", "goldenrod", "delphinium", "babys-breath", "ruscus", "olive" ],
+      "stemIds": ["amaryllis", "goldenrod", "delphinium", "babys-breath", "ruscus", "olive"],
       "vaseId": "classic-cylinder",
       "packId": null
     },
@@ -204,11 +215,11 @@
       "title": "Low and lush",
       "goal": "Make a centerpiece that guests can see over.",
       "steps": [
-        { "text": "Start with one hydrangea in the middle of the bowl. It does the work of five smaller flowers.", "rule": "proportion" },
-        { "text": "Tuck in small flowers and leaves around it until no single part takes over.", "rule": "balance" },
-        { "text": "Turn the bowl in your mind. A table sees every side, so keep left and right even.", "rule": "silhouette" }
+        {"title": "Set one hydrangea low", "text": "It does the work of five smaller flowers.", "needs": {"hydrangea": 1}, "rule": "height"},
+        {"title": "Tuck small flowers around it", "text": "Keep going until no single part takes over.", "needs": {"secondary": 2, "filler": 1, "greenery": 2}, "rule": "balance"},
+        {"title": "Even up both sides", "text": "A table sees every side of the bowl.", "rule": "silhouette"}
       ],
-      "stemIds": [ "hydrangea", "spray-rose", "alstroemeria", "statice", "waxflower", "silver-dollar-eucalyptus", "leatherleaf-fern" ],
+      "stemIds": ["hydrangea", "spray-rose", "alstroemeria", "statice", "waxflower", "silver-dollar-eucalyptus", "leatherleaf-fern"],
       "vaseId": "low-bowl",
       "packId": "table-workshop"
     },
@@ -217,11 +228,11 @@
       "title": "A row of jam jars",
       "goal": "Dress a long table with small, cheap arrangements.",
       "steps": [
-        { "text": "Keep each jar small. Trim everything to about one and a half times the height of the jar.", "rule": "proportion" },
-        { "text": "Use one harmony for the whole row, so the jars read as a set.", "rule": "color" },
-        { "text": "Even a tiny jar needs stars, support, filler and leaves.", "rule": "balance" }
+        {"title": "Trim one flower for the jar", "text": "Keep each jar small.", "needs": {"focal": 1}, "rule": "height"},
+        {"title": "Stay with one color", "text": "Two pink carnations will do. Use the same color for the whole row, so the jars read as a set.", "needs": {"carnation": 2}, "rule": "color"},
+        {"title": "Finish the jar", "text": "Even a tiny jar needs small flowers and leaves.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"}
       ],
-      "stemIds": [ "rose", "gerbera", "tulip", "spray-rose", "carnation", "babys-breath", "waxflower", "ruscus", "silver-dollar-eucalyptus" ],
+      "stemIds": ["rose", "gerbera", "tulip", "spray-rose", "carnation", "babys-breath", "waxflower", "ruscus", "silver-dollar-eucalyptus"],
       "vaseId": "jam-jar",
       "packId": "table-workshop"
     },
@@ -230,11 +241,11 @@
       "title": "An autumn gift",
       "goal": "Hand-tie a rich, dark bouquet that travels well.",
       "steps": [
-        { "text": "Hold one dahlia upright in the middle. It is the heart of the bouquet.", "rule": "proportion" },
-        { "text": "Add pinks and leaves around it, turning the bunch a little with every stem.", "rule": "balance" },
-        { "text": "Flip any circled stem so the spiral stays open. Crossed stems snap when you tie the ribbon.", "rule": "spiral" }
+        {"title": "Hold one dahlia upright", "text": "It is the heart of the bouquet. Trim it to suit your hand.", "needs": {"dahlia": 1}, "rule": "height"},
+        {"title": "Add pinks and leaves around it", "text": "Turn the bunch a little with every stem.", "needs": {"secondary": 2, "filler": 1, "greenery": 2}, "rule": "balance"},
+        {"title": "Flip every circled stem", "text": "Crossed stems snap when you tie the ribbon.", "rule": "spiral"}
       ],
-      "stemIds": [ "dahlia", "rose", "carnation", "spray-rose", "waxflower", "salal", "olive" ],
+      "stemIds": ["dahlia", "rose", "carnation", "spray-rose", "waxflower", "salal", "olive"],
       "vaseId": null,
       "packId": "gift-recipes"
     },
@@ -243,11 +254,12 @@
       "title": "Calm in white",
       "goal": "Make a quiet bouquet for a hard week.",
       "steps": [
-        { "text": "White goes with everything, so color is the easy part. Shape matters more, because there is nothing to hide behind.", "rule": "silhouette" },
-        { "text": "Use a few pale roses as the stars, with white chrysanthemums around them.", "rule": "balance" },
-        { "text": "Keep it a little lower than usual. Quiet bouquets sit close to the vase.", "rule": "proportion" }
+        {"title": "Trim one pale rose", "text": "Quiet bouquets sit close to the vase.", "needs": {"rose": 1}, "rule": "height"},
+        {"title": "Surround it with white", "text": "Put one chrysanthemum on each side.", "needs": {"chrysanthemum": 2}},
+        {"title": "Finish softly", "text": "Baby's breath and pale leaves are enough.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"},
+        {"title": "Check the outline", "text": "With no strong color to look at, shape matters more. Even up both sides.", "rule": "silhouette"}
       ],
-      "stemIds": [ "rose", "spray-rose", "chrysanthemum", "babys-breath", "silver-dollar-eucalyptus", "olive" ],
+      "stemIds": ["rose", "spray-rose", "chrysanthemum", "babys-breath", "silver-dollar-eucalyptus", "olive"],
       "vaseId": "classic-cylinder",
       "packId": "gift-recipes"
     }
