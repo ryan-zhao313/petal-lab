@@ -65,20 +65,20 @@ The bands below are teaching defaults drawn from common floristry rules of thumb
 | Silhouette | 15 | Left-right balance and gaps in the outline |
 | Spiral | 15 | Hand-tied stem technique |
 
-**Proportion.** `heightRatio = tallest head above rim / vase height`, ideal set per vase (1.3 to 1.7 for a standard vase, falloff 0.8). `widthRatio = arrangement width / arrangement height`, ideal 0.8 to 1.2, falloff 0.6. The part is 70% height and 30% width.
+**Proportion.** `heightRatio = tallest head above rim / vase height`, ideal set per vase (1.3 to 1.7 for a standard vase, falloff 0.8). `widthRatio = arrangement width / arrangement height`, ideal 0.8 to 1.2, falloff 0.6. The part is 70% height and 30% width. A hand-tied bouquet uses its 16 cm handle in place of the vase, with an ideal height ratio of 1.3 to 1.9.
 
 **Balance.** Each stem's visual mass is `headCount * headDiameterCm^2`. A role's share is its mass over the total. Default ideal shares: focal 0.25 to 0.45, secondary 0.15 to 0.35, filler 0.10 to 0.25, greenery 0.15 to 0.35, falloff 0.2. The part is the average across the four roles.
 
-**Color.** Convert each bloom color to OKLCH. Skip greenery and near-neutrals (chroma under 0.04), because white and cream go with anything. Weight the remaining hues by visual mass, then compare them with monochrome, analogous (within 60 degrees), complementary and triadic templates. The score is the best template's fit, where fit falls to 0 at a mean hue error of 45 degrees. All-neutral bouquets score 1.
+**Color.** Convert each bloom color to OKLCH. Skip greenery and near-neutrals (chroma under 0.04), because white and cream go with anything. Weight the remaining hues by visual mass, then compare them with monochrome, analogous (within 60 degrees), complementary and triadic templates. Hues within 15 degrees of a template color fit perfectly. The score is the best template's fit, where fit falls to 0 at a mean hue error of 30 degrees. All-neutral bouquets score 1.
 
-**Silhouette.** Symmetry is `1 - |leftMoment - rightMoment| / (leftMoment + rightMoment)`, where a moment is visual mass times distance from centre. Coverage splits the upper half circle into 7 equal wedges and counts the share that contain a head. The part is 60% symmetry and 40% coverage. If both moments are 0, symmetry is 1.
+**Silhouette.** Symmetry is `1 - |leftMoment - rightMoment| / (leftMoment + rightMoment)`, where a moment is visual mass times distance from centre. Coverage splits the 140 degrees above the rim into 7 equal wedges and counts how many contain a head, out of 7 or the number of stems, whichever is smaller. That way a single stem in a bud vase isn't marked down. The part is 60% symmetry and 40% coverage. If both moments are 0, symmetry is 1.
 
 **Spiral.** Used only for hand-tied bouquets. For vase designs this part is left out and the other weights are rescaled to 100.
 
-- Stems are added in order. Each has a lean direction, clockwise or counter-clockwise, and an angle around the binding point.
+- Stems are added in order. Each has a lean direction, clockwise or counter-clockwise. A new stem moves an equal turn around the binding point in its lean direction, so one crossed stem doubles back over its neighbours.
 - *Consistency* is the share of stems leaning the majority way, rescaled so a 50/50 split is 0 and all one way is 1.
 - *Spread* is how evenly stems are spaced around the binding point.
-- A small constraint solver packs the stems as discs at the binding point: push overlapping pairs apart, pull all towards the centre, repeat for a fixed 60 steps in a fixed order. Fixed steps keep it repeatable. Its output is the bundle diameter and disc positions for drawing.
+- A small constraint solver packs the stems as discs at the binding point: push overlapping pairs apart, pull all towards the centre, repeat for 60 steps in a fixed order, then 60 more that only push apart. Fixed steps keep it repeatable. Its output is the bundle diameter and disc positions for drawing.
 - The part is 60% consistency and 40% spread.
 
 **Edge cases.** An empty bouquet scores 0 with the message "Add your first stem". Every division guards against a zero total. No part may return `NaN`.
@@ -219,7 +219,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 
 ### Phase 2: Scoring engine
 
-- [ ] **Task 3: Geometry and proportion score.** Head positions from placement, the `band` helper, height and width ratios. *Done when:* tests cover ideal, too tall, too short and empty bouquets.
+- [x] **Task 3: Geometry and proportion score.** Head positions from placement, the `band` helper, height and width ratios. *Done when:* tests cover ideal, too tall, too short and empty bouquets.
 - [ ] **Task 4: Balance and silhouette scores.** Role shares, symmetry and wedge coverage. *Done when:* tests cover a balanced, a one-sided and a single-role bouquet.
 - [ ] **Task 5: Color harmony score.** Hex to OKLCH, neutral handling and template fit. *Done when:* tests cover each harmony, a clashing set, an all-white bouquet and hues either side of 0 degrees.
 - [ ] **Task 6: Spiral solver and score.** Disc packing at the binding point, consistency and spread. *Done when:* tests prove repeated runs match exactly, discs don't overlap beyond a small tolerance, and mixed leans score lower.

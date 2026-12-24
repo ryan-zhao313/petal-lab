@@ -25,3 +25,7 @@ None.
 **2026-12-24, Task 2: Domain types and seed catalog**
 - Added the types, 15 stems, 4 vases, the default rubric and a catalog integrity check.
 - Lint, typecheck, 11 tests and build pass. Each integrity rule was seen failing first.
+
+**2026-12-24, Task 3: Geometry and proportion score**
+- Added head positions, the `band` helper, and height and width scoring.
+- Head height includes half the bloom, so trimming advice matches what the player sees.
