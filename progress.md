@@ -137,3 +137,7 @@ None.
 **2026-12-24, Task 28: Designs in new colors**
 - Added six designs, including one for the bud vase, and let the arranger take colors such as rose:white.
 - Two first drafts scored too low, so a search over stem mixes picked better ones.
+
+**2026-12-24, Task 29: Four more free lessons**
+- Added lessons on one color, leaves, a meadow jar and evening blues. There are now 12 free lessons.
+- The solver passes each one with only the stems it offers.
