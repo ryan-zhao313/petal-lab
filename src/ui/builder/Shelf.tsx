@@ -147,7 +147,7 @@ export function Shelf({ bouquet, dispatch }: Props) {
     return (
       <>
         {today.toLocaleDateString('en-US', { month: 'long' })}, {here} of the equator.{' '}
-        <button type="button" className="text-button" onClick={() => setHemisphere(there)}>
+        <button type="button" className="button" onClick={() => setHemisphere(there)}>
           Switch to {there}
         </button>
       </>

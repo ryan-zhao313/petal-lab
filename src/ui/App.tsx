@@ -123,9 +123,10 @@ function NotFound() {
   return (
     <div className="page">
       <PageHead title="That page isn't here" stemIds={['daffodil']}>
-        <p className="lead">
-          The link may be old. <a href="#/">Build a bouquet instead</a>
-        </p>
+        <p className="lead">The link may be old.</p>
+        <a className="button primary" href="#/">
+          Build a bouquet instead
+        </a>
       </PageHead>
     </div>
   );

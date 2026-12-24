@@ -14,7 +14,9 @@ import {
   type Range,
   type ScorePart,
   type ScoreReport,
+  type StemAsset,
   type StemRole,
+  type Stock,
   type VasePreset,
 } from './types';
 
@@ -37,11 +39,26 @@ export function isJustStarted({ stems, vaseId }: Bouquet, catalog: Catalog): boo
 
 const roundToTenth = (value: number) => Math.round(value * 10) / 10;
 
-export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: GradingRubric): ScoreReport {
+/** Splits the whole bouquet between the jobs the player has stems for, so nobody loses points for flowers they cannot get. */
+function shareForStock(ideal: GradingRubric['idealRoleShare'], owned: readonly StemRole[]): GradingRubric['idealRoleShare'] {
+  // One kind of flower on its own is a real lack of variety, so it keeps the usual target.
+  if (owned.length < 2) return ideal;
+  const total = owned.reduce((sum, role) => sum + (ideal[role][0] + ideal[role][1]) / 2, 0);
+  const shareOf = (role: StemRole): Range => (owned.includes(role) ? [ideal[role][0] / total, ideal[role][1] / total] : [0, 0]);
+  return { focal: shareOf('focal'), secondary: shareOf('secondary'), filler: shareOf('filler'), greenery: shareOf('greenery') };
+}
+
+/** `stock` is how many of each stem the player has. Leave it out when every flower is on offer. */
+export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: GradingRubric, stock?: Stock): ScoreReport {
   const vase = catalog.vases.find(({ id }) => id === bouquet.vaseId);
   const base = vase ?? HAND_TIED_HANDLE;
   const heads = placeHeads(bouquet.stems, catalog.stems, base.heightCm);
   if (heads.length === 0) return { total: 0, parts: [], topTip: 'Add your first stem.' };
+
+  const rolesWith = (count: (stem: StemAsset) => number) => STEM_ROLES.filter((role) => catalog.stems.some((stem) => stem.role === role && count(stem) > 0));
+  const ownedRoles = rolesWith(({ id }) => (stock ? (stock[id] ?? 0) : 1));
+  const rolesLeft = rolesWith(({ id }) => (stock ? (stock[id] ?? 0) - bouquet.stems.filter(({ stemId }) => stemId === id).length : 1));
+  const idealRoleShare = stock ? shareForStock(rubric.idealRoleShare, ownedRoles) : rubric.idealRoleShare;
 
   const results: Partial<Record<ScorePart, Grade>> = {
     proportion: gradeProportion(),
@@ -67,14 +84,14 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
     const most = Math.max(...heads.map(measure));
     return {
       score: result.score,
-      tip: proportionTip(result, heads, bouquet.vaseId === null, heightCm, idealHeightRatio, idealWidthRatio),
+      tip: proportionTip(result, heads, bouquet.vaseId === null, heightCm, idealHeightRatio, idealWidthRatio, heads.length < 3 && rolesLeft.length > 0),
       stems: indexesWhere((head) => measure(head) > most - 1),
     };
   }
 
   function gradeBalance() {
-    const { score, shares } = scoreBalance(heads, rubric.idealRoleShare);
-    const missing = (role: StemRole) => rubric.idealRoleShare[role][0] - shares[role];
+    const { score, shares } = scoreBalance(heads, idealRoleShare);
+    const missing = (role: StemRole) => idealRoleShare[role][0] - shares[role];
     const needed = STEM_ROLES.reduce((most, next) => (missing(next) > missing(most) ? next : most));
     const largest = STEM_ROLES.reduce((most, next) => (shares[next] > shares[most] ? next : most));
     return {
@@ -87,6 +104,8 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
 
   /** Always says what to add, because nobody wants to pull out the flower they just chose. */
   function balanceTip(needed: StemRole, largest: StemRole, hasNone: boolean) {
+    if (ownedRoles.length === 1) return `Your bunches hold only ${ROLE_WORDS[ownedRoles[0]!]}. Tap Change bunches to mix in something else.`;
+    if (!rolesLeft.includes(needed)) return `That was the last of your ${ROLE_WORDS[needed]}. For more, tap Change bunches.`;
     if (vase && heads.length >= vase.maxStems) return `The vase is full. Swap one or two ${ROLE_WORDS[largest]} for ${ROLE_WORDS[needed]}.`;
     if (needed === 'focal' && hasNone) return 'Add one big flower to be the star.';
     if (heads.length <= 2) return `Now add a few ${ROLE_WORDS[needed]} around ${heads.length === 1 ? 'it' : 'them'}.`;
@@ -97,7 +116,7 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
     const { score, outlier } = scoreColor(heads);
     return {
       score,
-      tip: `${outlier} pulls away from the other colors. Swap it for a closer shade, or for white.`,
+      tip: `${outlier} pulls away from the other colors. ${stock ? "Try the bouquet without it. You don't have to use every stem." : 'Swap it for a closer shade, or for white.'}`,
       stems: indexesWhere(({ stem }) => (outlier && ruleState(score) !== 'pass' ? stem.name === outlier : stem.role !== 'greenery')),
     };
   }
@@ -124,7 +143,7 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
       const lightSide = heavySide === 'left' ? 'right' : 'left';
       return {
         score,
-        tip: isJustStarted(bouquet, catalog) ? `Put the next flower on the ${lightSide} side, to even it out.` : `The ${heavySide} side is heavier. Move a flower to the ${lightSide}.`,
+        tip: isJustStarted(bouquet, catalog) && rolesLeft.length > 0 ? `Put the next flower on the ${lightSide} side, to even it out.` : `The ${heavySide} side is heavier. Move a flower to the ${lightSide}.`,
         stems: indexesWhere(({ x }) => (heavySide === 'left' ? x < 0 : x > 0)),
       };
     }
@@ -153,6 +172,7 @@ function proportionTip(
   baseHeightCm: number,
   [minHeight, maxHeight]: Range,
   [minWidth, maxWidth]: Range,
+  shouldAddMore: boolean,
 ): string | null {
   const height = roundToTenth(heightRatio);
   const width = roundToTenth(widthRatio);
@@ -166,7 +186,7 @@ function proportionTip(
     const missingCm = Math.ceil((minHeight - heightRatio) * baseHeightCm);
     return `A little short for ${isHandTied ? 'the handle' : 'this vase'}. Make the tallest stem about ${missingCm} cm longer.`;
   }
-  if (width < minWidth) return heads.length < 3 ? 'A good height. Add more flowers on both sides to make it wider.' : 'A little narrow. Lean the outer stems further out.';
+  if (width < minWidth) return shouldAddMore ? 'A good height. Add more flowers on both sides to make it wider.' : 'A little narrow. Lean the outer stems further out.';
   if (width > maxWidth) return 'Very wide. Bring the outer stems in.';
   return null;
 }

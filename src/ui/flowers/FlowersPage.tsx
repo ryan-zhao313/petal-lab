@@ -27,9 +27,10 @@ export function FlowersPage() {
   return (
     <div className="page wide">
       <PageHead title="Flowers" stemIds={['dahlia', 'delphinium', 'daffodil']}>
-        <p className="lead">
-          Pick one to get to know it. Then <a href="#/basics/fresh">keep it fresh</a>.
-        </p>
+        <p className="lead">Pick one to get to know it.</p>
+        <a className="button" href="#/basics/fresh">
+          Keep flowers fresh
+        </a>
       </PageHead>
       <div className="flower-browser">
         <div className="shelf-panel">

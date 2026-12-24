@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { catalog } from '../../domain/catalog';
 import { findBunch, stockFrom, type Challenge } from '../../domain/store';
 import { Builder } from '../builder/Builder';
@@ -23,7 +23,7 @@ export function ChallengePage({ challenge }: { challenge: Challenge }) {
       rubric={rubric}
       start={EMPTY_BOUQUET}
       stock={stockFrom(basket)}
-      renderGuide={({ total }) => <ChallengeGuide challenge={challenge} isPassed={total >= rubric.passScore} onBack={() => setIsArranging(false)} />}
+      renderGuide={({ total }) => <ChallengeGuide challenge={challenge} total={total} onBack={() => setIsArranging(false)} />}
     />
   );
 }
@@ -81,25 +81,46 @@ function Buckets({ challenge: { title, brief, bunchIds, maxBunches }, basket, on
   );
 }
 
-function ChallengeGuide({ challenge, isPassed, onBack }: { challenge: Challenge; isPassed: boolean; onBack: () => void }) {
-  useEffect(() => {
-    if (isPassed) markFinished(challenge.id);
-  }, [isPassed, challenge.id]);
+function ChallengeGuide({ challenge, total, onBack }: { challenge: Challenge; total: number; onBack: () => void }) {
+  const [isDone, setIsDone] = useState(false);
+  const isGoodEnough = total >= rubric.passScore;
+
+  function finish() {
+    markFinished(challenge.id);
+    setIsDone(true);
+  }
 
   return (
     <section className="guide">
       <h1>{challenge.title}</h1>
       <p>{challenge.brief}</p>
-      {isPassed ? (
-        <p className="passed" role="status">
-          Challenge passed. <a href="#/store">Pick another</a>
-        </p>
-      ) : (
-        <p className="guide-note">Reach {rubric.passScore} to pass. You don't have to use every stem.</p>
-      )}
-      <button type="button" className="text-button" onClick={onBack}>
-        Change bunches
-      </button>
+      <div className="guide-actions">
+        {isDone ? (
+          <>
+            <p className="passed" role="status">
+              All done. You finished with {total} points!
+            </p>
+            <a className="button primary" href="#/store">
+              Choose a new challenge
+            </a>
+            <button type="button" className="button" onClick={() => setIsDone(false)}>
+              Keep arranging
+            </button>
+          </>
+        ) : (
+          <>
+            <p className="guide-note">
+              {isGoodEnough ? "Finish whenever you're happy with it." : `You can finish from ${rubric.passScore} points.`} You don't have to use every stem.
+            </p>
+            <button type="button" className="button primary" disabled={!isGoodEnough} onClick={finish}>
+              Finish challenge
+            </button>
+            <button type="button" className="button" onClick={onBack}>
+              Change bunches
+            </button>
+          </>
+        )}
+      </div>
     </section>
   );
 }

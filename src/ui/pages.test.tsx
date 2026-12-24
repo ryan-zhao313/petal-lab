@@ -81,3 +81,31 @@ test('a later lesson step does not get its check first', async () => {
   await new Promise((resolve) => setTimeout(resolve, 700));
   expect(screen.queryByText('Done:')).toBeNull();
 });
+
+test('in a challenge the coach suggests a flower from the bunches that were picked', () => {
+  open('/store/dinner-in-an-hour');
+  fireEvent.click(screen.getByRole('button', { name: /^Add Sunflower trio/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^Add Mixed greens/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Start arranging' }));
+  for (let i = 0; i < 2; i++) fireEvent.click(screen.getByRole('button', { name: /^Sunflower \d+ left$/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^Variety/ }));
+  expect(screen.getAllByText('Now add a few leaves around them.')).toBeTruthy();
+});
+
+test('a challenge ends when the player finishes it, not by itself', () => {
+  open('/store/dinner-in-an-hour');
+  fireEvent.click(screen.getByRole('button', { name: /^Add Sunflower trio/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^Add Mixed greens/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Start arranging' }));
+  const finish = () => screen.getByRole<HTMLButtonElement>('button', { name: 'Finish challenge' });
+  expect(finish().disabled).toBe(true);
+  for (const name of [/^Sunflower \d/, /^Sunflower \d/, /^Sunflower \d/, /^Italian ruscus \d/, /^Silver dollar eucalyptus \d/]) fireEvent.click(screen.getByRole('button', { name }));
+  expect(finish().disabled).toBe(false);
+  expect(localStorage.getItem('petal-lab:finished')).toBeNull();
+
+  fireEvent.click(finish());
+  expect(screen.getByRole('link', { name: 'Choose a new challenge' })).toBeTruthy();
+  expect(localStorage.getItem('petal-lab:finished')).toBe('dinner-in-an-hour');
+  fireEvent.click(screen.getByRole('button', { name: 'Keep arranging' }));
+  expect(finish()).toBeTruthy();
+});

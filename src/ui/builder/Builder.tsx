@@ -5,7 +5,7 @@ import { encodeGift } from '../../domain/gift';
 import { ikebanaStyles } from '../../domain/ikebana';
 import { scoreBouquet } from '../../domain/scoreBouquet';
 import { scoreIkebana } from '../../domain/scoreIkebana';
-import type { Bouquet, GradingRubric, PartReport, ScoreReport } from '../../domain/types';
+import type { Bouquet, GradingRubric, PartReport, ScoreReport, Stock } from '../../domain/types';
 import { BarEnd } from '../barEnd';
 import { GiftForm } from '../gift/GiftForm';
 import { builderReducer, findVase, startBuilder, stemLimit } from './builderReducer';
@@ -15,7 +15,7 @@ import { loadBouquet, saveBouquet } from './savedBouquet';
 import { ScorePanel } from './ScorePanel';
 import { Shelf } from './Shelf';
 import { Stage } from './Stage';
-import { StemTray, type Stock } from './StemTray';
+import { StemTray } from './StemTray';
 import { Toolbar } from './Toolbar';
 
 interface Props {
@@ -47,7 +47,7 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
   const { bouquet, selected } = state;
   const [styleId, setStyleId] = useState(startStyleId);
   const style = findVase(bouquet.vaseId)?.pins && ikebanaStyles.find(({ id }) => id === styleId);
-  const report = useMemo(() => (style ? scoreIkebana(bouquet, style) : scoreBouquet(bouquet, catalog, rubric)), [bouquet, rubric, style]);
+  const report = useMemo(() => (style ? scoreIkebana(bouquet, style) : scoreBouquet(bouquet, catalog, rubric, stock)), [bouquet, rubric, stock, style]);
   const limit = stemLimit(bouquet.vaseId);
   const isEmpty = bouquet.stems.length === 0;
 
@@ -94,7 +94,7 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
         {renderGuide?.(report, bouquet, () => dispatch({ type: 'load', bouquet: start }))}
         <ScorePanel bouquet={bouquet} report={report} passScore={rubric.passScore} hasTip={!guideGivesTips} onPoint={setPointedPart} />
         {!isEmpty && (
-          <a className="recipe-link" href={`#/recipe/${encodeGift({ bouquet, to: '', from: '', note: '' })}`}>
+          <a className="button recipe-link" href={`#/recipe/${encodeGift({ bouquet, to: '', from: '', note: '' })}`}>
             See what to buy
           </a>
         )}

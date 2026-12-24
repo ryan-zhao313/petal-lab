@@ -122,11 +122,13 @@ function LessonGuide({ lesson, report, bouquet, onRestart }: GuideProps) {
               Next: {next.title}
             </a>
           )}
-          <a href="#/lessons">All lessons</a>
+          <a className="button" href="#/lessons">
+            All lessons
+          </a>
         </div>
       )}
       {(doneCount > 0 || bouquet.stems.length > 0) && (
-        <button type="button" className="text-button" onClick={restart}>
+        <button type="button" className="button restart" onClick={restart}>
           Start over
         </button>
       )}
@@ -134,7 +136,7 @@ function LessonGuide({ lesson, report, bouquet, onRestart }: GuideProps) {
         {isPassed ? (
           <>
             <strong>Lesson passed</strong>
-            <a href={next ? `#/lessons/${next.id}` : '#/lessons'}>{next ? 'Next lesson' : 'All lessons'}</a>
+            <a className="button primary" href={next ? `#/lessons/${next.id}` : '#/lessons'}>{next ? 'Next lesson' : 'All lessons'}</a>
           </>
         ) : (
           <>

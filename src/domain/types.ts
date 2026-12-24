@@ -1,3 +1,6 @@
+/** How many of each stem the player has, by stem id. */
+export type Stock = Readonly<Record<string, number>>;
+
 export const STEM_ROLES = ['focal', 'secondary', 'filler', 'greenery'] as const;
 export type StemRole = (typeof STEM_ROLES)[number];
 

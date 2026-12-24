@@ -120,9 +120,10 @@ export function ScorePanel({ bouquet, report, passScore, hasTip, onPoint }: Prop
             {PART_NAMES[opened.part]}: {STATES[stateOf(opened)].word.toLowerCase()}
           </h2>
           {opened.tip && opened.tip !== topTip && <p>{opened.tip}</p>}
-          <p>
-            {WHY[opened.part]} <a href={isIkebana ? '#/basics/ikebana' : '#/basics/ideas'}>See pictures</a>
-          </p>
+          <p>{WHY[opened.part]}</p>
+          <a className="button" href={isIkebana ? '#/basics/ikebana' : '#/basics/ideas'}>
+            See pictures
+          </a>
           {opened.part === 'spiral' && <TieCrossSection bouquet={bouquet} />}
         </div>
       ) : (

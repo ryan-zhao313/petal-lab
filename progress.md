@@ -254,3 +254,10 @@ None.
 - All 20 lessons were rewritten as short tasks. A test does what each step says and proves its check comes.
 - Assumption: a finished step is not taken away if a later change breaks its rule. The pass score at the end covers that.
 - Lint, types, 402 unit tests, build and 80 browser runs pass.
+
+**2026-12-24: Fairer challenges, and buttons instead of underlines**
+- The coach asked for flowers that were not in the player's bunches, and took points for them. Tips and Variety now follow the stock. With one kind only, Variety stays low and the coach points to Change bunches.
+- A challenge passed by itself at 70. Now the player presses Finish challenge, and can keep arranging.
+- Underlined actions became buttons on every page. Sources inside sentences keep the underline, so they can be told apart without color.
+- The toolbar no longer runs off a 320 px screen when Flip is shown.
+- Lint, types, 407 unit tests, build and 80 browser runs pass.

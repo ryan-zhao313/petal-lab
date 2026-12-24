@@ -1,5 +1,5 @@
 import { catalog } from '../../domain/catalog';
-import { STEM_ROLES, type PlacedStem, type StemRole } from '../../domain/types';
+import { STEM_ROLES, type PlacedStem, type StemRole, type Stock } from '../../domain/types';
 import { StemPortrait } from '../drawing/StemPortrait';
 
 export const ROLE_NAMES: Record<StemRole, string> = {
@@ -16,11 +16,9 @@ const ROLE_HINTS: Record<StemRole, string> = {
   greenery: 'The frame',
 };
 
-/** How many of each stem the player has. Leave out for an endless supply. */
-export type Stock = Readonly<Record<string, number>>;
-
 interface Props {
   stemIds?: readonly string[];
+  /** Leave out for an endless supply. */
   stock?: Stock;
   used: readonly PlacedStem[];
   isFull: boolean;

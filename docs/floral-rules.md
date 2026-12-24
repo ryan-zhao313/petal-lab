@@ -4,6 +4,8 @@ How PetalLab scores a bouquet. The same bouquet always gets the same score. Each
 
 Sources and guesses are in [research-notes.md](research-notes.md). The numbers live in `src/domain/rules.ts`. A test fails if this page and the code disagree.
 
+In a challenge, `balance` is shared out between the kinds of stems in the bunches the player picked, so a missing kind costs nothing. With only one kind, the usual target stays.
+
 ## Weights
 
 | Rule | Weight | Question it asks |

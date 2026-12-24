@@ -1,3 +1,5 @@
+import type { Stock } from './types';
+
 export interface Bunch {
   id: string;
   name: string;
@@ -184,7 +186,7 @@ export const challenges: readonly Challenge[] = [
 export const findBunch = (id: string) => bunches.find((bunch) => bunch.id === id);
 
 /** How many of each stem the basket holds. */
-export function stockFrom(basket: readonly string[]): Record<string, number> {
+export function stockFrom(basket: readonly string[]): Stock {
   const stock: Record<string, number> = {};
   for (const { stemId, count } of basket.flatMap((id) => findBunch(id)?.contents ?? [])) {
     stock[stemId] = (stock[stemId] ?? 0) + count;

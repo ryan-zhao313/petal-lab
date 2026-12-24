@@ -280,17 +280,6 @@ svg {
   cursor: default;
 }
 
-.text-button {
-  min-height: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  text-decoration: underline;
-  text-decoration-color: var(--sage);
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
 .icon-button,
 .pager button {
   display: grid;
@@ -1034,11 +1023,6 @@ svg {
   margin: var(--s1) var(--s3);
 }
 
-.shelf-panel .text-button {
-  min-height: 0;
-  font-size: inherit;
-}
-
 .season-button {
   display: flex;
   align-items: center;
@@ -1266,6 +1250,32 @@ svg {
 .passed {
   color: var(--sage);
   font-weight: 650;
+}
+
+.guide-actions {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s4);
+}
+
+.guide-actions p {
+  margin: 0;
+}
+
+.guide .button {
+  white-space: normal;
+}
+
+.restart {
+  margin-top: var(--s4);
+}
+
+.rule-why .button {
+  margin-top: var(--s3);
+}
+
+.page-head .button {
+  margin-top: var(--s4);
 }
 
 div.passed {
@@ -1538,7 +1548,6 @@ div.passed {
   display: block;
   width: fit-content;
   margin: var(--s4) auto 0;
-  padding: var(--s2) 0;
 }
 
 .tie {
@@ -1799,11 +1808,15 @@ div.passed {
 summary {
   display: inline-block;
   min-height: 2.75rem;
-  padding: var(--s2) 0;
-  text-decoration: underline;
-  text-decoration-color: var(--sage);
-  text-underline-offset: 0.2em;
+  padding: var(--s2) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 600;
   cursor: pointer;
+}
+
+summary:hover {
+  background: var(--linen);
 }
 
 details ul {
@@ -2548,9 +2561,15 @@ details ul {
 }
 
 @media (max-width: 23rem) {
+  .toolbar,
+  .tool-group {
+    gap: 0;
+  }
+
   .tool {
     min-width: 0;
     padding-inline: 0.1875rem;
+    font-size: 0.6875rem;
   }
 
   .site-header nav a {
