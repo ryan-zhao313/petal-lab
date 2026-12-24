@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { catalog } from '../../domain/catalog';
 import { placeHeads } from '../../domain/geometry';
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
-import type { Bouquet, PlacedStem, StemAsset } from '../../domain/types';
+import { STEM_ROLES, type Bouquet, type PlacedStem, type StemAsset } from '../../domain/types';
 import { StemHead, StemLine } from './StemDrawing';
 import { footRadiusCm, VaseBack, VaseFront } from './Vase';
 
@@ -37,6 +37,9 @@ function croppedViewBox(bouquet: Bouquet, baseHeightCm: number): string {
   return `${-size / 2} ${baseHeightCm + 3 - size} ${size} ${size}`;
 }
 
+/** Leaves go at the back and focal flowers at the front, as in a real bouquet. */
+const depth = (stem: StemAsset) => -STEM_ROLES.indexOf(stem.role);
+
 interface SceneProps {
   bouquet: Bouquet;
   renderHead?: (head: ReactNode, placed: PlacedStem, stem: StemAsset, index: number) => ReactNode;
@@ -52,6 +55,8 @@ export function BouquetScene({ bouquet, renderHead = (head) => head }: SceneProp
     return [{ index, stem, props: { placed, stem, baseHeightCm, footLimitCm: vase && footRadiusCm(vase) } }];
   });
 
+  const backToFront = placedStems.toSorted((a, b) => depth(a.stem) - depth(b.stem));
+
   return (
     <>
       <ellipse cy={baseHeightCm} rx={vase ? vase.rimDiameterCm * 0.75 : 9} ry={0.9} fill="#2b4149" fillOpacity={0.16} />
@@ -61,8 +66,8 @@ export function BouquetScene({ bouquet, renderHead = (head) => head }: SceneProp
       ))}
       {!vase && placedStems.length > 0 && <Ribbon />}
       {vase && <VaseFront vase={vase} />}
-      {placedStems.map(({ index, stem, props }) => (
-        <g key={index}>{renderHead(<StemHead {...props} />, props.placed, stem, index)}</g>
+      {backToFront.map(({ index, stem, props }, order) => (
+        <g key={index} className="head" style={{ '--order': order } as CSSProperties}>{renderHead(<StemHead {...props} />, props.placed, stem, index)}</g>
       ))}
     </>
   );

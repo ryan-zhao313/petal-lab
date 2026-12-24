@@ -2,6 +2,7 @@ import { useEffect, useMemo, useReducer, type ReactNode } from 'react';
 import { catalog } from '../../domain/catalog';
 import { scoreBouquet } from '../../domain/scoreBouquet';
 import type { Bouquet, GradingRubric, ScoreReport } from '../../domain/types';
+import { GiftForm } from '../gift/GiftForm';
 import { builderReducer, startBuilder, stemLimit } from './builderReducer';
 import { loadBouquet, saveBouquet } from './savedBouquet';
 import { ScorePanel } from './ScorePanel';
@@ -17,12 +18,14 @@ interface Props {
   stemIds?: readonly string[];
   stock?: Stock;
   canChangeVase?: boolean;
+  /** False always begins from `start`, even when this slot has a saved bouquet. */
+  isResumed?: boolean;
   /** Shown above the score, such as lesson steps. */
   renderGuide?: (report: ScoreReport, bouquet: Bouquet) => ReactNode;
 }
 
-export function Builder({ slot, rubric, start, stemIds, stock, canChangeVase = true, renderGuide }: Props) {
-  const [state, dispatch] = useReducer(builderReducer, null, () => startBuilder(loadBouquet(slot) ?? start));
+export function Builder({ slot, rubric, start, stemIds, stock, canChangeVase = true, isResumed = true, renderGuide }: Props) {
+  const [state, dispatch] = useReducer(builderReducer, null, () => startBuilder((isResumed && loadBouquet(slot)) || start));
   const { bouquet, selected } = state;
   const report = useMemo(() => scoreBouquet(bouquet, catalog, rubric), [bouquet, rubric]);
 
@@ -50,6 +53,7 @@ export function Builder({ slot, rubric, start, stemIds, stock, canChangeVase = t
       <div className="side">
         {renderGuide?.(report, bouquet)}
         <ScorePanel bouquet={bouquet} report={report} passScore={rubric.passScore} />
+        <GiftForm bouquet={bouquet} />
       </div>
     </div>
   );

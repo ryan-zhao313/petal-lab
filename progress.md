@@ -73,3 +73,7 @@ None.
 **2026-12-24, Task 14: Share payload codec**
 - Added gift link packing and strict checks on everything that comes back out of a link.
 - Round trips keep accents and emoji. A 25-stem gift with a full note stays under 2,000 characters.
+
+**2026-12-24, Task 15: Gift card page**
+- Added the gift form, copy link, the recipient page, and a way to rearrange a gift without losing your own bouquet.
+- Leaves are now drawn behind flowers. A browser test makes a gift and opens it in a separate session.

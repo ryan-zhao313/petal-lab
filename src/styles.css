@@ -712,6 +712,119 @@ select {
   fill: var(--berry);
 }
 
+/* Gifts */
+
+.gift-open {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.gift-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.gift-form h2 {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.gift-form label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 700;
+}
+
+.gift-form input,
+.gift-form textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid #758b92;
+  border-radius: 10px;
+  background: var(--surface);
+  font-weight: 400;
+  resize: vertical;
+}
+
+.gift-privacy {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.gift-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.gift {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: calc(100dvh - 4rem);
+  margin: 0 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.gift-bouquet {
+  width: 100%;
+  height: calc(100dvh - 5.25rem);
+  border-radius: 16px;
+  background: var(--stage);
+}
+
+.gift-card {
+  max-width: 32rem;
+  padding: 2rem clamp(0.5rem, 4vw, 3.5rem);
+}
+
+.gift-card h1 {
+  overflow-wrap: anywhere;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.gift-card p {
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.gift-note {
+  font-size: 1.25rem;
+  white-space: pre-line;
+}
+
+.gift-card .gift-actions {
+  margin-top: 1.75rem;
+}
+
+.gift .head {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bloom 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--order) * 60ms + 150ms);
+}
+
+@keyframes bloom {
+  from {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Smaller screens */
 
 @media (max-width: 68rem) {
@@ -820,6 +933,25 @@ select {
     min-width: 2.75rem;
   }
 
+  .gift {
+    display: block;
+    margin: 0 0.75rem;
+  }
+
+  .gift-bouquet {
+    height: min(100vw, 60dvh);
+  }
+
+  .gift-card {
+    padding: 1.25rem 0.25rem;
+  }
+
+  .gift-open,
+  .gift-form {
+    order: 4;
+    margin-top: 0;
+  }
+
   .stem-count {
     margin-left: 0;
   }
@@ -829,5 +961,10 @@ select {
   .score-bar div,
   .tray-stem {
     transition: none;
+  }
+
+  /* A soft fade in place of the growing blooms. */
+  .gift .head {
+    animation: fade 500ms ease-out backwards;
   }
 }

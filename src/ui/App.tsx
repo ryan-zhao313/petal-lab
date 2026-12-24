@@ -2,6 +2,8 @@ import { catalog } from '../domain/catalog';
 import { lessons } from '../domain/lessons';
 import { budgetChallenges } from '../domain/store';
 import { Builder } from './builder/Builder';
+import { GiftPage } from './gift/GiftPage';
+import { RemixPage } from './gift/RemixPage';
 import { LessonList } from './lessons/LessonList';
 import { LessonPage } from './lessons/LessonPage';
 import { ChallengeList } from './store/ChallengeList';
@@ -9,6 +11,8 @@ import { ChallengePage } from './store/ChallengePage';
 import { useRoute } from './useRoute';
 
 const EMPTY_BOUQUET = { vaseId: 'classic-cylinder', stems: [] };
+
+const GIFT_PREFIX = 'g=';
 
 const NAV = [
   { path: '/', label: 'Free play' },
@@ -19,6 +23,7 @@ const NAV = [
 export function App() {
   const route = useRoute();
   const [, section = '', id] = route.split('/');
+  const isGift = route.startsWith(GIFT_PREFIX);
 
   return (
     <>
@@ -28,14 +33,14 @@ export function App() {
         </a>
         <nav aria-label="Main">
           {NAV.map(({ path, label }) => (
-            <a key={path} href={`#${path}`} aria-current={path === `/${section}` ? 'page' : undefined}>
+            <a key={path} href={`#${path}`} aria-current={!isGift && path === `/${section}` ? 'page' : undefined}>
               {label}
             </a>
           ))}
         </nav>
       </header>
       <main>
-        <Page section={section} id={id} />
+        {isGift ? <GiftPage link={route.slice(GIFT_PREFIX.length)} /> : <Page section={section} id={id} />}
       </main>
     </>
   );
@@ -60,6 +65,8 @@ function Page({ section, id }: { section: string; id?: string }) {
       if (challenge) return <ChallengePage key={challenge.id} challenge={challenge} />;
       return id ? <NotFound /> : <ChallengeList />;
     }
+    case 'remix':
+      return <RemixPage link={id ?? ''} />;
     default:
       return <NotFound />;
   }

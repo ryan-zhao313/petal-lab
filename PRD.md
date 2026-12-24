@@ -240,7 +240,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 ### Phase 5: Sharing and launch
 
 - [x] **Task 14: Share payload codec.** Encode, decode and validate. *Done when:* tests cover a round trip, accented text and emoji, damaged links, unknown ids and oversized input.
-- [ ] **Task 15: Gift card page.** A note form, copy link, the recipient view and "Build your own". *Done when:* a Playwright test creates a link and opens it in a fresh browser session.
+- [x] **Task 15: Gift card page.** A note form, copy link, the recipient view and "Build your own". *Done when:* a Playwright test creates a link and opens it in a fresh browser session.
 - [ ] **Task 16: Workshop pack unlock.** Pack labels, one sample paid pack, and offline checks of signed unlock codes. The buy button stays hidden until a checkout URL is set. *Done when:* tests cover valid, altered and wrong-pack codes, and free content never needs a code.
 - [ ] **Task 17: Launch pass.** Keyboard and contrast review, reduced-motion support, page title and social preview, and a GitHub Actions workflow that runs all checks. *Done when:* checks pass in CI and the built site works from a subfolder.
 
