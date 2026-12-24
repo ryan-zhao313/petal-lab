@@ -1,0 +1,18 @@
+# PetalLab progress
+
+Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
+
+## Assumptions
+
+- The name is PetalLab and the repo is `petal-lab`.
+- `main` holds only the initial README. All other work goes to the feature branch.
+- Vite and React were chosen over Next.js because the MVP needs no server.
+- "LLM critique fallback" means the template critique is always available and a model can only reword it, never score.
+- Lengths and scoring bands are sensible teaching defaults. A florist has not reviewed them.
+- TypeScript stays on 6.0 until `typescript-eslint` supports 7.
+
+## Blockers
+
+None.
+
+## Log

@@ -1,0 +1,278 @@
+# PetalLab PRD
+
+## 1. Vision
+
+PetalLab teaches real floral design by letting people build bouquets in the browser and telling them, in plain words, why an arrangement works or doesn't. A player should finish a five-minute session able to make a better bouquet from three supermarket bunches.
+
+### Target users
+
+1. **Grocery-store arranger (primary).** Buys cheap mixed bunches, wants them to look good at home, has never taken a class.
+2. **Gift sender.** Wants to make something personal and send it as a link in a couple of minutes.
+3. **Workshop-curious hobbyist.** Is considering a paid class and wants to learn the basics first.
+
+### Why it differs from cozy sticker-canvas apps
+
+| Sticker-canvas apps | PetalLab |
+| --- | --- |
+| Flowers are flat stickers of any size | Stems have real lengths, head sizes and jobs in the design |
+| Any result is equally fine | Every result gets a repeatable score with a reason and a fix |
+| No constraints | Vase size, stem count, budget and bunch contents matter |
+| The output is a picture | The output is a skill, plus a recipe you can buy and copy |
+
+### Goals
+
+- First stem placed within 15 seconds of page load, with no login.
+- The same bouquet always gets the same score, on every device.
+- Every score below full marks comes with one specific fix.
+- The whole MVP is static files. No server is required.
+
+### Not in the MVP
+
+Accounts, cloud saves, public galleries, flower delivery, real store price feeds, 3D rendering, native apps.
+
+## 2. Core mechanics
+
+### Play loop
+
+1. Pick a mode: free play, daily lesson, or budget challenge.
+2. Pick a vase, then add stems from the tray.
+3. Move, tilt and trim each stem.
+4. Read the live score and its top fix.
+5. Share the result as a gift link.
+
+Every pointer action must also work from the keyboard.
+
+### Coordinates and units
+
+- All lengths are centimetres. Pixels exist only in the rendering layer.
+- The origin is the centre of the vase rim. `x` grows right and `y` grows up.
+- A stem is placed by where it crosses the rim (`rimX`), its tilt from vertical (`tiltDeg`, positive leans right) and its cut length (`cutLengthCm`).
+- Stems rest on the vase floor. Length above the rim is `cutLengthCm - vase.heightCm / cos(tilt)`. The head sits at that length along the tilted stem.
+
+### Scoring engine
+
+The engine is a pure function: `score(bouquet, catalog, rubric) -> ScoreReport`. It uses no clock, randomness, network or DOM. Each part returns 0 to 1. The total is the weighted average times 100, rounded once at the end.
+
+Shared helper, `band(value, [idealMin, idealMax], falloff)`: returns 1 inside the ideal range, then falls in a straight line to 0 at `falloff` beyond either edge.
+
+The bands below are teaching defaults drawn from common floristry rules of thumb. They live in rubric data so a lesson can change them. They need review by a working florist before launch.
+
+| Part | Weight | What it measures |
+| --- | --- | --- |
+| Proportion | 25 | Height and width against the vase |
+| Balance | 25 | Share of focal, secondary, filler and greenery |
+| Color | 20 | Fit to a known color harmony |
+| Silhouette | 15 | Left-right balance and gaps in the outline |
+| Spiral | 15 | Hand-tied stem technique |
+
+**Proportion.** `heightRatio = tallest head above rim / vase height`, ideal set per vase (1.3 to 1.7 for a standard vase, falloff 0.8). `widthRatio = arrangement width / arrangement height`, ideal 0.8 to 1.2, falloff 0.6. The part is 70% height and 30% width.
+
+**Balance.** Each stem's visual mass is `headCount * headDiameterCm^2`. A role's share is its mass over the total. Default ideal shares: focal 0.25 to 0.45, secondary 0.15 to 0.35, filler 0.10 to 0.25, greenery 0.15 to 0.35, falloff 0.2. The part is the average across the four roles.
+
+**Color.** Convert each bloom color to OKLCH. Skip greenery and near-neutrals (chroma under 0.04), because white and cream go with anything. Weight the remaining hues by visual mass, then compare them with monochrome, analogous (within 60 degrees), complementary and triadic templates. The score is the best template's fit, where fit falls to 0 at a mean hue error of 45 degrees. All-neutral bouquets score 1.
+
+**Silhouette.** Symmetry is `1 - |leftMoment - rightMoment| / (leftMoment + rightMoment)`, where a moment is visual mass times distance from centre. Coverage splits the upper half circle into 7 equal wedges and counts the share that contain a head. The part is 60% symmetry and 40% coverage. If both moments are 0, symmetry is 1.
+
+**Spiral.** Used only for hand-tied bouquets. For vase designs this part is left out and the other weights are rescaled to 100.
+
+- Stems are added in order. Each has a lean direction, clockwise or counter-clockwise, and an angle around the binding point.
+- *Consistency* is the share of stems leaning the majority way, rescaled so a 50/50 split is 0 and all one way is 1.
+- *Spread* is how evenly stems are spaced around the binding point.
+- A small constraint solver packs the stems as discs at the binding point: push overlapping pairs apart, pull all towards the centre, repeat for a fixed 60 steps in a fixed order. Fixed steps keep it repeatable. Its output is the bundle diameter and disc positions for drawing.
+- The part is 60% consistency and 40% spread.
+
+**Edge cases.** An empty bouquet scores 0 with the message "Add your first stem". Every division guards against a zero total. No part may return `NaN`.
+
+### Critique and the LLM fallback
+
+- The score always comes from the engine. A language model never sets or changes a score.
+- The default critique is a template: the weakest part, the measured value, the target, and one action. Example: "Your tallest stem is 2.3 times the vase height. Trim it by about 12 cm."
+- An optional hosted model can reword that critique. It receives the `ScoreReport` only, never the gift note.
+- If the endpoint is unset, slow (over 4 seconds) or returns an unusable response, the player sees the template with no error.
+- A static site can't hide an API key, so no key may ship in the client. The optional endpoint is a separate small proxy and is not part of the MVP.
+
+## 3. Data schemas
+
+Types live beside the data they describe. Tasks add each type when it is first used.
+
+```ts
+type StemRole = 'focal' | 'secondary' | 'filler' | 'greenery';
+
+interface StemAsset {
+  id: string;
+  name: string;
+  role: StemRole;
+  colorHex: string;          // main bloom or leaf color, #rrggbb
+  headDiameterCm: number;
+  headCount: number;         // blooms or leaf clusters per stem
+  stemDiameterMm: number;    // used by the spiral solver
+  minLengthCm: number;       // shortest sensible cut
+  maxLengthCm: number;       // length as bought
+}
+
+interface VasePreset {
+  id: string;
+  name: string;
+  heightCm: number;
+  rimDiameterCm: number;
+  maxStems: number;
+  idealHeightRatio: Range;
+}
+
+type Range = readonly [min: number, max: number];
+type ScorePart = 'proportion' | 'balance' | 'color' | 'silhouette' | 'spiral';
+
+interface GradingRubric {
+  id: string;
+  weights: Record<ScorePart, number>;   // must total 100
+  idealWidthRatio: Range;
+  idealRoleShare: Record<StemRole, Range>;
+  passScore: number;                    // 0 to 100
+}
+
+interface PlacedStem {
+  stemId: string;
+  rimX: number;                         // cm from rim centre
+  tiltDeg: number;
+  cutLengthCm: number;
+  lean?: 'cw' | 'ccw';                  // hand-tied only
+}
+
+interface Bouquet {
+  vaseId: string | null;                // null means hand-tied
+  stems: PlacedStem[];                  // in the order they were added
+}
+
+interface ScoreReport {
+  total: number;                        // 0 to 100
+  parts: { part: ScorePart; score: number; weight: number; tip: string | null }[];
+}
+
+interface Lesson {
+  id: string;
+  title: string;
+  goal: string;
+  steps: { text: string; focus: ScorePart }[];
+  allowedStemIds: string[];
+  vaseId: string | null;
+  rubricId: string;
+  packId: string | null;                // null means free
+}
+
+interface StoreBunch {
+  id: string;
+  name: string;
+  priceCents: number;
+  contents: { stemId: string; count: number }[];
+}
+
+interface BudgetChallenge {
+  id: string;
+  title: string;
+  budgetCents: number;
+  maxBunches: number;                   // usually 3
+  bunchIds: string[];
+  rubricId: string;
+}
+
+interface SharePayloadV1 {
+  v: 1;
+  b: Bouquet;
+  to?: string;                          // up to 40 characters
+  from?: string;                        // up to 40 characters
+  note?: string;                        // up to 280 characters
+}
+```
+
+### Share payload rules
+
+- The payload is compact JSON, base64url encoded, placed after `#g=` in the URL. Browsers don't send that part of a URL to the server, so notes stay out of server logs.
+- Anyone with the link can read the note. The share screen must say so.
+- Decoding treats the link as untrusted: check the version, known ids, finite numbers in range, stem count (60 at most) and text lengths. Render text as text, never as HTML.
+- A bad or outdated link shows a friendly message and a "Build your own" button.
+- Target size is under 2,000 characters for a 25-stem bouquet.
+
+## 4. Tech stack
+
+| Area | Choice | Why |
+| --- | --- | --- |
+| Language | TypeScript, strict | Shared types between engine and UI |
+| App | React and Vite | Static output, no server features needed |
+| Drawing | SVG | Accessible, sharp at any size, fine for up to 60 stems |
+| Solver | Hand-written, fixed steps | A physics library would add size and make repeatable scores harder |
+| Unit tests | Vitest and Testing Library | Runs with the Vite config |
+| Browser tests | Playwright | Covers dragging, keyboard use and gift links |
+| Hosting | Any static host | Relative asset paths, share data in the URL hash |
+
+Folders: `src/domain` (types, catalog, pure engine, no React), `src/ui` (components), `e2e` (Playwright).
+
+Checks: `npm run check` runs lint, typecheck, unit tests and build.
+
+## 5. MVP roadmap
+
+Tasks are in dependency order. Each should fit in one sitting. A task is done only when `npm run check` passes.
+
+### Phase 1: Foundation
+
+- [ ] **Task 1: Project scaffold.** Vite, React, strict TypeScript, ESLint, Vitest, an app shell with the PetalLab heading, and `npm run check`. *Done when:* a test renders the shell and the build outputs static files with relative paths.
+- [ ] **Task 2: Domain types and seed catalog.** Types for stems, vases, rubrics and bouquets, 12 or more stems covering all four roles, 4 vases, the default rubric, and an integrity check. *Done when:* tests prove the shipped catalog is valid and that broken data is reported.
+
+### Phase 2: Scoring engine
+
+- [ ] **Task 3: Geometry and proportion score.** Head positions from placement, the `band` helper, height and width ratios. *Done when:* tests cover ideal, too tall, too short and empty bouquets.
+- [ ] **Task 4: Balance and silhouette scores.** Role shares, symmetry and wedge coverage. *Done when:* tests cover a balanced, a one-sided and a single-role bouquet.
+- [ ] **Task 5: Color harmony score.** Hex to OKLCH, neutral handling and template fit. *Done when:* tests cover each harmony, a clashing set, an all-white bouquet and hues either side of 0 degrees.
+- [ ] **Task 6: Spiral solver and score.** Disc packing at the binding point, consistency and spread. *Done when:* tests prove repeated runs match exactly, discs don't overlap beyond a small tolerance, and mixed leans score lower.
+- [ ] **Task 7: Score report and template critique.** Combine parts with rubric weights, rescale for vase designs, and write one tip per weak part. *Done when:* tests cover weighting, rescaling, the empty case and tip text.
+
+### Phase 3: Playable builder
+
+- [ ] **Task 8: SVG bouquet drawing.** Draw the vase and stems from a `Bouquet`, with a distinct look per flower. *Done when:* a sample bouquet renders and has a useful text alternative.
+- [ ] **Task 9: Builder controls.** Add, drag, tilt, trim, remove and undo, by pointer and by keyboard, saved in local storage. *Done when:* tests cover state changes and restoring a saved bouquet.
+- [ ] **Task 10: Live score panel.** Total, each part and the top fix, updating as stems move. *Done when:* changing a stem updates the panel and screen readers hear a calm, delayed update.
+- [ ] **Task 11: Playwright smoke tests.** Load, place stems by pointer and keyboard, and see a score, at phone and desktop sizes. *Done when:* `npm run e2e` passes against the built site.
+
+### Phase 4: Reasons to return
+
+- [ ] **Task 12: Lessons and the free daily lesson.** Lesson data, a step-by-step view, and a daily pick from the UTC date. *Done when:* tests prove everyone gets the same lesson on a date and it changes the next day.
+- [ ] **Task 13: Budget challenges.** Store bunches, a three-bunch picker, a running total, and a tray limited to what was bought. *Done when:* tests cover over-budget, the bunch limit and stem counts.
+
+### Phase 5: Sharing and launch
+
+- [ ] **Task 14: Share payload codec.** Encode, decode and validate. *Done when:* tests cover a round trip, accented text and emoji, damaged links, unknown ids and oversized input.
+- [ ] **Task 15: Gift card page.** A note form, copy link, the recipient view and "Build your own". *Done when:* a Playwright test creates a link and opens it in a fresh browser session.
+- [ ] **Task 16: Workshop pack unlock.** Pack labels, one sample paid pack, and offline checks of signed unlock codes. The buy button stays hidden until a checkout URL is set. *Done when:* tests cover valid, altered and wrong-pack codes, and free content never needs a code.
+- [ ] **Task 17: Launch pass.** Keyboard and contrast review, reduced-motion support, page title and social preview, and a GitHub Actions workflow that runs all checks. *Done when:* checks pass in CI and the built site works from a subfolder.
+
+## 6. Monetization and distribution
+
+### Free
+
+Free play, one lesson a day, one budget challenge, and unlimited gift links.
+
+### Paid, optional
+
+Workshop and recipe packs sold as one-time purchases, for example "Supermarket to centrepiece" or "Wedding table basics". Each has several lessons, a rubric and a printable shopping list. Free play and scoring are never locked.
+
+**How unlocking works.** A hosted checkout page sells the pack and sends a signed code. The app checks the signature with a built-in public key and remembers it in local storage. The signing key never enters this repo.
+
+**Known limit.** Pack content ships in the static files, so a determined person can read it without paying, and codes can be passed around. That is acceptable for low-priced packs. Stronger protection needs a server.
+
+### Distribution
+
+- **Gift links.** Each one opens a finished bouquet and invites the recipient to build their own.
+- **Daily seed.** `YYYY-MM-DD` in UTC picks the lesson, so everyone can compare the same one.
+- **Recipe view.** Budget results list what to buy, which suits photos of the real bouquet.
+
+### What to measure
+
+There is no tracking in the MVP. When it is added, use a cookie-free tool and count: first stem placed, lesson finished, gift link created, gift link opened, and buy button pressed. Never record notes or names.
+
+## 7. Risks
+
+| Risk | Plan |
+| --- | --- |
+| Scoring feels arbitrary | Always show the measured value and target, and have a florist review the bands |
+| Dragging is fiddly on phones | Large touch targets, plus buttons for tilt and trim |
+| Gift links get too long | Compact encoding, a stem limit and a size test |
+| Drawings look generic | Give each flower its own SVG shape in Task 8 |
