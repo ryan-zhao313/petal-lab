@@ -62,3 +62,23 @@ export const careSteps = [
   { title: 'Refresh every two days', text: 'Change the water, rinse the vase and take another thin slice off the stems.' },
   { title: 'Find a cool spot', text: 'Keep the vase out of the sun and away from heaters and ripe fruit. Fruit gives off a gas that ages flowers.' },
 ] as const;
+
+export const buyingTips = [
+  { title: 'Squeeze a rose', text: 'Press gently just below the petals. Firm is fresh, and soft is already old.' },
+  { title: 'Look at the leaves', text: 'Leaves age before flowers do. Yellow or slimy leaves mean the bunch has stood too long.' },
+  { title: 'Choose buds that show color', text: 'Half-open flowers give you the most days. Tight green buds may never open.' },
+  { title: 'Check the bucket', text: 'Cloudy water in the bucket means blocked stems. Pick a bunch from a clean one.' },
+  { title: 'Buy them last', text: 'Get flowers at the end of the trip, and never leave them in a hot car.' },
+] as const;
+
+export const rescues = [
+  {
+    problem: 'A rose hangs its head',
+    fix: 'Air is trapped in the stem. Cut off three centimetres, wrap the rose upright in paper and stand it in lukewarm water for an hour.',
+  },
+  { problem: 'The water turns cloudy', fix: 'Bacteria are growing. Wash the vase, cut every stem again and start with fresh water.' },
+  { problem: 'Everything falls to the edges', fix: 'The mouth of the vase is too wide. Tape a grid across it, or cross the leaf stems first to make a net.' },
+  { problem: 'Buds will not open', fix: 'Cut the stems again and use warm water for a few hours in a bright room, away from direct sun.' },
+  { problem: 'One flower dies early', fix: 'Take it out the same day. Fading flowers give off a gas that ages the rest.' },
+  { problem: 'The stems are now too short', fix: 'Move the bouquet to a smaller vase. A big bunch often ends its life as two pretty jars.' },
+] as const;

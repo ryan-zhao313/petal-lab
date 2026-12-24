@@ -1,5 +1,5 @@
 import { catalog } from '../../domain/catalog';
-import { careSteps, flowerGuide } from '../../domain/flowerGuide';
+import { buyingTips, careSteps, flowerGuide, rescues } from '../../domain/flowerGuide';
 import { STEM_ROLES } from '../../domain/types';
 import { ROLE_HINTS, ROLE_NAMES } from '../builder/StemTray';
 import { StemPortrait } from '../drawing/StemPortrait';
@@ -19,6 +19,30 @@ export function FlowersPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="flower-group" aria-labelledby="buying-tips">
+        <h2 id="buying-tips">Pick a fresh bunch</h2>
+        <ul className="flower-tips">
+          {buyingTips.map(({ title, text }) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="flower-group" aria-labelledby="rescues">
+        <h2 id="rescues">When something goes wrong</h2>
+        <ul className="flower-tips">
+          {rescues.map(({ problem, fix }) => (
+            <li key={problem}>
+              <h3>{problem}</h3>
+              <p>{fix}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {STEM_ROLES.map((role) => (

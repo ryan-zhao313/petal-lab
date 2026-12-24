@@ -47,3 +47,9 @@ test('the built site works from a subfolder', async ({ page }) => {
   await expect(page).toHaveTitle('Lessons | PetalLab');
   expect(missing).toEqual([]);
 });
+
+test('the flowers page helps with choosing and rescuing flowers', async ({ page }) => {
+  await page.goto('./#/flowers');
+  await expect(page.getByRole('region', { name: 'Pick a fresh bunch' }).getByRole('listitem')).not.toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'When something goes wrong' }).getByText('A rose hangs its head')).toBeVisible();
+});

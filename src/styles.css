@@ -352,6 +352,10 @@ nav a[aria-current] {
   gap: 1rem;
 }
 
+.flower-group .flower-tips li {
+  display: block;
+}
+
 .flower-group .portrait {
   flex: none;
   width: 5.5rem;
@@ -1172,9 +1176,16 @@ select {
   }
 
   .tray {
+    min-width: 0;
+    overflow: visible;
+  }
+
+  .tray-groups {
     display: flex;
     gap: 1.25rem;
     overflow: auto hidden;
+    scrollbar-color: var(--line) transparent;
+    scrollbar-width: thin;
     padding-bottom: 0.5rem;
   }
 
@@ -1183,10 +1194,7 @@ select {
   }
 
   .season-picker {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    margin: 0;
+    margin-bottom: 0.5rem;
   }
 
   .season-picker select {
