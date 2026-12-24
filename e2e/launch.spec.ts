@@ -53,3 +53,19 @@ test('the flowers page helps with choosing and rescuing flowers', async ({ page 
   await expect(page.getByRole('region', { name: 'Pick a fresh bunch' }).getByRole('listitem')).not.toHaveCount(0);
   await expect(page.getByRole('region', { name: 'When something goes wrong' }).getByText('A rose hangs its head')).toBeVisible();
 });
+
+test('designs can be filtered by moment', async ({ page }) => {
+  await page.goto('./#/designs');
+  await page.getByRole('combobox', { name: /^For/ }).selectOption('Sympathy');
+  await expect(page.getByRole('heading', { name: 'White linen' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Opposites attract' })).toHaveCount(0);
+});
+
+test('the color wheel turns by keyboard', async ({ page }) => {
+  await page.goto('./#/basics');
+  const fits = page.locator('.wheel-fits');
+  await page.getByRole('combobox', { name: /^Plan/ }).selectOption('One color');
+  const before = await fits.textContent();
+  await page.getByRole('slider', { name: 'Turn' }).press('End');
+  await expect(fits).not.toHaveText(before!);
+});

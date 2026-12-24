@@ -165,3 +165,7 @@ None.
 **2026-12-24, Task 35: Color wheel**
 - Added a wheel to the Basics page that lights up the flowers that fit a color plan.
 - It shares its hue code with the color score, and a test turns it by keyboard.
+
+**2026-12-24, Task 36: Hand-tie puzzles**
+- Added a tangled spiral and an over-long hand-tie, so there are now ten puzzles.
+- The view of the stems at the tie now tells screen readers how many are crossed.

@@ -1,7 +1,7 @@
 import { arrangeDome } from './arrange';
 import type { Bouquet, PlacedStem, ScorePart } from './types';
 
-export const PUZZLE_ANSWERS = ['proportion', 'balance', 'color', 'silhouette'] as const satisfies readonly ScorePart[];
+export const PUZZLE_ANSWERS = ['proportion', 'balance', 'color', 'silhouette', 'spiral'] as const satisfies readonly ScorePart[];
 
 export interface Puzzle {
   id: string;
@@ -21,6 +21,8 @@ const reds = arrangeDome('classic-cylinder', ['rose:red', 'rose:red', 'rose:red'
 const golds = arrangeDome('classic-cylinder', ['sunflower', 'snapdragon', 'snapdragon', 'goldenrod', 'goldenrod', 'sunflower', 'snapdragon', 'olive', 'olive', 'olive', 'olive']);
 const whites = arrangeDome('classic-cylinder', ['chrysanthemum', 'chrysanthemum', 'chrysanthemum', 'babys-breath', 'babys-breath', 'rose', 'rose', 'rose', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'ruscus']);
 const bowl = arrangeDome('low-bowl', ['hydrangea:white', 'carnation:white', 'carnation:white', 'babys-breath', 'babys-breath', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'olive', 'olive']);
+const peaches = arrangeDome(null, ['rose:peach', 'rose:peach', 'spray-rose', 'spray-rose', 'waxflower', 'waxflower', 'rose:peach', 'spray-rose', 'spray-rose', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'olive', 'olive']);
+const crossEvery = (step: number): Bouquet => ({ ...peaches, stems: peaches.stems.map((stem, i) => ({ ...stem, lean: i % step === 0 ? 'ccw' : 'cw' })) });
 
 export const puzzles: readonly Puzzle[] = [
   {
@@ -78,5 +80,19 @@ export const puzzles: readonly Puzzle[] = [
     why: 'Yellow, purple, blue, pink and red are one plan too many. Purple with a little yellow is enough.',
     broken: arrangeDome('classic-cylinder', ['sunflower', 'tulip', 'anemone', 'alstroemeria', 'carnation:red', 'statice', 'goldenrod', 'ruscus', 'ruscus', 'olive', 'olive']),
     fixed: arrangeDome('classic-cylinder', ['sunflower', 'tulip', 'tulip', 'statice', 'statice', 'tulip', 'tulip', 'leatherleaf-fern', 'leatherleaf-fern', 'ruscus']),
+  },
+  {
+    id: 'tangled-hand-tie',
+    answer: 'spiral',
+    why: 'The dark red stems lean against the rest, so the bunch jams at the string. Lay every stem at the same slant.',
+    broken: crossEvery(3),
+    fixed: peaches,
+  },
+  {
+    id: 'long-handle',
+    answer: 'proportion',
+    why: 'The spiral is fine, but the flowers stand too far above the string. Slide them down and cut the ends level.',
+    broken: changeEach(peaches, ({ cutLengthCm }) => ({ cutLengthCm: cutLengthCm + 14 })),
+    fixed: peaches,
   },
 ];

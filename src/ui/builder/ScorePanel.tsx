@@ -64,7 +64,7 @@ export function ScorePanel({ bouquet, report, passScore }: Props) {
   );
 }
 
-function TieCrossSection({ bouquet }: { bouquet: Bouquet }) {
+export function TieCrossSection({ bouquet }: { bouquet: Bouquet }) {
   const stems = bouquet.stems.map(({ stemId, lean = 'cw' }) => ({
     lean,
     diameterMm: findStem(stemId)?.stemDiameterMm ?? 4,
@@ -79,7 +79,9 @@ function TieCrossSection({ bouquet }: { bouquet: Bouquet }) {
           <circle key={i} cx={x} cy={y} r={radius - 0.2} className={stems[i]!.lean === main ? undefined : 'crossed'} />
         ))}
       </svg>
-      <figcaption>Stems at the tie, {(diameterMm / 10).toFixed(1)} cm across</figcaption>
+      <figcaption>Stems at the tie, {(diameterMm / 10).toFixed(1)} cm across
+        <span className="visually-hidden">, {stems.filter(({ lean }) => lean !== main).length} of {stems.length} crossed</span>
+      </figcaption>
     </figure>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { PUZZLE_ANSWERS, puzzles, type Puzzle } from '../../domain/puzzles';
+import { TieCrossSection } from '../builder/ScorePanel';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
 
 const CHOICES: Record<Puzzle['answer'], string> = {
@@ -7,6 +8,7 @@ const CHOICES: Record<Puzzle['answer'], string> = {
   balance: 'The mix of stems',
   color: 'The colors',
   silhouette: 'The shape',
+  spiral: 'The spiral',
 };
 
 export function PuzzlePage() {
@@ -55,11 +57,13 @@ export function PuzzlePage() {
       <div className="idea-pictures puzzle-pictures">
         <figure>
           <BouquetDrawing bouquet={puzzle.broken} />
+          {puzzle.broken.vaseId === null && <TieCrossSection bouquet={puzzle.broken} />}
           {guess && <figcaption>Before</figcaption>}
         </figure>
         {guess && (
           <figure>
             <BouquetDrawing bouquet={puzzle.fixed} />
+            {puzzle.fixed.vaseId === null && <TieCrossSection bouquet={puzzle.fixed} />}
             <figcaption>After</figcaption>
           </figure>
         )}
@@ -85,7 +89,7 @@ export function PuzzlePage() {
             {index + 1 === puzzles.length ? 'See how you did' : 'Next bouquet'}
           </button>
         ) : (
-          PUZZLE_ANSWERS.map((choice) => (
+          PUZZLE_ANSWERS.filter((choice) => choice !== 'spiral' || puzzle.broken.vaseId === null).map((choice) => (
             <button key={choice} type="button" className="button" onClick={() => answer(choice)}>
               {CHOICES[choice]}
             </button>
