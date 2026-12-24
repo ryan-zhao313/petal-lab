@@ -41,17 +41,48 @@ export const vaseAdvice: Record<string, { bestFor: string; tip: string; exampleS
     exampleStemIds: ['sunflower', 'chrysanthemum', 'chrysanthemum', 'goldenrod', 'goldenrod', 'chrysanthemum', 'olive', 'olive', 'olive', 'leatherleaf-fern'],
   },
   compote: {
-    bestFor: 'A centrepiece that looks grand and still sits low.',
+    bestFor: 'A centerpiece that looks grand and still sits low.',
     tip: 'Fix chicken wire or a pin holder inside before you add water. The bowl is too shallow to hold stems by itself.',
     exampleStemIds: ['garden-rose', 'garden-rose', 'ranunculus', 'ranunculus', 'waxflower', 'waxflower', 'spray-rose', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'olive', 'olive'],
   },
+  mug: {
+    bestFor: 'A small bunch for a desk, from things you already own.',
+    tip: 'Keep it under ten stems and cut them short. A mug tips over when the flowers are tall.',
+    exampleStemIds: ['ranunculus', 'spray-rose', 'spray-rose', 'waxflower', 'waxflower', 'ranunculus', 'olive', 'olive', 'waxflower'],
+  },
+  'terracotta-pot': {
+    bestFor: 'A loose, garden look outside or in the kitchen.',
+    tip: 'Clay leaks. Stand a glass of water inside and arrange in that.',
+    exampleStemIds: ['garden-rose', 'cosmos', 'cosmos', 'scabiosa:white', 'scabiosa:white', 'waxflower', 'waxflower', 'babys-breath', 'olive', 'olive', 'ruscus'],
+  },
+  'moon-jar': {
+    bestFor: 'A few stems with lots of space around them.',
+    tip: 'The neck is narrow and the body is wide, so stems lean by themselves. Let one branch reach far to one side.',
+    exampleStemIds: ['peony', 'ranunculus:white', 'ranunculus:white', 'waxflower', 'waxflower', 'spray-rose', 'olive', 'olive', 'silver-dollar-eucalyptus', 'ruscus'],
+  },
+  bottle: {
+    bestFor: 'One branch, or two or three tall stems.',
+    tip: 'Wash out a wine or oil bottle. Pick stems that look good alone, because you will see every bit of them.',
+    exampleStemIds: ['gerbera', 'olive', 'waxflower'],
+  },
+  'ginger-jar': {
+    bestFor: 'White, pink or yellow flowers, which stand out against the blue.',
+    tip: 'The jar is already busy, so keep the flowers to two or three kinds.',
+    exampleStemIds: ['peony', 'peony', 'ranunculus:white', 'ranunculus:white', 'waxflower', 'waxflower', 'waxflower', 'olive', 'olive', 'ruscus', 'spray-rose'],
+  },
+  cube: {
+    bestFor: 'A short, full block of flowers for a small table.',
+    tip: 'Every stem shows through the glass. Strip the leaves and change the water every second day.',
+    exampleStemIds: ['rose', 'rose', 'spray-rose', 'spray-rose', 'spray-rose', 'waxflower', 'waxflower', 'waxflower', 'ruscus', 'ruscus', 'silver-dollar-eucalyptus'],
+  },
+  urn: {
+    bestFor: 'A grand arrangement for a doorway or a wedding.',
+    tip: 'It is top heavy. Put a few stones in the bottom before the water.',
+    exampleStemIds: ['garden-rose', 'garden-rose', 'lisianthus:pink', 'lisianthus:pink', 'waxflower', 'waxflower', 'waxflower', 'spray-rose', 'ruscus', 'ruscus', 'olive', 'olive'],
+  },
+  basket: {
+    bestFor: 'A gift for someone in hospital or a new home, because it needs no vase.',
+    tip: 'Line it with a bowl or plastic, then hold the stems with chicken wire. Leave the handle free to carry it.',
+    exampleStemIds: ['gerbera', 'gerbera', 'chrysanthemum', 'chrysanthemum', 'spray-rose', 'goldenrod', 'goldenrod', 'chrysanthemum', 'leatherleaf-fern', 'leatherleaf-fern', 'olive', 'olive'],
+  },
 };
-
-export const handSkills = [
-  { title: 'Strip', text: 'Pull off every leaf that would sit below the rim. Do it for all the stems before you start arranging.' },
-  { title: 'Sort', text: 'Lay stems in piles by job: stars, support, filler and leaves. You will see at once what is missing.' },
-  { title: 'Cut', text: 'Use sharp snips or a knife. Blunt kitchen scissors crush the stem, and a crushed stem cannot drink.' },
-  { title: 'Turn', text: 'Give the vase or the bunch a small turn after each stem, so no side is forgotten.' },
-  { title: 'Tie', text: 'Wrap string three times where your hand holds the bunch, then knot it. Snug is enough. Tight string bruises stems.' },
-  { title: 'Wrap', text: 'Lay the bunch across a corner of the paper, fold both sides over it, and tie over the string. Add a damp paper towel around the ends for the trip.' },
-] as const;

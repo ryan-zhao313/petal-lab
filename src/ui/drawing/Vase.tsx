@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { VasePreset } from '../../domain/types';
 import { darken, lighten } from './mixColor';
 import { vaseHex, vaseProfile } from './vaseShapes';
@@ -5,6 +6,43 @@ import { vaseHex, vaseProfile } from './vaseShapes';
 const GLASS = '#f1f8fa';
 const GLASS_EDGE = '#8b9fb5';
 const WATER_LINE = 0.3;
+
+const RIM_COLORS: Record<string, string> = { pitcher: '#47578c', 'ginger-jar': '#3f5f9e' };
+
+/** Handles, drawn behind the body. `r` is half the rim and `h` the height. */
+const HANDLES: Record<string, (r: number, h: number) => string> = {
+  pitcher: (r, h) => `M${r * 0.86} ${h * 0.14}C${r * 2.1} ${h * 0.05} ${r * 2.1} ${h * 0.62} ${r * 1.04} ${h * 0.66}`,
+  mug: (r, h) => `M${r * 0.95} ${h * 0.2}C${r * 1.8} ${h * 0.12} ${r * 1.8} ${h * 0.78} ${r * 0.95} ${h * 0.72}`,
+  basket: (r, h) => `M${-r * 0.94} ${h * 0.1}C${-r * 0.9} ${-h * 1.15} ${r * 0.9} ${-h * 1.15} ${r * 0.94} ${h * 0.1}`,
+};
+
+/** Paint and weave, drawn on the body. */
+const PATTERNS: Record<string, (r: number, h: number) => ReactNode> = {
+  'ginger-jar': (r, h) => (
+    <g fill="none" stroke="#3f5f9e" strokeWidth={0.35} strokeLinecap="round">
+      <path d={`M${-r * 1.7} ${h * 0.28}Q0 ${h * 0.34} ${r * 1.7} ${h * 0.28}M${-r * 1.22} ${h * 0.84}Q0 ${h * 0.89} ${r * 1.22} ${h * 0.84}`} />
+      <path d={`M${-r * 0.7} ${h * 0.76}C${-r * 0.4} ${h * 0.6} ${r * 0.1} ${h * 0.62} ${r * 0.5} ${h * 0.42}`} />
+      <g fill="#3f5f9e" stroke="none">
+        {[0, 72, 144, 216, 288].map((turn) => (
+          <ellipse key={turn} cy={-1.3} rx={0.75} ry={1.15} transform={`translate(${r * 0.5} ${h * 0.44}) rotate(${turn})`} />
+        ))}
+        <ellipse cx={-r * 0.62} cy={h * 0.6} rx={1.3} ry={0.6} transform={`rotate(-38 ${-r * 0.62} ${h * 0.6})`} />
+        <ellipse cx={-r * 0.06} cy={h * 0.7} rx={1.3} ry={0.6} transform={`rotate(24 ${-r * 0.06} ${h * 0.7})`} />
+      </g>
+    </g>
+  ),
+  basket: (r, h) => (
+    <g stroke="#a1753f" strokeWidth={0.3} fill="none">
+      {[0.2, 0.36, 0.52, 0.68, 0.84].map((y) => (
+        <path key={y} d={`M${-r * (1 - y * 0.21)} ${h * y}H${r * (1 - y * 0.21)}`} />
+      ))}
+      {[-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75].map((x) => (
+        <path key={x} d={`M${r * x} ${h * 0.04}L${r * x * 0.78} ${h}`} strokeDasharray={`${h * 0.16} ${h * 0.16}`} strokeWidth={0.8} />
+      ))}
+    </g>
+  ),
+  bottle: (r, h) => <path d={`M${-r * 1.5} ${h * 0.6}Q${-r * 1.8} ${h * 0.72} ${-r * 1.6} ${h * 0.88}`} fill="none" stroke="#86ab9d" strokeWidth={0.5} strokeLinecap="round" />,
+};
 
 const pathOf = (side: [number, number][]) =>
   `M${[...side.map(([x, y]) => `${-x} ${y}`), ...side.toReversed().map(([x, y]) => `${x} ${y}`)].join('L')}Z`;
@@ -40,13 +78,14 @@ export function VaseFront({ vase }: { vase: VasePreset }) {
   }
   return (
     <g>
-      {vase.id === 'pitcher' && (
-        <path d={`M${r * 0.86} ${h * 0.14}C${r * 2.1} ${h * 0.05} ${r * 2.1} ${h * 0.62} ${r * 1.04} ${h * 0.66}`} fill="none" stroke={darken(hex, 0.1)} strokeWidth={1.1} strokeLinecap="round" />
+      {HANDLES[vase.id] && (
+        <path d={HANDLES[vase.id]!(r, h)} fill="none" stroke={darken(hex, 0.1)} strokeWidth={1.1} strokeLinecap="round" />
       )}
       <path d={pathOf(side)} fill={hex} />
       <path d={`M${side.map(([x, y]) => `${x} ${y}`).join('L')}L${side.toReversed().map(([x, y]) => `${x * 0.62} ${y}`).join('L')}Z`} fill={darken(hex, 0.09)} />
+      {PATTERNS[vase.id]?.(r, h)}
       <ellipse rx={r} ry={Math.min(0.8, r * 0.3)} fill={darken(hex, 0.22)} />
-      <path d={`M${-r} 0A${r} ${Math.min(0.8, r * 0.3)} 0 0 0 ${r} 0`} fill="none" stroke={vase.id === 'pitcher' ? '#47578c' : lighten(hex, 0.35)} strokeWidth={0.35} />
+      <path d={`M${-r} 0A${r} ${Math.min(0.8, r * 0.3)} 0 0 0 ${r} 0`} fill="none" stroke={RIM_COLORS[vase.id] ?? lighten(hex, 0.35)} strokeWidth={0.35} />
     </g>
   );
 }

@@ -3,10 +3,11 @@
 Learn real floral design by building bouquets in the browser. No login.
 
 - Arrange stems in a vase and get scored on proportion, balance, color, silhouette and spiral technique.
-- Take on grocery-store budget challenges.
+- Pick a few shop bunches and turn them into one bouquet in the challenges.
+- Learn to strip, sort, cut, tie and wrap from step-by-step pictures, and try a first ikebana.
 - Send the finished bouquet to someone as a gift link.
 
-See [PRD.md](PRD.md) for the plan and [progress.md](progress.md) for what is done.
+See [DESIGN.md](DESIGN.md) for how it should look, [PRD.md](PRD.md) for the plan and [progress.md](progress.md) for what is done.
 
 ## Run it
 

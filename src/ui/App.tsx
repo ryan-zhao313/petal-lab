@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { catalog } from '../domain/catalog';
 import { lessons } from '../domain/lessons';
-import { budgetChallenges } from '../domain/store';
-import { BasicsPage } from './basics/BasicsPage';
+import { challenges } from '../domain/store';
+import { HowToPage } from './basics/HowToPage';
+import { BarEnd } from './barEnd';
 import { Builder } from './builder/Builder';
 import { DesignsPage } from './designs/DesignsPage';
 import { FlowersPage } from './flowers/FlowersPage';
@@ -21,17 +22,19 @@ const EMPTY_BOUQUET = { vaseId: 'classic-cylinder', stems: [] };
 const GIFT_PREFIX = 'g=';
 
 const NAV = [
-  { path: '/', label: 'Free play' },
+  { path: '/', label: 'Bouquet bar' },
   { path: '/lessons', label: 'Lessons' },
-  { path: '/store', label: 'Store challenges' },
+  { path: '/store', label: 'Challenges' },
   { path: '/designs', label: 'Designs' },
   { path: '/flowers', label: 'Flowers' },
-  { path: '/basics', label: 'Basics' },
+  { path: '/basics', label: 'How to' },
 ];
 
 export function App() {
   const route = useRoute();
   const [, section = '', id] = route.split('/');
+  const [barEnd, setBarEnd] = useState<HTMLElement | null>(null);
+  const nav = useRef<HTMLElement>(null);
   const isGift = route.startsWith(GIFT_PREFIX);
 
   useEffect(() => {
@@ -41,22 +44,29 @@ export function App() {
     window.scrollTo(0, 0);
   }, [route]);
 
+  // On a phone the menu is wider than the screen, so bring the current page's link into view.
+  useEffect(() => {
+    const link = nav.current?.querySelector<HTMLElement>('[aria-current]');
+    if (link) nav.current!.scrollLeft = link.offsetLeft - 48;
+  }, [section]);
+
   return (
     <>
       <header className="site-header">
         <a className="brand" href="#/">
           PetalLab
         </a>
-        <nav aria-label="Main">
+        <nav ref={nav} aria-label="Main">
           {NAV.map(({ path, label }) => (
             <a key={path} href={`#${path}`} aria-current={!isGift && path === `/${section}` ? 'page' : undefined}>
               {label}
             </a>
           ))}
         </nav>
+        <div className="bar-end" ref={setBarEnd} />
       </header>
       <main>
-        {isGift ? <GiftPage link={route.slice(GIFT_PREFIX.length)} /> : <Page section={section} id={id} />}
+        <BarEnd value={barEnd}>{isGift ? <GiftPage link={route.slice(GIFT_PREFIX.length)} /> : <Page section={section} id={id} />}</BarEnd>
       </main>
     </>
   );
@@ -67,8 +77,8 @@ function Page({ section, id }: { section: string; id?: string }) {
     case '':
       return (
         <>
-          <h1 className="visually-hidden">Free play</h1>
-          <Builder slot="free" rubric={catalog.rubrics[0]!} start={EMPTY_BOUQUET} canChangeColor canFilterBySeason />
+          <h1 className="visually-hidden">Bouquet bar</h1>
+          <Builder slot="free" rubric={catalog.rubrics[0]!} start={EMPTY_BOUQUET} hasShelf canChangeColor />
         </>
       );
     case 'lessons': {
@@ -77,7 +87,7 @@ function Page({ section, id }: { section: string; id?: string }) {
       return id ? <NotFound /> : <LessonList />;
     }
     case 'store': {
-      const challenge = budgetChallenges.find((item) => item.id === id);
+      const challenge = challenges.find((item) => item.id === id);
       if (challenge) return <ChallengePage key={challenge.id} challenge={challenge} />;
       return id ? <NotFound /> : <ChallengeList />;
     }
@@ -86,7 +96,7 @@ function Page({ section, id }: { section: string; id?: string }) {
     case 'flowers':
       return <FlowersPage />;
     case 'basics':
-      return <BasicsPage />;
+      return <HowToPage topicId={id} />;
     case 'spot':
       return <PuzzlePage />;
     case 'recipe':

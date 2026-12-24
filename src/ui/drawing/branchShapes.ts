@@ -1,7 +1,7 @@
 export type Point3 = readonly [x: number, y: number, z: number];
 
 export interface BranchShape {
-  /** Twigs in cm, from the main stem outwards. The tip of the branch is 0,0,0 and y runs up. */
+  /** Twigs in cm, from the main stem outward. The tip of the branch is 0,0,0 and y runs up. */
   twigs: Point3[][];
   /** Where a bud, flower or berry sits, and the way it faces. */
   buds: { at: Point3; facing: Point3 }[];
@@ -31,7 +31,7 @@ const HABITS: Record<string, Habit> = {
 
 export const isBranch = (stemId: string) => stemId in HABITS;
 
-/** A branch gets thinner towards its tip, so its thick stalk stops this far short of it, in cm. */
+/** A branch gets thinner toward its tip, so its thick stalk stops this far short of it, in cm. */
 export const stalkGapCm = (stemId: string) => (HABITS[stemId]?.reach ?? 0) * 0.6;
 
 const TWIG_STEPS = 14;

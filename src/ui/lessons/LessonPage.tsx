@@ -32,7 +32,6 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
       rubric={rubric}
       start={{ vaseId: lesson.vaseId, stems: [] }}
       stemIds={lesson.stemIds}
-      canChangeVase={false}
       renderGuide={(report) => <LessonGuide lesson={lesson} report={report} />}
     />
   );
@@ -67,7 +66,7 @@ function LessonGuide({ lesson, report }: { lesson: Lesson; report: ScoreReport }
           Lesson passed. <a href="#/lessons">Pick another</a>
         </p>
       ) : (
-        <p className="guide-note">Finish every step and score {rubric.passScore} to pass.</p>
+        <p className="guide-note">Finish every step and reach {rubric.passScore} to pass.</p>
       )}
     </section>
   );

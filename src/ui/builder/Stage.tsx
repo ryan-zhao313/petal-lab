@@ -3,7 +3,7 @@ import type { Point } from '../../domain/geometry';
 import { headPosition } from '../../domain/geometry';
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
 import { mainLean } from '../../domain/scoreSpiral';
-import type { Bouquet, PlacedStem, StemAsset } from '../../domain/types';
+import type { Bouquet, PartReport, PlacedStem, Range, StemAsset } from '../../domain/types';
 import { BouquetScene, describeBouquet, stageViewBox } from '../drawing/BouquetDrawing';
 import { findVase, type BuilderAction } from './builderReducer';
 
@@ -14,6 +14,8 @@ const MIN_GRAB_RADIUS_CM = 3;
 interface Props {
   bouquet: Bouquet;
   selected: number | null;
+  /** The rule being pointed at. Its stems stay bright and the rest fade. */
+  pointedRule?: PartReport;
   dispatch: (action: BuilderAction) => void;
 }
 
@@ -31,14 +33,29 @@ function describeStem(placed: PlacedStem, stem: StemAsset, isCrossed: boolean): 
   return `${stem.name}, ${lean}, ${Math.round(placed.cutLengthCm)} cm long${isCrossed ? ', crossed' : ''}`;
 }
 
-export function Stage({ bouquet, selected, dispatch }: Props) {
+/** Where the tallest bloom should reach, drawn on the stage while the height rule is pointed at. */
+function HeightBand({ heightCm, range: [low, high] }: { heightCm: number; range: Range }) {
+  const [bottom, top] = [-low * heightCm, -high * heightCm];
+  return (
+    <g className="height-band">
+      <rect x={-300} y={top} width={600} height={bottom - top} />
+      <path d={`M-300 ${top}H300M-300 ${bottom}H300`} />
+      <text x={-40} y={top - 1}>
+        The tallest bloom belongs here
+      </text>
+    </g>
+  );
+}
+
+export function Stage({ bouquet, selected, pointedRule, dispatch }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const dragRef = useRef<Drag | null>(null);
-  const baseHeightCm = (findVase(bouquet.vaseId) ?? HAND_TIED_HANDLE).heightCm;
+  const base = findVase(bouquet.vaseId) ?? HAND_TIED_HANDLE;
+  const baseHeightCm = base.heightCm;
 
   const main = mainLean(bouquet.stems.flatMap(({ lean }) => lean ?? []));
 
-  function toCentimetres(event: PointerEvent): Point {
+  function toCentimeters(event: PointerEvent): Point {
     const matrix = svgRef.current!.getScreenCTM()!.inverse();
     const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix);
     return { x, y: -y };
@@ -46,7 +63,7 @@ export function Stage({ bouquet, selected, dispatch }: Props) {
 
   function startDrag(event: PointerEvent, index: number, placed: PlacedStem) {
     if (event.button !== 0) return;
-    const pointer = toCentimetres(event);
+    const pointer = toCentimeters(event);
     const head = headPosition(placed, baseHeightCm);
     dragRef.current = {
       index,
@@ -66,7 +83,7 @@ export function Stage({ bouquet, selected, dispatch }: Props) {
     if (isNewDrag && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < DRAG_THRESHOLD_PX) return;
 
     drag.hasMoved = true;
-    const pointer = toCentimetres(event);
+    const pointer = toCentimeters(event);
     const target = { x: pointer.x + drag.grabOffset.x, y: pointer.y + drag.grabOffset.y };
     dispatch({ type: 'aim', index: drag.index, target, isNewDrag });
   }
@@ -102,12 +119,14 @@ export function Stage({ bouquet, selected, dispatch }: Props) {
       role="group"
       aria-label={describeBouquet(bouquet)}
       onPointerDown={(event) => {
-        if (event.target === event.currentTarget) dispatch({ type: 'select', index: null });
+        if (!(event.target as Element).closest('.stem')) dispatch({ type: 'select', index: null });
       }}
       onPointerMove={continueDrag}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
     >
+      <rect className="stage-table" x={-300} y={baseHeightCm} width={600} height={300} />
+      {pointedRule?.part === 'proportion' && <HeightBand heightCm={baseHeightCm} range={base.idealHeightRatio} />}
       <BouquetScene
         bouquet={bouquet}
         renderHead={(head, placed, stem, index) => {
@@ -116,7 +135,7 @@ export function Stage({ bouquet, selected, dispatch }: Props) {
           const isCrossed = placed.lean !== undefined && placed.lean !== main;
           return (
             <g
-              className={isCrossed ? 'stem crossed' : 'stem'}
+              className={['stem', isCrossed && 'crossed', pointedRule && !pointedRule.stems.includes(index) && 'faded'].filter(Boolean).join(' ')}
               role="button"
               tabIndex={0}
               aria-pressed={index === selected}

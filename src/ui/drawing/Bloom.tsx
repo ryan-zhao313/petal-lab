@@ -520,8 +520,10 @@ export const stalkColor = (stem: StemAsset) => {
   return stem.role === 'greenery' ? darken(stem.colorHex, 0.12) : STEM_GREEN;
 };
 
-function BranchTop({ stem: { id, colorHex, headDiameterCm } }: { stem: StemAsset }) {
-  const { twigs, buds } = branchShape(id);
+function BranchTop({ stem: { id, colorHex, headDiameterCm }, clearCm }: { stem: StemAsset; clearCm: number }) {
+  const shape = branchShape(id);
+  const twigs = shape.twigs.filter(([start]) => -start![1] < clearCm);
+  const buds = shape.buds.filter(({ at }) => -at[1] < clearCm);
   return (
     <g>
       <g fill="none" stroke={barkOf(id)} strokeLinecap="round" strokeLinejoin="round">
@@ -614,15 +616,18 @@ function placeHeadOnStem(index: number, diameter: number, layout: Drawing['layou
 }
 
 /** Everything at the top of a stem, in cm, pointing up from 0,0. */
-export function Bloom({ stem }: { stem: StemAsset }) {
-  if (isBranch(stem.id)) return <BranchTop stem={stem} />;
+/** `clearCm` is the length of stem above the rim. Leaves and twigs further down are stripped, as they rot in water. */
+export function Bloom({ stem, clearCm = Infinity }: { stem: StemAsset; clearCm?: number }) {
+  if (isBranch(stem.id)) return <BranchTop stem={stem} clearCm={clearCm} />;
   const drawing = DRAWINGS[stem.id];
   if (!drawing) return null;
 
   const heads = Array.from({ length: stem.headCount }, (_, index) => ({
     index,
     ...placeHeadOnStem(index, stem.headDiameterCm, drawing.layout),
-  })).reverse();
+  }))
+    .filter(({ index, joinY }) => index === 0 || joinY < clearCm)
+    .reverse();
 
   return (
     <g>

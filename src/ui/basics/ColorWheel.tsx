@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { catalog } from '../../domain/catalog';
 import { HARMONIES, hexToOklch, missBy, NEUTRAL_CHROMA, type Harmony } from '../../domain/scoreColor';
+import { Chips } from '../Chips';
 
 const PLAN_NAMES: Record<Exclude<Harmony, 'neutral'>, string> = {
   monochrome: 'One color',
-  analogous: 'Neighbours',
+  analogous: 'Neighbors',
   complementary: 'Opposites',
   triadic: 'Three evenly spaced',
 };
@@ -51,21 +52,12 @@ export function ColorWheel() {
       <div>
         <h2 id="wheel">Try a color plan</h2>
         <p>Choose a plan and turn the wheel. The flowers that fit light up. White, cream and leaves always fit.</p>
-        <label>
-          Plan
-          <select value={planName} onChange={({ target }) => setPlanName(target.value as typeof planName)}>
-            {HARMONIES.map(({ name }) => (
-              <option key={name} value={name}>
-                {PLAN_NAMES[name]}
-              </option>
-            ))}
-          </select>
-        </label>
+        <Chips label="Plan" options={HARMONIES.map(({ name }) => ({ id: name, name: PLAN_NAMES[name] }))} value={planName} onChange={setPlanName} />
         <label>
           Turn
           <input type="range" min={0} max={359} step={5} value={base} aria-valuetext={`${fitting.length} flowers fit`} onChange={({ target }) => setBase(Number(target.value))} />
         </label>
-        <p className="wheel-fits">{fitting.length ? fitting.map(({ name }) => name).join('; ') : 'No flowers here in this shop. Keep turning.'}</p>
+        <p className="wheel-fits">{fitting.length ? fitting.map(({ name }) => name).join('; ') : 'No flowers here. Keep turning.'}</p>
       </div>
     </section>
   );

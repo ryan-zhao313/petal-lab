@@ -35,7 +35,7 @@ export function StemHead({ placed, stem, baseHeightCm }: Props) {
   const head = headPosition(placed, baseHeightCm);
   return (
     <g transform={`translate(${head.x} ${-head.y}) rotate(${placed.tiltDeg})`}>
-      <Bloom stem={stem} />
+      <Bloom stem={stem} clearCm={head.y / Math.cos((placed.tiltDeg * Math.PI) / 180)} />
     </g>
   );
 }

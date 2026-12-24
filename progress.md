@@ -4,9 +4,9 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 
 ## Where things stand
 
-- Tasks 1 to 36 are done, so the PRD has nothing left unchecked.
-- To carry on, add new `- [ ]` tasks to the PRD first, then run the overnight loop described in the README.
-- Before launch, a person needs to: have a florist check the scoring bands and care notes, have a vet check the pet warnings, choose a web host, and set up a checkout page if packs will be sold.
+- Every page follows `DESIGN.md` (Warm Editorial Studio). Read it before touching the UI.
+- Still open in the PRD: 42 (name quiz), 43 (flower search), 56 (freshness game), 60 and 61 (ikebana you can build).
+- Before launch, a person needs to: have a florist check the scoring bands and care notes, have a vet check the pet warnings, have an ikebana teacher check `docs/ikebana.md`, choose a web host, and set up a checkout page if packs will be sold.
 
 ## Assumptions
 
@@ -19,6 +19,11 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 - The user asked for work to continue past Task 2 in this session, so Phase 6 (more flowers, lessons and designs) was added to the PRD.
 - No tracking, checkout page or signing key is set up. Packs show "Coming soon" until a checkout URL and public key are added in `src/domain/packs.ts`.
 - There is no social preview image, because that needs the final web address.
+- Prices and budgets are gone from the challenges, because money signs made it feel like players had to pay.
+- Paid packs are hidden on the Lessons page until a public key is set. Their code and links still work.
+- The 3D view was dropped for flat drawings.
+- Ikebana examples use willow, forsythia and rose, because the common choices are toxic to cats.
+- A florist in Singapore trades as Petalab. The name stays for now, but check it before launch.
 
 ## Blockers
 
@@ -201,3 +206,18 @@ None.
 **2026-12-24: 3D view dropped**
 - Took out the 3D models and their library, because the flat drawings are easier on the eyes.
 - The code is still in commit c314ace if it is ever wanted.
+
+**2026-12-24, Task 58: Picture shelves**
+- Free play became the Bouquet bar, with seven picture shelves and eight more vases. No dropdowns and no scrolling.
+- A browser test checks that every shelf fits at 1280x800 and 390x844.
+
+**2026-12-24, Tasks 40 and 50 to 53: Warm Editorial redesign**
+- Wrote DESIGN.md and a new stylesheet, rebuilt every page, took money out of the challenges and drew a new favicon.
+- White vases vanished on the linen ground, so they got real glaze colors. The Designs page shows 12 at a time, because drawing all 33 was slow.
+
+**2026-12-24, Tasks 54 and 55: Hands, tools and holidays**
+- Drew step pictures for strip, sort, cut, tie, wrap and bow, eight tools, four fresh-or-tired pairs and a true-size picture for each flower.
+- Added eleven holiday designs, each scoring 85 or more, with a size filter.
+
+**2026-12-24, Task 59: First ikebana**
+- Added two Sogetsu styles and one Ohara style, drawn to scale. No official textbook could be opened, so a teacher should confirm the numbers.

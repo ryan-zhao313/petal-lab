@@ -11,12 +11,20 @@ const SHAPES: Record<string, VaseShape> = {
   'bud-vase': { hex: '#5b7fa6', points: [[1, 0], [0.85, 0.2], [1.5, 0.42], [2.6, 0.68], [2.5, 0.88], [1.5, 1]] },
   'jam-jar': { hex: null, points: [[1, 0], [1, 0.12], [1.08, 0.24], [1.08, 0.94], [0.98, 1]] },
   'classic-cylinder': { hex: null, points: [[1, 0], [1, 0.96], [0.94, 1]] },
-  'low-bowl': { hex: '#f4efe9', points: [[1, 0], [0.97, 0.32], [0.82, 0.68], [0.42, 1]] },
+  'low-bowl': { hex: '#a8bcae', points: [[1, 0], [0.97, 0.32], [0.82, 0.68], [0.42, 1]] },
   'tall-cylinder': { hex: null, points: [[1, 0], [1, 0.97], [0.94, 1]] },
   trumpet: { hex: null, points: [[1, 0], [0.74, 0.25], [0.55, 0.6], [0.52, 0.88], [0.62, 1]] },
   fishbowl: { hex: null, points: [[1, 0], [1.12, 0.08], [1.62, 0.36], [1.72, 0.6], [1.45, 0.86], [0.9, 1]] },
-  pitcher: { hex: '#eef0ea', points: [[1, 0], [0.84, 0.18], [1.02, 0.5], [1.12, 0.78], [0.96, 1]] },
+  pitcher: { hex: '#d3dcd8', points: [[1, 0], [0.84, 0.18], [1.02, 0.5], [1.12, 0.78], [0.96, 1]] },
   compote: { hex: '#e3b1a9', points: [[1, 0], [0.94, 0.24], [0.62, 0.48], [0.2, 0.6], [0.2, 0.84], [0.56, 1]] },
+  mug: { hex: '#e9b949', points: [[1, 0], [1, 0.9], [0.92, 1]] },
+  'terracotta-pot': { hex: '#cf7f58', points: [[1, 0], [1, 0.2], [0.9, 0.21], [0.66, 1]] },
+  'moon-jar': { hex: '#d9d3c6', points: [[1, 0], [1.02, 0.05], [1.55, 0.13], [2.05, 0.27], [2.32, 0.42], [2.38, 0.53], [2.3, 0.65], [2, 0.8], [1.5, 0.93], [1.1, 1]] },
+  bottle: { hex: '#4f7a6b', points: [[1, 0], [0.8, 0.08], [0.8, 0.34], [2.1, 0.54], [2.5, 0.72], [2.3, 1]] },
+  'ginger-jar': { hex: '#dbe4ec', points: [[1, 0], [0.98, 0.09], [1.4, 0.16], [1.72, 0.25], [1.84, 0.35], [1.8, 0.46], [1.5, 0.68], [1.2, 0.88], [1.15, 1]] },
+  cube: { hex: null, points: [[1, 0], [1, 1]] },
+  urn: { hex: '#b9b6ae', points: [[1, 0], [0.86, 0.08], [0.8, 0.3], [0.62, 0.56], [0.2, 0.7], [0.2, 0.84], [0.56, 0.92], [0.56, 1]] },
+  basket: { hex: '#c79a63', points: [[1, 0], [0.94, 0.4], [0.76, 1]] },
 };
 
 const SAMPLES_PER_SPAN = 8;
@@ -48,5 +56,8 @@ export function vaseProfile({ id, rimDiameterCm, heightCm }: VasePreset): [numbe
 
 /** How far stem ends can spread at the bottom of the vase. */
 export function footRadiusCm(vase: VasePreset): number {
-  return vaseHex(vase) === null ? vaseProfile(vase).at(-1)![0] - 0.5 : vase.rimDiameterCm * 0.18;
+  const profile = vaseProfile(vase);
+  if (vaseHex(vase) === null) return profile.at(-1)![0] - 0.5;
+  // Stems cross inside the vase, so they must also stay behind the narrowest part, such as the waist of an urn.
+  return Math.min(vase.rimDiameterCm * 0.18, Math.min(...profile.map(([width]) => width)) / 2);
 }

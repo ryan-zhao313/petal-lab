@@ -9,6 +9,7 @@ afterEach(() => {
 });
 
 const addStem = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+const openShelf = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 const total = () => Number(document.querySelector('.score-total strong')!.textContent);
 
 test('adding a flower puts it in the vase and changes the score', () => {
@@ -36,6 +37,7 @@ test('arrow keys lean and trim a stem, and Delete removes it', () => {
 
 test('the bouquet is still there after a reload', () => {
   const { unmount } = render(<App />);
+  openShelf('Medium');
   addStem('Tulip');
   unmount();
 
@@ -62,7 +64,30 @@ test('screen readers hear the score only after a pause', () => {
 test('the season filter hides flowers that are out of season this month', () => {
   vi.useFakeTimers({ now: new Date(2027, 0, 15) });
   render(<App />);
-  fireEvent.change(screen.getByLabelText('Show'), { target: { value: 'north' } });
+  fireEvent.click(screen.getByRole('radio', { name: 'North now' }));
   expect(screen.queryByRole('button', { name: 'Sunflower' })).toBeNull();
+  openShelf('Medium');
   expect(screen.getByRole('button', { name: 'Anemone' })).toBeTruthy();
+});
+
+test('a shelf with more than one page shows the rest on the next page', () => {
+  render(<App />);
+  openShelf('Vases');
+  expect(screen.queryByRole('button', { name: 'Moon jar' })).toBeNull();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Moon jar' }));
+
+  expect(screen.getByRole('group', { name: 'Bouquet in a moon jar: no stems yet' })).toBeTruthy();
+});
+
+test('picking a paper lifts the flowers out of the vase, and one undo puts them back', () => {
+  render(<App />);
+  addStem('Rose');
+  openShelf('Wrap');
+  fireEvent.click(screen.getByRole('button', { name: 'Brown paper bag' }));
+  expect(screen.getByRole('group', { name: 'Hand-tied bouquet in brown paper bag: Rose (1)' })).toBeTruthy();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+  expect(screen.getByRole('group', { name: 'Bouquet in a classic cylinder: Rose (1)' })).toBeTruthy();
 });

@@ -7,6 +7,11 @@ const PATHS = {
   longer: 'M12 20V9M7 13l5-5 5 5M6 4h12',
   remove: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
   flip: 'M5 8h13l-3-3M19 16H6l3 3',
+  back: 'M15 5l-7 7 7 7',
+  next: 'M9 5l7 7-7 7',
+  close: 'M6 6l12 12M18 6L6 18',
+  nudge: 'M5 12h14',
+  clash: 'M12 5v9M12 18.5v.5',
   check: 'M5 12l5 5 9-10',
 } as const;
 

@@ -1,86 +1,136 @@
+import { useState } from 'react';
 import { catalog } from '../../domain/catalog';
-import { buyingTips, careSteps, flowerGuide, rescues } from '../../domain/flowerGuide';
-import { STEM_ROLES } from '../../domain/types';
-import { ROLE_HINTS, ROLE_NAMES } from '../builder/StemTray';
+import { flowerFacts, sources } from '../../domain/flowerFacts';
+import { flowerGuide } from '../../domain/flowerGuide';
+import type { StemAsset } from '../../domain/types';
+import { Chips } from '../Chips';
+import { Bloom, stalkColor } from '../drawing/Bloom';
+import { stalkGapCm } from '../drawing/branchShapes';
 import { StemPortrait } from '../drawing/StemPortrait';
+import { VaseBack, VaseFront } from '../drawing/Vase';
+import { PictureGrid } from '../PictureGrid';
+import { stemGroups } from '../stemGroups';
 
 export function FlowersPage() {
+  const [groupId, setGroupId] = useState('big');
+  const [stemId, setStemId] = useState('peony');
+  const group = stemGroups.find(({ id }) => id === groupId)!;
+  const stems = catalog.stems.filter(group.holds);
+
+  function openGroup(id: string) {
+    setGroupId(id);
+    setStemId(catalog.stems.find(stemGroups.find((item) => item.id === id)!.holds)!.id);
+  }
+
   return (
-    <div className="page">
-      <h1>Flowers and care</h1>
-      <p className="lead">What each stem does in a bouquet, when to buy it, and how to make it last.</p>
-
-      <section className="care">
-        <h2>Make any bunch last longer</h2>
-        <ol>
-          {careSteps.map(({ title, text }) => (
-            <li key={title}>
-              <strong>{title}.</strong> {text}
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="flower-group" aria-labelledby="buying-tips">
-        <h2 id="buying-tips">Pick a fresh bunch</h2>
-        <ul className="flower-tips">
-          {buyingTips.map(({ title, text }) => (
-            <li key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="flower-group" aria-labelledby="rescues">
-        <h2 id="rescues">When something goes wrong</h2>
-        <ul className="flower-tips">
-          {rescues.map(({ problem, fix }) => (
-            <li key={problem}>
-              <h3>{problem}</h3>
-              <p>{fix}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {STEM_ROLES.map((role) => (
-        <section key={role} className="flower-group">
-          <h2>
-            {ROLE_NAMES[role]} <span>{ROLE_HINTS[role]}</span>
-          </h2>
-          <ul>
-            {catalog.stems
-              .filter((stem) => stem.role === role)
-              .map((stem) => {
-                const guide = flowerGuide[stem.id]!;
-                const [minDays, maxDays] = guide.vaseLifeDays;
-                return (
-                  <li key={stem.id}>
-                    <StemPortrait stem={stem} />
-                    <div>
-                      <h3>{stem.name}</h3>
-                      <p className="flower-facts">
-                        {guide.season}. Lasts {minDays} to {maxDays} days.
-                      </p>
-                      <p>{guide.care}</p>
-                      {guide.petWarning && (
-                        <p className="pet-warning">
-                          <strong>Pets:</strong> {guide.petWarning}
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-          </ul>
-        </section>
-      ))}
-      <p className="lead flowers-note">
-        Only the riskiest flowers carry a pet warning here. Many others can upset a pet's stomach, so check with your vet or a
-        poison helpline before you bring a bouquet home.
+    <div className="page wide">
+      <h1>Flowers</h1>
+      <p className="lead">
+        Pick one to get to know it. For buying and care, see <a href="#/basics/fresh">keeping flowers fresh</a>.
       </p>
+      <div className="flower-browser">
+        <div>
+          <Chips label="Kind" options={stemGroups} value={groupId} onChange={openGroup} />
+          <p className="shelf-hint">{group.hint}</p>
+          <PictureGrid
+            key={groupId}
+            items={stems.map((stem) => ({
+              key: stem.id,
+              name: stem.name,
+              portrait: <StemPortrait stem={stem} />,
+              isChosen: stem.id === stemId,
+              onPick: () => setStemId(stem.id),
+            }))}
+          />
+        </div>
+        <FlowerDetail stem={catalog.stems.find(({ id }) => id === stemId)!} />
+      </div>
     </div>
+  );
+}
+
+const mug = catalog.vases.find(({ id }) => id === 'mug')!;
+
+/** The flower beside a mug, both at true size, because the picture above is zoomed in. */
+function SizePicture({ stem }: { stem: StemAsset }) {
+  const reach = Math.max(stem.headDiameterCm * (stem.headCount > 1 ? 1.5 : 0.6), 5);
+  const top = Math.min(-16, mug.heightCm - 24 - reach);
+  return (
+    <figure className="size-picture">
+      <svg viewBox={`-10 ${top} 44 ${mug.heightCm + 1 - top}`} role="img" aria-label={`${stem.name} next to a mug ${mug.heightCm} cm tall`}>
+        <VaseBack vase={mug} />
+        <VaseFront vase={mug} />
+        <path d={`M22 ${stalkGapCm(stem.id) + mug.heightCm - 24}V${mug.heightCm}`} stroke={stalkColor(stem)} strokeWidth={stem.stemDiameterMm / 10} />
+        <g transform={`translate(22 ${mug.heightCm - 24})`}>
+          <Bloom stem={stem} clearCm={20} />
+        </g>
+      </svg>
+      <figcaption>Next to a mug</figcaption>
+    </figure>
+  );
+}
+
+const toRange = ([low, high]: readonly [number, number]) => (low === high ? `${low}` : `${low} to ${high}`);
+
+function FlowerDetail({ stem }: { stem: StemAsset }) {
+  const guide = flowerGuide[stem.id]!;
+  const facts = flowerFacts[stem.id];
+  const source = facts?.sizeSource && sources[facts.sizeSource];
+  return (
+    <article className="flower-detail" aria-live="polite">
+      <StemPortrait stem={stem} />
+      <div className="flower-intro">
+        <div>
+          <h2>{stem.name}</h2>
+          <p>{guide.care}</p>
+        </div>
+        <SizePicture stem={stem} />
+      </div>
+      <dl>
+        <div>
+          <dt>In season</dt>
+          <dd>{guide.season}</dd>
+        </div>
+        <div>
+          <dt>Lasts</dt>
+          <dd>{toRange(guide.vaseLifeDays)} days</dd>
+        </div>
+        <div>
+          <dt>{stem.role === 'greenery' ? 'Leaf' : 'Bloom'}</dt>
+          <dd>{facts?.acrossCm ? toRange(facts.acrossCm) : `About ${stem.headDiameterCm}`} cm across</dd>
+        </div>
+        {facts?.meaning && (
+          <div>
+            <dt>Means</dt>
+            <dd>{facts.meaning}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Pets</dt>
+          <dd>{guide.petWarning ?? (facts?.isPetSafe ? 'Listed as non-toxic to cats and dogs by the ASPCA.' : 'Not checked here. Ask your vet before you bring it home.')}</dd>
+        </div>
+      </dl>
+      {facts?.kinds && (
+        <details key={stem.id}>
+          <summary>{facts.kinds.length} kinds to look for</summary>
+          <ul>
+            {facts.kinds.map(({ name, acrossCm, text }) => (
+              <li key={name}>
+                <strong>{name}</strong>
+                {acrossCm && `, ${toRange(acrossCm)} cm`}. {text}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {source && (
+        <p className="row-note">
+          Sizes from{' '}
+          <a href={source.url} target="_blank" rel="noreferrer">
+            {source.name}
+          </a>
+        </p>
+      )}
+    </article>
   );
 }

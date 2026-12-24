@@ -17,6 +17,14 @@ export interface Lesson {
 
 export const lessons = lessonData.lessons as readonly Lesson[];
 
+/** The free lessons, sorted into short groups. */
+export const lessonGroups: readonly { title: string; lessonIds: readonly string[] }[] = [
+  { title: 'First steps', lessonIds: ['right-height', 'every-stem-has-a-job', 'round-and-even', 'spiral-hand-tie'] },
+  { title: 'Playing with color', lessonIds: ['color-neighbours', 'opposites-attract', 'one-color-three-sizes', 'three-of-a-kind', 'one-bright-note', 'evening-blues'] },
+  { title: 'Shape and line', lessonIds: ['spikes-and-rounds', 'tall-and-slim', 'let-the-leaves-work'] },
+  { title: 'Through the year', lessonIds: ['spring-jar', 'meadow-jar', 'winter-greens'] },
+];
+
 const MS_PER_DAY = 86_400_000;
 
 /** Everyone gets the same free lesson on the same UTC date. */

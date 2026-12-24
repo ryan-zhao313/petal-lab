@@ -54,7 +54,7 @@ export interface PlacedStem {
   stemId: string;
   /** One of the stem's `otherColors`. Left out for its usual color. */
   colorId?: string;
-  /** Centimetres from the rim centre; positive is right. */
+  /** Centimeters from the rim centre; positive is right. */
   rimX: number;
   /** Degrees from vertical; positive leans right. */
   tiltDeg: number;
@@ -80,19 +80,21 @@ export interface Catalog {
   rubrics: readonly GradingRubric[];
 }
 
+export interface PartReport {
+  part: ScorePart;
+  /** From 0 to 1. */
+  score: number;
+  /** Share of the total, after leaving out parts that don't apply. */
+  weight: number;
+  tip: string | null;
+  /** Places in `bouquet.stems` of the stems this part is about: the ones to fix, or all it looked at when it passes. */
+  stems: number[];
+}
+
 export interface ScoreReport {
   /** From 0 to 100. */
   total: number;
-  parts: {
-    part: ScorePart;
-    /** From 0 to 1. */
-    score: number;
-    /** Share of the total, after leaving out parts that don't apply. */
-    weight: number;
-    tip: string | null;
-    /** Places in `bouquet.stems` of the stems this part is about: the ones to fix, or all it looked at when it passes. */
-    stems: number[];
-  }[];
+  parts: PartReport[];
   /** Tip for the part that costs the most marks, or null when nothing needs fixing. */
   topTip: string | null;
 }

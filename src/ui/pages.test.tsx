@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { App } from './App';
+import { markFinished } from './savedIds';
 
 afterEach(() => {
   cleanup();
@@ -23,7 +24,7 @@ test('a lesson offers only its own stems and a fixed vase', () => {
 
 test('a challenge gives out only the stems that were bought', () => {
   open('/store/corner-shop-trio');
-  fireEvent.click(screen.getByRole('button', { name: 'Add Half dozen roses' }));
+  fireEvent.click(screen.getByRole('button', { name: /^Add Half dozen roses/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Start arranging' }));
 
   const addRose = () => screen.getByRole<HTMLButtonElement>('button', { name: /^Rose \d+ left$/ });
@@ -45,4 +46,10 @@ test('moving to another lesson swaps the whole bench', () => {
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   });
   expect(screen.queryByRole('button', { name: /^Rose, / })).toBeNull();
+});
+
+test('passing a lesson raises the count of its group', () => {
+  markFinished('right-height');
+  open('/lessons');
+  expect(screen.getByText('1 of 4 passed')).toBeTruthy();
 });

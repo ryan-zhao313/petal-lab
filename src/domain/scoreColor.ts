@@ -1,7 +1,7 @@
 import { visualMass, type PlacedHead } from './geometry';
 import { RULES } from './rules';
 
-/** Below this, a color reads as white, cream or grey. */
+/** Below this, a color reads as white, cream or gray. */
 export const NEUTRAL_CHROMA = RULES.color.neutralChroma;
 
 /** `centres` are hues relative to a base hue. `reach` is how far from a centre a hue still fits perfectly. */

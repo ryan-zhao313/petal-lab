@@ -4,7 +4,7 @@ import type { PlacedStem, StemAsset, VasePreset } from './types';
 
 export const MAX_TILT_DEGREES = 70;
 
-/** Tilts for new stems, from the middle outwards. */
+/** Tilts for new stems, from the middle outward. */
 const FAN_TILTS = [0, -20, 20, -40, 40, -10, 10, -30, 30, -52, 52, -5, 5, -25, 25, -46, 46, -15, 15, -35, 35];
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));

@@ -49,7 +49,7 @@ test('a new stem of the same flower copies the last color', () => {
   expect(builderReducer(state, { type: 'recolor', colorId: undefined }).bouquet.stems[2]).not.toHaveProperty('colorId');
 });
 
-test('removing a stem selects its neighbour', () => {
+test('removing a stem selects its neighbor', () => {
   const state = run(add('rose'), add('tulip'), { type: 'remove' });
   expect(state.selected).toBe(0);
   expect(builderReducer(state, { type: 'remove' }).selected).toBeNull();

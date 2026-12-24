@@ -13,15 +13,15 @@ interface GuideEntry {
 export const flowerGuide: Record<string, GuideEntry> = {
   rose: { season: 'All year, best in early summer', vaseLifeDays: [7, 10], care: 'Pull off the bruised outer petals. They are there to protect the bud.' },
   sunflower: { season: 'Summer to autumn', northernMonths: [6, 10], vaseLifeDays: [6, 10], care: 'Very thirsty. Top up the water daily, and use a heavy vase so it does not tip.' },
-  hydrangea: { season: 'Summer', northernMonths: [6, 9], vaseLifeDays: [5, 8], care: 'If it wilts, sink the whole head in cool water for half an hour. It drinks through its petals.', petWarning: 'Toxic to cats and dogs. It can cause vomiting and diarrhoea.' },
-  gerbera: { season: 'All year', vaseLifeDays: [7, 10], care: 'Use only a few centimetres of water. The furry stems rot when they stand deep.' },
+  hydrangea: { season: 'Summer', northernMonths: [6, 9], vaseLifeDays: [5, 8], care: 'If it wilts, sink the whole head in cool water for half an hour. It drinks through its petals.', petWarning: 'Toxic to cats and dogs. It can cause vomiting and diarrhea.' },
+  gerbera: { season: 'All year', vaseLifeDays: [7, 10], care: 'Use only a few centimeters of water. The furry stems rot when they stand deep.' },
   lily: {
     season: 'Summer, sold all year',
     vaseLifeDays: [10, 14],
     care: 'Pinch off the pollen tips as each bloom opens, because the pollen stains.',
     petWarning: 'Dangerous to cats. Every part can cause kidney failure, even the pollen. Leave lilies out of a home with a cat.',
   },
-  peony: { season: 'Late spring', northernMonths: [4, 6], vaseLifeDays: [5, 7], care: 'Buy buds that feel like a soft marshmallow. Hard buds may never open.', petWarning: 'Toxic to cats and dogs. It can cause vomiting and diarrhoea.' },
+  peony: { season: 'Late spring', northernMonths: [4, 6], vaseLifeDays: [5, 7], care: 'Buy buds that feel like a soft marshmallow. Hard buds may never open.', petWarning: 'Toxic to cats and dogs. It can cause vomiting and diarrhea.' },
   dahlia: { season: 'Late summer to autumn', northernMonths: [7, 10], vaseLifeDays: [4, 6], care: 'Buy them open, because the buds do not open after cutting.', petWarning: 'Toxic to cats and dogs, though usually mild. It can upset the stomach and the skin.' },
   amaryllis: {
     season: 'Winter',
@@ -40,8 +40,8 @@ export const flowerGuide: Record<string, GuideEntry> = {
     care: 'Tulips keep growing in the vase and bend to the light. Turn them daily and trim them again.',
     petWarning: 'Can upset the stomachs of cats and dogs, most of all the bulb.',
   },
-  ranunculus: { season: 'Late winter to spring', northernMonths: [2, 5], vaseLifeDays: [7, 10], care: 'The stems are hollow and bend easily, so use shallow water and give them neighbours to lean on.', petWarning: 'A problem for cats and dogs. The sap burns the mouth and stomach.' },
-  snapdragon: { season: 'Spring to early summer', northernMonths: [4, 6], vaseLifeDays: [7, 10], care: 'Keep it upright. The tip curves towards the light if it lies on its side.' },
+  ranunculus: { season: 'Late winter to spring', northernMonths: [2, 5], vaseLifeDays: [7, 10], care: 'The stems are hollow and bend easily, so use shallow water and give them neighbors to lean on.', petWarning: 'A problem for cats and dogs. The sap burns the mouth and stomach.' },
+  snapdragon: { season: 'Spring to early summer', northernMonths: [4, 6], vaseLifeDays: [7, 10], care: 'Keep it upright. The tip curves toward the light if it lies on its side.' },
   chrysanthemum: { season: 'Autumn, sold all year', vaseLifeDays: [14, 21], care: 'The leaves wilt first. Strip most of them and the flowers look fresh for weeks.', petWarning: 'Can make cats and dogs sick if they chew it.' },
   daffodil: {
     season: 'Early spring',
@@ -59,7 +59,7 @@ export const flowerGuide: Record<string, GuideEntry> = {
   },
   zinnia: { season: 'Summer to autumn', northernMonths: [7, 10], vaseLifeDays: [7, 10], care: 'Shake the stem before you buy or cut. If it wobbles, the flower is too young and will flop.' },
   cosmos: { season: 'Summer to autumn', northernMonths: [6, 10], vaseLifeDays: [5, 7], care: 'Pick it just as the petals open. Take off faded blooms and the buds below keep going.' },
-  scabiosa: { season: 'Summer to autumn', northernMonths: [6, 10], vaseLifeDays: [5, 8], care: 'The stems are thin and the heads are heavy, so lean them on sturdier neighbours.' },
+  scabiosa: { season: 'Summer to autumn', northernMonths: [6, 10], vaseLifeDays: [5, 8], care: 'The stems are thin and the heads are heavy, so lean them on sturdier neighbors.' },
   'pompon-dahlia': { season: 'Late summer to autumn', northernMonths: [7, 10], vaseLifeDays: [5, 7], care: 'Check the back of the bloom. Firm petals there mean it is fresh.', petWarning: 'Toxic to cats and dogs, though usually mild. It can upset the stomach and the skin.' },
   'parrot-tulip': { season: 'Late spring', northernMonths: [4, 5], vaseLifeDays: [5, 8], care: 'The big ruffled head bends the stem as it opens. Let it. The curve is the charm.', petWarning: 'Can upset the stomachs of cats and dogs, most of all the bulb.' },
   'babys-breath': { season: 'All year', vaseLifeDays: [7, 14], care: 'Hang leftovers upside down to dry. They keep for months.' },
@@ -90,7 +90,7 @@ export const flowerGuide: Record<string, GuideEntry> = {
 
 export const careSteps = [
   { title: 'Start clean', text: 'Wash the vase with hot soapy water. Bacteria block stems and are the main reason flowers droop.' },
-  { title: 'Cut at a slant', text: 'Take one or two centimetres off every stem with a sharp blade. A slanted end cannot sit flat and seal itself.' },
+  { title: 'Cut at a slant', text: 'Take one or two centimeters off every stem with a sharp blade. A slanted end cannot sit flat and seal itself.' },
   { title: 'Clear the waterline', text: 'Remove any leaf that would sit under water. It rots within days.' },
   { title: 'Refresh every two days', text: 'Change the water, rinse the vase and take another thin slice off the stems.' },
   { title: 'Find a cool spot', text: 'Keep the vase out of the sun and away from heaters and ripe fruit. Fruit gives off a gas that ages flowers.' },
@@ -107,7 +107,7 @@ export const buyingTips = [
 export const rescues = [
   {
     problem: 'A rose hangs its head',
-    fix: 'Air is trapped in the stem. Cut off three centimetres, wrap the rose upright in paper and stand it in lukewarm water for an hour.',
+    fix: 'Air is trapped in the stem. Cut off three centimeters, wrap the rose upright in paper and stand it in lukewarm water for an hour.',
   },
   { problem: 'The water turns cloudy', fix: 'Bacteria are growing. Wash the vase, cut every stem again and start with fresh water.' },
   { problem: 'Everything falls to the edges', fix: 'The mouth of the vase is too wide. Tape a grid across it, or cross the leaf stems first to make a net.' },

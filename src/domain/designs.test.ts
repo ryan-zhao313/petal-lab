@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { arrangeDome } from './arrange';
 import { catalog } from './catalog';
-import { designs } from './designs';
+import { designs, SIZES, sizeOf } from './designs';
 import { placeHeads } from './geometry';
 import { HAND_TIED_HANDLE, scoreBouquet } from './scoreBouquet';
 import { scoreSilhouette } from './scoreSilhouette';
@@ -19,4 +19,9 @@ test.each(designs.map((design) => [design.id, design] as const))('%s is good eno
 test('a design can ask for a color, and a misspelled one is caught', () => {
   expect(arrangeDome(null, ['rose:white', 'rose']).stems.map(({ colorId }) => colorId)).toEqual(['white', undefined]);
   expect(() => arrangeDome(null, ['rose:plaid'])).toThrow('Unknown stem: rose:plaid');
+});
+
+test('there is a holiday design in every size', () => {
+  const holiday = designs.filter(({ moments }) => moments.includes('Holiday'));
+  expect(new Set(holiday.map(({ bouquet }) => sizeOf(bouquet)))).toEqual(new Set(SIZES));
 });

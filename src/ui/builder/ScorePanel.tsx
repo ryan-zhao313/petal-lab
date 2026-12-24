@@ -1,64 +1,100 @@
 import { useEffect, useState } from 'react';
+import { ruleState, type RuleState } from '../../domain/rules';
 import { mainLean, packStems } from '../../domain/scoreSpiral';
 import type { Bouquet, ScorePart, ScoreReport } from '../../domain/types';
+import { Icon } from '../Icon';
 import { findStem } from './builderReducer';
 import { useRewordedTip } from './useRewordedTip';
 
 const ANNOUNCE_DELAY_MS = 900;
 
 export const PART_NAMES: Record<ScorePart, string> = {
-  proportion: 'Proportion',
-  balance: 'Balance',
+  proportion: 'Height',
+  balance: 'Mix',
   color: 'Color',
   silhouette: 'Shape',
   spiral: 'Spiral',
+};
+
+/** Why each rule exists, in one or two sentences. */
+const WHY: Record<ScorePart, string> = {
+  proportion: 'Flowers look settled at about one and a half times the height of the vase. Much taller and they look ready to tip.',
+  balance: 'Every stem has a job. Stars catch the eye, support repeats their color, filler softens the gaps and leaves give an edge.',
+  color: 'Colors that sit together on the wheel feel calm, and opposites feel lively. White and green go with everything.',
+  silhouette: 'Squint at it. The outline should be even, with no holes, and the flowers should stand at different heights.',
+  spiral: 'When every stem leans the same way, the bunch stands by itself and no stem gets crushed at the tie.',
+};
+
+const STATES: Record<RuleState, { word: string; icon: 'check' | 'nudge' | 'clash' }> = {
+  pass: { word: 'Good', icon: 'check' },
+  nudge: { word: 'Nearly', icon: 'nudge' },
+  clash: { word: 'Needs work', icon: 'clash' },
 };
 
 function verdict({ total, parts }: ScoreReport, passScore: number): string {
   if (parts.length === 0) return 'Ready when you are';
   if (total >= 90) return 'Beautiful work';
   if (total >= passScore) return 'Good bouquet';
-  return total >= 45 ? 'Getting there' : 'Just starting';
+  return total >= 45 ? 'Getting there' : 'A lovely start';
 }
 
 interface Props {
   bouquet: Bouquet;
   report: ScoreReport;
   passScore: number;
+  /** Called with the rule under the pointer or in focus, and with null when it leaves. */
+  onPoint: (part: ScorePart | null) => void;
 }
 
-export function ScorePanel({ bouquet, report, passScore }: Props) {
+export function ScorePanel({ bouquet, report, passScore, onPoint }: Props) {
   const { total, parts, topTip } = report;
+  const [openPart, setOpenPart] = useState<ScorePart | null>(null);
   const shownTip = useRewordedTip(report);
   const summary = `Score ${total} out of 100. ${topTip ?? 'Nothing to fix.'}`;
 
   return (
-    <section className="score" aria-label="Score">
+    <section className="score" aria-label="Coach">
       <p className="score-total">
-        <strong>{total}</strong> <span>out of 100</span>
+        <strong>{total}</strong> <span>{verdict(report, passScore)}</span>
       </p>
-      <p className="score-verdict">{verdict(report, passScore)}</p>
-      <p className="score-tip">{shownTip ?? 'Nothing to fix. Send it to someone!'}</p>
-      <ul className="score-parts">
-        {parts.map(({ part, score, tip }) => (
-          <li key={part}>
-            <div className="score-part-head">
-              <span>{PART_NAMES[part]}</span>
-              <span>{Math.round(score * 100)}</span>
-            </div>
-            <div className="score-bar">
-              <div style={{ transform: `scaleX(${score})` }} />
-            </div>
-            {tip && tip !== topTip && <p>{tip}</p>}
-            {part === 'spiral' && <TieCrossSection bouquet={bouquet} />}
-          </li>
-        ))}
+      <p className="score-tip">{parts.length === 0 ? 'Start with one big flower you love. The rest will follow it.' : (shownTip ?? 'Nothing to fix. Send it to someone!')}</p>
+      <ul className="rules">
+        {parts.map(({ part, score, tip }) => {
+          const state = ruleState(score);
+          const isOpen = part === openPart;
+          return (
+            <li key={part} className={state}>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => setOpenPart(isOpen ? null : part)}
+                onPointerEnter={() => onPoint(part)}
+                onPointerLeave={() => onPoint(null)}
+                onFocus={() => onPoint(part)}
+                onBlur={() => onPoint(null)}
+              >
+                <span>{PART_NAMES[part]}</span>
+                <span className="meter" aria-hidden="true">
+                  <span style={{ transform: `scaleX(${score})` }} />
+                </span>
+                <span className="rule-state">
+                  <Icon name={STATES[state].icon} />
+                  {STATES[state].word}
+                </span>
+              </button>
+              {isOpen && (
+                <div className="rule-why">
+                  {tip && tip !== topTip && <p>{tip}</p>}
+                  <p>
+                    {WHY[part]} <a href="#/basics/ideas">See pictures</a>
+                  </p>
+                  {part === 'spiral' && <TieCrossSection bouquet={bouquet} />}
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ul>
-      {parts.length > 0 && (
-        <a className="score-why" href="#/basics">
-          What do these mean?
-        </a>
-      )}
       <DelayedAnnouncement text={summary} />
     </section>
   );

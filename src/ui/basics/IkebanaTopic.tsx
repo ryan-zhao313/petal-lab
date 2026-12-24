@@ -1,0 +1,101 @@
+import { useState } from 'react';
+import { basin, ikebanaStyles, measure } from '../../domain/ikebana';
+import { findStem } from '../builder/builderReducer';
+import { Chips } from '../Chips';
+import { Bloom, stalkColor } from '../drawing/Bloom';
+import { stalkGapCm } from '../drawing/branchShapes';
+
+/** The pin holder stands left of the middle, and the first two stems lean out over the open side. */
+const PIN_X = -7;
+const SIDES = [-1, -1, 1];
+
+const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
+
+export function IkebanaTopic() {
+  const [styleId, setStyleId] = useState('sogetsu-upright');
+  const style = ikebanaStyles.find(({ id }) => id === styleId)!;
+  const stems = measure(style);
+  return (
+    <>
+      <Chips label="Style" options={ikebanaStyles} value={styleId} onChange={setStyleId} />
+      <div className="ikebana">
+        <svg viewBox="-46 -60 92 72" role="img" aria-label={`${style.name}: ${stems.map(({ name, angle, lengthCm }) => `${name} ${lengthCm} cm at ${angle} degrees`).join(', ')}`}>
+          <rect x={-46} y={6} width={92} height={6} fill="#eae3d6" />
+          <path d={`M${PIN_X} 0V-58`} stroke="#645d53" strokeWidth={0.25} strokeDasharray="1.2 1" />
+          {stems.map(({ name, angle, lengthCm, stemId }, i) => {
+            const stem = findStem(stemId)!;
+            const turn = angle * SIDES[i]!;
+            const along = (length: number) => [PIN_X + Math.sin(toRadians(turn)) * length, -Math.cos(toRadians(turn)) * length] as const;
+            const [x, y] = along(lengthCm);
+            const gap = Math.min(stalkGapCm(stemId), lengthCm * 0.5);
+            const [stalkX, stalkY] = along(lengthCm - gap);
+            const [labelX, labelY] = along(lengthCm + 3.5);
+            return (
+              <g key={name}>
+                <path d={`M${PIN_X} 2L${stalkX} ${stalkY}`} stroke={stalkColor(stem)} strokeWidth={0.6} strokeLinecap="round" />
+                <g transform={`translate(${x} ${y}) rotate(${turn})`}>
+                  <Bloom stem={stem} clearCm={lengthCm - 5} />
+                </g>
+                <text x={labelX} y={labelY} textAnchor={turn < -20 ? 'end' : turn > 20 ? 'start' : 'middle'}>
+                  {name}
+                </text>
+              </g>
+            );
+          })}
+          <path d={`M${PIN_X - 3.8} 3.4H${PIN_X + 3.8}V5H${PIN_X - 3.8}Z`} fill="#8d949b" />
+          <path d={`M${-basin.widthCm / 2} 0H${basin.widthCm / 2}L${basin.widthCm / 2 - 1.6} 6H${-basin.widthCm / 2 + 1.6}Z`} fill="#46585f" />
+          <path d={`M${-basin.widthCm / 2} 0H${basin.widthCm / 2}`} stroke="#7d9098" strokeWidth={0.7} />
+        </svg>
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Stem</th>
+                <th scope="col">Length</th>
+                <th scope="col">Lean</th>
+              </tr>
+            </thead>
+            <tbody>
+              {stems.map(({ name, lengthCm, angle }) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  <td>{lengthCm} cm</td>
+                  <td>{angle === 0 ? 'upright' : `${angle}°`}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>{style.note}</p>
+          <p className="row-note">
+            For a basin {basin.widthCm} cm wide and {basin.depthCm} cm deep, seen flat from the front. In a real bowl the stems lean toward you too. Learn more from the{' '}
+            <a href={style.school.url} target="_blank" rel="noreferrer">
+              {style.school.name} school
+            </a>
+            . PetalLab is not part of any school.
+          </p>
+        </div>
+      </div>
+      <section className="advice" aria-labelledby="ikebana-start">
+        <h2 id="ikebana-start">Before you start</h2>
+        <ul>
+          <li>
+            <h3>Leave space</h3>
+            <p>The empty part belongs to the design. Teachers often ask students to take a branch away, not to add one.</p>
+          </li>
+          <li>
+            <h3>Set the pin holder</h3>
+            <p>A kenzan is a heavy metal plate covered in pins. Place it in the basin first, then pour water over the pins.</p>
+          </li>
+          <li>
+            <h3>Cut under water</h3>
+            <p>Hold the end in a bowl of water while you cut. Push the stem onto the pins upright, then lean it.</p>
+          </li>
+          <li>
+            <h3>Hide the pins last</h3>
+            <p>Cover the metal with short leaves or small flowers. These are helper stems, and they stay shorter than the main three.</p>
+          </li>
+        </ul>
+      </section>
+    </>
+  );
+}

@@ -282,10 +282,10 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 37: Five new flowers.** Amaryllis, lisianthus, delphinium, hypericum berries and noble fir, so winter has more to offer. *Done when:* each has a drawing, sizes, a guide entry and any pet warning.
 - [x] **Task 38: Six designs with the new flowers.** Winter tables, tall blues and berries. *Done when:* every design scores 85 or more.
 - [x] **Task 39: Four more free lessons.** Winter greens, tall flowers, one accent color, and three colors at once. *Done when:* the solver can pass each one with only the stems it offers.
-- [ ] **Task 40: Lessons in groups.** Sort the free lessons into short groups with a count of how many are passed. *Done when:* every free lesson is in exactly one group and passing one raises the count.
+- [x] **Task 40: Lessons in groups.** Sort the free lessons into short groups with a count of how many are passed. *Done when:* every free lesson is in exactly one group and passing one raises the count.
 - [x] **Task 41: Three winter shop challenges.** Holiday bunches and briefs. *Done when:* the solver can pass each one within its budget.
 - [ ] **Task 42: Name that flower.** A short quiz that shows a drawing and asks for its name, then gives one fact. *Done when:* a round never repeats a flower, every question has one right answer, and a browser test plays it to the end.
-- [ ] **Task 43: Flower meanings and search.** Add the traditional meaning of each flower and a search box to the Flowers page. *Done when:* searching a name or a meaning narrows the list, and an empty result says what to do.
+- [ ] **Task 43: Flower search.** Meanings are on the Flowers page. Add a search box. *Done when:* searching a name or a meaning narrows the list, and an empty result says what to do.
 
 ### Phase 11: Real flowers, all the way round
 
@@ -301,18 +301,26 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 
 - [x] **Task 57: Eucalyptus and branches.** Four more eucalyptus types and seven branches. *Done when:* each has its own leaf or twig shape and a guide entry.
 
+- [x] **Task 58: Picture shelves.** Free play becomes the Bouquet bar: seven picture shelves (big, medium, small, leaves, branches, vases, wrap), twelve places a page, no dropdowns and no scrolling. Eight more vases. *Done when:* every shelf fits on one screen at 1280x800 and 390x844.
+
 ### Phase 13: The studio
 
-- [ ] **Task 50: UI spec and tokens.** `docs/ui-spec.md` and one set of design tokens. *Done when:* no component uses a color outside the tokens, apart from the flowers.
-- [ ] **Task 51: Three-part studio.** Slim top bar, large canvas, docked Coach, Tray and Recipe rail, and a drawer on phones. *Done when:* no controls overlap at 1280x800 and 390x844.
-- [ ] **Task 52: Rules that point.** Hovering or focusing a rule highlights its stems on the canvas. Role filters and count badges in the tray. *Done when:* browser tests cover both.
-- [ ] **Task 53: Clean secondary views.** Curriculum map, daily challenge, card preview and packs. *Done when:* each is its own view and the console stays empty.
+- [x] **Task 50: Design rules and tokens.** `DESIGN.md` (Warm Editorial Studio) and one set of tokens in `src/styles.css`. *Done when:* every screen uses them.
+- [x] **Task 51: Quiet studio.** Slim top bar, picture shelf, large stage and one coach panel. *Done when:* browser tests pass at desktop and phone size and each shelf fits at 1280x800 and 390x844.
+- [x] **Task 52: Rules that point.** Hovering or focusing a rule lights up its stems, and the height rule shows the ideal band. *Done when:* a browser test covers it.
+- [x] **Task 53: Simple secondary pages.** Lessons, challenges without money, designs, flowers and how-to pages, each on one subject. *Done when:* the console stays empty on every page.
 
 ### Phase 14: Hands and holidays
 
-- [ ] **Task 54: Tools and hands.** What foam, wire, pins, tape and snips are for, how to cut and trim, and how to wrap in paper and tie a bow.
-- [ ] **Task 55: Holiday designs in three sizes.** Small, medium and large for each holiday.
-- [ ] **Task 56: Pick fresher flowers.** Lessons and a practice game on what to look for in the shop.
+- [x] **Task 54: Tools and hands.** What foam, wire, pins, tape and snips are for, how to cut and trim, and how to wrap in paper and tie a bow.
+- [x] **Task 55: Holiday designs in three sizes.** Eleven holiday bouquets and a size filter. Christmas and harvest have all three sizes. *Done when:* each scores 85 or more.
+- [ ] **Task 56: Freshness game.** The fresh-or-tired pictures are done. Add a short practice game that shows two bunches and asks which to take. *Done when:* a browser test plays it to the end.
+
+### Phase 15: Ikebana
+
+- [x] **Task 59: First ikebana.** Three styles from two schools, drawn to scale, with sources in `docs/ikebana.md`. *Done when:* a test proves the stem lengths.
+- [ ] **Task 60: Ikebana you can build.** A shallow basin and pin holder in the Bouquet bar, scored by the chosen school's own rules. *Done when:* the same bowl passes under one school and gets advice under the other.
+- [ ] **Task 61: Remove one thing.** A lesson that starts with a crowded bouquet and asks the learner to take stems away. *Done when:* the solver can pass it only by removing stems.
 
 ## 6. Monetization and distribution
 

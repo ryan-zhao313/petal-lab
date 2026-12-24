@@ -1,29 +1,15 @@
 import { useState } from 'react';
 import { encodeGift, MAX_NAME_LENGTH, MAX_NOTE_LENGTH } from '../../domain/gift';
 import type { Bouquet } from '../../domain/types';
+import { Icon } from '../Icon';
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
-export function GiftForm({ bouquet }: { bouquet: Bouquet }) {
-  const [isOpen, setIsOpen] = useState(false);
+export function GiftForm({ bouquet, onClose }: { bouquet: Bouquet; onClose: () => void }) {
   const [to, setTo] = useState('');
   const [from, setFrom] = useState('');
   const [note, setNote] = useState('');
   const [copy, setCopy] = useState<{ link: string; state: CopyState }>({ link: '', state: 'idle' });
-
-  if (bouquet.stems.length === 0) return null;
-  if (!isOpen) {
-    return (
-      <div className="gift-open">
-        <button type="button" className="button primary" onClick={() => setIsOpen(true)}>
-          Send as a gift
-        </button>
-        <a className="button" href={`#/recipe/${encodeGift({ bouquet, to: '', from: '', note: '' })}`}>
-          Get the recipe
-        </a>
-      </div>
-    );
-  }
 
   const hash = `#g=${encodeGift({ bouquet, to: to.trim(), from: from.trim(), note: note.trim() })}`;
   const link = `${window.location.origin}${window.location.pathname}${hash}`;
@@ -47,7 +33,12 @@ export function GiftForm({ bouquet }: { bouquet: Bouquet }) {
         void copyLink();
       }}
     >
-      <h2>Send as a gift</h2>
+      <div className="gift-head">
+        <h2>Send as a gift</h2>
+        <button type="button" className="icon-button" aria-label="Close" onClick={onClose}>
+          <Icon name="close" />
+        </button>
+      </div>
       <label>
         To
         <input value={to} maxLength={MAX_NAME_LENGTH} autoComplete="off" autoFocus onChange={({ target }) => setTo(target.value)} />

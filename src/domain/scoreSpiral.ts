@@ -14,7 +14,7 @@ export interface Disc {
   radius: number;
 }
 
-/** Each new stem moves on by an equal turn, so one crossed stem doubles back over its neighbours. */
+/** Each new stem moves on by an equal turn, so one crossed stem doubles back over its neighbors. */
 function bindingAngles(leans: readonly Lean[]): number[] {
   let angle = 0;
   return leans.map((lean) => {

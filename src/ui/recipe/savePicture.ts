@@ -1,5 +1,5 @@
 const PICTURE_SIZE_PX = 1200;
-const BACKGROUND = '#cfdde0';
+const BACKGROUND = '#f4f0e8';
 
 /** Draws an svg onto a canvas and downloads it as a PNG. Nothing leaves the browser. */
 export async function savePicture(svg: SVGSVGElement, fileName: string) {

@@ -9,7 +9,7 @@ export interface Pack {
 export const packs: readonly Pack[] = [
   {
     id: 'table-workshop',
-    title: 'Table centrepiece workshop',
+    title: 'Table centerpiece workshop',
     description: 'Low designs that guests can talk over, for dinners, parties and small weddings.',
     checkoutUrl: null,
   },

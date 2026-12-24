@@ -1,11 +1,13 @@
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4188;
 
 export default defineConfig({
   testDir: 'e2e',
-  // Chromium cannot finish a download onto a Windows folder mounted in the container.
-  outputDir: process.env.PETALLAB_SANDBOX ? '/tmp/petal-lab-test-results' : 'test-results',
+  // Downloads fail on a mounted Windows folder, and on Windows when the project's own path is long.
+  outputDir: join(tmpdir(), 'petal-lab-test-results'),
   fullyParallel: true,
   timeout: 10_000,
   forbidOnly: !!process.env.CI,

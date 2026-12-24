@@ -44,7 +44,7 @@ const tulipKinds: readonly Kind[] = [
   { name: 'Double', text: 'Packed with petals like a peony, on a shorter stem.' },
   { name: 'Parrot', text: 'Ruffled, twisted petals, often with green streaks.' },
   { name: 'Fringed', text: 'A fine frill along the edge of each petal.' },
-  { name: 'Lily-flowered', text: 'Slim, with pointed petals that arch outwards.' },
+  { name: 'Lily-flowered', text: 'Slim, with pointed petals that arch outward.' },
 ];
 
 export const flowerFacts: Record<string, FlowerFacts> = {
@@ -54,7 +54,7 @@ export const flowerFacts: Record<string, FlowerFacts> = {
     meaning: 'Red means love. Yellow once meant jealousy, and today it means friendship.',
     kinds: [
       { name: 'Premium', acrossCm: [7, 8], text: 'The florist rose, on a long stem.' },
-      { name: 'Supermarket', acrossCm: [4, 5], text: 'Smaller and cheaper. Use more of them, or treat them as support.' },
+      { name: 'Supermarket', acrossCm: [4, 5], text: 'Smaller. Use more of them, or treat them as support.' },
       { name: 'Sweetheart', acrossCm: [2.5, 3.5], text: 'A tiny single rose, good for buttonholes and jars.' },
       { name: 'Spray', text: 'Four to six small blooms on one branching stem.' },
       { name: 'Garden', text: 'Packed with petals and often scented. It opens wide and fades sooner.' },

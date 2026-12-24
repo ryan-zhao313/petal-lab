@@ -3,10 +3,13 @@ import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
-const PAGES = ['#/', '#/lessons', '#/lessons/right-height', '#/lessons/low-and-lush', '#/store', '#/store/corner-shop-trio', '#/designs', '#/flowers', '#/basics', '#/spot', '#g=broken'];
+const PAGES = ['#/', '#/lessons', '#/lessons/right-height', '#/lessons/low-and-lush', '#/store', '#/store/corner-shop-trio', '#/designs', '#/flowers', '#/basics', '#/basics/tools', '#/basics/ideas', '#/basics/fresh', '#/basics/vases', '#/basics/ikebana', '#/spot', '#g=broken'];
 
 for (const path of PAGES) {
   test(`${path} has no accessibility problems and fits the screen`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+    page.on('pageerror', ({ message }) => errors.push(message));
     await page.goto(`./${path}`);
     await expect(page.getByRole('heading', { level: 1 })).toBeAttached();
 
@@ -15,13 +18,13 @@ for (const path of PAGES) {
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
+    expect(errors).toEqual([]);
   });
 }
 
 test('a finished bouquet with the gift form open has no accessibility problems', async ({ page }) => {
   await page.goto('./');
-  await page.getByLabel('Vase').selectOption('hand-tied');
-  for (const name of ['Rose', 'Carnation', 'Italian ruscus']) {
+  for (const name of ['Vases', 'No vase', 'Big', 'Rose', 'Medium', 'Carnation', 'Leaves', 'Italian ruscus']) {
     await page.getByRole('button', { name, exact: true }).click();
   }
   await page.getByRole('button', { name: 'Send as a gift' }).click();
@@ -48,23 +51,24 @@ test('the built site works from a subfolder', async ({ page }) => {
   expect(missing).toEqual([]);
 });
 
-test('the flowers page helps with choosing and rescuing flowers', async ({ page }) => {
-  await page.goto('./#/flowers');
+test('the fresh page helps with choosing and rescuing flowers', async ({ page }) => {
+  await page.goto('./#/basics/fresh');
   await expect(page.getByRole('region', { name: 'Pick a fresh bunch' }).getByRole('listitem')).not.toHaveCount(0);
   await expect(page.getByRole('region', { name: 'When something goes wrong' }).getByText('A rose hangs its head')).toBeVisible();
 });
 
 test('designs can be filtered by moment', async ({ page }) => {
   await page.goto('./#/designs');
-  await page.getByRole('combobox', { name: /^For/ }).selectOption('Sympathy');
+  await page.getByText('Sympathy', { exact: true }).click();
   await expect(page.getByRole('heading', { name: 'White linen' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Opposites attract' })).toHaveCount(0);
 });
 
 test('the color wheel turns by keyboard', async ({ page }) => {
-  await page.goto('./#/basics');
+  await page.goto('./#/basics/ideas');
   const fits = page.locator('.wheel-fits');
-  await page.getByRole('combobox', { name: /^Plan/ }).selectOption('One color');
+  await page.getByRole('radio', { name: 'One color' }).focus();
+  await page.keyboard.press('Space');
   const before = await fits.textContent();
   await page.getByRole('slider', { name: 'Turn' }).press('End');
   await expect(fits).not.toHaveText(before!);

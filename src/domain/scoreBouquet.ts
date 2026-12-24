@@ -138,7 +138,7 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
       };
     }
     if (costs.gaps === worst) return { score, tip: 'There are gaps in the outline. Fan the stems out so each fills its own space.', stems: indexesWhere(() => true) };
-    return { score, tip: 'The flowers all stand level. Keep one tall, and trim the outer ones a few centimetres shorter.', stems: indexesWhere(isBloom) };
+    return { score, tip: 'The flowers all stand level. Keep one tall, and trim the outer ones a few centimeters shorter.', stems: indexesWhere(isBloom) };
   }
 
   function gradeSpiral() {

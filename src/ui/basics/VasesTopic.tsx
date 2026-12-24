@@ -1,0 +1,51 @@
+import { useState } from 'react';
+import { arrangeDome } from '../../domain/arrange';
+import { catalog } from '../../domain/catalog';
+import { vaseAdvice } from '../../domain/vaseAdvice';
+import { BouquetDrawing } from '../drawing/BouquetDrawing';
+import { VasePortrait } from '../drawing/FinishPortraits';
+import { PictureGrid } from '../PictureGrid';
+
+export function VasesTopic() {
+  const [vaseId, setVaseId] = useState('classic-cylinder');
+  const { name, heightCm, idealHeightRatio, maxStems } = catalog.vases.find(({ id }) => id === vaseId)!;
+  const [low, high] = idealHeightRatio.map((ratio) => Math.round(ratio * heightCm));
+  const { bestFor, tip, exampleStemIds } = vaseAdvice[vaseId]!;
+  return (
+    <div className="flower-browser">
+      <div>
+        <PictureGrid
+          items={catalog.vases.map((vase) => ({
+            key: vase.id,
+            name: vase.name,
+            portrait: <VasePortrait vase={vase} />,
+            isChosen: vase.id === vaseId,
+            onPick: () => setVaseId(vase.id),
+          }))}
+        />
+      </div>
+      <article className="flower-detail" aria-live="polite">
+        <BouquetDrawing bouquet={arrangeDome(vaseId, exampleStemIds)} />
+        <h2>{name}</h2>
+        <p>{bestFor}</p>
+        <p>{tip}</p>
+        <dl>
+          <div>
+            <dt>Height</dt>
+            <dd>{heightCm} cm</dd>
+          </div>
+          <div>
+            <dt>Flowers reach</dt>
+            <dd>
+              {low} to {high} cm above the rim
+            </dd>
+          </div>
+          <div>
+            <dt>Holds</dt>
+            <dd>Up to {maxStems} stems</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+  );
+}

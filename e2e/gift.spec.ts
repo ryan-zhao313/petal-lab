@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('a gift made in one browser opens in another', async ({ page, browser }) => {
   await page.goto('./');
-  for (const name of ['Rose', 'Carnation', 'Italian ruscus']) {
+  for (const name of ['Rose', 'Medium', 'Carnation', 'Leaves', 'Italian ruscus']) {
     await page.getByRole('button', { name, exact: true }).click();
   }
   await page.getByRole('button', { name: 'Send as a gift' }).click();
@@ -19,13 +19,14 @@ test('a gift made in one browser opens in another', async ({ page, browser }) =>
 
   await recipient.getByRole('link', { name: 'Rearrange this one' }).click();
   await expect(recipient.getByRole('button', { name: /^Rose, / })).toBeVisible();
-  await recipient.getByRole('link', { name: 'Free play' }).click();
+  await recipient.getByRole('link', { name: 'Bouquet bar' }).click();
   await expect(recipient.getByRole('button', { name: /^Rose, / })).toHaveCount(0);
 });
 
 test('copying puts the link on the clipboard', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('./');
+  await page.getByRole('button', { name: 'Medium', exact: true }).click();
   await page.getByRole('button', { name: 'Tulip', exact: true }).click();
   await page.getByRole('button', { name: 'Send as a gift' }).click();
   await page.getByRole('button', { name: 'Copy link' }).click();

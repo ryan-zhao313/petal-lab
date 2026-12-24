@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { arrangeDome } from './arrange';
 import { catalog } from './catalog';
-import { isLessonPassed, lessonForDate, lessons } from './lessons';
+import { isLessonPassed, lessonForDate, lessonGroups, lessons } from './lessons';
 import { scoreBouquet } from './scoreBouquet';
 import { findPassingBouquet } from './testSolver';
 
@@ -14,6 +14,11 @@ test('everyone gets the same lesson all day, in UTC', () => {
 test('the daily lesson is always a free one', () => {
   const month = Array.from({ length: 31 }, (_, i) => lessonForDate(new Date(Date.UTC(2027, 0, i + 1))));
   expect(month.every(({ packId }) => packId === null)).toBe(true);
+});
+
+test('every free lesson is in one group', () => {
+  const grouped = lessonGroups.flatMap(({ lessonIds }) => lessonIds);
+  expect([...grouped].sort()).toEqual(lessons.filter(({ packId }) => packId === null).map(({ id }) => id).sort());
 });
 
 test('lesson ids are unique', () => {

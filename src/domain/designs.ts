@@ -1,8 +1,14 @@
 import { arrangeDome } from './arrange';
 import type { Bouquet } from './types';
 
-export const MOMENTS = ['Birthday', 'Thank you', 'Romance', 'Sympathy', 'Dinner table', 'At home'] as const;
+export const MOMENTS = ['Birthday', 'Thank you', 'Romance', 'Sympathy', 'Dinner table', 'At home', 'Holiday'] as const;
 export type Moment = (typeof MOMENTS)[number];
+
+export const SIZES = ['Small', 'Medium', 'Large'] as const;
+export type Size = (typeof SIZES)[number];
+
+/** Small sits on a desk, medium on a table and large in a hall. */
+export const sizeOf = ({ stems }: Bouquet): Size => (stems.length <= 8 ? 'Small' : stems.length <= 14 ? 'Medium' : 'Large');
 
 export interface Design {
   id: string;
@@ -16,7 +22,7 @@ export interface Design {
   bouquet: Bouquet;
 }
 
-/** Lists the stems from the middle of the bouquet outwards. */
+/** Lists the stems from the middle of the bouquet outward. */
 const design = (id: string, name: string, occasion: string, moments: Moment[], vaseId: string | null, stemIds: string[], lesson: string): Design => ({
   id,
   name,
@@ -40,7 +46,7 @@ export const designs: readonly Design[] = [
   design(
     'grandmas-garden', "Grandma's garden", 'A visit to someone you love', ['Birthday', 'Thank you', 'Dinner table'], 'low-bowl',
     ['hydrangea', 'alstroemeria', 'alstroemeria', 'statice', 'statice', 'spray-rose', 'spray-rose', 'leatherleaf-fern', 'leatherleaf-fern', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus'],
-    'A single hydrangea gives a full look for the price of one stem.',
+    'One hydrangea fills the middle by itself. Everything else only has to dress the edge.',
   ),
   design(
     'spring-morning', 'Spring morning', 'The first warm weekend', ['At home', 'Thank you'], 'jam-jar',
@@ -50,7 +56,7 @@ export const designs: readonly Design[] = [
   design(
     'white-linen', 'White linen', 'A calm dinner, or a hard week', ['Sympathy', 'Dinner table'], 'classic-cylinder',
     ['chrysanthemum', 'chrysanthemum', 'chrysanthemum', 'babys-breath', 'babys-breath', 'rose', 'rose', 'rose', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'ruscus'],
-    'White daisies cool down pink roses without fighting them. The grey-green leaves join the palette too.',
+    'White daisies cool down pink roses without fighting them. The gray-green leaves join the palette too.',
   ),
   design(
     'harvest', 'Harvest table', 'Autumn dinners', ['Dinner table'], 'low-bowl',
@@ -80,7 +86,7 @@ export const designs: readonly Design[] = [
   design(
     'red-letter-day', 'Red letter day', "Valentine's Day, or a big yes", ['Romance'], 'classic-cylinder',
     ['rose:red', 'rose:red', 'rose:red', 'carnation:red', 'carnation:red', 'babys-breath', 'babys-breath', 'carnation:red', 'salal', 'salal', 'ruscus'],
-    'Three roses, not twelve. Red carnations repeat the color for far less money, and white filler lets the red glow.',
+    'Three roses, not twelve. Red carnations carry the color outward, and white filler lets the red glow.',
   ),
   design(
     'first-snow', 'First snow', 'A winter table or a small wedding', ['Sympathy', 'Dinner table'], 'low-bowl',
@@ -108,9 +114,9 @@ export const designs: readonly Design[] = [
     'One star, one small flower and one leaf. A small vase makes three stems look like a choice, not a leftover.',
   ),
   design(
-    'winter-berries', 'Winter berries', 'A holiday table', ['Dinner table', 'At home'], 'classic-cylinder',
+    'winter-berries', 'Winter berries', 'A holiday table', ['Dinner table', 'At home', 'Holiday'], 'classic-cylinder',
     ['rose:red', 'rose:red', 'rose:red', 'carnation:white', 'carnation:white', 'hypericum', 'hypericum', 'carnation:white', 'noble-fir', 'noble-fir', 'hypericum'],
-    'Berries add shine where petals are matt. Fir smells of the season and costs very little.',
+    'Berries add shine where petals are matte. Fir smells of the season and lasts for weeks.',
   ),
   design(
     'amaryllis-blaze', 'Amaryllis blaze', 'A gift in the darkest week', ['Birthday', 'Thank you'], 'classic-cylinder',
@@ -136,5 +142,60 @@ export const designs: readonly Design[] = [
     'copper-kettle', 'Copper kettle', 'Tea on a rainy day', ['At home', 'Dinner table'], 'jam-jar',
     ['rose:peach', 'rose:peach', 'ranunculus', 'ranunculus', 'hypericum:peach', 'hypericum:peach', 'ranunculus', 'olive', 'olive'],
     'Peach berries tie peach petals together. Repeating a color in a new texture is an easy trick.',
+  ),
+  design(
+    'little-red-cube', 'Little red cube', 'A bedside table in December', ['Holiday', 'At home'], 'cube',
+    ['rose:red', 'rose:red', 'carnation:red', 'carnation:red', 'hypericum', 'salal', 'salal'],
+    'Salal leaves look polished, so a tiny bunch still feels dressed up.',
+  ),
+  design(
+    'stocking-morning', 'Stocking morning', 'The table on Christmas morning', ['Holiday', 'Dinner table'], 'ginger-jar',
+    ['rose:red', 'amaryllis', 'carnation:red', 'carnation:white', 'carnation:red', 'carnation:white', 'hypericum', 'babys-breath', 'hypericum', 'salal', 'noble-fir', 'salal'],
+    'Stripe the red and white by taking turns. Two of one color side by side make a blob.',
+  ),
+  design(
+    'front-hall', 'Front hall', 'Where guests hang their coats', ['Holiday'], 'urn',
+    ['rose:red', 'amaryllis', 'rose:red', 'carnation:white', 'carnation:red', 'carnation:white', 'carnation:red', 'carnation:white', 'babys-breath', 'hypericum', 'babys-breath', 'hypericum', 'noble-fir', 'silver-dollar-eucalyptus', 'noble-fir', 'silver-dollar-eucalyptus'],
+    'A big vase needs repeats, not more kinds. Four sorts of flower carry the whole thing.',
+  ),
+  design(
+    'three-word-note', 'Three-word note', 'A desk on Valentine’s Day', ['Holiday', 'Romance'], 'cube',
+    ['rose:red', 'rose:red', 'carnation', 'carnation', 'waxflower', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus'],
+    'Keep red to the two roses. Pink around them makes the red look deeper.',
+  ),
+  design(
+    'walk-you-home', 'Walk you home', 'A bunch to carry on Valentine’s Day', ['Holiday', 'Romance'], null,
+    ['rose:red', 'peony', 'rose:red', 'carnation', 'lisianthus:pink', 'carnation', 'waxflower', 'waxflower', 'ruscus', 'silver-dollar-eucalyptus', 'ruscus'],
+    'Tie it low and let the peony sit just off the middle. It looks picked, not posed.',
+  ),
+  design(
+    'sunday-for-mom', 'Sunday for Mom', 'Mother’s Day', ['Holiday', 'Thank you'], 'urn',
+    ['rose', 'peony', 'rose', 'peony', 'carnation', 'lisianthus:pink', 'carnation', 'lisianthus:pink', 'carnation', 'lisianthus:pink', 'waxflower', 'waxflower', 'waxflower', 'waxflower', 'silver-dollar-eucalyptus', 'ruscus', 'silver-dollar-eucalyptus', 'ruscus', 'silver-dollar-eucalyptus'],
+    'Peonies open in the warm, so leave them room. A bunch that is loose today is full tomorrow.',
+  ),
+  design(
+    'egg-hunt', 'Egg hunt', 'Breakfast at Easter', ['Holiday', 'At home'], 'mug',
+    ['gerbera', 'daffodil', 'daffodil', 'goldenrod', 'olive'],
+    'Rest cut daffodils alone in water for a few hours first. Their sap harms other flowers.',
+  ),
+  design(
+    'spring-lunch', 'Spring lunch', 'A long table in April', ['Holiday', 'Dinner table'], 'pitcher',
+    ['hydrangea', 'peony', 'anemone', 'daffodil', 'anemone', 'daffodil', 'babys-breath', 'lavender', 'babys-breath', 'ruscus', 'olive', 'ruscus'],
+    'Anemones follow the light and move after you place them. Leave a gap and let them.',
+  ),
+  design(
+    'porch-mug', 'Porch mug', 'Halloween, or any cold evening', ['Holiday', 'At home'], 'mug',
+    ['gerbera', 'gerbera', 'chrysanthemum', 'chrysanthemum', 'hypericum:peach', 'hypericum:peach', 'olive', 'olive'],
+    'Orange needs a quiet partner. Gray-green olive leaves calm it down.',
+  ),
+  design(
+    'thanksgiving-basket', 'Thanksgiving basket', 'The middle of a full table', ['Holiday', 'Dinner table', 'Thank you'], 'basket',
+    ['gerbera', 'sunflower', 'ranunculus', 'zinnia', 'ranunculus', 'hypericum:peach', 'goldenrod', 'hypericum:peach', 'seeded-eucalyptus', 'olive', 'seeded-eucalyptus'],
+    'Put a jar inside the basket for the water. Keep the flowers low enough to talk over.',
+  ),
+  design(
+    'harvest-hall', 'Harvest hall', 'A sideboard at a big gathering', ['Holiday'], 'urn',
+    ['gerbera', 'sunflower', 'gerbera', 'sunflower', 'snapdragon', 'ranunculus', 'snapdragon', 'ranunculus', 'snapdragon', 'ranunculus', 'hypericum:peach', 'goldenrod', 'hypericum:peach', 'goldenrod', 'seeded-eucalyptus', 'olive', 'seeded-eucalyptus', 'olive'],
+    'Let the snapdragons stand taller than the round flowers. Spikes stop a wide shape looking flat.',
   ),
 ];

@@ -6,7 +6,7 @@
       "goal": "Know how long to cut stems for any vase.",
       "steps": [
         { "text": "Shop flowers come much too long. Add a rose, then trim it until the bouquet is about one and a half times the height of the vase.", "rule": "proportion" },
-        { "text": "Add carnations, filler and leaves around it, each a little shorter towards the edge.", "rule": "balance" }
+        { "text": "Add carnations, filler and leaves around it, each a little shorter toward the edge.", "rule": "balance" }
       ],
       "stemIds": [ "rose", "carnation", "babys-breath", "ruscus" ],
       "vaseId": "classic-cylinder",
@@ -27,9 +27,9 @@
     {
       "id": "color-neighbours",
       "title": "Colors that sit together",
-      "goal": "Build a calm bouquet from neighbouring colors.",
+      "goal": "Build a calm bouquet from neighboring colors.",
       "steps": [
-        { "text": "Yellow, orange and peach are neighbours on the color wheel, so they always look settled together. Choose flowers from one side of the wheel.", "rule": "color" },
+        { "text": "Yellow, orange and peach are neighbors on the color wheel, so they always look settled together. Choose flowers from one side of the wheel.", "rule": "color" },
         { "text": "One flower here does not belong. If Color drops, swap it out. Finish with leaves and white filler, which go with everything.", "rule": "balance" }
       ],
       "stemIds": [ "sunflower", "lily", "spray-rose", "statice", "babys-breath", "ruscus", "leatherleaf-fern" ],
@@ -93,7 +93,7 @@
       "steps": [
         { "text": "A bouquet of only round flowers looks flat. Add snapdragons for height, with their tips highest.", "rule": "proportion" },
         { "text": "Fill between them with sunflowers low in the middle, and goldenrod in the gaps.", "rule": "balance" },
-        { "text": "Lean the outer spikes outwards to draw the edge of a fan.", "rule": "silhouette" }
+        { "text": "Lean the outer spikes outward to draw the edge of a fan.", "rule": "silhouette" }
       ],
       "stemIds": [ "sunflower", "snapdragon", "chrysanthemum", "goldenrod", "olive", "leatherleaf-fern" ],
       "vaseId": "classic-cylinder",
@@ -141,7 +141,7 @@
       "title": "Evening blues",
       "goal": "Use cool colors without losing them in the shadows.",
       "steps": [
-        { "text": "Blue and purple are neighbours, so they blend softly. Keep the whole bowl on that side of the wheel.", "rule": "color" },
+        { "text": "Blue and purple are neighbors, so they blend softly. Keep the whole bowl on that side of the wheel.", "rule": "color" },
         { "text": "Cool colors fade in dim light. Add white filler and pale leaves so the shape still shows.", "rule": "balance" },
         { "text": "Keep it low and wide, with the hydrangea near the middle.", "rule": "proportion" }
       ],
@@ -202,7 +202,7 @@
     {
       "id": "low-and-lush",
       "title": "Low and lush",
-      "goal": "Make a centrepiece that guests can see over.",
+      "goal": "Make a centerpiece that guests can see over.",
       "steps": [
         { "text": "Start with one hydrangea in the middle of the bowl. It does the work of five smaller flowers.", "rule": "proportion" },
         { "text": "Tuck in small flowers and leaves around it until no single part takes over.", "rule": "balance" },

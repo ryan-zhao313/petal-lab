@@ -24,6 +24,7 @@ test('build a bouquet by pointer and see the score change', async ({ page }) => 
 });
 
 test('build a bouquet with only the keyboard', async ({ page }) => {
+  await page.getByRole('button', { name: 'Medium', exact: true }).click();
   await page.getByRole('button', { name: 'Tulip', exact: true }).focus();
   await page.keyboard.press('Enter');
 
@@ -54,7 +55,7 @@ test('a flower can change color, and the next one matches it', async ({ page }) 
 
 test('every flower name fits its button', async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
-  const tooWide = await page.locator('.tray-stem').evaluateAll((buttons) =>
+  const findTooWide = () => page.locator('.tray-stem').evaluateAll((buttons) =>
     buttons
       .filter((button) => {
         const name = button.querySelector('span')!;
@@ -65,7 +66,10 @@ test('every flower name fits its button', async ({ page }) => {
       })
       .map((button) => button.textContent),
   );
-  expect(tooWide).toEqual([]);
+  for (const shelf of ['Big', 'Medium', 'Small', 'Leaves', 'Branches', 'Vases', 'Wrap']) {
+    await page.getByRole('button', { name: shelf, exact: true }).click();
+    expect(await findTooWide()).toEqual([]);
+  }
 });
 
 test('selecting a flower never resizes the stage, which would make a drag jump', async ({ page }) => {
@@ -79,9 +83,19 @@ test('selecting a flower never resizes the stage, which would make a drag jump',
   expect((await stage.boundingBox())!.height).toBe(sizeWhenSelected!.height);
 });
 
-test('the season picker leaves room for the first flowers', async ({ page }) => {
-  await expect(page.getByLabel('Show')).toBeInViewport();
-  for (const name of ['Rose', 'Sunflower', 'Hydrangea']) {
-    await expect(page.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 0.9 });
+test('every shelf fits on one screen, so nobody has to scroll to find a flower or a vase', async ({ page }) => {
+  await page.setViewportSize(page.viewportSize()!.width < 600 ? { width: 390, height: 844 } : { width: 1280, height: 800 });
+  for (const shelf of ['Big', 'Medium', 'Small', 'Leaves', 'Branches', 'Vases', 'Wrap']) {
+    await page.getByRole('button', { name: shelf, exact: true }).click();
+    await expect(page.locator('.places')).toBeInViewport({ ratio: 1 });
   }
+});
+
+test('pointing at a rule lights up its stems and fades the rest', async ({ page }) => {
+  await page.getByRole('button', { name: 'Peony', exact: true }).click();
+  await page.getByRole('button', { name: 'Leaves', exact: true }).click();
+  await page.getByRole('button', { name: 'Salal', exact: true }).click();
+  await expect(page.locator('.stem.faded')).toHaveCount(0);
+  await page.getByRole('button', { name: /^Height/ }).focus();
+  await expect(page.locator('.stem.faded')).toHaveCount(1);
 });
