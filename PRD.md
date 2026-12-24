@@ -267,6 +267,10 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 29: Four more free lessons.** One color in three sizes, leaves on a budget, a loose meadow look, and a soft evening palette. *Done when:* the solver can pass each one with only the stems it offers.
 - [x] **Task 30: Choosing and rescuing flowers.** Tips for picking fresh flowers at the shop, and fixes for common problems such as drooping roses. *Done when:* the Flowers page shows both and passes the accessibility scan on desktop and phone.
 
+- [x] **Task 31: Spot the problem.** A short game that shows a flawed bouquet and asks what to change, then shows the fix. *Done when:* tests prove each bouquet has one clear fault, and a browser test plays it to the end.
+- [ ] **Task 32: Vases and hand skills.** A guide to what each vase suits and how to cut, strip, tie and wrap. *Done when:* the Basics page shows it with sizes taken from the catalog.
+- [ ] **Task 33: Four more shop challenges.** New bunches and briefs for autumn, summer and small budgets. *Done when:* the solver can pass each one within its budget.
+
 ## 6. Monetization and distribution
 
 ### Free

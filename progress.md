@@ -145,3 +145,7 @@ None.
 **2026-12-24, Task 30: Choosing and rescuing flowers**
 - Added five shop tips and six fixes to the Flowers page, and moved the season picker above the flower row on phones.
 - All 214 unit tests and 52 browser runs pass.
+
+**2026-12-24, Task 31: Spot the problem**
+- Added eight flawed bouquets with a before and after, linked from the Lessons page.
+- Tests prove each has one clear fault. Cutting too short was dropped because it always spoils the shape too.

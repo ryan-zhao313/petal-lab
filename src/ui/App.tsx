@@ -10,6 +10,7 @@ import { GiftPage } from './gift/GiftPage';
 import { RemixPage } from './gift/RemixPage';
 import { LessonList } from './lessons/LessonList';
 import { LessonPage } from './lessons/LessonPage';
+import { PuzzlePage } from './puzzles/PuzzlePage';
 import { RecipePage } from './recipe/RecipePage';
 import { ChallengeList } from './store/ChallengeList';
 import { ChallengePage } from './store/ChallengePage';
@@ -86,6 +87,8 @@ function Page({ section, id }: { section: string; id?: string }) {
       return <FlowersPage />;
     case 'basics':
       return <BasicsPage />;
+    case 'spot':
+      return <PuzzlePage />;
     case 'recipe':
       return <RecipePage link={id ?? ''} />;
     case 'remix':

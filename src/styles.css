@@ -459,6 +459,23 @@ nav a[aria-current] {
   font-size: 0.9375rem;
 }
 
+.puzzle-pictures {
+  max-width: 44rem;
+  margin-top: 1rem;
+}
+
+.puzzle-why {
+  max-width: 60ch;
+  margin-top: 1rem;
+}
+
+.puzzle-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
 .score-why {
   display: inline-block;
   margin-top: 1rem;
@@ -1215,6 +1232,10 @@ select {
 }
 
 @media (max-width: 44rem) {
+  .puzzle-pictures figure:only-child {
+    grid-column: 1 / -1;
+  }
+
   .builder {
     display: flex;
     flex-direction: column;

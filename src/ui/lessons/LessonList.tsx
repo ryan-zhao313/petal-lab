@@ -21,6 +21,9 @@ export function LessonList() {
         </span>
       </a>
       <h1>Lessons</h1>
+      <p className="lead">
+        Short on time? <a href="#/spot">Spot the problem</a> in eight bouquets.
+      </p>
       <LessonRows items={lessons.filter(({ packId }) => packId === null)} finished={finished} />
       {packs.map((pack) => (
         <section key={pack.id} className="pack">
