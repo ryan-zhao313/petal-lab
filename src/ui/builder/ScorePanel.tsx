@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { mainLean, packStems } from '../../domain/scoreSpiral';
 import type { Bouquet, ScorePart, ScoreReport } from '../../domain/types';
 import { findStem } from './builderReducer';
+import { useRewordedTip } from './useRewordedTip';
 
 const ANNOUNCE_DELAY_MS = 900;
 
@@ -28,6 +29,7 @@ interface Props {
 
 export function ScorePanel({ bouquet, report, passScore }: Props) {
   const { total, parts, topTip } = report;
+  const shownTip = useRewordedTip(report);
   const summary = `Score ${total} out of 100. ${topTip ?? 'Nothing to fix.'}`;
 
   return (
@@ -36,7 +38,7 @@ export function ScorePanel({ bouquet, report, passScore }: Props) {
         <strong>{total}</strong> <span>out of 100</span>
       </p>
       <p className="score-verdict">{verdict(report, passScore)}</p>
-      <p className="score-tip">{topTip ?? 'Nothing to fix. Send it to someone!'}</p>
+      <p className="score-tip">{shownTip ?? 'Nothing to fix. Send it to someone!'}</p>
       <ul className="score-parts">
         {parts.map(({ part, score, tip }) => (
           <li key={part}>

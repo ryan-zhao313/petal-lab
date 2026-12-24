@@ -129,3 +129,7 @@ None.
 **2026-12-24, Task 26: In season now**
 - Added season months for each flower and a tray filter for the northern and southern halves of the world.
 - Tests cover both halves and a season that runs over the new year.
+
+**2026-12-24, Task 27: Optional critique rewording**
+- Added an off-by-default call that rewords the top tip, sending only the score report.
+- Unset, slow, failed and unusable replies all fall back to the built-in tip.

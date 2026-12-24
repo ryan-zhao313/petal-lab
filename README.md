@@ -17,6 +17,10 @@ npm run dev
 
 `npm run check` runs lint, types, unit tests and the build. `npm run e2e` runs the browser tests, after `npx playwright install chromium` the first time. The build in `dist/` is plain files that work on any static host, in any folder.
 
+## Reword tips with a model (optional)
+
+Build with `VITE_CRITIQUE_URL` set to your own small server. It receives `{ "report": … }` as a POST and answers `{ "tip": "…" }`. Keep any API key on that server, because everything in this app is public. Without it, or if it fails, players see the built-in tips.
+
 ## Sell a pack
 
 1. Run `npm run pack-codes -- keys` once. Back up the private key it saves in `secrets/`, and paste the public key into `src/domain/packs.ts`.
