@@ -193,3 +193,7 @@ None.
 **2026-12-24, Task 49: Floral rules**
 - Wrote docs/research-notes.md and docs/floral-rules.md, and moved stems and lessons into data/ (this also finishes Task 48).
 - New shape check for flowers cut level. A test found that one lesson could be passed with a single kind of flower, so it gained a step.
+
+**2026-12-24, Task 57: Eucalyptus and branches**
+- Drew baby blue, gunnii, seeded and willow eucalyptus, plus curly willow, red dogwood, pussy willow, forsythia, quince, cherry blossom and winterberry.
+- Birch was drawn and dropped, because it looked like dogwood without the color. Leaf sizes are estimates.

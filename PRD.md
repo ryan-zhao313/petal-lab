@@ -299,6 +299,8 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 48: Research notes.** Sources, takeaways and gaps on proportion, balance, mechanics, color and conditioning. *Done when:* `docs/research-notes.md` links every source.
 - [x] **Task 49: Floral rules.** `docs/floral-rules.md`, plus stem and lesson data files that use the same rule ids. *Done when:* tests prove the document, the data and the scoring agree and every lesson can be passed.
 
+- [x] **Task 57: Eucalyptus and branches.** Four more eucalyptus types and seven branches, flat and in 3D. *Done when:* each has its own leaf or twig shape, a guide entry and a model.
+
 ### Phase 13: The studio
 
 - [ ] **Task 50: UI spec and tokens.** `docs/ui-spec.md` and one set of design tokens. *Done when:* no component uses a color outside the tokens, apart from the flowers.

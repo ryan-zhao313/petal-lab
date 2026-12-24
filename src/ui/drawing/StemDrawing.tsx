@@ -1,7 +1,7 @@
 import { headPosition } from '../../domain/geometry';
 import type { PlacedStem, StemAsset } from '../../domain/types';
-import { Bloom, STEM_GREEN } from './Bloom';
-import { darken } from './mixColor';
+import { Bloom, stalkColor } from './Bloom';
+import { stalkGapCm } from './branchShapes';
 
 interface Props {
   placed: PlacedStem;
@@ -17,11 +17,13 @@ export function StemLine({ placed, stem, baseHeightCm, footLimitCm = Infinity }:
   const slope = Math.tan((placed.tiltDeg * Math.PI) / 180);
   const freeX = placed.rimX - baseHeightCm * slope;
   const footX = Math.max(-footLimitCm, Math.min(footLimitCm, freeX));
+  const tilt = (placed.tiltDeg * Math.PI) / 180;
+  const gap = Math.min(stalkGapCm(stem.id), head.y);
   return (
     <path
-      d={`M${footX} ${baseHeightCm - 0.6}L${placed.rimX} 0L${head.x} ${-head.y}`}
+      d={`M${footX} ${baseHeightCm - 0.6}L${placed.rimX} 0L${head.x - gap * Math.sin(tilt)} ${-head.y + gap * Math.cos(tilt)}`}
       fill="none"
-      stroke={stem.role === 'greenery' ? darken(stem.colorHex, 0.12) : STEM_GREEN}
+      stroke={stalkColor(stem)}
       strokeWidth={Math.max(0.3, stem.stemDiameterMm / 10)}
       strokeLinecap="round"
       strokeLinejoin="round"

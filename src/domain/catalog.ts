@@ -2,7 +2,7 @@ import stemData from '../../data/stems.json';
 import { RULES } from './rules';
 import type { Catalog, StemAsset } from './types';
 
-const { shareFalloff: _, ...idealRoleShare } = RULES.balance;
+const { focal, secondary, filler, greenery } = RULES.balance;
 
 export const catalog: Catalog = {
   stems: stemData.stems as StemAsset[],
@@ -89,5 +89,5 @@ export const catalog: Catalog = {
       idealWidthRatio: [1.4, 2.3],
     },
   ],
-  rubrics: [{ id: 'default', weights: RULES.weights, idealRoleShare, passScore: RULES.passScore }],
+  rubrics: [{ id: 'default', weights: RULES.weights, idealRoleShare: { focal, secondary, filler, greenery }, passScore: RULES.passScore }],
 };

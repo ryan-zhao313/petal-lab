@@ -1,6 +1,7 @@
 import { Color, Vector3, type BufferGeometry } from 'three';
 import type { StemAsset } from '../../domain/types';
-import { STEM_GREEN } from '../drawing/Bloom';
+import { barkOf, STEM_GREEN } from '../drawing/Bloom';
+import { branchShape, isBranch } from '../drawing/branchShapes';
 import { darken, lighten } from '../drawing/mixColor';
 import { addBall, addPetal, addRing, addTube, MeshBuilder, onDome, placeAt } from './petals';
 
@@ -204,7 +205,7 @@ const HEADS: Record<string, Head> = {
 const leaf =
   (width: number, outline: 'pointed' | 'round', length: number): Head =>
   (mesh, hex, index) =>
-    addPetal(mesh, { length, width, open: 4, bend: 30, cup: 0.16, outline, base: color(darken(hex, 0.1)), tip: color(index % 2 ? hex : lighten(hex, 0.14)) }, 0, 5);
+    addPetal(mesh, { length, width, open: 4, bend: 30, cup: 0.16, outline, base: color(darken(hex, 0.1)), tip: color(index % 2 ? hex : lighten(hex, 0.14)) }, 0, 8);
 
 const firTwig: Head = (mesh, hex, index) => {
   addTube(mesh, [at(0, -0.1, 0), at(0, 1.05, 0)], 0.03, color('#7a5b45'), 0.4);
@@ -227,12 +228,44 @@ const fernFrond: Head = (mesh, hex) => {
   }
 };
 
+
+const seededSprig: Head = (mesh, hex, index) => {
+  if (index % 3 !== 1) return leaf(0.42, 'pointed', 1.5)(mesh, hex, index);
+  for (let i = 0; i < 6; i++) {
+    const tip = at(Math.sin(i * 2.4) * 0.28, 0.45 + (i % 3) * 0.2, Math.cos(i * 2.4) * 0.28);
+    addTube(mesh, [at(0, 0, 0), tip], 0.025, color(STEM_GREEN));
+    addBall(mesh, tip, 0.13, color('#a9b878'), 1.3, tip, 5);
+  }
+};
+
 const LEAVES: Record<string, Head> = {
   'silver-dollar-eucalyptus': leaf(0.95, 'round', 0.95),
   ruscus: leaf(0.48, 'pointed', 1.35),
   salal: leaf(0.66, 'pointed', 1.35),
   olive: leaf(0.3, 'pointed', 1.7),
   'noble-fir': firTwig,
+  'baby-blue-eucalyptus': leaf(1, 'round', 0.85),
+  'gunnii-eucalyptus': leaf(0.62, 'pointed', 1.05),
+  'willow-eucalyptus': leaf(0.24, 'pointed', 1.9),
+  'seeded-eucalyptus': seededSprig,
+};
+
+/** How leaves sit on the stem: `gap` between pairs in leaf widths, and `rise`, where 1 points up and -1 hangs. */
+const LEAF_HABITS: Record<string, { gap: number; rise: number }> = {
+  'baby-blue-eucalyptus': { gap: 0.62, rise: 0.35 },
+  'gunnii-eucalyptus': { gap: 0.62, rise: 0.6 },
+  'willow-eucalyptus': { gap: 0.9, rise: -0.75 },
+};
+
+const BUDS: Record<string, Head> = {
+  'pussy-willow': (mesh, hex) => {
+    addBall(mesh, at(0, 0.3, 0), 0.27, color(lighten(hex, 0.2)), 1.8);
+    addBall(mesh, at(0, -0.06, 0), 0.23, color('#6d4a3a'), 0.7);
+  },
+  forsythia: (mesh, hex) => addRing(mesh, 4, { length: 0.56, width: 0.3, open: 58, bend: 26, outline: 'pointed', base: color(darken(hex, 0.12)), tip: color(hex) }, 0, 3),
+  quince: (mesh, hex) => floret(mesh, hex, 5, 0.5, '#f3d778', placeAt(at(0, 0, 0), at(0, 1, 0))),
+  'cherry-blossom': (mesh, hex) => floret(mesh, lighten(hex, 0.2), 5, 0.5, darken(hex, 0.28), placeAt(at(0, 0, 0), at(0, 1, 0))),
+  winterberry: (mesh, hex) => addBall(mesh, at(0, 0, 0), 0.46, color(hex)),
 };
 
 const SPIKES = ['snapdragon', 'delphinium', 'lavender'];
@@ -249,16 +282,21 @@ export function buildStemTop(stem: StemAsset): BufferGeometry {
     mesh.addShape(part.build(), placeAt(position, facing, scale));
   };
 
-  if (id === 'leatherleaf-fern') {
+  if (isBranch(id)) {
+    const { twigs, buds } = branchShape(id);
+    for (const twig of twigs) addTube(mesh, twig.map((point) => at(...point)), 0.17, color(barkOf(id)), 0.4);
+    buds.forEach(({ at: point, facing }, index) => put(BUDS[id]!, index, at(...point), at(...facing)));
+  } else if (id === 'leatherleaf-fern') {
     put(fernFrond, 0, at(0, 0, 0), up);
   } else if (LEAVES[id]) {
     const leafHead = LEAVES[id];
+    const { gap, rise } = LEAF_HABITS[id] ?? { gap: 1.05, rise: 0.75 };
     put(leafHead, 0, at(0, 0, 0), up);
     for (let index = 1; index < headCount; index++) {
       const row = Math.ceil(index / 2);
       const angle = row * 1.1 + (index % 2) * Math.PI;
-      const outward = at(Math.sin(angle), 0.75, Math.cos(angle));
-      put(leafHead, index, at(0, -row * size * 1.05, 0), outward);
+      const outward = at(Math.sin(angle), rise, Math.cos(angle));
+      put(leafHead, index, at(0, -row * size * gap, 0), outward);
     }
   } else if (SPIKES.includes(id)) {
     for (let index = 0; index < headCount * 2; index++) {
@@ -281,4 +319,4 @@ export function buildStemTop(stem: StemAsset): BufferGeometry {
   return mesh.build();
 }
 
-export const has3dDrawing = (id: string) => id in HEADS || id in LEAVES || id === 'leatherleaf-fern';
+export const has3dDrawing = (id: string) => id in HEADS || isBranch(id) || id in LEAVES || id === 'leatherleaf-fern';

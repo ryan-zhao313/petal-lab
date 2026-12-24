@@ -8,7 +8,8 @@ import { findRibbon, findWrap } from '../../domain/finish';
 import { placeHeads } from '../../domain/geometry';
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
 import type { Bouquet, StemAsset, VasePreset } from '../../domain/types';
-import { STEM_GREEN } from '../drawing/Bloom';
+import { stalkColor } from '../drawing/Bloom';
+import { isBranch, stalkGapCm } from '../drawing/branchShapes';
 import { darken } from '../drawing/mixColor';
 import { footRadiusCm, vaseHex, vaseProfile } from '../drawing/vaseShapes';
 import { buildStemTop } from './blooms';
@@ -53,8 +54,9 @@ function buildBouquet({ vaseId, stems, wrapId, ribbonId }: Bouquet): Group {
     const back = new Vector2(-out.x, -out.y).rotateAround(new Vector2(0, 0), twist);
     const foot = new Vector3(back.x * footRadius * reach, -baseHeight + 0.5, back.y * footRadius * reach);
     const direction = head.clone().sub(rim).normalize();
-    const points = new CatmullRomCurve3([foot, rim, rim.clone().lerp(head, 0.55), head]).getPoints(10);
-    addTube(stalks, points, Math.max(0.16, stem.stemDiameterMm / 20), new Color(stem.role === 'greenery' ? darken(stem.colorHex, 0.14) : STEM_GREEN));
+    const stalkTop = head.clone().addScaledVector(direction, -Math.min(stalkGapCm(stem.id), head.distanceTo(rim)));
+    const points = new CatmullRomCurve3([foot, rim, rim.clone().lerp(stalkTop, 0.55), stalkTop]).getPoints(10);
+    addTube(stalks, points, Math.max(0.16, stem.stemDiameterMm / 20), new Color(stalkColor(stem)));
 
     const key = stem.id + stem.colorHex;
     if (!tops.has(key)) tops.set(key, buildStemTop(stem));
@@ -162,12 +164,19 @@ function addBow(group: Group, hex: string, isTwine: boolean) {
   addMesh(group, knot, solid(hex)).position.set(0, 0, front + 0.35);
 }
 
+/** Leafy stems and branches carry their leaves a long way down, so they need a longer cut to look like themselves. */
+const portraitLength = ({ id, role, headDiameterCm }: StemAsset) => {
+  if (isBranch(id)) return 34;
+  return role === 'greenery' ? 24 : Math.max(PORTRAIT_STEM_CM, headDiameterCm * 1.4);
+};
+
 function buildPortrait(stem: StemAsset): Group {
   const group = new Group();
   addMesh(group, buildStemTop(stem), petalMaterial());
   const stalk = new MeshBuilder();
-  const length = Math.max(PORTRAIT_STEM_CM, stem.headDiameterCm * 1.4);
-  addTube(stalk, [new Vector3(0, -length, 0), new Vector3(0.3, -length / 2, 0), new Vector3(0, 0, 0)], Math.max(0.16, stem.stemDiameterMm / 20), new Color(STEM_GREEN));
+  const top = -stalkGapCm(stem.id);
+  const length = portraitLength(stem);
+  addTube(stalk, [new Vector3(0, -length, 0), new Vector3(0.2, (top - length) / 2, 0), new Vector3(0, top, 0)], Math.max(0.16, stem.stemDiameterMm / 20), new Color(stalkColor(stem)));
   addMesh(group, stalk.build(), petalMaterial());
   return group;
 }
@@ -196,10 +205,11 @@ export function createTurnScene(canvas: HTMLCanvasElement, subject: Subject): Tu
   let top: number;
   let halfWidth: number;
   if (isPortrait) {
-    const { headDiameterCm: size, headCount } = subject.stem;
-    halfWidth = headCount > 1 ? Math.max(size * 1.4, 5) : size * 0.62;
+    const { id, role, headDiameterCm: size, headCount } = subject.stem;
+    const isLong = role === 'greenery' || isBranch(id);
+    halfWidth = isBranch(id) ? 12 : headCount > 1 ? Math.max(size * 1.4, 5) : size * 0.62;
     top = size * 0.6;
-    floor = -Math.max(size * 1.1, 9);
+    floor = isLong ? 2 - portraitLength(subject.stem) : -Math.max(size * 1.1, 9);
   } else {
     const base = (catalog.vases.find(({ id }) => id === subject.bouquet.vaseId) ?? HAND_TIED_HANDLE).heightCm;
     const extents = reachOf(placeHeads(subject.bouquet.stems, catalog.stems, base));
@@ -210,8 +220,8 @@ export function createTurnScene(canvas: HTMLCanvasElement, subject: Subject): Tu
   const centre = (top + floor) / 2;
   const size = Math.max((top - floor) / 2, halfWidth) * 1.08;
 
-  scene.add(new HemisphereLight('#ffffff', '#c9b9c6', 2.1));
-  const sun = new DirectionalLight('#fff6ea', 2.3);
+  scene.add(new HemisphereLight('#ffffff', '#e2d8d6', 2.9));
+  const sun = new DirectionalLight('#fff6ea', 1.9);
   sun.position.set(-size * 1.4, centre + size * 2.2, size * 2.2);
   sun.target.position.set(0, centre, 0);
   sun.castShadow = true;

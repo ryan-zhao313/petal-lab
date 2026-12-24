@@ -550,6 +550,134 @@
       "stemDiameterMm": 5,
       "minLengthCm": 12,
       "maxLengthCm": 50
+    },
+    {
+      "id": "baby-blue-eucalyptus",
+      "name": "Baby blue eucalyptus",
+      "role": "greenery",
+      "colorHex": "#8fb0b4",
+      "headDiameterCm": 2.4,
+      "headCount": 13,
+      "stemDiameterMm": 4,
+      "minLengthCm": 15,
+      "maxLengthCm": 60
+    },
+    {
+      "id": "gunnii-eucalyptus",
+      "name": "Gunnii eucalyptus",
+      "role": "greenery",
+      "colorHex": "#86a48c",
+      "headDiameterCm": 1.9,
+      "headCount": 16,
+      "stemDiameterMm": 3,
+      "minLengthCm": 15,
+      "maxLengthCm": 55
+    },
+    {
+      "id": "seeded-eucalyptus",
+      "name": "Seeded eucalyptus",
+      "role": "greenery",
+      "colorHex": "#6f9078",
+      "headDiameterCm": 2.6,
+      "headCount": 11,
+      "stemDiameterMm": 4,
+      "minLengthCm": 15,
+      "maxLengthCm": 65
+    },
+    {
+      "id": "willow-eucalyptus",
+      "name": "Willow eucalyptus",
+      "role": "greenery",
+      "colorHex": "#7d9a86",
+      "headDiameterCm": 2.4,
+      "headCount": 12,
+      "stemDiameterMm": 3,
+      "minLengthCm": 15,
+      "maxLengthCm": 70
+    },
+    {
+      "id": "curly-willow",
+      "name": "Curly willow",
+      "role": "greenery",
+      "colorHex": "#8a6f4a",
+      "headDiameterCm": 2.6,
+      "headCount": 7,
+      "stemDiameterMm": 6,
+      "minLengthCm": 25,
+      "maxLengthCm": 75
+    },
+    {
+      "id": "red-dogwood",
+      "name": "Red dogwood",
+      "role": "greenery",
+      "colorHex": "#a5333a",
+      "headDiameterCm": 2.5,
+      "headCount": 6,
+      "stemDiameterMm": 6,
+      "minLengthCm": 25,
+      "maxLengthCm": 75
+    },
+    {
+      "id": "pussy-willow",
+      "name": "Pussy willow",
+      "role": "filler",
+      "colorHex": "#c9c8c6",
+      "headDiameterCm": 1.5,
+      "headCount": 30,
+      "stemDiameterMm": 5,
+      "minLengthCm": 25,
+      "maxLengthCm": 60
+    },
+    {
+      "id": "forsythia",
+      "name": "Forsythia",
+      "role": "filler",
+      "colorHex": "#f0c23a",
+      "headDiameterCm": 2.4,
+      "headCount": 14,
+      "stemDiameterMm": 5,
+      "minLengthCm": 25,
+      "maxLengthCm": 70
+    },
+    {
+      "id": "quince",
+      "name": "Flowering quince",
+      "role": "filler",
+      "colorHex": "#e0637a",
+      "otherColors": [
+        { "id": "white", "name": "White", "hex": "#f6f1ea" },
+        { "id": "coral", "name": "Coral", "hex": "#ee8468" }
+      ],
+      "headDiameterCm": 2.8,
+      "headCount": 11,
+      "stemDiameterMm": 6,
+      "minLengthCm": 25,
+      "maxLengthCm": 65
+    },
+    {
+      "id": "cherry-blossom",
+      "name": "Cherry blossom",
+      "role": "filler",
+      "colorHex": "#f0b9c8",
+      "otherColors": [
+        { "id": "white", "name": "White", "hex": "#f9f3f1" }
+      ],
+      "headDiameterCm": 2.4,
+      "headCount": 14,
+      "stemDiameterMm": 6,
+      "minLengthCm": 25,
+      "maxLengthCm": 70
+    },
+    {
+      "id": "winterberry",
+      "name": "Winterberry",
+      "role": "filler",
+      "colorHex": "#c62f2f",
+      "headDiameterCm": 1.1,
+      "headCount": 49,
+      "stemDiameterMm": 5,
+      "minLengthCm": 20,
+      "maxLengthCm": 60
     }
   ]
 }

@@ -74,6 +74,17 @@ export const flowerGuide: Record<string, GuideEntry> = {
   'leatherleaf-fern': { season: 'All year', vaseLifeDays: [14, 21], care: 'Mist it now and then, because it dries out from the tips.' },
   salal: { season: 'All year', vaseLifeDays: [10, 14], care: 'Also sold as lemon leaf. Wipe the big leaves with a damp cloth to bring back the shine.' },
   olive: { season: 'All year', vaseLifeDays: [7, 14], care: 'Split the woody end with a short upward cut so it can drink.' },
+  'baby-blue-eucalyptus': { season: 'All year', vaseLifeDays: [7, 28], care: 'Stiff and upright, so use it for height. It dries well: stand it in an empty vase.', petWarning: 'Eucalyptus is toxic to cats and dogs.' },
+  'gunnii-eucalyptus': { season: 'All year', vaseLifeDays: [7, 21], care: 'Snip the side twigs off and use them one by one to fill small gaps.', petWarning: 'Eucalyptus is toxic to cats and dogs.' },
+  'seeded-eucalyptus': { season: 'All year', vaseLifeDays: [7, 21], care: 'Break off the lower twigs and let them hang over the rim. The sap is sticky, so wear gloves.', petWarning: 'Eucalyptus is toxic to cats and dogs.' },
+  'willow-eucalyptus': { season: 'All year', vaseLifeDays: [7, 21], care: 'Let it trail to one side. It looks stiff when it is made to stand up.', petWarning: 'Eucalyptus is toxic to cats and dogs.' },
+  'curly-willow': { season: 'All year', vaseLifeDays: [14, 28], care: 'Two branches are plenty. It may grow roots and leaves in the vase, which is fine.' },
+  'red-dogwood': { season: 'Autumn and winter', northernMonths: [11, 3], vaseLifeDays: [14, 28], care: 'The red fades as the bark ages, so choose the youngest, brightest stems.' },
+  'pussy-willow': { season: 'Late winter to spring', northernMonths: [1, 4], vaseLifeDays: [12, 21], care: 'Leave it dry once the catkins open and it will keep for months.' },
+  forsythia: { season: 'Late winter to spring', northernMonths: [2, 4], vaseLifeDays: [5, 10], care: 'Buy it in bud. A warm room opens the flowers in a few days.' },
+  quince: { season: 'Late winter to spring', northernMonths: [2, 4], vaseLifeDays: [7, 14], care: 'Watch for thorns. Snip them off before you arrange.' },
+  'cherry-blossom': { season: 'Spring', northernMonths: [2, 5], vaseLifeDays: [5, 10], care: 'Buy it when the buds show color but are still shut. Open petals drop on the way home.', petWarning: 'Cherry twigs and leaves are toxic to cats and dogs.' },
+  winterberry: { season: 'Autumn and winter', northernMonths: [10, 1], vaseLifeDays: [14, 28], care: 'Strip every leaf. Leaves pull water away from the berries and they shrivel.', petWarning: 'Holly berries are toxic to cats and dogs.' },
   'noble-fir': { season: 'Winter', northernMonths: [11, 1], vaseLifeDays: [14, 28], care: 'Keep it away from candles and heaters. Dry needles catch fire easily.' },
 };
 

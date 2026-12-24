@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { StemAsset } from '../../domain/types';
+import { branchShape, isBranch } from './branchShapes';
 import { darken, lighten } from './mixColor';
 
 /** Each head is drawn in a box one unit wide, centred on 0,0, with the stem below. */
@@ -7,8 +8,11 @@ type Head = (color: string, index: number) => ReactNode;
 
 interface Drawing {
   head: Head;
-  /** Spray: small blooms on side branches. Sprig: leaves in pairs down the stem. Spike: blooms packed along the tip. */
-  layout?: 'spray' | 'sprig' | 'spike';
+  /**
+   * Spray: small blooms on side branches. Sprig: leaves in pairs down the stem. Stack: leaves packed close, hugging the
+   * stem. Drape: long leaves that hang. Spike: blooms packed along the tip.
+   */
+  layout?: 'spray' | 'sprig' | 'stack' | 'drape' | 'spike';
 }
 
 const GOLDEN_ANGLE = 137.5;
@@ -451,7 +455,94 @@ const firTwig: Head = (color, index) => (
   </g>
 );
 
+const stackedLeaf: Head = (color, index) => (
+  <g transform="translate(0 .4)">
+    <ellipse cy={-0.42} rx={0.5} ry={0.45} fill={[darken(color, 0.08), color, lighten(color, 0.14), lighten(color, 0.24)][index % 4]} />
+    <path d="M0 0V-.7" stroke={lighten(color, 0.4)} strokeWidth={0.035} />
+  </g>
+);
+
+const unevenLeaf: Head = (color, index) => (
+  <g transform={`scale(${0.75 + ((index * 7) % 5) * 0.11})`}>
+    <g transform="translate(0 .6)">{pointedPetal(1.15, 0.5, index % 3 ? color : lighten(color, 0.22))}</g>
+  </g>
+);
+
+const seededSprig: Head = (color, index) =>
+  index % 3 === 1 ? (
+    <g transform="scale(.9)">
+      {[[0, -0.5], [-0.24, -0.32], [0.24, -0.34], [-0.14, -0.08], [0.16, -0.06]].map(([x, y]) => (
+        <g key={x}>
+          <path d={`M0 .5L${x} ${y}`} stroke={STEM_GREEN} strokeWidth={0.045} />
+          <ellipse cx={x} cy={y} rx={0.12} ry={0.15} fill="#a9b878" />
+          <path d={`M${x} ${y! - 0.13}v-.09`} stroke="#7d8c52" strokeWidth={0.05} />
+        </g>
+      ))}
+    </g>
+  ) : (
+    <g transform="translate(0 .7)">{pointedPetal(1.5, 0.42, index % 2 ? color : lighten(color, 0.16))}</g>
+  );
+
+const hangingLeaf: Head = (color, index) => (
+  <path transform={index % 4 > 1 ? 'scale(-1 1)' : undefined} d="M0 0C-.2 -.5 -.2 -1.1 .22 -1.9C.12 -1.1 .1 -.5 0 0Z" fill={index % 2 ? color : lighten(color, 0.2)} />
+);
+
+const smallFlower = (petal: () => ReactNode, count: number, eye: string) => (
+  <>
+    {ring(count, petal)}
+    <circle r={0.09} fill={eye} />
+  </>
+);
+
+/** What grows on a branch, one unit wide and facing up. */
+const BUDS: Record<string, Head> = {
+  'pussy-willow': (color, index) => (
+    <>
+      <ellipse cy={-0.3} rx={0.27} ry={0.5} fill={index % 3 ? color : lighten(color, 0.3)} />
+      <ellipse cx={-0.08} cy={-0.38} rx={0.09} ry={0.28} fill={lighten(color, 0.55)} />
+      <path d="M-.25 .02C-.2 .3 .2 .3 .25 .02C.1 .1 -.1 .1 -.25 .02Z" fill="#6d4a3a" />
+    </>
+  ),
+  forsythia: (color, index) => smallFlower(() => pointedPetal(0.56, 0.24, index % 2 ? color : lighten(color, 0.2)), 4, darken(color, 0.2)),
+  quince: (color, index) => smallFlower(() => roundPetal(0.5, 0.42, index % 2 ? color : lighten(color, 0.14)), 5, '#f3d778'),
+  'cherry-blossom': (color, index) => smallFlower(() => roundPetal(0.5, 0.36, index % 2 ? color : lighten(color, 0.35)), 5, darken(color, 0.28)),
+  winterberry: (color) => (
+    <>
+      <circle r={0.46} fill={color} />
+      <circle cx={-0.14} cy={-0.16} r={0.12} fill={lighten(color, 0.5)} />
+    </>
+  ),
+};
+const BARK: Record<string, string> = { 'curly-willow': '#8a6f4a', 'red-dogwood': '#a5333a' };
+export const barkOf = (stemId: string) => BARK[stemId] ?? '#76594a';
+export const stalkColor = (stem: StemAsset) => {
+  if (isBranch(stem.id)) return barkOf(stem.id);
+  return stem.role === 'greenery' ? darken(stem.colorHex, 0.12) : STEM_GREEN;
+};
+
+function BranchTop({ stem: { id, colorHex, headDiameterCm } }: { stem: StemAsset }) {
+  const { twigs, buds } = branchShape(id);
+  return (
+    <g>
+      <g fill="none" stroke={barkOf(id)} strokeLinecap="round" strokeLinejoin="round">
+        {twigs.map((twig, i) => (
+          <path key={i} d={`M${twig.map(([x, y]) => `${x.toFixed(2)} ${(-y).toFixed(2)}`).join('L')}`} strokeWidth={i === 0 ? 0.42 : 0.3} />
+        ))}
+      </g>
+      {buds.map(({ at: [x, y], facing }, i) => (
+        <g key={i} transform={`translate(${x} ${-y}) rotate(${(Math.atan2(facing[0], facing[1]) * 180) / Math.PI}) scale(${headDiameterCm})`}>
+          {BUDS[id]?.(colorHex, i)}
+        </g>
+      ))}
+    </g>
+  );
+}
+
 const DRAWINGS: Record<string, Drawing> = {
+  'baby-blue-eucalyptus': { head: stackedLeaf, layout: 'stack' },
+  'gunnii-eucalyptus': { head: unevenLeaf, layout: 'stack' },
+  'seeded-eucalyptus': { head: seededSprig, layout: 'sprig' },
+  'willow-eucalyptus': { head: hangingLeaf, layout: 'drape' },
   rose: { head: rose },
   peony: { head: peony },
   dahlia: { head: dahlia },
@@ -493,7 +584,7 @@ const DRAWINGS: Record<string, Drawing> = {
   'leatherleaf-fern': { head: fern },
 };
 
-export const hasDrawing = (stemId: string) => stemId in DRAWINGS;
+export const hasDrawing = (stemId: string) => stemId in DRAWINGS || isBranch(stemId);
 
 /** Side heads hang below the tip, so the drawn top of the stem matches the height used for scoring. */
 function placeHeadOnStem(index: number, diameter: number, layout: Drawing['layout']) {
@@ -508,6 +599,14 @@ function placeHeadOnStem(index: number, diameter: number, layout: Drawing['layou
     const y = row * diameter * 1.15;
     return { x: side * diameter * 0.6, y, angle: side * 52, joinY: y + diameter * 0.35 };
   }
+  if (layout === 'stack') {
+    const y = row * diameter * 0.74;
+    return { x: side * diameter * 0.42, y, angle: side * (50 + ((index * 11) % 17)), joinY: y + diameter * 0.2 };
+  }
+  if (layout === 'drape') {
+    const y = row * diameter * 0.9;
+    return { x: side * diameter * 0.12, y, angle: side * (112 + ((index * 23) % 47)), joinY: y };
+  }
   const spacing = Math.max(diameter, 2.6);
   const x = side * spacing * (row % 2 ? 0.8 : 0.5);
   const y = row * spacing * 0.6;
@@ -516,6 +615,7 @@ function placeHeadOnStem(index: number, diameter: number, layout: Drawing['layou
 
 /** Everything at the top of a stem, in cm, pointing up from 0,0. */
 export function Bloom({ stem }: { stem: StemAsset }) {
+  if (isBranch(stem.id)) return <BranchTop stem={stem} />;
   const drawing = DRAWINGS[stem.id];
   if (!drawing) return null;
 
