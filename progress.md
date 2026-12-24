@@ -57,3 +57,7 @@ None.
 **2026-12-24, Task 10: Live score panel**
 - Added the total, each part, the top fix and a view of stems at the tie. Screen readers hear it after a pause.
 - Tips now compare rounded values, because some contradicted themselves.
+
+**2026-12-24, Task 11: Playwright smoke tests**
+- Added pointer, keyboard and overflow tests against the built site at desktop and phone sizes.
+- All 6 browser runs and 99 unit tests pass.

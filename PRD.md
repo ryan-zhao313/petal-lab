@@ -231,7 +231,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 8: SVG bouquet drawing.** Draw the vase and stems from a `Bouquet`, with a distinct look per flower. *Done when:* a sample bouquet renders and has a useful text alternative.
 - [x] **Task 9: Builder controls.** Add, drag, tilt, trim, remove and undo, by pointer and by keyboard, saved in local storage. *Done when:* tests cover state changes and restoring a saved bouquet.
 - [x] **Task 10: Live score panel.** Total, each part and the top fix, updating as stems move. *Done when:* changing a stem updates the panel and screen readers hear a calm, delayed update.
-- [ ] **Task 11: Playwright smoke tests.** Load, place stems by pointer and keyboard, and see a score, at phone and desktop sizes. *Done when:* `npm run e2e` passes against the built site.
+- [x] **Task 11: Playwright smoke tests.** Load, place stems by pointer and keyboard, and see a score, at phone and desktop sizes. *Done when:* `npm run e2e` passes against the built site.
 
 ### Phase 4: Reasons to return
 
