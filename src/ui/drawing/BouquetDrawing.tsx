@@ -5,6 +5,7 @@ import { placeHeads, resolveStem } from '../../domain/geometry';
 import { stemDepthCm } from '../../domain/placement';
 import { recipeOf } from '../../domain/recipe';
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
+import { mainLean } from '../../domain/scoreSpiral';
 import { STEM_ROLES, type Bouquet, type PlacedStem, type StemAsset } from '../../domain/types';
 import { StemHead, StemLeaves, StemLine } from './StemDrawing';
 import { VaseBack, VaseFront } from './Vase';
@@ -78,6 +79,9 @@ export function BouquetScene({ bouquet, renderHead = (head) => head }: SceneProp
     height: Math.max(12, (vase?.rimDiameterCm ?? 0) / 2 + 2, ...heads.map(({ y }) => y)),
   };
 
+  const main = mainLean(bouquet.stems.flatMap(({ lean }) => lean ?? []));
+  const isCrossed = ({ lean }: PlacedStem) => lean !== undefined && lean !== main;
+  const crossedLast = placedStems.toSorted((a, b) => Number(isCrossed(a.props.placed)) - Number(isCrossed(b.props.placed)));
   const backToFront = placedStems.toSorted((a, b) => depth(a.stem) - depth(b.stem));
 
   return (
@@ -85,8 +89,8 @@ export function BouquetScene({ bouquet, renderHead = (head) => head }: SceneProp
       <ellipse cy={baseHeightCm} rx={vase ? vase.rimDiameterCm * 0.75 : 9} ry={0.9} fill="#2b4149" fillOpacity={0.16} />
       {vase && <VaseBack vase={vase} />}
       {wrap && <WrapBack hex={wrap.hex} size={wrapSize} />}
-      {placedStems.map(({ index, props }) => (
-        <StemLine key={index} {...props} />
+      {crossedLast.map(({ index, props }) => (
+        <StemLine key={index} {...props} isCrossed={isCrossed(props.placed)} />
       ))}
       {vase && <VaseFront vase={vase} />}
       {keepsLeaves(placedStems).map(({ index, props }) => (

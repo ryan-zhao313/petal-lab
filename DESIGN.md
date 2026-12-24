@@ -52,6 +52,7 @@ import '@fontsource-variable/dm-sans';
 - **The studio** has a top bar (menu, stem count, Send as a gift), a shelf, the stage and one coach panel. Nothing else.
 - **The shelf** has four sections (Flowers, Leaves, Vases, Wrap), each with its own color and a row of chips. Nine pictures to a page, always on white, because green leaves vanish on a green panel. It never scrolls. Long lists get pages.
 - **The coach** shows the score as a potted peony that grows and opens fully at 90, with the number on the pot, one thing to do next, and one icon per rule. Clicking a rule opens the reason. Under a lesson or the gift form the plant gets small. It always says what to add, never what to take out unless blooms are hidden. Pointing at a rule lights up its stems on the stage.
+- **Hand-tied stems** sweep one way below the tie. A crossed stem kicks out on the other side, and keeps its clay ring while selected, so Flip always changes the picture.
 - **Other pages** show one subject at a time. Long subjects are split with a row of chips.
 - At 390px the stage stays on top, the shelf comes under it and the coach comes last.
 

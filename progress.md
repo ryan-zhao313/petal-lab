@@ -243,3 +243,7 @@ None.
 - The coach never asks for the first flowers to be taken out. It says what to add next, with no percentages. With fewer than five stems, Variety and Shape say "Not yet". The points are the same as before.
 - The score is now a potted peony that grows and opens at 90.
 - Lint, types, 400 unit tests, build and 78 browser runs pass.
+
+**2026-12-24: Flip changes the picture**
+- Flip only changed the score, and the bouquet looked the same. Now a crossed stem kicks out below the tie and Flip tucks it back into the spiral. The points are the same as before.
+- Lint, types, 401 unit tests, build and 78 browser runs pass.

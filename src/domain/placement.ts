@@ -2,7 +2,7 @@ import type { Point } from './geometry';
 import { HAND_TIED_HANDLE } from './scoreBouquet';
 import type { PlacedStem, StemAsset, VasePreset } from './types';
 
-const MAX_TILT_DEGREES = 70;
+export const MAX_TILT_DEGREES = 70;
 /** Pins grip a stem that a vase would let slide, so it can lean almost flat. */
 const MAX_PINNED_TILT_DEGREES = 80;
 

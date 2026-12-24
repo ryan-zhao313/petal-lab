@@ -795,6 +795,10 @@ svg {
   stroke-dasharray: 1.2 0.8;
 }
 
+.stem.crossed[aria-pressed='true'] .stem-ring {
+  stroke: var(--clay);
+}
+
 .stem:focus-visible .stem-ring {
   stroke: var(--sage);
   stroke-width: 0.6;

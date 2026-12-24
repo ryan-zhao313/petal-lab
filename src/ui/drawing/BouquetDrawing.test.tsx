@@ -59,3 +59,14 @@ test('a full bouquet does not fill up with flower leaves', () => {
   expect(leavesOn(1)).toBeGreaterThan(0);
   expect(leavesOn(12)).toBe(leavesOn(5));
 });
+
+test('a crossed stem kicks out past the bunch until it is flipped', () => {
+  const widestFoot = (lean: 'cw' | 'ccw') => {
+    const stems = [-20, 0, 20].map((tiltDeg, i) => ({ stemId: 'rose', rimX: 0, tiltDeg, cutLengthCm: 40, lean: i === 0 ? lean : ('cw' as const) }));
+    const { container } = render(<BouquetDrawing bouquet={{ vaseId: null, stems }} />);
+    const feet = [...container.querySelectorAll('path[stroke-linejoin="round"]')].flatMap((path) => /^M(\S+) 15.4L/.exec(path.getAttribute('d')!)?.[1] ?? []);
+    return Math.max(...feet.map(Number));
+  };
+
+  expect(widestFoot('ccw')).toBeGreaterThan(widestFoot('cw') + 4);
+});
