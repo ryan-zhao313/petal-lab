@@ -280,7 +280,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 ### Phase 10: Winter and names
 
 - [x] **Task 37: Five new flowers.** Amaryllis, lisianthus, delphinium, hypericum berries and noble fir, so winter has more to offer. *Done when:* each has a drawing, sizes, a guide entry and any pet warning.
-- [ ] **Task 38: Six designs with the new flowers.** Winter tables, tall blues and berries. *Done when:* every design scores 85 or more.
+- [x] **Task 38: Six designs with the new flowers.** Winter tables, tall blues and berries. *Done when:* every design scores 85 or more.
 - [ ] **Task 39: Four more free lessons.** Winter greens, tall flowers, one accent color, and three colors at once. *Done when:* the solver can pass each one with only the stems it offers.
 - [ ] **Task 40: Lessons in groups.** Sort the free lessons into short groups with a count of how many are passed. *Done when:* every free lesson is in exactly one group and passing one raises the count.
 - [ ] **Task 41: Three winter shop challenges.** Holiday bunches and briefs. *Done when:* the solver can pass each one within its budget.

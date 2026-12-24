@@ -107,4 +107,34 @@ export const designs: readonly Design[] = [
     ['chrysanthemum', 'silver-dollar-eucalyptus', 'gerbera'],
     'One star, one small flower and one leaf. A small vase makes three stems look like a choice, not a leftover.',
   ),
+  design(
+    'winter-berries', 'Winter berries', 'A holiday table', ['Dinner table', 'At home'], 'classic-cylinder',
+    ['rose:red', 'rose:red', 'rose:red', 'carnation:white', 'carnation:white', 'hypericum', 'hypericum', 'carnation:white', 'noble-fir', 'noble-fir', 'hypericum'],
+    'Berries add shine where petals are matt. Fir smells of the season and costs very little.',
+  ),
+  design(
+    'amaryllis-blaze', 'Amaryllis blaze', 'A gift in the darkest week', ['Birthday', 'Thank you'], 'classic-cylinder',
+    ['amaryllis', 'carnation:red', 'carnation:red', 'carnation:red', 'hypericum', 'hypericum', 'hypericum', 'noble-fir', 'noble-fir', 'salal', 'carnation:red'],
+    'One huge flower needs no rivals. The small red ones echo it and stay out of its way.',
+  ),
+  design(
+    'lakeside', 'Lakeside', 'A long lunch by the water', ['Birthday', 'At home'], 'classic-cylinder',
+    ['delphinium', 'hydrangea', 'delphinium', 'babys-breath', 'babys-breath', 'babys-breath', 'olive', 'olive', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus'],
+    'The round hydrangea sits low like calm water. The blue spikes stand above it like reeds.',
+  ),
+  design(
+    'quiet-garden', 'Quiet garden', 'A note that is hard to write', ['Sympathy', 'Thank you'], 'classic-cylinder',
+    ['rose:white', 'rose:white', 'rose:white', 'lisianthus', 'lisianthus', 'babys-breath', 'babys-breath', 'babys-breath', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'olive', 'olive'],
+    'White roses carry it and soft purple gives it warmth. Nothing here raises its voice.',
+  ),
+  design(
+    'ballet-shoes', 'Ballet shoes', 'After the big performance', ['Romance', 'Birthday', 'Thank you'], null,
+    ['peony', 'lisianthus:pink', 'lisianthus:pink', 'waxflower', 'waxflower', 'peony', 'lisianthus:pink', 'waxflower', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'ruscus', 'ruscus'],
+    'Lisianthus ruffles like a rose and lasts twice as long as the peonies beside it.',
+  ),
+  design(
+    'copper-kettle', 'Copper kettle', 'Tea on a rainy day', ['At home', 'Dinner table'], 'jam-jar',
+    ['rose:peach', 'rose:peach', 'ranunculus', 'ranunculus', 'hypericum:peach', 'hypericum:peach', 'ranunculus', 'olive', 'olive'],
+    'Peach berries tie peach petals together. Repeating a color in a new texture is an easy trick.',
+  ),
 ];

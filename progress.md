@@ -173,3 +173,7 @@ None.
 **2026-12-24, Task 37: Five new flowers**
 - Added five flowers with drawings, sizes, care notes and pet warnings for amaryllis and delphinium.
 - Winter now has its own star flower, berries and greenery.
+
+**2026-12-24, Task 38: Six designs with the new flowers**
+- Added six designs, for 22 in total. Each scores 95 or more.
+- Swapped the first mixes for two of them, because flowers were hidden or drooped into the vase.
