@@ -61,3 +61,7 @@ None.
 **2026-12-24, Task 11: Playwright smoke tests**
 - Added pointer, keyboard and overflow tests against the built site at desktop and phone sizes.
 - All 6 browser runs and 99 unit tests pass.
+
+**2026-12-24, Task 12: Lessons and the free daily lesson**
+- Added five free lessons, a daily pick from the UTC date, a step-by-step guide and remembered passes.
+- A small solver in the tests proves each lesson can be passed with only the stems it offers.

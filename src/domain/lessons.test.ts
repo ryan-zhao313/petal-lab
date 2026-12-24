@@ -1,0 +1,25 @@
+import { expect, test } from 'vitest';
+import { catalog } from './catalog';
+import { isLessonPassed, lessonForDate, lessons } from './lessons';
+import { findPassingBouquet } from './testSolver';
+
+test('everyone gets the same lesson all day, in UTC', () => {
+  const morning = lessonForDate(new Date('2026-12-24T00:00:00Z'));
+  expect(lessonForDate(new Date('2026-12-24T23:59:59Z'))).toBe(morning);
+  expect(lessonForDate(new Date('2026-12-25T00:00:00Z'))).not.toBe(morning);
+});
+
+test('the daily lesson is always a free one', () => {
+  const month = Array.from({ length: 31 }, (_, i) => lessonForDate(new Date(Date.UTC(2027, 0, i + 1))));
+  expect(month.every(({ packId }) => packId === null)).toBe(true);
+});
+
+test('lesson ids are unique', () => {
+  expect(new Set(lessons.map(({ id }) => id)).size).toBe(lessons.length);
+});
+
+test.each(lessons.map((lesson) => [lesson.id, lesson] as const))('%s can be passed with the stems it offers', (_id, lesson) => {
+  const limits = Object.fromEntries(lesson.stemIds.map((id) => [id, 6]));
+  const isDone = (report: Parameters<typeof isLessonPassed>[1]) => isLessonPassed(lesson, report, catalog.rubrics[0]!.passScore);
+  expect(findPassingBouquet(limits, lesson.vaseId, isDone)).not.toBeNull();
+});

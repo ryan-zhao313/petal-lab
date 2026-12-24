@@ -154,9 +154,8 @@ interface Lesson {
   title: string;
   goal: string;
   steps: { text: string; focus: ScorePart }[];
-  allowedStemIds: string[];
+  stemIds: string[];                    // the only stems on offer
   vaseId: string | null;
-  rubricId: string;
   packId: string | null;                // null means free
 }
 
@@ -170,10 +169,10 @@ interface StoreBunch {
 interface BudgetChallenge {
   id: string;
   title: string;
+  brief: string;
   budgetCents: number;
   maxBunches: number;                   // usually 3
   bunchIds: string[];
-  rubricId: string;
 }
 
 interface SharePayloadV1 {
@@ -235,7 +234,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 
 ### Phase 4: Reasons to return
 
-- [ ] **Task 12: Lessons and the free daily lesson.** Lesson data, a step-by-step view, and a daily pick from the UTC date. *Done when:* tests prove everyone gets the same lesson on a date and it changes the next day.
+- [x] **Task 12: Lessons and the free daily lesson.** Lesson data, a step-by-step view, and a daily pick from the UTC date. *Done when:* tests prove everyone gets the same lesson on a date and it changes the next day.
 - [ ] **Task 13: Budget challenges.** Store bunches, a three-bunch picker, a running total, and a tray limited to what was bought. *Done when:* tests cover over-budget, the bunch limit and stem counts.
 
 ### Phase 5: Sharing and launch
@@ -255,7 +254,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 
 ### Free
 
-Free play, one lesson a day, one budget challenge, and unlimited gift links.
+Free play, the basic lessons, the budget challenges, and unlimited gift links. One free lesson is featured each day. The others stay open, because locking them until their day would only get in a learner's way.
 
 ### Paid, optional
 
