@@ -54,7 +54,26 @@ test('a flower can change color, and the next one matches it', async ({ page }) 
 
 test('every flower name fits its button', async ({ page }) => {
   const tooWide = await page.locator('.tray-stem').evaluateAll((buttons) =>
-    buttons.filter((button) => button.scrollWidth > button.clientWidth).map((button) => button.textContent),
+    buttons
+      .filter((button) => {
+        const name = button.querySelector('span')!;
+        const range = document.createRange();
+        // Every line of a name should hold whole words, so a one-word name must stay on one line.
+        range.selectNodeContents(name);
+        return new Set([...range.getClientRects()].map(({ top }) => top)).size > name.textContent!.split(' ').length;
+      })
+      .map((button) => button.textContent),
   );
   expect(tooWide).toEqual([]);
+});
+
+test('selecting a flower never resizes the stage, which would make a drag jump', async ({ page }) => {
+  await page.getByRole('button', { name: 'Rose', exact: true }).click();
+  const stage = page.locator('.stage');
+  await expect(page.getByTitle('White')).toBeVisible();
+  const sizeWhenSelected = await stage.boundingBox();
+
+  await stage.click({ position: { x: 10, y: 150 } });
+  await expect(page.getByTitle('White')).toHaveCount(0);
+  expect((await stage.boundingBox())!.height).toBe(sizeWhenSelected!.height);
 });

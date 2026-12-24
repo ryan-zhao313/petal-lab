@@ -4,6 +4,7 @@ import { scoreBouquet } from '../../domain/scoreBouquet';
 import type { Bouquet, GradingRubric, ScoreReport } from '../../domain/types';
 import { GiftForm } from '../gift/GiftForm';
 import { builderReducer, startBuilder, stemLimit } from './builderReducer';
+import { ColorPicker } from './ColorPicker';
 import { loadBouquet, saveBouquet } from './savedBouquet';
 import { ScorePanel } from './ScorePanel';
 import { Stage } from './Stage';
@@ -43,8 +44,9 @@ export function Builder({ slot, rubric, start, stemIds, stock, canChangeVase = t
             {report.total}
           </p>
           <Stage bouquet={bouquet} selected={selected} dispatch={dispatch} />
+          {canChangeColor && <ColorPicker state={state} dispatch={dispatch} />}
         </div>
-        <Toolbar state={state} canChangeVase={canChangeVase} canChangeColor={canChangeColor} dispatch={dispatch} />
+        <Toolbar state={state} canChangeVase={canChangeVase} dispatch={dispatch} />
       </div>
       <StemTray
         stemIds={stemIds}
