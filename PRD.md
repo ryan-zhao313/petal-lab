@@ -255,7 +255,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 
 - [x] **Task 23: Printable recipe card.** A print view of any bouquet with its picture, shopping list, cut lengths and three care steps. *Done when:* a Playwright test opens it, and printing hides the navigation and buttons.
 - [ ] **Task 24: Flower colors.** Let roses, tulips, carnations and hydrangeas come in 3 or 4 colors each. Color becomes part of a placed stem. *Done when:* scoring uses the chosen color, old gift links still open, and new links reject unknown colors.
-- [ ] **Task 25: Save as picture.** Download the finished bouquet as a PNG, made in the browser. *Done when:* a Playwright test downloads a file and checks its size and type.
+- [x] **Task 25: Save as picture.** Download the finished bouquet as a PNG, made in the browser. *Done when:* a Playwright test downloads a file and checks its size and type.
 - [ ] **Task 26: In season now.** Give each flower its season months for the northern and southern halves of the world, and filter the tray by them. *Done when:* tests cover both halves and a season that runs over the new year.
 - [ ] **Task 27: Optional critique rewording.** Send only the score report to a configurable endpoint, and show the template tip if it is unset, slow or wrong. *Done when:* tests cover unset, slow, failed and unusable replies, and the gift note is never sent.
 

@@ -117,3 +117,7 @@ None.
 **2026-12-24, Task 23: Printable recipe card**
 - Added a recipe page with a picture, shopping list, cut lengths, care steps and a print layout.
 - Linked from the builder next to the gift button.
+
+**2026-12-24, Task 25: Save as picture**
+- Added a PNG download of the finished bouquet, made in the browser at 1200 by 1200.
+- A browser test checks the file type, the size, and that flowers were really drawn. It shipped in the same commit as Task 23.
