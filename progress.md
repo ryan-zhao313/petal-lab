@@ -53,3 +53,7 @@ None.
 **2026-12-24, Task 9: Builder controls**
 - Added drag, keyboard, toolbar, undo and redo, and a saved bouquet that is checked before loading.
 - Hand-tied stems start criss-crossed, so the Flip button has something to teach.
+
+**2026-12-24, Task 10: Live score panel**
+- Added the total, each part, the top fix and a view of stems at the tie. Screen readers hear it after a pause.
+- Tips now compare rounded values, because some contradicted themselves.
