@@ -235,7 +235,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 ### Phase 4: Reasons to return
 
 - [x] **Task 12: Lessons and the free daily lesson.** Lesson data, a step-by-step view, and a daily pick from the UTC date. *Done when:* tests prove everyone gets the same lesson on a date and it changes the next day.
-- [ ] **Task 13: Budget challenges.** Store bunches, a three-bunch picker, a running total, and a tray limited to what was bought. *Done when:* tests cover over-budget, the bunch limit and stem counts.
+- [x] **Task 13: Budget challenges.** Store bunches, a three-bunch picker, a running total, and a tray limited to what was bought. *Done when:* tests cover over-budget, the bunch limit and stem counts.
 
 ### Phase 5: Sharing and launch
 

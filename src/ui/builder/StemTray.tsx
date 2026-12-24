@@ -47,7 +47,7 @@ export function StemTray({ stemIds, stock, used, isFull, onAdd }: Props) {
                   <li key={stem.id}>
                     <button type="button" className="tray-stem" disabled={isFull || left === 0} onClick={() => onAdd(stem.id)}>
                       <StemPortrait stem={stem} />
-                      <span>{stem.name}</span>
+                      <span>{stem.name}</span>{' '}
                       {left !== undefined && <span className="tray-count">{left} left</span>}
                     </button>
                   </li>

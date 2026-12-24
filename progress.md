@@ -65,3 +65,7 @@ None.
 **2026-12-24, Task 12: Lessons and the free daily lesson**
 - Added five free lessons, a daily pick from the UTC date, a step-by-step guide and remembered passes.
 - A small solver in the tests proves each lesson can be passed with only the stems it offers.
+
+**2026-12-24, Task 13: Budget challenges**
+- Added ten store bunches, three challenges, a basket with bunch and budget limits, and a tray limited to what was bought.
+- Prices are examples. Tests prove each challenge can be passed within its budget.
