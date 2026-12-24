@@ -261,6 +261,12 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 26: In season now.** Give each flower its season months for the northern and southern halves of the world, and filter the tray by them. *Done when:* tests cover both halves and a season that runs over the new year.
 - [x] **Task 27: Optional critique rewording.** Send only the score report to a configurable endpoint, and show the template tip if it is unset, slow or wrong. *Done when:* tests cover unset, slow, failed and unusable replies, and the gift note is never sent.
 
+### Phase 8: More to learn
+
+- [ ] **Task 28: Designs in new colors.** Six more example bouquets that use the rose, tulip, carnation and hydrangea colors, including one for the bud vase. *Done when:* every design scores 85 or more and unknown colors are rejected.
+- [ ] **Task 29: Four more free lessons.** One color in three sizes, leaves on a budget, a loose meadow look, and a soft evening palette. *Done when:* the solver can pass each one with only the stems it offers.
+- [ ] **Task 30: Choosing and rescuing flowers.** Tips for picking fresh flowers at the shop, and fixes for common problems such as drooping roses. *Done when:* the Flowers page shows both and passes the accessibility scan on desktop and phone.
+
 ## 6. Monetization and distribution
 
 ### Free

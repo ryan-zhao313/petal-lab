@@ -4,6 +4,8 @@ const PORT = 4188;
 
 export default defineConfig({
   testDir: 'e2e',
+  // Chromium cannot finish a download onto a Windows folder mounted in the container.
+  outputDir: process.env.PETALLAB_SANDBOX ? '/tmp/petal-lab-test-results' : 'test-results',
   fullyParallel: true,
   timeout: 10_000,
   forbidOnly: !!process.env.CI,
