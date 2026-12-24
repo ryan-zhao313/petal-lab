@@ -1,5 +1,5 @@
 import { budgetChallenges, formatPrice } from '../../domain/store';
-import { useFinished } from '../finished';
+import { useFinished } from '../savedIds';
 
 export function ChallengeList() {
   const finished = useFinished();

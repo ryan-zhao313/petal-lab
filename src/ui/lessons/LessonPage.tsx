@@ -1,14 +1,30 @@
 import { useEffect } from 'react';
 import { catalog } from '../../domain/catalog';
 import { isLessonPassed, isStepDone, type Lesson } from '../../domain/lessons';
+import { packs } from '../../domain/packs';
 import type { ScoreReport } from '../../domain/types';
 import { Builder } from '../builder/Builder';
-import { markFinished } from '../finished';
+import { PackOffer } from '../packs/PackOffer';
+import { markFinished, useUnlockedPacks } from '../savedIds';
 import { Icon } from '../Icon';
 
 const rubric = catalog.rubrics[0]!;
 
 export function LessonPage({ lesson }: { lesson: Lesson }) {
+  const unlocked = useUnlockedPacks();
+  const pack = packs.find(({ id }) => id === lesson.packId);
+
+  if (pack && !unlocked.has(pack.id)) {
+    return (
+      <div className="page">
+        <h1>{lesson.title}</h1>
+        <p className="lead">
+          This lesson is part of the {pack.title}. {pack.description}
+        </p>
+        <PackOffer pack={pack} />
+      </div>
+    );
+  }
   return (
     <Builder
       key={lesson.id}
@@ -51,7 +67,7 @@ function LessonGuide({ lesson, report }: { lesson: Lesson; report: ScoreReport }
           Lesson passed. <a href="#/lessons">Pick another</a>
         </p>
       ) : (
-        <p className="guide-note">Finish both steps and score {rubric.passScore} to pass.</p>
+        <p className="guide-note">Finish every step and score {rubric.passScore} to pass.</p>
       )}
     </section>
   );

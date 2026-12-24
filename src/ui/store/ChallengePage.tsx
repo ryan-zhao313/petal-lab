@@ -11,7 +11,7 @@ import {
 import { Builder } from '../builder/Builder';
 import { findStem } from '../builder/builderReducer';
 import { StemPortrait } from '../drawing/StemPortrait';
-import { markFinished } from '../finished';
+import { markFinished } from '../savedIds';
 
 const rubric = catalog.rubrics[0]!;
 const EMPTY_BOUQUET = { vaseId: 'classic-cylinder', stems: [] };

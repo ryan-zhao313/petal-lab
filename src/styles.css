@@ -266,6 +266,44 @@ nav a[aria-current] {
   font-weight: 800;
 }
 
+.pack {
+  margin-top: 3rem;
+}
+
+.pack h2 {
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.pack-soon {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+}
+
+.pack-offer {
+  margin-top: 1.25rem;
+}
+
+.pack-offer form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.pack-offer label {
+  display: grid;
+  flex: 0 1 24rem;
+  gap: 0.25rem;
+  font-weight: 700;
+}
+
+.form-error {
+  margin-top: 0.5rem;
+  color: var(--berry);
+}
+
 /* Lesson and challenge guide */
 
 .guide {
@@ -739,7 +777,8 @@ select {
 }
 
 .gift-form input,
-.gift-form textarea {
+.gift-form textarea,
+.pack-offer input {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.5rem 0.625rem;

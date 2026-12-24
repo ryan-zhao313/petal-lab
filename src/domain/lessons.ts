@@ -77,6 +77,32 @@ export const lessons: readonly Lesson[] = [
     vaseId: null,
     packId: null,
   },
+  {
+    id: 'low-and-lush',
+    title: 'Low and lush',
+    goal: 'Make a centrepiece that guests can see over.',
+    steps: [
+      { text: 'Start with one hydrangea in the middle of the bowl. It does the work of five smaller flowers.', focus: 'proportion' },
+      { text: 'Tuck in small flowers and leaves around it until no single part takes over.', focus: 'balance' },
+      { text: 'Turn the bowl in your mind. A table sees every side, so keep left and right even.', focus: 'silhouette' },
+    ],
+    stemIds: ['hydrangea', 'spray-rose', 'alstroemeria', 'statice', 'waxflower', 'silver-dollar-eucalyptus', 'leatherleaf-fern'],
+    vaseId: 'low-bowl',
+    packId: 'table-workshop',
+  },
+  {
+    id: 'jam-jar-row',
+    title: 'A row of jam jars',
+    goal: 'Dress a long table with small, cheap arrangements.',
+    steps: [
+      { text: 'Keep each jar small. Trim everything to about one and a half times the height of the jar.', focus: 'proportion' },
+      { text: 'Use one harmony for the whole row, so the jars read as a set.', focus: 'color' },
+      { text: 'Even a tiny jar needs stars, support, filler and leaves.', focus: 'balance' },
+    ],
+    stemIds: ['rose', 'gerbera', 'tulip', 'spray-rose', 'carnation', 'babys-breath', 'waxflower', 'ruscus', 'silver-dollar-eucalyptus'],
+    vaseId: 'jam-jar',
+    packId: 'table-workshop',
+  },
 ];
 
 const MS_PER_DAY = 86_400_000;

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { catalog } from '../domain/catalog';
 import { lessons } from '../domain/lessons';
 import { budgetChallenges } from '../domain/store';
@@ -24,6 +25,13 @@ export function App() {
   const route = useRoute();
   const [, section = '', id] = route.split('/');
   const isGift = route.startsWith(GIFT_PREFIX);
+
+  useEffect(() => {
+    // The page heading is the best name for the tab, whichever page is showing.
+    const heading = document.querySelector('h1')?.textContent;
+    document.title = heading ? `${heading} | PetalLab` : 'PetalLab';
+    window.scrollTo(0, 0);
+  }, [route]);
 
   return (
     <>

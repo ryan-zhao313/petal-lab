@@ -1,10 +1,13 @@
 import { lessonForDate, lessons, type Lesson } from '../../domain/lessons';
+import { packs } from '../../domain/packs';
 import { StemPortrait } from '../drawing/StemPortrait';
 import { findStem } from '../builder/builderReducer';
-import { useFinished } from '../finished';
+import { PackOffer } from '../packs/PackOffer';
+import { useFinished, useUnlockedPacks } from '../savedIds';
 
 export function LessonList() {
   const finished = useFinished();
+  const unlocked = useUnlockedPacks();
   const today = lessonForDate(new Date());
 
   return (
@@ -17,22 +20,36 @@ export function LessonList() {
           <span>{today.goal}</span>
         </span>
       </a>
-      <h1>All lessons</h1>
-      <ul className="row-list">
-        {lessons.map((lesson) => (
-          <li key={lesson.id}>
-            <a href={`#/lessons/${lesson.id}`}>
-              <Portraits lesson={lesson} count={1} />
-              <span>
-                <strong>{lesson.title}</strong>
-                <span>{lesson.goal}</span>
-              </span>
-              {finished.has(lesson.id) && <span className="badge">Passed</span>}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <h1>Lessons</h1>
+      <LessonRows items={lessons.filter(({ packId }) => packId === null)} finished={finished} />
+      {packs.map((pack) => (
+        <section key={pack.id} className="pack">
+          <h2>{pack.title}</h2>
+          <p className="lead">{pack.description}</p>
+          <LessonRows items={lessons.filter(({ packId }) => packId === pack.id)} finished={finished} />
+          {!unlocked.has(pack.id) && <PackOffer pack={pack} />}
+        </section>
+      ))}
     </div>
+  );
+}
+
+function LessonRows({ items, finished }: { items: readonly Lesson[]; finished: ReadonlySet<string> }) {
+  return (
+    <ul className="row-list">
+      {items.map((lesson) => (
+        <li key={lesson.id}>
+          <a href={`#/lessons/${lesson.id}`}>
+            <Portraits lesson={lesson} count={1} />
+            <span>
+              <strong>{lesson.title}</strong>
+              <span>{lesson.goal}</span>
+            </span>
+            {finished.has(lesson.id) && <span className="badge">Passed</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 

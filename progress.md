@@ -11,6 +11,8 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 - Lengths and scoring bands are sensible teaching defaults. A florist has not reviewed them.
 - TypeScript stays on 6.0 until `typescript-eslint` supports 7.
 - The user asked for work to continue past Task 2 in this session, so Phase 6 (more flowers, lessons and designs) was added to the PRD.
+- No tracking, checkout page or signing key is set up. Packs show "Coming soon" until a checkout URL and public key are added in `src/domain/packs.ts`.
+- There is no social preview image, because that needs the final web address.
 
 ## Blockers
 
@@ -77,3 +79,11 @@ None.
 **2026-12-24, Task 15: Gift card page**
 - Added the gift form, copy link, the recipient page, and a way to rearrange a gift without losing your own bouquet.
 - Leaves are now drawn behind flowers. A browser test makes a gift and opens it in a separate session.
+
+**2026-12-24, Task 16: Workshop pack unlock**
+- Added one sample paid pack with two lessons, signed unlock codes checked in the browser, and a script that makes them.
+- Tests cover altered, moved and wrongly signed codes. The private key stays in the ignored secrets folder.
+
+**2026-12-24, Task 17: Launch pass**
+- Added page titles, icon, link preview text, a CI workflow, and accessibility scans of every page.
+- All 30 browser runs and 147 unit tests pass, including one that serves the build from a subfolder.
