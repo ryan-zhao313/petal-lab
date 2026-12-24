@@ -66,6 +66,26 @@ export const storeBunches: readonly StoreBunch[] = [
     priceCents: 549,
     contents: [{ stemId: 'waxflower', count: 4 }, { stemId: 'olive', count: 4 }],
   },
+  { id: 'dahlias', name: 'Dahlia five', priceCents: 899, contents: [{ stemId: 'dahlia', count: 5 }] },
+  { id: 'lavender', name: 'Lavender bundle', priceCents: 499, contents: [{ stemId: 'lavender', count: 8 }] },
+  { id: 'spray-roses', name: 'Spray roses', priceCents: 649, contents: [{ stemId: 'spray-rose', count: 5 }] },
+  {
+    id: 'hedgerow',
+    name: 'Hedgerow greens',
+    priceCents: 449,
+    contents: [{ stemId: 'salal', count: 3 }, { stemId: 'olive', count: 3 }],
+  },
+  {
+    id: 'blue-mix',
+    name: 'Blue cottage mix',
+    priceCents: 1099,
+    contents: [
+      { stemId: 'hydrangea', count: 1 },
+      { stemId: 'anemone', count: 3 },
+      { stemId: 'thistle', count: 3 },
+      { stemId: 'silver-dollar-eucalyptus', count: 3 },
+    ],
+  },
 ];
 
 export const budgetChallenges: readonly BudgetChallenge[] = [
@@ -116,6 +136,38 @@ export const budgetChallenges: readonly BudgetChallenge[] = [
     budgetCents: 2300,
     maxBunches: 4,
     bunchIds: ['mums', 'roses', 'babys-breath', 'greens', 'spring-green', 'hydrangeas'],
+  },
+  {
+    id: 'autumn-doorstep',
+    title: 'Autumn doorstep',
+    brief: 'New neighbours have moved in. Bring something warm and rich.',
+    budgetCents: 2400,
+    maxBunches: 4,
+    bunchIds: ['dahlias', 'spray-roses', 'carnations', 'babys-breath', 'spring-green', 'hedgerow', 'greens'],
+  },
+  {
+    id: 'lavender-lunch',
+    title: 'Lavender lunch',
+    brief: 'A table outside, a blue cloth and four guests. Keep the colors cool.',
+    budgetCents: 2200,
+    maxBunches: 3,
+    bunchIds: ['blue-mix', 'lavender', 'hydrangeas', 'tulips', 'anemones', 'purple-filler', 'greens', 'sunflowers'],
+  },
+  {
+    id: 'thank-the-teacher',
+    title: 'Thank the teacher',
+    brief: 'The class put coins in a jar. Fifteen dollars has to look like more.',
+    budgetCents: 1500,
+    maxBunches: 3,
+    bunchIds: ['sunflowers', 'carnations', 'mums', 'alstroemeria', 'babys-breath', 'purple-filler', 'greens', 'hedgerow', 'garden-mix'],
+  },
+  {
+    id: 'anniversary-splurge',
+    title: 'Anniversary splurge',
+    brief: 'Forty dollars and five bunches. The hard part is knowing when to stop.',
+    budgetCents: 4000,
+    maxBunches: 5,
+    bunchIds: ['peonies', 'roses', 'spray-roses', 'ranunculus', 'carnations', 'babys-breath', 'spring-green', 'greens', 'hedgerow'],
   },
 ];
 

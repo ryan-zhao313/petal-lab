@@ -269,7 +269,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 
 - [x] **Task 31: Spot the problem.** A short game that shows a flawed bouquet and asks what to change, then shows the fix. *Done when:* tests prove each bouquet has one clear fault, and a browser test plays it to the end.
 - [x] **Task 32: Vases and hand skills.** A guide to what each vase suits and how to cut, strip, tie and wrap. *Done when:* the Basics page shows it with sizes taken from the catalog.
-- [ ] **Task 33: Four more shop challenges.** New bunches and briefs for autumn, summer and small budgets. *Done when:* the solver can pass each one within its budget.
+- [x] **Task 33: Four more shop challenges.** New bunches and briefs for autumn, summer and small budgets. *Done when:* the solver can pass each one within its budget.
 
 ### Phase 9: Queue
 

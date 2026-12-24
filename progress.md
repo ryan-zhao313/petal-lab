@@ -153,3 +153,7 @@ None.
 **2026-12-24, Task 32: Vases and hand skills**
 - Added advice, sizes and an example for each vase, and six hand skills, to the Basics page.
 - Sizes come from the catalog, and a test checks that each example scores 85 or more.
+
+**2026-12-24, Task 33: Four more shop challenges**
+- Added five bunches and four challenges: autumn, a cool summer lunch, a fifteen-dollar thank-you and a splurge.
+- The solver passes each one within its budget.
