@@ -287,6 +287,31 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [ ] **Task 42: Name that flower.** A short quiz that shows a drawing and asks for its name, then gives one fact. *Done when:* a round never repeats a flower, every question has one right answer, and a browser test plays it to the end.
 - [ ] **Task 43: Flower meanings and search.** Add the traditional meaning of each flower and a search box to the Flowers page. *Done when:* searching a name or a meaning narrows the list, and an empty result says what to do.
 
+### Phase 11: Real flowers, all the way round
+
+- [x] **Task 44: Researched sizes and varieties.** Seven more kinds, more colors, sourced sizes and fuller pet warnings. *Done when:* a test proves each flower with a sourced size is drawn inside it.
+- [x] **Task 45: More vases, paper and ribbon.** Five vase shapes, five papers and six ribbons. *Done when:* paper and ribbon survive a gift link and every vase has an example that passes.
+- [x] **Task 46: 3D flowers.** Each flower, vase and wrap as a solid model, with depth worked out from the front view. *Done when:* bouquets are round in a test and every flower has a model.
+- [ ] **Task 47: Turn it around.** A 3D view in the builder, designs, gifts and flower pages. *Done when:* it turns by dragging and by keyboard, and falls back to the flat drawing.
+
+### Phase 12: Rules from research
+
+- [ ] **Task 48: Research notes.** Sources, takeaways and gaps on proportion, balance, mechanics, color and conditioning. *Done when:* `docs/research-notes.md` links every source.
+- [ ] **Task 49: Floral rules.** `docs/floral-rules.md`, plus stem and lesson data files that use the same rule ids. *Done when:* tests prove the document, the data and the scoring agree and every lesson can be passed.
+
+### Phase 13: The studio
+
+- [ ] **Task 50: UI spec and tokens.** `docs/ui-spec.md` and one set of design tokens. *Done when:* no component uses a color outside the tokens, apart from the flowers.
+- [ ] **Task 51: Three-part studio.** Slim top bar, large canvas, docked Coach, Tray and Recipe rail, and a drawer on phones. *Done when:* no controls overlap at 1280x800 and 390x844.
+- [ ] **Task 52: Rules that point.** Hovering or focusing a rule highlights its stems on the canvas. Role filters and count badges in the tray. *Done when:* browser tests cover both.
+- [ ] **Task 53: Clean secondary views.** Curriculum map, daily challenge, card preview and packs. *Done when:* each is its own view and the console stays empty.
+
+### Phase 14: Hands and holidays
+
+- [ ] **Task 54: Tools and hands.** What foam, wire, pins, tape and snips are for, how to cut and trim, and how to wrap in paper and tie a bow.
+- [ ] **Task 55: Holiday designs in three sizes.** Small, medium and large for each holiday.
+- [ ] **Task 56: Pick fresher flowers.** Lessons and a practice game on what to look for in the shop.
+
 ## 6. Monetization and distribution
 
 ### Free

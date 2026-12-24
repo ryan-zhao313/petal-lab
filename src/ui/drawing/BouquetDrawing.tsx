@@ -1,11 +1,14 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { catalog } from '../../domain/catalog';
+import { findRibbon, findWrap } from '../../domain/finish';
 import { placeHeads, resolveStem } from '../../domain/geometry';
 import { recipeOf } from '../../domain/recipe';
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
 import { STEM_ROLES, type Bouquet, type PlacedStem, type StemAsset } from '../../domain/types';
 import { StemHead, StemLine } from './StemDrawing';
-import { footRadiusCm, VaseBack, VaseFront } from './Vase';
+import { VaseBack, VaseFront } from './Vase';
+import { footRadiusCm } from './vaseShapes';
+import { Bow, WrapBack, WrapFront } from './Wrapping';
 
 export const STAGE_WIDTH_CM = 84;
 export const STAGE_HEIGHT_CM = 80;
@@ -13,7 +16,8 @@ const TABLE_MARGIN_CM = 5;
 
 export function describeBouquet(bouquet: Bouquet): string {
   const vase = catalog.vases.find(({ id }) => id === bouquet.vaseId);
-  const container = vase ? `Bouquet in a ${vase.name.toLowerCase()}` : 'Hand-tied bouquet';
+  const wrap = findWrap(bouquet.wrapId);
+  const container = vase ? `Bouquet in a ${vase.name.toLowerCase()}` : `Hand-tied bouquet${wrap ? ` in ${wrap.name.toLowerCase()}` : ''}`;
   const list = recipeOf(bouquet)
     .map(({ name, count }) => `${name} (${count})`)
     .join(', ');
@@ -53,31 +57,31 @@ export function BouquetScene({ bouquet, renderHead = (head) => head }: SceneProp
     return [{ index, stem, props: { placed, stem, baseHeightCm, footLimitCm: vase && footRadiusCm(vase) } }];
   });
 
+  const wrap = placedStems.length > 0 ? findWrap(bouquet.wrapId) : undefined;
+  const ribbon = findRibbon(bouquet.ribbonId);
+  const heads = placeHeads(bouquet.stems, catalog.stems, baseHeightCm);
+  const wrapSize = {
+    halfWidth: Math.max(9, ...heads.map(({ x, stem }) => Math.abs(x) + stem.headDiameterCm / 2)) + 1.5,
+    height: Math.max(12, ...heads.map(({ y }) => y)),
+  };
+
   const backToFront = placedStems.toSorted((a, b) => depth(a.stem) - depth(b.stem));
 
   return (
     <>
       <ellipse cy={baseHeightCm} rx={vase ? vase.rimDiameterCm * 0.75 : 9} ry={0.9} fill="#2b4149" fillOpacity={0.16} />
       {vase && <VaseBack vase={vase} />}
+      {wrap && <WrapBack hex={wrap.hex} size={wrapSize} />}
       {placedStems.map(({ index, props }) => (
         <StemLine key={index} {...props} />
       ))}
-      {!vase && placedStems.length > 0 && <Ribbon />}
       {vase && <VaseFront vase={vase} />}
       {backToFront.map(({ index, stem, props }, order) => (
         <g key={index} className="head" style={{ '--order': order } as CSSProperties}>{renderHead(<StemHead {...props} />, props.placed, stem, index)}</g>
       ))}
+      {wrap && <WrapFront hex={wrap.hex} size={wrapSize} />}
+      {!vase && placedStems.length > 0 && <Bow hex={ribbon.hex} isTwine={ribbon.id === 'twine'} />}
     </>
-  );
-}
-
-function Ribbon() {
-  return (
-    <g fill="#b23a63">
-      <path d="M0 0C-5 -4 -7 1 0 .6C7 1 5 -4 0 0Z" />
-      <path d="M-.4 .4L-3 6.4L-1.6 6L-.8 7L.4 .6L1.6 6.6L2.6 5.6L3.8 6.2Z" fill="#96304f" />
-      <rect x={-2.2} y={-0.9} width={4.4} height={2} rx={0.6} />
-    </g>
   );
 }
 

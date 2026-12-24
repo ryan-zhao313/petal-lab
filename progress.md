@@ -185,3 +185,7 @@ None.
 **2026-12-24, Task 41: Three winter shop challenges**
 - Added three bunches and three challenges, for 13 challenges in total.
 - The solver can pass each one within its budget.
+
+**2026-12-24, Task 44: Researched sizes and varieties**
+- Added seven kinds of flower, more colors, sourced sizes and fuller pet warnings.
+- Task 45 (vases, paper, ribbon) and Task 46 (3D models) are in the same commit, because the models draw the new vases and paper.

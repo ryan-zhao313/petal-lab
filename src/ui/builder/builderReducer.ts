@@ -22,6 +22,7 @@ export type BuilderAction =
   | { type: 'remove' }
   | { type: 'select'; index: number | null }
   | { type: 'setVase'; vaseId: string | null }
+  | { type: 'finish'; wrapId?: string; ribbonId?: string }
   | { type: 'load'; bouquet: Bouquet }
   | { type: 'undo' }
   | { type: 'redo' };
@@ -87,6 +88,11 @@ export function builderReducer(state: BuilderState, action: BuilderAction): Buil
     case 'setVase':
       if (action.vaseId === bouquet.vaseId || bouquet.stems.length > stemLimit(action.vaseId)) return state;
       return commit({ vaseId: action.vaseId, stems: moveToVase(bouquet.stems, findVase(action.vaseId)) });
+    case 'finish': {
+      if (bouquet.vaseId !== null) return state;
+      const { wrapId, ribbonId } = action;
+      return commit({ vaseId: null, stems: bouquet.stems, ...(wrapId && { wrapId }), ...(ribbonId && { ribbonId }) });
+    }
     case 'load':
       return commit(action.bouquet, null);
     case 'undo': {

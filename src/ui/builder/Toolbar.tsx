@@ -1,4 +1,5 @@
 import { catalog } from '../../domain/catalog';
+import { findRibbon, ribbons, wraps } from '../../domain/finish';
 import { Icon } from '../Icon';
 import { stemLimit, type BuilderAction, type BuilderState } from './builderReducer';
 
@@ -34,6 +35,31 @@ export function Toolbar({ state, canChangeVase, dispatch }: Props) {
             <option value={HAND_TIED}>No vase, hand-tied</option>
           </select>
         </label>
+      )}
+      {bouquet.vaseId === null && (
+        <>
+          <label className="vase-picker">
+            <span>Paper</span>
+            <select value={bouquet.wrapId ?? ''} onChange={({ target }) => dispatch({ type: 'finish', wrapId: target.value, ribbonId: bouquet.ribbonId })}>
+              <option value="">No paper</option>
+              {wraps.map(({ id, name }) => (
+                <option key={id} value={id}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="vase-picker">
+            <span>Bow</span>
+            <select value={findRibbon(bouquet.ribbonId).id} onChange={({ target }) => dispatch({ type: 'finish', wrapId: bouquet.wrapId, ribbonId: target.value })}>
+              {ribbons.map(({ id, name }) => (
+                <option key={id} value={id}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </>
       )}
       <div className="tool-group" role="group" aria-label="History">
         <Tool icon="undo" label="Undo" disabled={past.length === 0} onClick={() => dispatch({ type: 'undo' })} />

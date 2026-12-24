@@ -28,7 +28,7 @@ test.each(lessons.map((lesson) => [lesson.id, lesson] as const))('%s can be pass
 
 test('the three-color lesson can be passed with all three colors in the vase', () => {
   const lesson = lessons.find(({ id }) => id === 'three-of-a-kind')!;
-  const mix = ['amaryllis', 'amaryllis', 'goldenrod', 'goldenrod', 'delphinium', 'delphinium', 'babys-breath', 'ruscus', 'ruscus', 'olive'];
+  const mix = ['amaryllis', 'goldenrod', 'goldenrod', 'delphinium', 'delphinium', 'babys-breath', 'ruscus', 'ruscus', 'olive'];
   expect(mix.filter((id) => !lesson.stemIds.includes(id))).toEqual([]);
   expect(isLessonPassed(lesson, scoreBouquet(arrangeDome(lesson.vaseId, mix), catalog, catalog.rubrics[0]!), 70)).toBe(true);
 });

@@ -68,6 +68,10 @@ export interface Bouquet {
   vaseId: string | null;
   /** In the order they were added. */
   stems: PlacedStem[];
+  /** One of `wraps`. Only for hand-tied bouquets, and left out for no paper. */
+  wrapId?: string;
+  /** One of `ribbons`. Left out for the usual one. */
+  ribbonId?: string;
 }
 
 export interface Catalog {

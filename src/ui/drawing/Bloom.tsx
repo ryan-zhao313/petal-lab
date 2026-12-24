@@ -43,31 +43,142 @@ function ruffle(radius: number, points: number, depth: number): string {
   return `M${corners.join('L')}Z`;
 }
 
+/** Rows of rounded petals, each with a pale lip where it folds back. Later rows sit nearer the middle. */
+const foldedRows = (color: string, rows: readonly (readonly [count: number, reach: number, size: number, shade: number])[]) =>
+  rows.map(([count, reach, size, shade], row) => {
+    const fill = shade < 0 ? darken(color, -shade) : lighten(color, shade);
+    return (
+      <g key={reach}>
+        {ring(count, () => (
+          <>
+            <ellipse cy={-reach} rx={size * 1.12} ry={size} fill={lighten(fill, 0.22)} />
+            <ellipse cy={-reach + size * 0.13} rx={size * 1.04} ry={size * 0.93} fill={fill} />
+          </>
+        ), row * 41)}
+      </g>
+    );
+  });
+
 const rose: Head = (color) => (
   <>
-    {ring(5, () => <circle cy={-0.25} r={0.25} fill={darken(color, 0.1)} />)}
-    {ring(5, () => <circle cy={-0.17} r={0.2} fill={color} />, 36)}
-    <circle r={0.24} fill={lighten(color, 0.18)} />
-    <path
-      d="M-.15 .02C-.15 -.17 .13 -.19 .14 -.01C.14 .13 -.07 .14 -.07 .01C-.07 -.07 .05 -.08 .06 0"
-      fill="none"
-      stroke={darken(color, 0.28)}
-      strokeWidth={0.035}
-      strokeLinecap="round"
-    />
+    {foldedRows(color, [[5, 0.27, 0.23, -0.12], [5, 0.2, 0.2, -0.04], [4, 0.13, 0.17, 0.04], [3, 0.07, 0.13, 0.12]])}
+    <path d="M-.08 .02C-.09 -.1 .08 -.12 .09 -.01C.09 .08 -.04 .09 -.05 .01C-.05 -.04 .03 -.05 .04 0" fill={lighten(color, 0.16)} stroke={darken(color, 0.3)} strokeWidth={0.022} strokeLinecap="round" />
   </>
 );
 
-const rayFlower =
-  (petals: number, width: number, centre: string, centreRadius: number): Head =>
-  (color) => (
-    <>
-      {ring(petals, () => pointedPetal(0.5, width, darken(color, 0.12)), 180 / petals)}
-      {ring(petals, () => pointedPetal(0.47, width, color))}
-      <circle r={centreRadius} fill={centre} />
-      <circle r={centreRadius * 0.55} fill={darken(centre, 0.3)} />
-    </>
-  );
+const gardenRose: Head = (color) => (
+  <>
+    {foldedRows(color, [[7, 0.3, 0.2, -0.1], [7, 0.24, 0.18, -0.02], [6, 0.18, 0.14, 0.06]])}
+    <circle r={0.21} fill={darken(color, 0.08)} />
+    {ring(5, () => foldedRows(color, [[1, 0.13, 0.07, 0.04], [1, 0.085, 0.055, -0.08], [1, 0.045, 0.035, -0.16]]), 12)}
+  </>
+);
+
+/** A disc of seeds, set in the same spiral a real flower uses. */
+const seeds = (radius: number, count: number, color: string) => (
+  <>
+    <circle r={radius} fill={color} />
+    {Array.from({ length: count }, (_, i) => {
+      const angle = (i * GOLDEN_ANGLE * Math.PI) / 180;
+      const distance = radius * 0.94 * Math.sqrt((i + 0.5) / count);
+      const fill = i < count * 0.35 ? darken(color, 0.38) : lighten(color, i % 2 ? 0.1 : 0.24);
+      return <circle key={i} cx={distance * Math.cos(angle)} cy={distance * Math.sin(angle)} r={(radius * 0.8) / Math.sqrt(count)} fill={fill} />;
+    })}
+  </>
+);
+
+/** A petal with a lighter vein. */
+const veinedPetal = (length: number, width: number, fill: string) => (
+  <>
+    {pointedPetal(length, width, fill)}
+    <path d={`M0 ${-length * 0.3}V${-length * 0.86}`} stroke={lighten(fill, 0.24)} strokeWidth={0.01} strokeLinecap="round" />
+  </>
+);
+
+const sunflower: Head = (color) => (
+  <>
+    {ring(17, (i) => pointedPetal(i % 2 ? 0.5 : 0.47, 0.13, darken(color, 0.16)), 10)}
+    {ring(17, (i) => veinedPetal(i % 3 ? 0.46 : 0.49, 0.12, color))}
+    {seeds(0.21, 70, '#6b4226')}
+  </>
+);
+
+const gerbera: Head = (color) => (
+  <>
+    {ring(24, () => roundPetal(0.5, 0.085, darken(color, 0.14)), 7)}
+    {ring(24, () => roundPetal(0.46, 0.08, color))}
+    {ring(18, () => roundPetal(0.25, 0.045, lighten(color, 0.24)))}
+    {seeds(0.115, 32, '#e9b94e')}
+  </>
+);
+
+const zinnia: Head = (color) => (
+  <>
+    {[0.5, 0.42, 0.34, 0.26, 0.18].map((length, row) => (
+      <g key={length}>{ring(15 - row * 2, () => roundPetal(length, 0.15, row % 2 ? lighten(color, 0.1 + row * 0.03) : darken(color, 0.14 - row * 0.03)), row * 12)}</g>
+    ))}
+    {ring(7, () => <circle cy={-0.075} r={0.024} fill="#f3cc55" />)}
+    <circle r={0.05} fill={darken(color, 0.4)} />
+  </>
+);
+
+const cosmos: Head = (color) => (
+  <>
+    {ring(8, (i) => (
+      <>
+        <path d="M0 0C-.09 -.12 -.2 -.36 -.17 -.46L-.09 -.49L-.045 -.465L0 -.5L.045 -.465L.09 -.49L.17 -.46C.2 -.36 .09 -.12 0 0Z" fill={i % 2 ? color : darken(color, 0.08)} />
+        <path d="M-.05 -.16L-.08 -.42M.05 -.16L.08 -.42" stroke={darken(color, 0.16)} strokeWidth={0.008} />
+      </>
+    ))}
+    {seeds(0.09, 22, '#eab83f')}
+  </>
+);
+
+const scabiosa: Head = (color) => (
+  <>
+    {ring(9, (i) => <path d={ruffle(0.17, 7, 0.2)} transform="translate(0 -.33)" fill={i % 2 ? color : lighten(color, 0.14)} />)}
+    {ring(9, () => <path d={ruffle(0.12, 6, 0.22)} transform="translate(0 -.23)" fill={lighten(color, 0.28)} />, 20)}
+    {seeds(0.19, 40, lighten(color, 0.36))}
+    {ring(11, () => <circle cy={-0.2} r={0.014} fill="#fbf8ef" />)}
+  </>
+);
+
+const pomponDahlia: Head = (color) => (
+  <>
+    <circle r={0.49} fill={darken(color, 0.24)} />
+    {Array.from({ length: 80 }, (_, i) => {
+      const along = (80 - i) / 80;
+      return (
+        <g key={i} transform={`rotate(${i * GOLDEN_ANGLE}) translate(0 ${-0.44 * Math.sqrt(along)})`}>
+          <circle r={0.035 + 0.03 * along} fill={lighten(color, 0.26 - along * 0.12)} />
+          <circle cy={0.014} r={0.02 + 0.02 * along} fill={darken(color, 0.12)} />
+        </g>
+      );
+    })}
+  </>
+);
+
+const parrotTulip: Head = (color) => (
+  <>
+    {[-38, 38, -16, 16].map((angle, i) => (
+      <g key={angle} transform={`translate(0 .42) rotate(${angle})`}>
+        <path d="M0 0C-.2 -.2 -.26 -.5 -.2 -.66L-.15 -.62L-.13 -.76L-.07 -.72L-.03 -.88L.02 -.78L.08 -.84L.1 -.7L.17 -.72L.17 -.58L.22 -.54C.24 -.36 .16 -.16 0 0Z" fill={i < 2 ? darken(color, 0.12) : color} />
+        <path d="M0 -.08C-.03 -.3 -.03 -.5 0 -.68" fill="none" stroke={i % 2 ? '#8fae5d' : '#f4d27a'} strokeWidth={0.035} strokeLinecap="round" />
+      </g>
+    ))}
+  </>
+);
+
+const kingProtea: Head = (color) => (
+  <>
+    {ring(15, () => pointedPetal(0.5, 0.12, darken(color, 0.16)), 12)}
+    {ring(15, () => veinedPetal(0.44, 0.11, color))}
+    {ring(13, () => pointedPetal(0.35, 0.1, lighten(color, 0.24)), 8)}
+    <circle r={0.21} fill="#f3e3dc" />
+    {ring(26, () => <path d="M0 -.04V-.2" stroke="#d9bdb7" strokeWidth={0.012} strokeLinecap="round" />)}
+    {ring(16, () => <path d="M0 -.01V-.11" stroke="#ffffff" strokeWidth={0.014} strokeLinecap="round" />, 9)}
+  </>
+);
 
 const hydrangea: Head = (color) => (
   <>
@@ -105,10 +216,10 @@ const lily: Head = (color) => (
 
 const carnation: Head = (color) => (
   <>
-    <path d={ruffle(0.5, 17, 0.12)} fill={darken(color, 0.12)} />
-    <path d={ruffle(0.39, 14, 0.16)} fill={color} />
-    <path d={ruffle(0.27, 11, 0.2)} fill={lighten(color, 0.2)} />
-    <path d={ruffle(0.13, 7, 0.3)} fill={darken(color, 0.1)} />
+    <path d={ruffle(0.5, 21, 0.1)} fill={darken(color, 0.14)} />
+    {[0.43, 0.35, 0.27, 0.19, 0.11].map((radius, row) => (
+      <path key={radius} d={ruffle(radius, 18 - row * 3, 0.16)} transform={`rotate(${row * 13}) translate(${row % 2 ? 0.012 : -0.012} 0)`} fill={row % 2 ? lighten(color, 0.2) : color} />
+    ))}
   </>
 );
 
@@ -359,9 +470,16 @@ const DRAWINGS: Record<string, Drawing> = {
   thistle: { head: seaHolly, layout: 'spray' },
   salal: { head: pointedLeaf, layout: 'sprig' },
   olive: { head: slimLeaf, layout: 'sprig' },
-  sunflower: { head: rayFlower(16, 0.11, '#6b4226', 0.2) },
+  sunflower: { head: sunflower },
   hydrangea: { head: hydrangea },
-  gerbera: { head: rayFlower(22, 0.07, '#f0c65a', 0.12) },
+  gerbera: { head: gerbera },
+  'garden-rose': { head: gardenRose },
+  'king-protea': { head: kingProtea },
+  zinnia: { head: zinnia },
+  cosmos: { head: cosmos, layout: 'spray' },
+  scabiosa: { head: scabiosa },
+  'pompon-dahlia': { head: pomponDahlia },
+  'parrot-tulip': { head: parrotTulip },
   lily: { head: lily, layout: 'spray' },
   carnation: { head: carnation },
   alstroemeria: { head: alstroemeria, layout: 'spray' },

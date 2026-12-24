@@ -38,7 +38,7 @@ test('the shipped catalog has no problems', () => {
 test('the shipped catalog has enough variety for the MVP', () => {
   expect(catalog.stems.length).toBeGreaterThanOrEqual(12);
   expect(new Set(catalog.stems.map((s) => s.role))).toEqual(new Set(STEM_ROLES));
-  expect(catalog.vases).toHaveLength(4);
+  expect(catalog.vases.length).toBeGreaterThanOrEqual(4);
   expect(catalog.rubrics.map((r) => r.id)).toContain('default');
 });
 

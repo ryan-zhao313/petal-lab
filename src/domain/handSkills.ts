@@ -20,6 +20,31 @@ export const vaseAdvice: Record<string, { bestFor: string; tip: string; exampleS
     tip: 'The wide mouth gives stems nothing to lean on. Tape a grid across it or tuck in some chicken wire.',
     exampleStemIds: ['hydrangea', 'alstroemeria', 'alstroemeria', 'statice', 'statice', 'spray-rose', 'spray-rose', 'leatherleaf-fern', 'leatherleaf-fern', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus'],
   },
+  'tall-cylinder': {
+    bestFor: 'Long stems such as delphinium, snapdragon and sunflowers.',
+    tip: 'Buy the longest stems you can. Short ones disappear inside the glass.',
+    exampleStemIds: ['sunflower', 'delphinium', 'delphinium', 'goldenrod', 'goldenrod', 'sunflower', 'ruscus', 'ruscus', 'babys-breath', 'olive', 'olive'],
+  },
+  trumpet: {
+    bestFor: 'A big, generous bouquet for a hallway or a party.',
+    tip: 'The narrow waist grips the stems and the wide mouth lets them fan out, so it almost arranges itself.',
+    exampleStemIds: ['lily', 'snapdragon', 'snapdragon', 'babys-breath', 'babys-breath', 'babys-breath', 'ruscus', 'ruscus', 'olive', 'olive'],
+  },
+  fishbowl: {
+    bestFor: 'A round, full bunch of one or two kinds of flower.',
+    tip: 'Tie the stems first and drop the bunch in whole. Loose stems slide around in a round bowl.',
+    exampleStemIds: ['rose', 'rose', 'rose', 'lisianthus:pink', 'lisianthus:pink', 'waxflower', 'waxflower', 'waxflower', 'ruscus', 'ruscus', 'silver-dollar-eucalyptus'],
+  },
+  pitcher: {
+    bestFor: 'Garden flowers on a kitchen table.',
+    tip: 'You cannot see the stems, so nobody will know if they cross. Let a few flowers lean over the handle.',
+    exampleStemIds: ['sunflower', 'chrysanthemum', 'chrysanthemum', 'goldenrod', 'goldenrod', 'chrysanthemum', 'olive', 'olive', 'olive', 'leatherleaf-fern'],
+  },
+  compote: {
+    bestFor: 'A centrepiece that looks grand and still sits low.',
+    tip: 'Fix chicken wire or a pin holder inside before you add water. The bowl is too shallow to hold stems by itself.',
+    exampleStemIds: ['garden-rose', 'garden-rose', 'ranunculus', 'ranunculus', 'waxflower', 'waxflower', 'spray-rose', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'olive', 'olive'],
+  },
 };
 
 export const handSkills = [

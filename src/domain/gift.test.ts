@@ -17,6 +17,14 @@ test('a hand-tied gift keeps its spiral', () => {
   expect(decodeGift(encodeGift(tied))).toEqual(tied);
 });
 
+test('paper and ribbon survive a gift link, together or alone', () => {
+  const tied = arrangeDome(null, ['rose', 'tulip', 'ruscus']);
+  for (const finish of [{ wrapId: 'brown-bag', ribbonId: 'twine' }, { ribbonId: 'gold' }, { wrapId: 'tissue' }]) {
+    const wrapped = { ...gift, bouquet: { ...tied, ...finish } };
+    expect(decodeGift(encodeGift(wrapped))).toEqual(wrapped);
+  }
+});
+
 test('a 25-stem gift with a full note stays under 2,000 characters', () => {
   const big = arrangeDome('classic-cylinder', Array.from({ length: 25 }, (_, i) => ['silver-dollar-eucalyptus', 'alstroemeria', 'rose'][i % 3]!));
   const link = encodeGift({ bouquet: big, to: 'a'.repeat(40), from: 'b'.repeat(40), note: 'c'.repeat(280) });
@@ -32,6 +40,8 @@ test.each([
   ['an unknown flower', pack([1, null, ['triffid'], [[0, 0, 40]], '', '', ''])],
   ['a stem that points at no flower', pack([1, null, ['rose'], [[4, 0, 40]], '', '', ''])],
   ['a tilt that is not a number', pack([1, null, ['rose'], [[0, 'x', 40]], '', '', ''])],
+  ['paper that does not exist', pack([1, null, ['rose'], [[0, 0, 40]], '', '', '', 'gold-leaf', 0])],
+  ['paper around a vase', pack([1, 'jam-jar', ['rose'], [[0, 0, 40]], '', '', '', 'tissue', 0])],
   ['no stems', pack([1, null, [], [], '', '', ''])],
   ['a note that is not text', pack([1, null, ['rose'], [[0, 0, 40]], '', '', { a: 1 }])],
   ['a note that is too long', pack([1, null, ['rose'], [[0, 0, 40]], '', '', 'x'.repeat(281)])],

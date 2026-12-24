@@ -18,7 +18,7 @@ export interface Gift {
 const LEANS = ['cw', 'ccw'] as const;
 
 /**
- * Packs a gift as `[version, vaseId, stemIds, stems, to, from, note]`, where each stem is
+ * Packs a gift as `[version, vaseId, stemIds, stems, to, from, note, wrapId?, ribbonId?]`, where each stem is
  * `[index into stemIds, tilt, length, lean?]`. A stem id may carry a color, as in `rose:white`. The rim position is left out because it follows from the tilt.
  */
 export function encodeGift({ bouquet, to, from, note }: Gift): string {
@@ -29,7 +29,8 @@ export function encodeGift({ bouquet, to, from, note }: Gift): string {
     stem.cutLengthCm,
     ...(stem.lean ? [LEANS.indexOf(stem.lean)] : []),
   ]);
-  const json = JSON.stringify([VERSION, bouquet.vaseId, stemIds, stems, to, from, note]);
+  const finish = bouquet.wrapId || bouquet.ribbonId ? [bouquet.wrapId ?? 0, bouquet.ribbonId ?? 0] : [];
+  const json = JSON.stringify([VERSION, bouquet.vaseId, stemIds, stems, to, from, note, ...finish]);
   const binary = Array.from(new TextEncoder().encode(json), (byte) => String.fromCharCode(byte)).join('');
   return btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 }
@@ -47,7 +48,7 @@ export function decodeGift(link: string): Gift | null {
   }
   if (!Array.isArray(data)) return null;
 
-  const [version, vaseId, stemIds, packedStems, to, from, note] = data as unknown[];
+  const [version, vaseId, stemIds, packedStems, to, from, note, wrapId, ribbonId] = data as unknown[];
   if (version !== VERSION || !Array.isArray(stemIds) || !Array.isArray(packedStems)) return null;
   if (packedStems.length === 0 || packedStems.length > MAX_STEMS) return null;
   if (!isText(to, MAX_NAME_LENGTH) || !isText(from, MAX_NAME_LENGTH) || !isText(note, MAX_NOTE_LENGTH)) return null;
@@ -69,7 +70,7 @@ export function decodeGift(link: string): Gift | null {
     return { ...placed, rimX: tiltStem(placed, tiltDeg, vase).rimX };
   });
 
-  const bouquet = parseBouquet({ vaseId, stems }, catalog);
+  const bouquet = parseBouquet({ vaseId, stems, wrapId: wrapId || undefined, ribbonId: ribbonId || undefined }, catalog);
   return bouquet && { bouquet, to, from, note };
 }
 

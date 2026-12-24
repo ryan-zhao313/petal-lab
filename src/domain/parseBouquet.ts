@@ -1,3 +1,4 @@
+import { ribbons, wraps } from './finish';
 import { MAX_TILT_DEGREES } from './placement';
 import type { Bouquet, Catalog, PlacedStem } from './types';
 
@@ -13,6 +14,10 @@ export function parseBouquet(input: unknown, catalog: Catalog): Bouquet | null {
   if (!isRecord(input) || !Array.isArray(input.stems) || input.stems.length > MAX_STEMS) return null;
   const { vaseId } = input;
   if (vaseId !== null && !catalog.vases.some(({ id }) => id === vaseId)) return null;
+
+  const { wrapId, ribbonId } = input;
+  if (wrapId !== undefined && (vaseId !== null || !wraps.some(({ id }) => id === wrapId))) return null;
+  if (ribbonId !== undefined && (vaseId !== null || !ribbons.some(({ id }) => id === ribbonId))) return null;
 
   const stems: PlacedStem[] = [];
   for (const item of input.stems as unknown[]) {
@@ -31,5 +36,10 @@ export function parseBouquet(input: unknown, catalog: Catalog): Bouquet | null {
     }
     stems.push({ stemId: stem.id, rimX, tiltDeg, cutLengthCm, ...(lean && { lean }), ...(colorId !== undefined && { colorId: colorId as string }) });
   }
-  return { vaseId: vaseId as string | null, stems };
+  return {
+    vaseId: vaseId as string | null,
+    stems,
+    ...(wrapId !== undefined && { wrapId: wrapId as string }),
+    ...(ribbonId !== undefined && { ribbonId: ribbonId as string }),
+  };
 }
