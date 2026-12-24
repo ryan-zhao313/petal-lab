@@ -2,6 +2,12 @@
 
 Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 
+## Where things stand
+
+- Tasks 1 to 22 are done. **Next: Task 23, the printable recipe card.**
+- To carry on, take the first unchecked task in the PRD, or run the overnight loop described in the README.
+- Before launch, a person needs to: have a florist check the scoring bands and care notes, have a vet check the pet warnings, choose a web host, and set up a checkout page if packs will be sold.
+
 ## Assumptions
 
 - The name is PetalLab and the repo is `petal-lab`.
@@ -107,3 +113,7 @@ None.
 **2026-12-24, Task 22: Hidden blooms**
 - Shape now loses marks for flowers covered by others, and ideal width belongs to each vase, because low bowls should be wide.
 - The arranger gives each flower room. All ten designs score 85 or more with at most one in ten blooms hidden.
+
+**2026-12-24, Task 23: Printable recipe card**
+- Added a recipe page with a picture, shopping list, cut lengths, care steps and a print layout.
+- Linked from the builder next to the gift button.

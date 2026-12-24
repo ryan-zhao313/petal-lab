@@ -461,6 +461,77 @@ nav a[aria-current] {
   padding: 0.25rem 0;
 }
 
+/* Recipe card */
+
+.recipe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+}
+
+.recipe svg {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  background: var(--stage);
+}
+
+.recipe table {
+  width: 100%;
+  margin-top: 1.25rem;
+  border-collapse: collapse;
+}
+
+.recipe th,
+.recipe td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.recipe thead th {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.recipe h2 {
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.recipe ol {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  padding-left: 1.25rem;
+  list-style: decimal;
+}
+
+.recipe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+@media print {
+  .site-header,
+  .recipe-actions {
+    display: none;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .recipe svg {
+    border: 1px solid var(--line);
+  }
+}
+
 /* Lesson and challenge guide */
 
 .guide {
@@ -910,8 +981,15 @@ select {
 /* Gifts */
 
 .gift-open {
-  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-top: 1.5rem;
+}
+
+.gift-open .button {
+  flex: 1 1 auto;
+  text-align: center;
 }
 
 .gift-form {
@@ -1129,7 +1207,8 @@ select {
     min-width: 2.75rem;
   }
 
-  .idea {
+  .idea,
+  .recipe {
     grid-template-columns: minmax(0, 1fr);
   }
 

@@ -251,6 +251,13 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 20: Example designs.** Ready-made bouquets a player can open, study and remix. *Done when:* a test proves every example passes the default rubric.
 - [x] **Task 21: Illustrated basics.** A page that explains the five scored ideas, each with a before and after picture, linked from the score. *Done when:* the page passes the accessibility scan at both sizes.
 - [x] **Task 22: Hidden blooms.** Mark down bouquets where flowers cover each other, and space out the example designs. *Done when:* tests prove a covered bloom costs marks and names the problem, and no example design hides more than one in ten blooms.
+### Phase 7: Next up
+
+- [x] **Task 23: Printable recipe card.** A print view of any bouquet with its picture, shopping list, cut lengths and three care steps. *Done when:* a Playwright test opens it, and printing hides the navigation and buttons.
+- [ ] **Task 24: Flower colors.** Let roses, tulips, carnations and hydrangeas come in 3 or 4 colors each. Color becomes part of a placed stem. *Done when:* scoring uses the chosen color, old gift links still open, and new links reject unknown colors.
+- [ ] **Task 25: Save as picture.** Download the finished bouquet as a PNG, made in the browser. *Done when:* a Playwright test downloads a file and checks its size and type.
+- [ ] **Task 26: In season now.** Give each flower its season months for the northern and southern halves of the world, and filter the tray by them. *Done when:* tests cover both halves and a season that runs over the new year.
+- [ ] **Task 27: Optional critique rewording.** Send only the score report to a configurable endpoint, and show the template tip if it is unset, slow or wrong. *Done when:* tests cover unset, slow, failed and unusable replies, and the gift note is never sent.
 
 ## 6. Monetization and distribution
 

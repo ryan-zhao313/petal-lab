@@ -14,9 +14,14 @@ export function GiftForm({ bouquet }: { bouquet: Bouquet }) {
   if (bouquet.stems.length === 0) return null;
   if (!isOpen) {
     return (
-      <button type="button" className="button primary gift-open" onClick={() => setIsOpen(true)}>
-        Send as a gift
-      </button>
+      <div className="gift-open">
+        <button type="button" className="button primary" onClick={() => setIsOpen(true)}>
+          Send as a gift
+        </button>
+        <a className="button" href={`#/recipe/${encodeGift({ bouquet, to: '', from: '', note: '' })}`}>
+          Get the recipe
+        </a>
+      </div>
     );
   }
 
