@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { arrangeDome } from './arrange';
 import { catalog } from './catalog';
 import { designs } from './designs';
 import { placeHeads } from './geometry';
@@ -13,4 +14,9 @@ test.each(designs.map((design) => [design.id, design] as const))('%s is good eno
   const heads = placeHeads(bouquet.stems, catalog.stems, (catalog.vases.find(({ id }) => id === bouquet.vaseId) ?? HAND_TIED_HANDLE).heightCm);
   expect(scoreSilhouette(heads).hiddenCount / heads.length).toBeLessThanOrEqual(0.1);
   expect(bouquet.stems.length).toBeLessThanOrEqual(catalog.vases.find(({ id }) => id === bouquet.vaseId)?.maxStems ?? 60);
+});
+
+test('a design can ask for a color, and a misspelled one is caught', () => {
+  expect(arrangeDome(null, ['rose:white', 'rose']).stems.map(({ colorId }) => colorId)).toEqual(['white', undefined]);
+  expect(() => arrangeDome(null, ['rose:plaid'])).toThrow('Unknown stem: rose:plaid');
 });

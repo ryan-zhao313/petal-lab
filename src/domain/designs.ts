@@ -71,4 +71,34 @@ export const designs: readonly Design[] = [
     ['peony', 'rose', 'rose', 'spray-rose', 'spray-rose', 'waxflower', 'waxflower', 'spray-rose', 'ruscus', 'ruscus', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'waxflower', 'carnation'],
     'The biggest bloom sits in the middle and slightly high. Everything else steps down from it.',
   ),
+  design(
+    'red-letter-day', 'Red letter day', "Valentine's Day, or a big yes", 'classic-cylinder',
+    ['rose:red', 'rose:red', 'rose:red', 'carnation:red', 'carnation:red', 'babys-breath', 'babys-breath', 'carnation:red', 'salal', 'salal', 'ruscus'],
+    'Three roses, not twelve. Red carnations repeat the color for far less money, and white filler lets the red glow.',
+  ),
+  design(
+    'first-snow', 'First snow', 'A winter table or a small wedding', 'low-bowl',
+    ['hydrangea:white', 'carnation:white', 'carnation:white', 'babys-breath', 'babys-breath', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'olive', 'olive'],
+    'With only one color, texture does the talking. Ruffled, starry and smooth all sit side by side.',
+  ),
+  design(
+    'lemon-cake', 'Lemon cake', 'A new home, or a Sunday lunch', 'classic-cylinder',
+    ['rose:yellow', 'rose:yellow', 'rose:yellow', 'tulip:yellow', 'tulip:yellow', 'chrysanthemum', 'chrysanthemum', 'babys-breath', 'babys-breath', 'olive', 'olive', 'ruscus'],
+    'Yellow looks brightest beside white. Too many yellow flowers together start to blur into one shape.',
+  ),
+  design(
+    'violet-hour', 'Violet hour', 'A quiet present for yourself', 'low-bowl',
+    ['hydrangea:purple', 'tulip', 'tulip', 'lavender', 'lavender', 'statice', 'statice', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'leatherleaf-fern', 'leatherleaf-fern'],
+    'Purples that do not quite match look richer than purples that do.',
+  ),
+  design(
+    'peach-tea', 'Peach tea', 'An afternoon with an old friend', null,
+    ['rose:peach', 'rose:peach', 'spray-rose', 'spray-rose', 'waxflower', 'waxflower', 'rose:peach', 'spray-rose', 'spray-rose', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'olive', 'olive'],
+    'Big roses and spray roses are the same flower in two sizes, so they always look right together.',
+  ),
+  design(
+    'three-stems', 'Three stems', 'A desk, a shelf or a bedside', 'bud-vase',
+    ['chrysanthemum', 'silver-dollar-eucalyptus', 'gerbera'],
+    'One star, one small flower and one leaf. A small vase makes three stems look like a choice, not a leftover.',
+  ),
 ];

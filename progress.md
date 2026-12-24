@@ -133,3 +133,7 @@ None.
 **2026-12-24, Task 27: Optional critique rewording**
 - Added an off-by-default call that rewords the top tip, sending only the score report.
 - Unset, slow, failed and unusable replies all fall back to the built-in tip.
+
+**2026-12-24, Task 28: Designs in new colors**
+- Added six designs, including one for the bud vase, and let the arranger take colors such as rose:white.
+- Two first drafts scored too low, so a search over stem mixes picked better ones.

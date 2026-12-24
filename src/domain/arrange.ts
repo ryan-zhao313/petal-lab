@@ -13,7 +13,7 @@ const LEAF_SPREAD = 0.8;
 
 /**
  * Arranges stems in a rounded dome at a good height for the vase. Each stem takes the spot with the most room that also
- * keeps the two sides even. Flowers prefer the middle and leaves the edge.
+ * keeps the two sides even. Flowers prefer the middle and leaves the edge. An id can name a color, such as `rose:white`.
  */
 export function arrangeDome(vaseId: string | null, stemIds: readonly string[]): Bouquet {
   const vase = catalog.vases.find(({ id }) => id === vaseId) ?? null;
@@ -23,9 +23,10 @@ export function arrangeDome(vaseId: string | null, stemIds: readonly string[]): 
 
   const stems: PlacedStem[] = [];
   const heads: PlacedHead[] = [];
-  for (const stemId of stemIds) {
+  for (const idWithColor of stemIds) {
+    const [stemId, colorId] = idWithColor.split(':');
     const stem = catalog.stems.find(({ id }) => id === stemId);
-    if (!stem) throw new Error(`Unknown stem: ${stemId}`);
+    if (!stem || (colorId && !stem.otherColors?.some(({ id }) => id === colorId))) throw new Error(`Unknown stem: ${idWithColor}`);
 
     let best = { cost: Infinity, target: { x: 0, y: domeHeight } };
     for (const tilt of TILTS) {
@@ -36,7 +37,7 @@ export function arrangeDome(vaseId: string | null, stemIds: readonly string[]): 
       }
     }
 
-    const placed = aimStem(nextStem(stems, stem, vase), stem, best.target, vase);
+    const placed = { ...aimStem(nextStem(stems, stem, vase), stem, best.target, vase), colorId };
     stems.push(vase ? placed : { ...placed, lean: 'cw' });
     heads.push({ stem, ...headPosition(placed, heightCm) });
   }
