@@ -76,6 +76,7 @@ The bands below are teaching defaults drawn from common floristry rules of thumb
 **Spiral.** Used only for hand-tied bouquets. For vase designs this part is left out and the other weights are rescaled to 100.
 
 - Stems are added in order. Each has a lean direction, clockwise or counter-clockwise. A new stem moves an equal turn around the binding point in its lean direction, so one crossed stem doubles back over its neighbours.
+- New stems start criss-crossed, as beginners hold them. The player flips stems until they all lean one way.
 - *Consistency* is the share of stems leaning the majority way, rescaled so a 50/50 split is 0 and all one way is 1.
 - *Spread* is how evenly stems are spaced around the binding point.
 - A small constraint solver packs the stems as discs at the binding point: push overlapping pairs apart, pull all towards the centre, repeat for 60 steps in a fixed order, then 60 more that only push apart. Fixed steps keep it repeatable. Its output is the bundle diameter and disc positions for drawing.
@@ -227,7 +228,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 
 ### Phase 3: Playable builder
 
-- [ ] **Task 8: SVG bouquet drawing.** Draw the vase and stems from a `Bouquet`, with a distinct look per flower. *Done when:* a sample bouquet renders and has a useful text alternative.
+- [x] **Task 8: SVG bouquet drawing.** Draw the vase and stems from a `Bouquet`, with a distinct look per flower. *Done when:* a sample bouquet renders and has a useful text alternative.
 - [ ] **Task 9: Builder controls.** Add, drag, tilt, trim, remove and undo, by pointer and by keyboard, saved in local storage. *Done when:* tests cover state changes and restoring a saved bouquet.
 - [ ] **Task 10: Live score panel.** Total, each part and the top fix, updating as stems move. *Done when:* changing a stem updates the panel and screen readers hear a calm, delayed update.
 - [ ] **Task 11: Playwright smoke tests.** Load, place stems by pointer and keyboard, and see a score, at phone and desktop sizes. *Done when:* `npm run e2e` passes against the built site.

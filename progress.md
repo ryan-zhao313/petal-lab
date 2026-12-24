@@ -45,3 +45,7 @@ None.
 **2026-12-24, Task 7: Score report and template critique**
 - Added the weighted report, one measured tip per weak part, and a top tip.
 - Vase bouquets skip the spiral part. Checks pass with 50 domain tests.
+
+**2026-12-24, Task 8: SVG bouquet drawing**
+- Added a drawing for each of the 15 stems, 4 vases and the hand-tied ribbon, with a text description.
+- Looked at every flower and vase in a browser and fixed crowded waxflower and stems showing under the bowl.

@@ -1,0 +1,248 @@
+import type { ReactNode } from 'react';
+import type { StemAsset } from '../../domain/types';
+import { darken, lighten } from './mixColor';
+
+/** Each head is drawn in a box one unit wide, centred on 0,0, with the stem below. */
+type Head = (color: string, index: number) => ReactNode;
+
+interface Drawing {
+  head: Head;
+  /** Spray: small blooms on side branches. Sprig: leaves in pairs down the stem. */
+  layout?: 'spray' | 'sprig';
+}
+
+const GOLDEN_ANGLE = 137.5;
+export const STEM_GREEN = '#5f8558';
+
+function ring(count: number, draw: (index: number) => ReactNode, startAngle = 0) {
+  return Array.from({ length: count }, (_, i) => (
+    <g key={`${startAngle}-${i}`} transform={`rotate(${startAngle + (360 / count) * i})`}>
+      {draw(i)}
+    </g>
+  ));
+}
+
+const roundPetal = (length: number, width: number, fill: string) => (
+  <ellipse cy={-length / 2} rx={width / 2} ry={length / 2} fill={fill} />
+);
+
+const pointedPetal = (length: number, width: number, fill: string) => (
+  <path
+    d={`M0 0C${-width} ${-length * 0.35} ${-width * 0.6} ${-length * 0.8} 0 ${-length}C${width * 0.6} ${-length * 0.8} ${width} ${-length * 0.35} 0 0Z`}
+    fill={fill}
+  />
+);
+
+function ruffle(radius: number, points: number, depth: number): string {
+  const steps = points * 2;
+  const corners = Array.from({ length: steps }, (_, i) => {
+    const r = i % 2 === 0 ? radius : radius * (1 - depth);
+    const angle = (i / steps) * 2 * Math.PI;
+    return `${(r * Math.cos(angle)).toFixed(3)} ${(r * Math.sin(angle)).toFixed(3)}`;
+  });
+  return `M${corners.join('L')}Z`;
+}
+
+const rose: Head = (color) => (
+  <>
+    {ring(5, () => <circle cy={-0.25} r={0.25} fill={darken(color, 0.1)} />)}
+    {ring(5, () => <circle cy={-0.17} r={0.2} fill={color} />, 36)}
+    <circle r={0.24} fill={lighten(color, 0.18)} />
+    <path
+      d="M-.15 .02C-.15 -.17 .13 -.19 .14 -.01C.14 .13 -.07 .14 -.07 .01C-.07 -.07 .05 -.08 .06 0"
+      fill="none"
+      stroke={darken(color, 0.28)}
+      strokeWidth={0.035}
+      strokeLinecap="round"
+    />
+  </>
+);
+
+const rayFlower =
+  (petals: number, width: number, centre: string, centreRadius: number): Head =>
+  (color) => (
+    <>
+      {ring(petals, () => pointedPetal(0.5, width, darken(color, 0.12)), 180 / petals)}
+      {ring(petals, () => pointedPetal(0.47, width, color))}
+      <circle r={centreRadius} fill={centre} />
+      <circle r={centreRadius * 0.55} fill={darken(centre, 0.3)} />
+    </>
+  );
+
+const hydrangea: Head = (color) => (
+  <>
+    <circle r={0.44} fill={darken(color, 0.22)} />
+    {Array.from({ length: 34 }, (_, i) => {
+      const distance = 0.42 * Math.sqrt((34 - i) / 34);
+      const tint = i % 3 === 0 ? color : lighten(color, i % 3 === 1 ? 0.2 : 0.36);
+      return (
+        <g key={i} transform={`rotate(${i * GOLDEN_ANGLE}) translate(0 ${-distance})`}>
+          {ring(4, () => <circle cy={-0.044} r={0.043} fill={tint} />)}
+          <circle r={0.014} fill={darken(color, 0.2)} />
+        </g>
+      );
+    })}
+  </>
+);
+
+const lily: Head = (color) => (
+  <>
+    {ring(3, () => pointedPetal(0.5, 0.2, darken(color, 0.1)), 60)}
+    {ring(3, () => (
+      <>
+        {pointedPetal(0.5, 0.22, color)}
+        <path d="M0 -.08V-.36" stroke={lighten(color, 0.45)} strokeWidth={0.03} strokeLinecap="round" />
+      </>
+    ))}
+    {ring(6, () => (
+      <>
+        <path d="M0 0V-.2" stroke={lighten(color, 0.6)} strokeWidth={0.014} />
+        <ellipse cy={-0.21} rx={0.03} ry={0.016} fill="#7a3b22" />
+      </>
+    ), 20)}
+  </>
+);
+
+const carnation: Head = (color) => (
+  <>
+    <path d={ruffle(0.5, 17, 0.12)} fill={darken(color, 0.12)} />
+    <path d={ruffle(0.39, 14, 0.16)} fill={color} />
+    <path d={ruffle(0.27, 11, 0.2)} fill={lighten(color, 0.2)} />
+    <path d={ruffle(0.13, 7, 0.3)} fill={darken(color, 0.1)} />
+  </>
+);
+
+const alstroemeria: Head = (color) => (
+  <>
+    {ring(3, () => roundPetal(0.5, 0.3, color))}
+    {ring(3, (i) => (
+      <>
+        {pointedPetal(0.48, 0.17, i === 2 ? color : lighten(color, 0.4))}
+        {i !== 2 && <path d="M-.03 -.2V-.3M.03 -.17V-.27" stroke={darken(color, 0.5)} strokeWidth={0.018} />}
+      </>
+    ), 60)}
+    <circle r={0.05} fill="#f3d36b" />
+  </>
+);
+
+const tulip: Head = (color) => (
+  <>
+    <path d="M-.36 -.44C-.5 .05 -.32 .44 0 .46C.32 .44 .5 .05 .36 -.44C.22 -.34 .1 -.2 0 -.02C-.1 -.2 -.22 -.34 -.36 -.44Z" fill={darken(color, 0.14)} />
+    <path d="M0 -.5C-.3 -.2 -.3 .3 0 .46C.3 .3 .3 -.2 0 -.5Z" fill={lighten(color, 0.12)} />
+  </>
+);
+
+const babysBreath: Head = (color) => (
+  <>
+    <path d="M0 .5L-.3 -.1M0 .5L.32 0M0 .5V-.3" stroke={STEM_GREEN} strokeWidth={0.04} />
+    {[[-0.3, -0.12], [0.32, -0.04], [0, -0.32], [-0.08, 0.06], [0.2, -0.32]].map(([x, y]) => (
+      <circle key={`${x}`} cx={x} cy={y} r={0.15} fill={color} stroke={darken(color, 0.14)} strokeWidth={0.025} />
+    ))}
+  </>
+);
+
+const waxflower: Head = (color) => (
+  <>
+    {ring(5, () => <circle cy={-0.27} r={0.21} fill={color} />)}
+    <circle r={0.15} fill={darken(color, 0.38)} />
+  </>
+);
+
+const statice: Head = (color) => (
+  <>
+    {[-50, -25, 0, 25, 50].map((angle, i) => (
+      <g key={angle} transform={`translate(0 .4) rotate(${angle})`}>
+        {roundPetal(0.85, 0.32, i % 2 ? color : lighten(color, 0.2))}
+        <circle cy={-0.72} r={0.06} fill="#fbf8ef" />
+      </g>
+    ))}
+  </>
+);
+
+const roundLeaf: Head = (color, index) => (
+  <>
+    <circle r={0.46} fill={index % 3 === 0 ? lighten(color, 0.18) : color} />
+    <path d="M0 .4V-.25" stroke={lighten(color, 0.35)} strokeWidth={0.04} strokeLinecap="round" />
+  </>
+);
+
+const pointedLeaf: Head = (color, index) => (
+  <g transform="translate(0 .6)">
+    {pointedPetal(1.35, 0.42, index % 2 ? color : lighten(color, 0.12))}
+    <path d="M0 -.1V-1.05" stroke={lighten(color, 0.3)} strokeWidth={0.04} strokeLinecap="round" />
+  </g>
+);
+
+const fern: Head = (color) => (
+  <>
+    <path d="M0 1.6V-.45" stroke={darken(color, 0.15)} strokeWidth={0.04} />
+    {Array.from({ length: 11 }, (_, i) => {
+      const length = 0.1 + 0.055 * i;
+      return [-1, 1].map((side) => (
+        <g key={`${i}${side}`} transform={`translate(0 ${-0.38 + i * 0.17}) rotate(${side * 62})`}>
+          {pointedPetal(length, 0.09, i % 2 ? color : lighten(color, 0.12))}
+        </g>
+      ));
+    })}
+  </>
+);
+
+const DRAWINGS: Record<string, Drawing> = {
+  rose: { head: rose },
+  sunflower: { head: rayFlower(16, 0.11, '#6b4226', 0.2) },
+  hydrangea: { head: hydrangea },
+  gerbera: { head: rayFlower(22, 0.07, '#f0c65a', 0.12) },
+  lily: { head: lily, layout: 'spray' },
+  carnation: { head: carnation },
+  alstroemeria: { head: alstroemeria, layout: 'spray' },
+  'spray-rose': { head: rose, layout: 'spray' },
+  tulip: { head: tulip },
+  'babys-breath': { head: babysBreath, layout: 'spray' },
+  waxflower: { head: waxflower, layout: 'spray' },
+  statice: { head: statice, layout: 'spray' },
+  'silver-dollar-eucalyptus': { head: roundLeaf, layout: 'sprig' },
+  ruscus: { head: pointedLeaf, layout: 'sprig' },
+  'leatherleaf-fern': { head: fern },
+};
+
+export const hasDrawing = (stemId: string) => stemId in DRAWINGS;
+
+/** Side heads hang below the tip, so the drawn top of the stem matches the height used for scoring. */
+function placeHeadOnStem(index: number, diameter: number, layout: Drawing['layout']) {
+  if (index === 0) return { x: 0, y: 0, angle: 0, joinY: 0 };
+  const side = index % 2 ? -1 : 1;
+  const row = Math.ceil(index / 2);
+  if (layout === 'sprig') {
+    const y = row * diameter * 1.15;
+    return { x: side * diameter * 0.6, y, angle: side * 52, joinY: y + diameter * 0.35 };
+  }
+  const spacing = Math.max(diameter, 2.6);
+  const x = side * spacing * (row % 2 ? 0.8 : 0.5);
+  const y = row * spacing * 0.6;
+  return { x, y, angle: side * 24, joinY: y + Math.min(spacing * 1.5, 6) };
+}
+
+/** Everything at the top of a stem, in cm, pointing up from 0,0. */
+export function Bloom({ stem }: { stem: StemAsset }) {
+  const drawing = DRAWINGS[stem.id];
+  if (!drawing) return null;
+
+  const heads = Array.from({ length: stem.headCount }, (_, index) => ({
+    index,
+    ...placeHeadOnStem(index, stem.headDiameterCm, drawing.layout),
+  })).reverse();
+
+  return (
+    <g>
+      {heads.map(({ index, x, y, joinY }) => (
+        <path key={index} d={`M0 ${joinY}L${x} ${y}`} stroke={STEM_GREEN} strokeWidth={0.25} />
+      ))}
+      {heads.map(({ index, x, y, angle }) => (
+        <g key={index} transform={`translate(${x} ${y}) rotate(${angle}) scale(${stem.headDiameterCm})`}>
+          {drawing.head(stem.colorHex, index)}
+        </g>
+      ))}
+    </g>
+  );
+}
+
