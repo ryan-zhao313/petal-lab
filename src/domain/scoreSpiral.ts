@@ -22,11 +22,16 @@ function bindingAngles(leans: readonly Lean[]): number[] {
   });
 }
 
+/** The direction most stems lean. */
+export function mainLean(leans: readonly Lean[]): Lean {
+  return leans.filter((lean) => lean === 'cw').length * 2 >= leans.length ? 'cw' : 'ccw';
+}
+
 export function scoreSpiral(leans: readonly Lean[]) {
   if (leans.length === 0) return { score: 0, crossedCount: 0 };
 
-  const clockwise = leans.filter((lean) => lean === 'cw').length;
-  const crossedCount = Math.min(clockwise, leans.length - clockwise);
+  const main = mainLean(leans);
+  const crossedCount = leans.filter((lean) => lean !== main).length;
   const consistency = 1 - (2 * crossedCount) / leans.length;
 
   const angles = bindingAngles(leans);

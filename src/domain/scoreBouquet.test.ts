@@ -42,7 +42,7 @@ test('vase bouquets leave out the spiral and share its weight among the other pa
 
 test('hand-tied bouquets are scored on the spiral', () => {
   const tied: Bouquet = { vaseId: null, stems: pinkBouquet.stems.map((s, i) => ({ ...s, lean: i < 3 ? 'ccw' : 'cw' })) };
-  expect(partOf(tied, 'spiral')?.tip).toBe('3 of 10 stems lean the other way. Lean every stem in the same direction.');
+  expect(partOf(tied, 'spiral')?.tip).toBe('3 of 10 stems lean the other way. Select a circled stem and press Flip, so they all spiral one way.');
 });
 
 test('the total is the weighted average of the parts', () => {
@@ -73,6 +73,13 @@ test('an empty bouquet scores 0 and says what to do', () => {
     parts: [],
     topTip: 'Add your first stem.',
   });
+});
+
+test('a height that rounds to the target is not called too tall', () => {
+  const stems = [put('rose', 0, 51.2), ...pinkBouquet.stems.slice(1)];
+  const proportion = partOf({ ...pinkBouquet, stems }, 'proportion');
+  expect(proportion?.score).toBeLessThan(1);
+  expect(proportion?.tip).not.toContain('vase height');
 });
 
 test('hand-tied tips talk about the handle, not a vase', () => {

@@ -49,3 +49,7 @@ None.
 **2026-12-24, Task 8: SVG bouquet drawing**
 - Added a drawing for each of the 15 stems, 4 vases and the hand-tied ribbon, with a text description.
 - Looked at every flower and vase in a browser and fixed crowded waxflower and stems showing under the bowl.
+
+**2026-12-24, Task 9: Builder controls**
+- Added drag, keyboard, toolbar, undo and redo, and a saved bouquet that is checked before loading.
+- Hand-tied stems start criss-crossed, so the Flip button has something to teach.

@@ -1,0 +1,34 @@
+import { MAX_TILT_DEGREES } from './placement';
+import type { Bouquet, Catalog, PlacedStem } from './types';
+
+export const MAX_STEMS = 60;
+const MAX_RIM_OFFSET_CM = 15;
+
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
+const isBetween = (value: unknown, min: number, max: number): value is number =>
+  typeof value === 'number' && value >= min && value <= max;
+
+/** Checks a bouquet from outside the app (a link or local storage). Returns null when any part is wrong. */
+export function parseBouquet(input: unknown, catalog: Catalog): Bouquet | null {
+  if (!isRecord(input) || !Array.isArray(input.stems) || input.stems.length > MAX_STEMS) return null;
+  const { vaseId } = input;
+  if (vaseId !== null && !catalog.vases.some(({ id }) => id === vaseId)) return null;
+
+  const stems: PlacedStem[] = [];
+  for (const item of input.stems as unknown[]) {
+    if (!isRecord(item)) return null;
+    const { stemId, rimX, tiltDeg, cutLengthCm, lean } = item;
+    const stem = catalog.stems.find(({ id }) => id === stemId);
+    if (
+      !stem ||
+      !isBetween(rimX, -MAX_RIM_OFFSET_CM, MAX_RIM_OFFSET_CM) ||
+      !isBetween(tiltDeg, -MAX_TILT_DEGREES, MAX_TILT_DEGREES) ||
+      !isBetween(cutLengthCm, stem.minLengthCm, stem.maxLengthCm) ||
+      (lean !== undefined && lean !== 'cw' && lean !== 'ccw')
+    ) {
+      return null;
+    }
+    stems.push({ stemId: stem.id, rimX, tiltDeg, cutLengthCm, ...(lean && { lean }) });
+  }
+  return { vaseId: vaseId as string | null, stems };
+}

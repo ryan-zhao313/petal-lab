@@ -22,17 +22,17 @@ export const HAND_TIED_HANDLE: Pick<VasePreset, 'heightCm' | 'idealHeightRatio'>
   idealHeightRatio: [1.3, 1.9],
 };
 
-const NO_TIP_ABOVE = 0.98;
+const NO_TIP_ABOVE = 0.95;
 
 const percent = (share: number) => Math.round(share * 100);
-const decimal = (value: number) => String(Math.round(value * 10) / 10);
+const roundToTenth = (value: number) => Math.round(value * 10) / 10;
 
 export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: GradingRubric): ScoreReport {
   const base = catalog.vases.find(({ id }) => id === bouquet.vaseId) ?? HAND_TIED_HANDLE;
   const heads = placeHeads(bouquet.stems, catalog.stems, base.heightCm);
   if (heads.length === 0) return { total: 0, parts: [], topTip: 'Add your first stem.' };
 
-  const results: Partial<Record<ScorePart, { score: number; tip: string }>> = {
+  const results: Partial<Record<ScorePart, { score: number; tip: string | null }>> = {
     proportion: gradeProportion(),
     balance: gradeBalance(),
     color: gradeColor(),
@@ -102,26 +102,32 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
     const verb = crossedCount === 1 ? 'leans' : 'lean';
     return {
       score,
-      tip: `${crossedCount} of ${bouquet.stems.length} stems ${verb} the other way. Lean every stem in the same direction.`,
+      tip: `${crossedCount} of ${bouquet.stems.length} stems ${verb} the other way. Select a circled stem and press Flip, so they all spiral one way.`,
     };
   }
 }
 
+/** Compares rounded values, so a tip never says "1.7 times, aim for 1.7". */
 function proportionTip(
   { heightRatio, widthRatio }: { heightRatio: number; widthRatio: number },
   isHandTied: boolean,
   baseHeightCm: number,
   [minHeight, maxHeight]: Range,
   [minWidth, maxWidth]: Range,
-): string {
-  const aim = `Aim for ${decimal(minHeight)} to ${decimal(maxHeight)}`;
-  const stands = `Your bouquet stands ${decimal(heightRatio)} times the ${isHandTied ? 'handle length' : 'vase height'}.`;
-  if (heightRatio > maxHeight) {
-    return `${stands} ${aim}: trim the tallest stem by about ${Math.ceil((heightRatio - maxHeight) * baseHeightCm)} cm.`;
+): string | null {
+  const height = roundToTenth(heightRatio);
+  const width = roundToTenth(widthRatio);
+  const heightAdvice = `Your bouquet stands ${height} times the ${isHandTied ? 'handle length' : 'vase height'}. Aim for ${minHeight} to ${maxHeight}`;
+  const widthAdvice = `The bouquet is ${width} times as wide as it is tall. Aim for ${minWidth} to ${maxWidth}`;
+
+  if (height > maxHeight) {
+    return `${heightAdvice}: trim the tallest stem by about ${Math.ceil((heightRatio - maxHeight) * baseHeightCm)} cm.`;
   }
-  if (heightRatio < minHeight) {
-    return `${stands} ${aim}: use a stem about ${Math.ceil((minHeight - heightRatio) * baseHeightCm)} cm longer${isHandTied ? '' : ', or a shorter vase'}.`;
+  if (height < minHeight) {
+    const missingCm = Math.ceil((minHeight - heightRatio) * baseHeightCm);
+    return `${heightAdvice}: use a stem about ${missingCm} cm longer${isHandTied ? '' : ', or a shorter vase'}.`;
   }
-  const width = `The bouquet is ${decimal(widthRatio)} times as wide as it is tall. Aim for ${decimal(minWidth)} to ${decimal(maxWidth)}`;
-  return widthRatio < minWidth ? `${width}: lean the outer stems further out.` : `${width}: bring the outer stems in.`;
+  if (width < minWidth) return `${widthAdvice}: lean the outer stems further out.`;
+  if (width > maxWidth) return `${widthAdvice}: bring the outer stems in.`;
+  return null;
 }

@@ -1,0 +1,94 @@
+import { catalog } from '../../domain/catalog';
+import type { Point } from '../../domain/geometry';
+import { MAX_STEMS } from '../../domain/parseBouquet';
+import { aimStem, cutStem, moveToVase, nextStem, tiltStem } from '../../domain/placement';
+import type { Bouquet, PlacedStem } from '../../domain/types';
+
+const MAX_UNDO_STEPS = 100;
+
+export interface BuilderState {
+  bouquet: Bouquet;
+  selected: number | null;
+  past: Bouquet[];
+  future: Bouquet[];
+}
+
+export type BuilderAction =
+  | { type: 'add'; stemId: string }
+  | { type: 'aim'; index: number; target: Point; isNewDrag: boolean }
+  | { type: 'nudge'; tiltDeg?: number; lengthCm?: number }
+  | { type: 'flipLean' }
+  | { type: 'remove' }
+  | { type: 'select'; index: number | null }
+  | { type: 'setVase'; vaseId: string | null }
+  | { type: 'load'; bouquet: Bouquet }
+  | { type: 'undo' }
+  | { type: 'redo' };
+
+export const startBuilder = (bouquet: Bouquet): BuilderState => ({ bouquet, selected: null, past: [], future: [] });
+
+export const findStem = (stemId: string) => catalog.stems.find(({ id }) => id === stemId);
+export const findVase = (vaseId: string | null) => catalog.vases.find(({ id }) => id === vaseId) ?? null;
+export const stemLimit = (vaseId: string | null) => findVase(vaseId)?.maxStems ?? MAX_STEMS;
+
+export function builderReducer(state: BuilderState, action: BuilderAction): BuilderState {
+  const { bouquet, selected, past, future } = state;
+  const vase = findVase(bouquet.vaseId);
+
+  const commit = (next: Bouquet, nextSelected = selected): BuilderState => ({
+    bouquet: next,
+    selected: nextSelected,
+    past: [...past, bouquet].slice(-MAX_UNDO_STEPS),
+    future: [],
+  });
+  const withStem = (index: number, stem: PlacedStem): Bouquet => ({ ...bouquet, stems: bouquet.stems.with(index, stem) });
+
+  switch (action.type) {
+    case 'add': {
+      const stem = findStem(action.stemId);
+      if (!stem || bouquet.stems.length >= stemLimit(bouquet.vaseId)) return state;
+      return commit({ ...bouquet, stems: [...bouquet.stems, nextStem(bouquet.stems, stem, vase)] }, bouquet.stems.length);
+    }
+    case 'aim': {
+      const placed = bouquet.stems[action.index];
+      const stem = placed && findStem(placed.stemId);
+      if (!stem) return state;
+      const next = withStem(action.index, aimStem(placed, stem, action.target, vase));
+      return action.isNewDrag ? commit(next, action.index) : { ...state, bouquet: next };
+    }
+    case 'nudge': {
+      const placed = selected === null ? undefined : bouquet.stems[selected];
+      const stem = placed && findStem(placed.stemId);
+      if (selected === null || !stem) return state;
+      const tilted = tiltStem(placed, placed.tiltDeg + (action.tiltDeg ?? 0), vase);
+      return commit(withStem(selected, cutStem(tilted, stem, placed.cutLengthCm + (action.lengthCm ?? 0))));
+    }
+    case 'flipLean': {
+      const placed = selected === null ? undefined : bouquet.stems[selected];
+      if (selected === null || !placed?.lean) return state;
+      return commit(withStem(selected, { ...placed, lean: placed.lean === 'cw' ? 'ccw' : 'cw' }));
+    }
+    case 'remove': {
+      if (selected === null || !bouquet.stems[selected]) return state;
+      const stems = bouquet.stems.toSpliced(selected, 1);
+      return commit({ ...bouquet, stems }, stems.length === 0 ? null : Math.min(selected, stems.length - 1));
+    }
+    case 'select':
+      return { ...state, selected: action.index };
+    case 'setVase':
+      if (action.vaseId === bouquet.vaseId || bouquet.stems.length > stemLimit(action.vaseId)) return state;
+      return commit({ vaseId: action.vaseId, stems: moveToVase(bouquet.stems, findVase(action.vaseId)) });
+    case 'load':
+      return commit(action.bouquet, null);
+    case 'undo': {
+      const previous = past.at(-1);
+      if (!previous) return state;
+      return { bouquet: previous, selected: null, past: past.slice(0, -1), future: [bouquet, ...future] };
+    }
+    case 'redo': {
+      const [next, ...rest] = future;
+      if (!next) return state;
+      return { bouquet: next, selected: null, past: [...past, bouquet], future: rest };
+    }
+  }
+}
