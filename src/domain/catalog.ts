@@ -160,6 +160,16 @@ export const catalog: Catalog = {
       idealHeightRatio: [1.1, 1.6],
       idealWidthRatio: [1.4, 2.2],
     },
+    {
+      id: 'shallow-basin',
+      name: 'Ikebana basin',
+      heightCm: 6,
+      rimDiameterCm: 30,
+      maxStems: 12,
+      idealHeightRatio: [5, 8],
+      idealWidthRatio: [0.6, 1.2],
+      pins: { x: -7, depthCm: 3 },
+    },
   ],
   rubrics: [{ id: 'default', weights: RULES.weights, idealRoleShare: { focal, secondary, filler, greenery }, passScore: RULES.passScore }],
 };

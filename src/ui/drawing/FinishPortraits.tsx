@@ -16,7 +16,7 @@ const Portrait = ({ viewBox, children }: { viewBox: string; children: ReactNode 
   </svg>
 );
 
-const VASE_FRAME_CM = 30;
+const VASE_FRAME_CM = 32;
 
 /** Every vase is drawn at one scale and stands on the same line, so their sizes can be compared. */
 export const VasePortrait = ({ vase }: { vase: VasePreset }) => (

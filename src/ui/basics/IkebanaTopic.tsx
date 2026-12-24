@@ -1,13 +1,11 @@
 import { useState } from 'react';
-import { basin, ikebanaStyles, measure } from '../../domain/ikebana';
+import { basin, ikebanaStyles, measure, SIDES } from '../../domain/ikebana';
 import { findStem } from '../builder/builderReducer';
 import { Chips } from '../Chips';
 import { Bloom, stalkColor } from '../drawing/Bloom';
 import { stalkGapCm } from '../drawing/branchShapes';
 
-/** The pin holder stands left of the middle, and the first two stems lean out over the open side. */
-const PIN_X = -7;
-const SIDES = [-1, -1, 1];
+const PIN_X = basin.pins!.x;
 
 const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 
@@ -43,8 +41,8 @@ export function IkebanaTopic() {
             );
           })}
           <path d={`M${PIN_X - 3.8} 3.4H${PIN_X + 3.8}V5H${PIN_X - 3.8}Z`} fill="#8d949b" />
-          <path d={`M${-basin.widthCm / 2} 0H${basin.widthCm / 2}L${basin.widthCm / 2 - 1.6} 6H${-basin.widthCm / 2 + 1.6}Z`} fill="#46585f" />
-          <path d={`M${-basin.widthCm / 2} 0H${basin.widthCm / 2}`} stroke="#7d9098" strokeWidth={0.7} />
+          <path d={`M${-basin.rimDiameterCm / 2} 0H${basin.rimDiameterCm / 2}L${basin.rimDiameterCm / 2 - 1.6} 6H${-basin.rimDiameterCm / 2 + 1.6}Z`} fill="#46585f" />
+          <path d={`M${-basin.rimDiameterCm / 2} 0H${basin.rimDiameterCm / 2}`} stroke="#7d9098" strokeWidth={0.7} />
         </svg>
         <div>
           <table>
@@ -67,12 +65,15 @@ export function IkebanaTopic() {
           </table>
           <p>{style.note}</p>
           <p className="row-note">
-            For a basin {basin.widthCm} cm wide and {basin.depthCm} cm deep, seen flat from the front. In a real bowl the stems lean toward you too. Learn more from the{' '}
+            For a basin {basin.rimDiameterCm} cm wide and {basin.heightCm} cm deep, seen flat from the front. In a real bowl the stems lean toward you too. Learn more from the{' '}
             <a href={style.school.url} target="_blank" rel="noreferrer">
               {style.school.name} school
             </a>
             . PetalLab is not part of any school.
           </p>
+          <a className="button" href={`#/ikebana/${styleId}`}>
+            Build this one
+          </a>
         </div>
       </div>
       <section className="advice" aria-labelledby="ikebana-start">

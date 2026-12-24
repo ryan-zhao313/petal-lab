@@ -5,7 +5,8 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 ## Where things stand
 
 - Every page follows `DESIGN.md` (Warm Editorial Studio). Read it before touching the UI.
-- Still open in the PRD: 42 (name quiz), 43 (flower search), 56 (freshness game), 60 and 61 (ikebana you can build).
+- Still open in the PRD: 42 (name quiz), 43 (flower search), 56 (freshness game), 61 (remove one thing), 62 and 63 (new art style, calmer Bouquet bar).
+- Tasks 62 and 63 wait for the user to pick one of six art styles.
 - Before launch, a person needs to: have a florist check the scoring bands and care notes, have a vet check the pet warnings, have an ikebana teacher check `docs/ikebana.md`, choose a web host, and set up a checkout page if packs will be sold.
 
 ## Assumptions
@@ -23,6 +24,7 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 - Paid packs are hidden on the Lessons page until a public key is set. Their code and links still work.
 - The 3D view was dropped for flat drawings.
 - Ikebana examples use willow, forsythia and rose, because the common choices are toxic to cats.
+- The ikebana scoring weights and tolerances are our guess. Only the lengths and angles come from the schools.
 - A florist in Singapore trades as Petalab. The name stays for now, but check it before launch.
 
 ## Blockers
@@ -221,3 +223,9 @@ None.
 
 **2026-12-24, Task 59: First ikebana**
 - Added two Sogetsu styles and one Ohara style, drawn to scale. No official textbook could be opened, so a teacher should confirm the numbers.
+
+**2026-12-24, Task 60: Ikebana you can build**
+- Added a basin with a pin holder, a page at `#/ikebana`, and scoring by the chosen school.
+- A bowl built for Sogetsu scores 100 there and 46 at Ohara. A test checks both directions.
+- Fixed the ikebana bowl showing up in the Bouquet bar after switching pages.
+- Lint, types, unit tests, build and 76 browser runs pass.

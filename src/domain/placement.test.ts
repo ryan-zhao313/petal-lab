@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { catalog } from './catalog';
 import { headPosition } from './geometry';
-import { aimStem, MAX_TILT_DEGREES, nextStem, tiltStem } from './placement';
+import { aimStem, maxTilt, nextStem, tiltStem } from './placement';
 
 const vase = catalog.vases.find(({ id }) => id === 'classic-cylinder')!;
 const rose = catalog.stems.find(({ id }) => id === 'rose')!;
@@ -24,7 +24,7 @@ test('a stem cannot be dragged longer than it was bought or shorter than its lim
 
 test('a leaning stem crosses the rim on the side it leans to, inside the vase', () => {
   const leaning = tiltStem(placed, 200, vase);
-  expect(leaning.tiltDeg).toBe(MAX_TILT_DEGREES);
+  expect(leaning.tiltDeg).toBe(maxTilt(vase));
   expect(leaning.rimX).toBeGreaterThan(0);
   expect(leaning.rimX).toBeLessThan(vase.rimDiameterCm / 2);
 });

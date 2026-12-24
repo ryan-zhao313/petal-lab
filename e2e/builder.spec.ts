@@ -99,3 +99,21 @@ test('pointing at a rule lights up its stems and fades the rest', async ({ page 
   await page.getByRole('button', { name: /^Height/ }).focus();
   await expect(page.locator('.stem.faded')).toHaveCount(1);
 });
+
+test('an ikebana bowl is scored by the chosen school and stays out of the bouquet bar', async ({ page }) => {
+  await page.goto('./#/ikebana/sogetsu-upright');
+  await page.getByRole('button', { name: 'Curly willow', exact: true }).click();
+  const stem = page.getByRole('button', { name: /^Curly willow, / }).last();
+  await stem.focus();
+  for (let i = 0; i < 7; i++) await page.keyboard.press('Shift+ArrowDown');
+  for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowLeft');
+  await expect(stem).toHaveAccessibleName('Curly willow, leaning 15 degrees left, 54 cm long');
+
+  const tip = page.locator('.score-tip');
+  await expect(tip).toHaveText('Sogetsu builds on three main stems. Add 2 more.');
+  await page.getByText('Ohara, upright').click();
+  await expect(tip).toHaveText('Shu is 54 cm. Ohara would trim it to about 36 cm.');
+
+  await page.getByRole('link', { name: 'Bouquet bar' }).click();
+  await expect(page.getByText(/^0 of \d+ stems/)).toBeVisible();
+});

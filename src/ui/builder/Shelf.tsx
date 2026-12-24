@@ -8,7 +8,7 @@ import { StemPortrait } from '../drawing/StemPortrait';
 import { PictureGrid, type PictureItem } from '../PictureGrid';
 import { Chips } from '../Chips';
 import { stemGroups } from '../stemGroups';
-import { stemLimit, type BuilderAction } from './builderReducer';
+import { findVase, stemLimit, type BuilderAction } from './builderReducer';
 
 const seasons: { id: Hemisphere | 'all'; name: string }[] = [
   { id: 'all', name: 'All' },
@@ -22,7 +22,7 @@ interface Props {
 }
 
 export function Shelf({ bouquet, dispatch }: Props) {
-  const [shelfId, setShelfId] = useState('big');
+  const [shelfId, setShelfId] = useState(findVase(bouquet.vaseId)?.pins ? 'branches' : 'big');
   const [season, setSeason] = useState<Hemisphere | 'all'>('all');
 
   const isFull = bouquet.stems.length >= stemLimit(bouquet.vaseId);

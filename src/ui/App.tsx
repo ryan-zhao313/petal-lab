@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { catalog } from '../domain/catalog';
+import { basin, ikebanaStyles } from '../domain/ikebana';
 import { lessons } from '../domain/lessons';
 import { challenges } from '../domain/store';
 import { HowToPage } from './basics/HowToPage';
@@ -18,6 +19,8 @@ import { ChallengePage } from './store/ChallengePage';
 import { useRoute } from './useRoute';
 
 const EMPTY_BOUQUET = { vaseId: 'classic-cylinder', stems: [] };
+
+const EMPTY_BASIN = { vaseId: basin.id, stems: [] };
 
 const GIFT_PREFIX = 'g=';
 
@@ -78,7 +81,7 @@ function Page({ section, id }: { section: string; id?: string }) {
       return (
         <>
           <h1 className="visually-hidden">Bouquet bar</h1>
-          <Builder slot="free" rubric={catalog.rubrics[0]!} start={EMPTY_BOUQUET} hasShelf canChangeColor />
+          <Builder key="free" slot="free" rubric={catalog.rubrics[0]!} start={EMPTY_BOUQUET} hasShelf canChangeColor />
         </>
       );
     case 'lessons': {
@@ -97,6 +100,14 @@ function Page({ section, id }: { section: string; id?: string }) {
       return <FlowersPage />;
     case 'basics':
       return <HowToPage topicId={id} />;
+    case 'ikebana':
+      if (id && !ikebanaStyles.some((style) => style.id === id)) return <NotFound />;
+      return (
+        <>
+          <h1 className="visually-hidden">Ikebana bowl</h1>
+          <Builder key={`ikebana ${id}`} slot="ikebana" rubric={catalog.rubrics[0]!} start={EMPTY_BASIN} startStyleId={id} hasShelf canChangeColor />
+        </>
+      );
     case 'spot':
       return <PuzzlePage />;
     case 'recipe':

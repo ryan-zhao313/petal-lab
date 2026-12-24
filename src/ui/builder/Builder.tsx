@@ -2,12 +2,15 @@ import { useContext, useEffect, useMemo, useReducer, useState, type ReactNode } 
 import { createPortal } from 'react-dom';
 import { catalog } from '../../domain/catalog';
 import { encodeGift } from '../../domain/gift';
+import { ikebanaStyles } from '../../domain/ikebana';
 import { scoreBouquet } from '../../domain/scoreBouquet';
-import type { Bouquet, GradingRubric, ScorePart, ScoreReport } from '../../domain/types';
+import { scoreIkebana } from '../../domain/scoreIkebana';
+import type { Bouquet, GradingRubric, PartReport, ScoreReport } from '../../domain/types';
 import { BarEnd } from '../barEnd';
 import { GiftForm } from '../gift/GiftForm';
-import { builderReducer, startBuilder, stemLimit } from './builderReducer';
+import { builderReducer, findVase, startBuilder, stemLimit } from './builderReducer';
 import { ColorPicker } from './ColorPicker';
+import { SchoolGuide } from './SchoolGuide';
 import { loadBouquet, saveBouquet } from './savedBouquet';
 import { ScorePanel } from './ScorePanel';
 import { Shelf } from './Shelf';
@@ -28,17 +31,21 @@ interface Props {
   canChangeColor?: boolean;
   /** False always begins from `start`, even when this slot has a saved bouquet. */
   isResumed?: boolean;
+  /** The ikebana shape to begin with, for a bowl with a pin holder. */
+  startStyleId?: string;
   /** Shown above the score, such as lesson steps. */
   renderGuide?: (report: ScoreReport, bouquet: Bouquet) => ReactNode;
 }
 
-export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false, canChangeColor = false, isResumed = true, renderGuide }: Props) {
+export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false, canChangeColor = false, isResumed = true, startStyleId = ikebanaStyles[0]!.id, renderGuide }: Props) {
   const [state, dispatch] = useReducer(builderReducer, null, () => startBuilder((isResumed && loadBouquet(slot)) || start));
-  const [pointedPart, setPointedPart] = useState<ScorePart | null>(null);
+  const [pointedPart, setPointedPart] = useState<PartReport['part'] | null>(null);
   const [isGifting, setIsGifting] = useState(false);
   const barEnd = useContext(BarEnd);
   const { bouquet, selected } = state;
-  const report = useMemo(() => scoreBouquet(bouquet, catalog, rubric), [bouquet, rubric]);
+  const [styleId, setStyleId] = useState(startStyleId);
+  const style = findVase(bouquet.vaseId)?.pins && ikebanaStyles.find(({ id }) => id === styleId);
+  const report = useMemo(() => (style ? scoreIkebana(bouquet, style) : scoreBouquet(bouquet, catalog, rubric)), [bouquet, rubric, style]);
   const limit = stemLimit(bouquet.vaseId);
   const isEmpty = bouquet.stems.length === 0;
 
@@ -62,13 +69,13 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
         )}
       <div className="workbench">
         <div className="stage-frame">
-          {isEmpty && <p className="stage-hint">Pick a flower to start. Then drag its bloom to lean or trim it.</p>}
+          {isEmpty && <p className={style ? 'stage-hint beside-lines' : 'stage-hint'}>{style ? 'Pick a branch, then drag its tip onto a dotted line.' : 'Pick a flower to start. Then drag its bloom to lean or trim it.'}</p>}
           {!isEmpty && (
             <p className="stage-score" aria-hidden="true">
               {report.total}
             </p>
           )}
-          <Stage bouquet={bouquet} selected={selected} pointedRule={report.parts.find(({ part }) => part === pointedPart)} dispatch={dispatch} />
+          <Stage bouquet={bouquet} selected={selected} pointedRule={report.parts.find(({ part }) => part === pointedPart)} style={style} dispatch={dispatch} />
           {canChangeColor && <ColorPicker state={state} dispatch={dispatch} />}
         </div>
         <Toolbar state={state} dispatch={dispatch} />
@@ -80,6 +87,7 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
       )}
       <div className="side">
         {isGifting && !isEmpty && <GiftForm bouquet={bouquet} onClose={() => setIsGifting(false)} />}
+        {style && <SchoolGuide bouquet={bouquet} style={style} onChange={setStyleId} />}
         {renderGuide?.(report, bouquet)}
         <ScorePanel bouquet={bouquet} report={report} passScore={rubric.passScore} onPoint={setPointedPart} />
         {!isEmpty && (

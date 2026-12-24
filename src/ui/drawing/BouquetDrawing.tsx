@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { catalog } from '../../domain/catalog';
 import { findRibbon, findWrap } from '../../domain/finish';
 import { placeHeads, resolveStem } from '../../domain/geometry';
+import { stemDepthCm } from '../../domain/placement';
 import { recipeOf } from '../../domain/recipe';
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
 import { STEM_ROLES, type Bouquet, type PlacedStem, type StemAsset } from '../../domain/types';
@@ -31,10 +32,11 @@ export function stageViewBox(baseHeightCm: number): string {
 
 /** A square around the bouquet, so finished designs fill their frame. */
 function croppedViewBox(bouquet: Bouquet, baseHeightCm: number): string {
-  const heads = placeHeads(bouquet.stems, catalog.stems, baseHeightCm);
+  const vase = catalog.vases.find(({ id }) => id === bouquet.vaseId) ?? null;
+  const heads = placeHeads(bouquet.stems, catalog.stems, stemDepthCm(vase));
   const reach = (head: (typeof heads)[number]) => head.stem.headDiameterCm;
   const top = Math.max(10, ...heads.map((head) => head.y + reach(head)));
-  const halfWidth = Math.max(12, ...heads.map((head) => Math.abs(head.x) + reach(head)));
+  const halfWidth = Math.max(12, (vase?.rimDiameterCm ?? 0) / 2 + 2, ...heads.map((head) => Math.abs(head.x) + reach(head)));
   const size = Math.max(top + baseHeightCm + 3, halfWidth * 2);
   return `${-size / 2} ${baseHeightCm + 3 - size} ${size} ${size}`;
 }
@@ -49,20 +51,21 @@ interface SceneProps {
 
 /** The vase and stems, for use inside an svg. */
 export function BouquetScene({ bouquet, renderHead = (head) => head }: SceneProps) {
-  const vase = catalog.vases.find(({ id }) => id === bouquet.vaseId);
+  const vase = catalog.vases.find(({ id }) => id === bouquet.vaseId) ?? null;
   const baseHeightCm = (vase ?? HAND_TIED_HANDLE).heightCm;
+  const depthCm = stemDepthCm(vase);
   const placedStems = bouquet.stems.flatMap((placed, index) => {
     const stem = resolveStem(placed, catalog.stems);
     if (!stem) return [];
-    return [{ index, stem, props: { placed, stem, baseHeightCm, footLimitCm: vase && footRadiusCm(vase) } }];
+    return [{ index, stem, props: { placed, stem, depthCm, footLimitCm: vase && !vase.pins ? footRadiusCm(vase) : undefined } }];
   });
 
   const wrap = placedStems.length > 0 ? findWrap(bouquet.wrapId) : undefined;
   const ribbon = findRibbon(bouquet.ribbonId);
-  const heads = placeHeads(bouquet.stems, catalog.stems, baseHeightCm);
+  const heads = placeHeads(bouquet.stems, catalog.stems, depthCm);
   const wrapSize = {
     halfWidth: Math.max(9, ...heads.map(({ x, stem }) => Math.abs(x) + stem.headDiameterCm / 2)) + 1.5,
-    height: Math.max(12, ...heads.map(({ y }) => y)),
+    height: Math.max(12, (vase?.rimDiameterCm ?? 0) / 2 + 2, ...heads.map(({ y }) => y)),
   };
 
   const backToFront = placedStems.toSorted((a, b) => depth(a.stem) - depth(b.stem));

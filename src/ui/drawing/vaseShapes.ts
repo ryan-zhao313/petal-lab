@@ -25,6 +25,7 @@ const SHAPES: Record<string, VaseShape> = {
   cube: { hex: null, points: [[1, 0], [1, 1]] },
   urn: { hex: '#b9b6ae', points: [[1, 0], [0.86, 0.08], [0.8, 0.3], [0.62, 0.56], [0.2, 0.7], [0.2, 0.84], [0.56, 0.92], [0.56, 1]] },
   basket: { hex: '#c79a63', points: [[1, 0], [0.94, 0.4], [0.76, 1]] },
+  'shallow-basin': { hex: null, points: [[1, 0], [0.98, 0.6], [0.9, 1]] },
 };
 
 const SAMPLES_PER_SPAN = 8;

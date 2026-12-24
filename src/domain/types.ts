@@ -4,6 +4,10 @@ export type StemRole = (typeof STEM_ROLES)[number];
 export const SCORE_PARTS = ['proportion', 'balance', 'color', 'silhouette', 'spiral'] as const;
 export type ScorePart = (typeof SCORE_PARTS)[number];
 
+/** Ikebana is judged on its own terms, so these never mix with the bouquet parts. */
+export const IKEBANA_PARTS = ['length', 'angle', 'rim', 'pins'] as const;
+export type IkebanaPart = (typeof IKEBANA_PARTS)[number];
+
 export type Range = readonly [min: number, max: number];
 
 export interface StemColor {
@@ -39,6 +43,8 @@ export interface VasePreset {
   idealHeightRatio: Range;
   /** Arrangement width divided by arrangement height. */
   idealWidthRatio: Range;
+  /** A pin holder, for ikebana. `x` is where it stands from the middle, and `depthCm` is how far its pins sit below the rim. */
+  pins?: { x: number; depthCm: number };
 }
 
 export interface GradingRubric {
@@ -81,7 +87,7 @@ export interface Catalog {
 }
 
 export interface PartReport {
-  part: ScorePart;
+  part: ScorePart | IkebanaPart;
   /** From 0 to 1. */
   score: number;
   /** Share of the total, after leaving out parts that don't apply. */

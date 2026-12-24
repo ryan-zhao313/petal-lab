@@ -1,11 +1,14 @@
 import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
 import type { Point } from '../../domain/geometry';
 import { headPosition } from '../../domain/geometry';
+import type { IkebanaStyle } from '../../domain/ikebana';
+import { stemDepthCm } from '../../domain/placement';
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
 import { mainLean } from '../../domain/scoreSpiral';
 import type { Bouquet, PartReport, PlacedStem, Range, StemAsset } from '../../domain/types';
 import { BouquetScene, describeBouquet, stageViewBox } from '../drawing/BouquetDrawing';
 import { findVase, type BuilderAction } from './builderReducer';
+import { SchoolLines } from './SchoolLines';
 
 const DRAG_THRESHOLD_PX = 4;
 /** Keeps small blooms easy to grab on a touch screen. */
@@ -16,6 +19,8 @@ interface Props {
   selected: number | null;
   /** The rule being pointed at. Its stems stay bright and the rest fade. */
   pointedRule?: PartReport;
+  /** The ikebana shape to draw behind the stems. */
+  style?: IkebanaStyle;
   dispatch: (action: BuilderAction) => void;
 }
 
@@ -47,11 +52,12 @@ function HeightBand({ heightCm, range: [low, high] }: { heightCm: number; range:
   );
 }
 
-export function Stage({ bouquet, selected, pointedRule, dispatch }: Props) {
+export function Stage({ bouquet, selected, pointedRule, style, dispatch }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const dragRef = useRef<Drag | null>(null);
   const base = findVase(bouquet.vaseId) ?? HAND_TIED_HANDLE;
   const baseHeightCm = base.heightCm;
+  const depthCm = stemDepthCm(findVase(bouquet.vaseId));
 
   const main = mainLean(bouquet.stems.flatMap(({ lean }) => lean ?? []));
 
@@ -64,7 +70,7 @@ export function Stage({ bouquet, selected, pointedRule, dispatch }: Props) {
   function startDrag(event: PointerEvent, index: number, placed: PlacedStem) {
     if (event.button !== 0) return;
     const pointer = toCentimeters(event);
-    const head = headPosition(placed, baseHeightCm);
+    const head = headPosition(placed, depthCm);
     dragRef.current = {
       index,
       startX: event.clientX,
@@ -127,10 +133,11 @@ export function Stage({ bouquet, selected, pointedRule, dispatch }: Props) {
     >
       <rect className="stage-table" x={-300} y={baseHeightCm} width={600} height={300} />
       {pointedRule?.part === 'proportion' && <HeightBand heightCm={baseHeightCm} range={base.idealHeightRatio} />}
+      {style && <SchoolLines bouquet={bouquet} style={style} />}
       <BouquetScene
         bouquet={bouquet}
         renderHead={(head, placed, stem, index) => {
-          const { x, y } = headPosition(placed, baseHeightCm);
+          const { x, y } = headPosition(placed, depthCm);
           const grabRadius = Math.max(MIN_GRAB_RADIUS_CM, stem.headDiameterCm / 2 + 0.6);
           const isCrossed = placed.lean !== undefined && placed.lean !== main;
           return (

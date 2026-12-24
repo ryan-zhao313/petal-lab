@@ -53,6 +53,26 @@ A value inside its range scores 1. Outside the range the score falls in a straig
 | `spiral.consistencyWeight` | 0.6 | Every stem leans the same way. |
 | `spiral.spreadWeight` | 0.4 | Stems spread evenly round the tie. |
 
+## Ikebana
+
+A basin with a pin holder uses these rules instead of the ones above, with the chosen school's own lengths and angles from `src/domain/ikebana.ts`. The lengths and angles are the schools'. The weights and tolerances are PetalLab's guess, and a teacher should check them.
+
+| Name | Value | Meaning |
+| --- | --- | --- |
+| `ikebana.lengthWeight` | 45 | The three longest stems have the lengths the school asks for. |
+| `ikebana.angleWeight` | 30 | They lean as far as the school asks for, to either side. |
+| `ikebana.rimWeight` | 10 | No stem rests on the rim. Sogetsu only, so elsewhere its weight goes to the others. |
+| `ikebana.pinsWeight` | 15 | Short helper stems hide the pin holder. |
+| `ikebana.lengthWithin` | 0.1 | Full marks within this share of the length. |
+| `ikebana.lengthFalloff` | 0.2 | No marks this much further off, as a share of the length. |
+| `ikebana.angleWithin` | 10 | Full marks within this many degrees. |
+| `ikebana.angleFalloff` | 30 | No marks this many degrees further off. |
+| `ikebana.rimCostPerStem` | 0.5 | Each stem on the rim takes this much off. |
+| `ikebana.helperStems` | 2 | Helper stems needed to hide the pins. |
+| `ikebana.helperMaxCm` | 20 | A helper stem is this long or shorter. |
+
+All stems start from one point on the pins, so they can't cross in the picture and crossing is not scored. The pin holder doesn't move, so its place is not scored either.
+
 Each vase has its own target height and width, stored with the vase in `src/domain/catalog.ts`.
 
 ## Edge cases

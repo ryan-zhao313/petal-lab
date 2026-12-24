@@ -16,6 +16,19 @@ export const RULES = {
   } satisfies Record<StemRole, Range> & { shareFalloff: number } as Record<StemRole, Range> & { shareFalloff: number },
   color: { neutralChroma: 0.04, zeroAtDegrees: 30, tightReach: 15, analogousReach: 30 },
   silhouette: { symmetryWeight: 0.5, coverageWeight: 0.3, layersWeight: 0.2, idealLayers: 0.2, layersFromBlooms: 4 },
+  ikebana: {
+    lengthWeight: 45,
+    angleWeight: 30,
+    rimWeight: 10,
+    pinsWeight: 15,
+    lengthWithin: 0.1,
+    lengthFalloff: 0.2,
+    angleWithin: 10,
+    angleFalloff: 30,
+    rimCostPerStem: 0.5,
+    helperStems: 2,
+    helperMaxCm: 20,
+  },
   spiral: { consistencyWeight: 0.6, spreadWeight: 0.4 },
 } as const;
 

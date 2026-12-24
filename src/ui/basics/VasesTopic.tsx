@@ -15,7 +15,7 @@ export function VasesTopic() {
     <div className="flower-browser">
       <div>
         <PictureGrid
-          items={catalog.vases.map((vase) => ({
+          items={catalog.vases.filter(({ pins }) => !pins).map((vase) => ({
             key: vase.id,
             name: vase.name,
             portrait: <VasePortrait vase={vase} />,

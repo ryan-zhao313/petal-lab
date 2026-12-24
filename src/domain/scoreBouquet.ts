@@ -1,3 +1,4 @@
+import { buildReport, type Grade } from './buildReport';
 import { band, placeHeads, type PlacedHead } from './geometry';
 import { RULES, ruleState } from './rules';
 import { scoreBalance } from './scoreBalance';
@@ -6,7 +7,6 @@ import { scoreProportion } from './scoreProportion';
 import { scoreSilhouette } from './scoreSilhouette';
 import { mainLean, scoreSpiral } from './scoreSpiral';
 import {
-  SCORE_PARTS,
   STEM_ROLES,
   type Bouquet,
   type Catalog,
@@ -24,8 +24,6 @@ export const HAND_TIED_HANDLE: Pick<VasePreset, 'heightCm' | 'idealHeightRatio' 
   idealWidthRatio: [0.8, 1.2],
 };
 
-const NO_TIP_ABOVE = 0.95;
-
 const percent = (share: number) => Math.round(share * 100);
 const roundToTenth = (value: number) => Math.round(value * 10) / 10;
 
@@ -34,7 +32,7 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
   const heads = placeHeads(bouquet.stems, catalog.stems, base.heightCm);
   if (heads.length === 0) return { total: 0, parts: [], topTip: 'Add your first stem.' };
 
-  const results: Partial<Record<ScorePart, { score: number; tip: string | null; stems: number[] }>> = {
+  const results: Partial<Record<ScorePart, Grade>> = {
     proportion: gradeProportion(),
     balance: gradeBalance(),
     color: gradeColor(),
@@ -42,27 +40,7 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
   };
   if (bouquet.vaseId === null) results.spiral = gradeSpiral();
 
-  const usedParts = SCORE_PARTS.filter((part) => results[part]);
-  const totalWeight = usedParts.reduce((sum, part) => sum + rubric.weights[part], 0);
-  const parts = usedParts.map((part) => {
-    const { score, tip, stems } = results[part]!;
-    return {
-      part,
-      score,
-      weight: (rubric.weights[part] / totalWeight) * 100,
-      tip: score >= NO_TIP_ABOVE ? null : tip,
-      stems,
-    };
-  });
-  const costliest = parts.reduce((worst, part) =>
-    (1 - part.score) * part.weight > (1 - worst.score) * worst.weight ? part : worst,
-  );
-
-  return {
-    total: Math.round(parts.reduce((sum, { score, weight }) => sum + score * weight, 0)),
-    parts,
-    topTip: costliest.tip,
-  };
+  return buildReport(results, rubric.weights);
 
   function indexesWhere(isMatch: (head: PlacedHead, index: number) => boolean): number[] {
     return heads.flatMap((head, index) => (isMatch(head, index) ? [index] : []));

@@ -47,6 +47,20 @@ const PATTERNS: Record<string, (r: number, h: number) => ReactNode> = {
 const pathOf = (side: [number, number][]) =>
   `M${[...side.map(([x, y]) => `${-x} ${y}`), ...side.toReversed().map(([x, y]) => `${x} ${y}`)].join('L')}Z`;
 
+const PIN_HOLDER_WIDTH_CM = 7.6;
+
+function PinHolder({ x, topCm, floorCm }: { x: number; topCm: number; floorCm: number }) {
+  const left = x - PIN_HOLDER_WIDTH_CM / 2;
+  const plateY = floorCm - 1.5;
+  const pinXs = Array.from({ length: 13 }, (_, i) => left + 0.5 + (i * (PIN_HOLDER_WIDTH_CM - 1)) / 12);
+  return (
+    <g>
+      <path d={pinXs.map((pinX) => `M${pinX} ${plateY}V${topCm - 0.3}`).join('')} stroke="#79818a" strokeWidth={0.22} strokeLinecap="round" />
+      <rect x={left} y={plateY} width={PIN_HOLDER_WIDTH_CM} height={1.2} rx={0.3} fill="#6b737c" />
+    </g>
+  );
+}
+
 /** Drawn with the rim centre at 0,0 and the base at `heightCm`. */
 export function VaseBack({ vase }: { vase: VasePreset }) {
   if (vaseHex(vase) !== null) return null;
@@ -56,6 +70,7 @@ export function VaseBack({ vase }: { vase: VasePreset }) {
     <g>
       <path d={pathOf(side)} fill={GLASS} fillOpacity={0.6} />
       <path d={pathOf(water)} fill="#a9cbe0" fillOpacity={0.5} />
+      {vase.pins && <PinHolder x={vase.pins.x} topCm={vase.pins.depthCm} floorCm={vase.heightCm} />}
     </g>
   );
 }

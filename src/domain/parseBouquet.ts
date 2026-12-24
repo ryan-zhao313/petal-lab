@@ -1,9 +1,9 @@
 import { ribbons, wraps } from './finish';
-import { MAX_TILT_DEGREES } from './placement';
+import { maxTilt } from './placement';
 import type { Bouquet, Catalog, PlacedStem } from './types';
 
 export const MAX_STEMS = 60;
-const MAX_RIM_OFFSET_CM = 15;
+const MAX_RIM_OFFSET_CM = 30;
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 const isBetween = (value: unknown, min: number, max: number): value is number =>
@@ -13,7 +13,8 @@ const isBetween = (value: unknown, min: number, max: number): value is number =>
 export function parseBouquet(input: unknown, catalog: Catalog): Bouquet | null {
   if (!isRecord(input) || !Array.isArray(input.stems) || input.stems.length > MAX_STEMS) return null;
   const { vaseId } = input;
-  if (vaseId !== null && !catalog.vases.some(({ id }) => id === vaseId)) return null;
+  const vase = catalog.vases.find(({ id }) => id === vaseId) ?? null;
+  if (vaseId !== null && !vase) return null;
 
   const { wrapId, ribbonId } = input;
   if (wrapId !== undefined && (vaseId !== null || !wraps.some(({ id }) => id === wrapId))) return null;
@@ -27,7 +28,7 @@ export function parseBouquet(input: unknown, catalog: Catalog): Bouquet | null {
     if (
       !stem ||
       !isBetween(rimX, -MAX_RIM_OFFSET_CM, MAX_RIM_OFFSET_CM) ||
-      !isBetween(tiltDeg, -MAX_TILT_DEGREES, MAX_TILT_DEGREES) ||
+      !isBetween(tiltDeg, -maxTilt(vase), maxTilt(vase)) ||
       !isBetween(cutLengthCm, stem.minLengthCm, stem.maxLengthCm) ||
       (lean !== undefined && lean !== 'cw' && lean !== 'ccw') ||
       (colorId !== undefined && !stem.otherColors?.some(({ id }) => id === colorId))
