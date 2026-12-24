@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
 import type { VasePreset } from '../../domain/types';
-import { darken, lighten } from './mixColor';
+import { darken, deepen, lighten } from './mixColor';
+import { SHADOW } from './Paper';
 import { vaseHex, vaseProfile } from './vaseShapes';
 
 const GLASS = '#f1f8fa';
-const GLASS_EDGE = '#8b9fb5';
+const GLASS_EDGE = '#6fa9bd';
 const WATER_LINE = 0.3;
 
-const RIM_COLORS: Record<string, string> = { pitcher: '#47578c', 'ginger-jar': '#3f5f9e' };
+const RIM_COLORS: Record<string, string> = { pitcher: '#3a56a5', 'ginger-jar': '#2f5bb0' };
 
 /** Handles, drawn behind the body. `r` is half the rim and `h` the height. */
 const HANDLES: Record<string, (r: number, h: number) => string> = {
@@ -19,10 +20,10 @@ const HANDLES: Record<string, (r: number, h: number) => string> = {
 /** Paint and weave, drawn on the body. */
 const PATTERNS: Record<string, (r: number, h: number) => ReactNode> = {
   'ginger-jar': (r, h) => (
-    <g fill="none" stroke="#3f5f9e" strokeWidth={0.35} strokeLinecap="round">
+    <g fill="none" stroke="#2f5bb0" strokeWidth={0.35} strokeLinecap="round">
       <path d={`M${-r * 1.7} ${h * 0.28}Q0 ${h * 0.34} ${r * 1.7} ${h * 0.28}M${-r * 1.22} ${h * 0.84}Q0 ${h * 0.89} ${r * 1.22} ${h * 0.84}`} />
       <path d={`M${-r * 0.7} ${h * 0.76}C${-r * 0.4} ${h * 0.6} ${r * 0.1} ${h * 0.62} ${r * 0.5} ${h * 0.42}`} />
-      <g fill="#3f5f9e" stroke="none">
+      <g fill="#2f5bb0" stroke="none">
         {[0, 72, 144, 216, 288].map((turn) => (
           <ellipse key={turn} cy={-1.3} rx={0.75} ry={1.15} transform={`translate(${r * 0.5} ${h * 0.44}) rotate(${turn})`} />
         ))}
@@ -69,7 +70,7 @@ export function VaseBack({ vase }: { vase: VasePreset }) {
   return (
     <g>
       <path d={pathOf(side)} fill={GLASS} fillOpacity={0.6} />
-      <path d={pathOf(water)} fill="#a9cbe0" fillOpacity={0.5} />
+      <path d={pathOf(water)} fill="#7cc4dc" fillOpacity={0.42} />
       {vase.pins && <PinHolder x={vase.pins.x} topCm={vase.pins.depthCm} floorCm={vase.heightCm} />}
     </g>
   );
@@ -91,16 +92,19 @@ export function VaseFront({ vase }: { vase: VasePreset }) {
       </g>
     );
   }
+  const body = pathOf(side);
+  const handle = HANDLES[vase.id]?.(r, h);
   return (
     <g>
-      {HANDLES[vase.id] && (
-        <path d={HANDLES[vase.id]!(r, h)} fill="none" stroke={darken(hex, 0.1)} strokeWidth={1.1} strokeLinecap="round" />
+      {handle && (
+        <path d={handle} fill="none" stroke={deepen(hex, 0.2)} strokeWidth={1.2} strokeLinecap="round" />
       )}
-      <path d={pathOf(side)} fill={hex} />
-      <path d={`M${side.map(([x, y]) => `${x} ${y}`).join('L')}L${side.toReversed().map(([x, y]) => `${x * 0.62} ${y}`).join('L')}Z`} fill={darken(hex, 0.09)} />
+      <path d={body} fill={SHADOW} opacity={0.14} transform="translate(.3 .25)" />
+      <path d={body} fill={hex} />
+      <path d={`M${side.map(([x, y]) => `${x} ${y}`).join('L')}L${side.toReversed().map(([x, y]) => `${x * 0.62} ${y}`).join('L')}Z`} fill={deepen(hex, 0.4)} />
       {PATTERNS[vase.id]?.(r, h)}
-      <ellipse rx={r} ry={Math.min(0.8, r * 0.3)} fill={darken(hex, 0.22)} />
-      <path d={`M${-r} 0A${r} ${Math.min(0.8, r * 0.3)} 0 0 0 ${r} 0`} fill="none" stroke={RIM_COLORS[vase.id] ?? lighten(hex, 0.35)} strokeWidth={0.35} />
+      <ellipse rx={r} ry={Math.min(0.8, r * 0.3)} fill={darken(hex, 0.45)} />
+      <path d={`M${-r} 0A${r} ${Math.min(0.8, r * 0.3)} 0 0 0 ${r} 0`} fill="none" stroke={RIM_COLORS[vase.id] ?? lighten(hex, 0.25)} strokeWidth={0.35} />
     </g>
   );
 }

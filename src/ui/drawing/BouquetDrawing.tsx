@@ -6,7 +6,7 @@ import { stemDepthCm } from '../../domain/placement';
 import { recipeOf } from '../../domain/recipe';
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
 import { STEM_ROLES, type Bouquet, type PlacedStem, type StemAsset } from '../../domain/types';
-import { StemHead, StemLine } from './StemDrawing';
+import { StemHead, StemLeaves, StemLine } from './StemDrawing';
 import { VaseBack, VaseFront } from './Vase';
 import { footRadiusCm } from './vaseShapes';
 import { Bow, WrapBack, WrapFront } from './Wrapping';
@@ -44,6 +44,16 @@ function croppedViewBox(bouquet: Bouquet, baseHeightCm: number): string {
 /** Leaves go at the back and focal flowers at the front, as in a real bouquet. */
 const depth = (stem: StemAsset) => -STEM_ROLES.indexOf(stem.role);
 
+/** How many stems still carry leaves, counting greenery. More than this turns into one green lump. */
+const LEAFY_STEMS = 5;
+
+/** Florists strip most flower stems. The biggest flowers keep one set of leaves, and fewer do when there is greenery. */
+function keepsLeaves<T extends { stem: StemAsset }>(placedStems: readonly T[]): T[] {
+  const greens = placedStems.filter(({ stem }) => stem.role === 'greenery').length;
+  const flowers = placedStems.filter(({ stem }) => stem.role === 'focal' || stem.role === 'secondary').toSorted((a, b) => depth(b.stem) - depth(a.stem));
+  return flowers.slice(0, Math.max(2, LEAFY_STEMS - greens));
+}
+
 interface SceneProps {
   bouquet: Bouquet;
   renderHead?: (head: ReactNode, placed: PlacedStem, stem: StemAsset, index: number) => ReactNode;
@@ -79,6 +89,9 @@ export function BouquetScene({ bouquet, renderHead = (head) => head }: SceneProp
         <StemLine key={index} {...props} />
       ))}
       {vase && <VaseFront vase={vase} />}
+      {keepsLeaves(placedStems).map(({ index, props }) => (
+        <StemLeaves key={index} {...props} />
+      ))}
       {backToFront.map(({ index, stem, props }, order) => (
         <g key={index} className="head" style={{ '--order': order } as CSSProperties}>{renderHead(<StemHead {...props} />, props.placed, stem, index)}</g>
       ))}

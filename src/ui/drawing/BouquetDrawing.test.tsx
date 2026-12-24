@@ -3,6 +3,8 @@ import { expect, test } from 'vitest';
 import { catalog } from '../../domain/catalog';
 import { BouquetDrawing, BouquetScene } from './BouquetDrawing';
 import { hasDrawing } from './Bloom';
+import { isBranch } from './branchShapes';
+import { leafNodes } from './stemLeaves';
 
 test('describes the bouquet for people who cannot see it', () => {
   const rose = { stemId: 'rose', rimX: 0, tiltDeg: 0, cutLengthCm: 45 };
@@ -39,4 +41,21 @@ test('leaves sit behind flowers, whatever order they were added in', () => {
     </svg>,
   );
   expect(drawnOrder).toEqual(['ruscus', 'carnation', 'rose']);
+});
+
+const BARE_IN_SHOPS = ['gerbera', 'amaryllis'];
+
+test.each(catalog.stems.filter(({ id, role }) => role !== 'greenery' && !BARE_IN_SHOPS.includes(id) && !isBranch(id)))('$id has leaves of its own', (stem) => {
+  expect(leafNodes(stem, 0).length).toBeGreaterThan(0);
+});
+
+test('a full bouquet does not fill up with flower leaves', () => {
+  const leavesOn = (roses: number) => {
+    const stems = Array.from({ length: roses }, () => ({ stemId: 'rose', rimX: 0, tiltDeg: 0, cutLengthCm: 45 }));
+    const { container } = render(<BouquetDrawing bouquet={{ vaseId: 'classic-cylinder', stems }} />);
+    return container.querySelectorAll('path[fill="#84c088"]').length;
+  };
+
+  expect(leavesOn(1)).toBeGreaterThan(0);
+  expect(leavesOn(12)).toBe(leavesOn(5));
 });

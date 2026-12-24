@@ -321,8 +321,9 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 59: First ikebana.** Three styles from two schools, drawn to scale, with sources in `docs/ikebana.md`. *Done when:* a test proves the stem lengths.
 - [x] **Task 60: Ikebana you can build.** A shallow basin and pin holder in the Bouquet bar, scored by the chosen school's own rules. *Done when:* the same bowl passes under one school and gets advice under the other.
 - [ ] **Task 61: Remove one thing.** A lesson that starts with a crowded bouquet and asks the learner to take stems away. *Done when:* the solver can pass it only by removing stems.
-- [ ] **Task 62: One art style, with real leaves.** Redraw every flower with its own stem and leaves in the style the user picks from the six-style sheet. *Done when:* every stem in the catalog has leaves that match its plant.
-- [ ] **Task 63: A calmer Bouquet bar.** More room, more icons and color, and clearer navigation, to match the chosen style. Waits for Task 62's style choice.
+- [x] **Task 62: One art style, with real leaves.** Redraw every flower with its own stem and leaves in the style the user picked, simple cut paper. *Done when:* every stem in the catalog has leaves that match its plant. Gerbera, amaryllis and most branches stay bare, as shops sell them.
+- [x] **Task 63: A calmer Bouquet bar.** Four colored sections, a season switch in plain words and a score flower. *Done when:* every section fits on one screen at both sizes.
+- [ ] **Task 64: Match the other pages.** Bring the new color, icons and shorter text to the menu, Lessons, Challenges, Designs, Flowers and How to. Waits for the user's go-ahead.
 
 ## 6. Monetization and distribution
 

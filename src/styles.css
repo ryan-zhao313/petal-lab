@@ -10,6 +10,10 @@
   --sage-deep: #2f4a3b;
   --sage-tint: #e4eae2;
   --clay: #a14a32;
+  --rose-tint: #f9dde1;
+  --leaf-tint: #dcebd6;
+  --water-tint: #d6e8f0;
+  --honey-tint: #fae8bd;
 
   --s1: 0.25rem;
   --s2: 0.5rem;
@@ -275,7 +279,7 @@ svg {
 }
 
 .pager button:disabled {
-  color: var(--line);
+  color: #a79e90;
   cursor: default;
 }
 
@@ -621,11 +625,16 @@ svg {
   position: absolute;
   top: var(--s3);
   right: var(--s4);
+  font-size: 0.875rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.stage-score strong {
   font-family: var(--display);
   font-size: 1.75rem;
   font-variant-numeric: tabular-nums;
-  line-height: 1;
-  pointer-events: none;
+  font-weight: 500;
 }
 
 .stem {
@@ -808,27 +817,42 @@ svg {
 }
 
 .shelf {
-  display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
-  gap: var(--s2);
-  padding-bottom: var(--s2);
+  display: flex;
+  flex-direction: column;
   overflow: visible;
+}
+
+.shelf.flowers {
+  --tint: var(--rose-tint);
+}
+
+.shelf.leaves {
+  --tint: var(--leaf-tint);
+}
+
+.shelf.vases {
+  --tint: var(--water-tint);
+}
+
+.shelf.wrap {
+  --tint: var(--honey-tint);
 }
 
 .shelf-tabs {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+/* The chosen tab and its panel share one color, like a folder. */
 .shelf-tabs button {
   display: grid;
   justify-items: center;
-  padding: var(--s1) 0 var(--s2);
+  gap: var(--s1);
+  padding: var(--s2) 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: 12px 12px 0 0;
   background: transparent;
-  color: var(--ink-soft);
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   cursor: pointer;
 }
 
@@ -837,19 +861,83 @@ svg {
 }
 
 .shelf-tabs button[aria-pressed='true'] {
-  background: var(--sage-tint);
-  color: var(--sage-deep);
+  background: var(--tint);
   font-weight: 700;
 }
 
 .shelf-tabs .portrait {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.shelf-panel {
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  min-height: 0;
+  padding: var(--s3);
+  border-radius: 12px;
+  background: var(--tint);
+}
+
+.shelf-panel .chips span,
+.shelf-panel .shelf-hint {
+  color: var(--ink);
+}
+
+.shelf-panel .chips input:checked + span {
+  background: var(--paper);
+}
+
+.shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* White behind the pictures, so green leaves never sit on a green panel. */
+.shelf-panel .places {
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.shelf-panel .shelf-hint {
+  min-height: 1.5rem;
+  margin: var(--s1) var(--s3);
+}
+
+.shelf-panel .text-button {
+  min-height: 0;
+  font-size: inherit;
+}
+
+.season-button {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 2.75rem;
+  padding: 0 var(--s2);
+  border: 0;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 55%);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.season-button:hover {
+  background: var(--paper);
+}
+
+.season-button[aria-pressed='true'] {
+  background: var(--sage);
+  color: #ffffff;
+  font-weight: 650;
 }
 
 .places {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(0, 1fr));
 }
 
@@ -857,8 +945,7 @@ svg {
   display: grid;
   min-width: 0;
   min-height: 0;
-  padding: var(--s1) 0;
-  border-bottom: 1px solid var(--line);
+  padding: var(--s1);
 }
 
 .tray-stem {
@@ -900,6 +987,18 @@ svg {
   background: var(--table);
 }
 
+.shelf-panel .tray-stem {
+  font-size: 0.875rem;
+}
+
+.shelf-panel .tray-stem:hover:not(:disabled) {
+  background: var(--linen);
+}
+
+.shelf-panel .tray-stem[aria-pressed='true'] {
+  background: var(--tint);
+}
+
 .tray-stem[aria-pressed='true'] {
   background: var(--sage-tint);
   color: var(--sage-deep);
@@ -935,15 +1034,6 @@ svg {
   align-items: center;
   justify-content: space-between;
   min-height: 2.75rem;
-}
-
-.places-foot .chips {
-  flex-wrap: nowrap;
-}
-
-.places-foot .chips span {
-  padding: 0 var(--s2);
-  font-size: 0.875rem;
 }
 
 .pager {
@@ -1057,98 +1147,171 @@ svg {
 }
 
 .score-total {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s3);
+  display: grid;
+  justify-items: center;
+  gap: var(--s2);
+  font-family: var(--display);
+  font-variation-settings: 'SOFT' 100;
+  font-size: 1.375rem;
+}
+
+.score-flower {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 9rem;
+}
+
+.score-flower svg {
+  width: 100%;
+  fill: var(--linen);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.score-flower .full {
+  fill: #ee7f93;
+  stroke: #c23a58;
+}
+
+.score-flower circle {
+  fill: #ffd257;
+  stroke: #dba11f;
+}
+
+.score-flower p {
+  position: absolute;
 }
 
 .score-total strong {
-  font-family: var(--display);
-  font-variation-settings: 'SOFT' 100;
-  font-size: 3.5rem;
+  font-size: 2rem;
   font-variant-numeric: tabular-nums;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.03em;
 }
 
-.score-total span {
+.score-note {
+  margin-top: calc(var(--s1) * -1);
   color: var(--ink-soft);
+  font-family: 'DM Sans Variable', sans-serif;
+  font-size: 0.875rem;
+}
+
+/* Under a lesson or the gift form the score steps back, so the column needs no scrolling. */
+.score:not(:first-child) .score-total {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s3);
+}
+
+.score:not(:first-child) .score-flower {
+  width: 4.5rem;
+}
+
+.score:not(:first-child) .score-note {
+  display: none;
+}
+
+.score:not(:first-child) strong {
+  font-size: 1.125rem;
 }
 
 .score-tip {
-  margin-top: var(--s3);
+  margin-top: var(--s4);
+  padding: var(--s4);
+  border-radius: 12px;
+  background: var(--honey-tint);
   font-size: 1.0625rem;
   line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .rules {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   margin-top: var(--s6);
-}
-
-.rules li {
-  border-top: 1px solid var(--line);
 }
 
 .rules button {
   display: grid;
-  grid-template-columns: 3.75rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--s2);
+  justify-items: center;
+  gap: var(--s1);
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0;
+  padding: var(--s1) 0;
   border: 0;
+  border-radius: 8px;
   background: none;
-  font-size: 0.9375rem;
-  text-align: left;
+  font-size: 0.8125rem;
   cursor: pointer;
 }
 
-.rules button:hover {
+.rules button:hover,
+.rules button[aria-expanded='true'] {
   background: var(--linen);
 }
 
-.meter {
-  height: 4px;
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--line);
+.rule-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--leaf-tint);
 }
 
-.meter span {
-  display: block;
-  height: 100%;
+.nudge .rule-badge {
+  background: var(--honey-tint);
+}
+
+.clash .rule-badge {
+  background: var(--rose-tint);
+}
+
+.rule-mark {
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.25rem;
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
   background: var(--sage);
-  transform-origin: left;
-  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  color: #ffffff;
 }
 
-.clash .meter span {
+.nudge .rule-mark {
+  background: #7a5a10;
+}
+
+.clash .rule-mark {
   background: var(--clay);
 }
 
-.rule-state {
-  display: flex;
-  align-items: center;
-  gap: 0.125rem;
-  min-width: 4.5rem;
-  color: var(--sage);
-  font-size: 0.8125rem;
+.rule-mark .icon {
+  width: 0.75rem;
+  height: 0.75rem;
+  stroke-width: 3.5;
 }
 
-.rule-state .icon {
-  width: 1rem;
-  height: 1rem;
-  stroke-width: 2.25;
-}
-
-.nudge .rule-state {
+.rules-hint {
+  text-wrap: balance;
+  margin-top: var(--s2);
   color: var(--ink-soft);
+  font-size: 0.875rem;
+  text-align: center;
 }
 
-.clash .rule-state {
-  color: var(--clay);
+.rule-why {
+  margin-top: var(--s3);
+}
+
+.rule-why h2 {
+  color: var(--ink);
+  font-size: 1.125rem;
 }
 
 .rule-why {
@@ -1160,8 +1323,9 @@ svg {
 }
 
 .recipe-link {
-  display: inline-block;
-  margin-top: var(--s4);
+  display: block;
+  width: fit-content;
+  margin: var(--s4) auto 0;
   padding: var(--s2) 0;
 }
 
@@ -1817,7 +1981,7 @@ details ul {
     top: 0;
     z-index: 1;
     flex: none;
-    height: min(76vw, 34dvh);
+    height: min(76vw, 30dvh);
   }
 
   .stage-score {
@@ -1850,10 +2014,6 @@ details ul {
     border-bottom: 1px solid var(--line);
   }
 
-  .shelf {
-    gap: var(--s1);
-  }
-
   .tray-groups {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1873,7 +2033,7 @@ details ul {
   }
 
   .shelf-tabs button {
-    letter-spacing: -0.02em;
+    padding: var(--s1) 0;
   }
 
   .shelf-tabs .portrait {
@@ -1881,9 +2041,36 @@ details ul {
     height: 2.25rem;
   }
 
+  .shelf-panel {
+    padding: var(--s1);
+  }
+
+  .shelf-head {
+    margin-bottom: var(--s1);
+  }
+
+  .places-foot:empty {
+    display: none;
+  }
+
   .shelf .places,
   .flower-browser .places {
-    grid-template-rows: repeat(3, 5.125rem);
+    grid-template-rows: repeat(3, 5rem);
+  }
+
+  .places li {
+    padding: 0;
+  }
+
+  .shelf-panel .tray-stem {
+    padding: 0.125rem 0;
+    font-size: 0.75rem;
+    line-height: 1.15;
+  }
+
+  /* The pictures need this line more. It comes back when it has news. */
+  .shelf-hint.quiet {
+    display: none;
   }
 
   .score,
@@ -1893,7 +2080,7 @@ details ul {
   }
 
   .recipe-link {
-    margin: 0 var(--s4) var(--s8);
+    margin: 0 auto var(--s8);
   }
 
   .flower-browser,

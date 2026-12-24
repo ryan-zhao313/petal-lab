@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { isInSeason } from './season';
+import { hemisphereOf, isInSeason } from './season';
 
 test('a summer flower swaps halves of the year south of the equator', () => {
   expect(isInSeason('sunflower', 7, 'north')).toBe(true);
@@ -15,4 +15,13 @@ test('a season can run over the new year', () => {
 
 test('all-year flowers are always in season', () => {
   expect(isInSeason('carnation', 1, 'north') && isInSeason('carnation', 7, 'south')).toBe(true);
+});
+
+test.each([
+  ['America/New_York', 'north'],
+  ['America/Sao_Paulo', 'south'],
+  ['Australia/Sydney', 'south'],
+  ['Asia/Tokyo', 'north'],
+])('a computer set to %s starts in the %s', (timeZone, hemisphere) => {
+  expect(hemisphereOf(timeZone)).toBe(hemisphere);
 });

@@ -1,4 +1,14 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+async function forEachShelf(page: Page, check: () => Promise<void>) {
+  for (const section of ['Flowers', 'Leaves', 'Vases', 'Wrap']) {
+    await page.getByRole('button', { name: section, exact: true }).click();
+    for (const shelf of await page.locator('.shelf .chips label').all()) {
+      await shelf.click();
+      await check();
+    }
+  }
+}
 
 test.beforeEach(async ({ page }) => {
   await page.goto('./');
@@ -24,7 +34,7 @@ test('build a bouquet by pointer and see the score change', async ({ page }) => 
 });
 
 test('build a bouquet with only the keyboard', async ({ page }) => {
-  await page.getByRole('button', { name: 'Medium', exact: true }).click();
+  await page.getByText('Medium', { exact: true }).click();
   await page.getByRole('button', { name: 'Tulip', exact: true }).focus();
   await page.keyboard.press('Enter');
 
@@ -66,10 +76,7 @@ test('every flower name fits its button', async ({ page }) => {
       })
       .map((button) => button.textContent),
   );
-  for (const shelf of ['Big', 'Medium', 'Small', 'Leaves', 'Branches', 'Vases', 'Wrap']) {
-    await page.getByRole('button', { name: shelf, exact: true }).click();
-    expect(await findTooWide()).toEqual([]);
-  }
+  await forEachShelf(page, async () => expect(await findTooWide()).toEqual([]));
 });
 
 test('selecting a flower never resizes the stage, which would make a drag jump', async ({ page }) => {
@@ -85,10 +92,7 @@ test('selecting a flower never resizes the stage, which would make a drag jump',
 
 test('every shelf fits on one screen, so nobody has to scroll to find a flower or a vase', async ({ page }) => {
   await page.setViewportSize(page.viewportSize()!.width < 600 ? { width: 390, height: 844 } : { width: 1280, height: 800 });
-  for (const shelf of ['Big', 'Medium', 'Small', 'Leaves', 'Branches', 'Vases', 'Wrap']) {
-    await page.getByRole('button', { name: shelf, exact: true }).click();
-    await expect(page.locator('.places')).toBeInViewport({ ratio: 1 });
-  }
+  await forEachShelf(page, () => expect(page.locator('.places')).toBeInViewport({ ratio: 1 }));
 });
 
 test('pointing at a rule lights up its stems and fades the rest', async ({ page }) => {

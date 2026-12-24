@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import { catalog } from '../../domain/catalog';
 import { findStem } from '../builder/builderReducer';
-import { Bloom, stalkColor } from '../drawing/Bloom';
-import { lighten } from '../drawing/mixColor';
+import { Bloom, Stalk } from '../drawing/Bloom';
+import { Paper } from '../drawing/Paper';
+import { leaf } from '../drawing/paperShapes';
 import { VaseBack, VaseFront } from '../drawing/Vase';
 
-const LEAF = '#6f9471';
+const LEAF = '#84c088';
 const STEEL = '#8d949b';
 
 /** Leaves hang on the stalk at these depths below the bloom, in cm. */
@@ -13,7 +14,7 @@ export function Flower({ id, x, y, turn = 0, length, leaves = [], leafHex, pivot
   const stem = findStem(id)!;
   return (
     <g transform={`translate(${x} ${y}) rotate(${turn}) translate(0 ${-pivotY})`}>
-      <path d={`M0 0V${length}`} stroke={stalkColor(stem)} strokeWidth={Math.max(0.7, stem.stemDiameterMm / 9)} strokeLinecap="round" />
+      <Stalk stem={stem} d={`M0 0V${length}`} width={Math.max(0.7, stem.stemDiameterMm / 9)} />
       {leaves.map((depth, i) => (
         <Leaf key={depth} x={0} y={depth} side={i % 2 ? -1 : 1} hex={leafHex} />
       ))}
@@ -24,8 +25,7 @@ export function Flower({ id, x, y, turn = 0, length, leaves = [], leafHex, pivot
 
 export const Leaf = ({ x, y, turn = 0, side = 1, hex = LEAF }: { x: number; y: number; turn?: number; side?: number; hex?: string }) => (
   <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${side} 1)`}>
-    <path d="M0 0C1.4 -3.6 5 -5.2 9 -4.4C8 -1.2 4.4 1 0 0Z" fill={hex} />
-    <path d="M0 0C2.6 -1.4 5 -2.8 7.4 -3.6" stroke={lighten(hex, 0.35)} strokeWidth={0.3} fill="none" />
+    <Paper pieces={[leaf([0, 0], [9, -4.4], 2.3, hex, { bend: -0.8 })]} />
   </g>
 );
 

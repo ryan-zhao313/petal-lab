@@ -1,4 +1,5 @@
 import { findStem, type BuilderAction, type BuilderState } from './builderReducer';
+import { paperColor } from '../drawing/mixColor';
 
 interface Props {
   state: BuilderState;
@@ -23,7 +24,7 @@ export function ColorPicker({ state: { bouquet, selected }, dispatch }: Props) {
             checked={placed.colorId === id}
             onChange={() => dispatch({ type: 'recolor', colorId: id })}
           />
-          <span style={{ background: hex }} />
+          <span style={{ background: paperColor(hex) }} />
         </label>
       ))}
     </fieldset>

@@ -1,20 +1,26 @@
 import { useState } from 'react';
 import { catalog } from '../../domain/catalog';
 import { findRibbon, ribbons, wraps } from '../../domain/finish';
-import { isInSeason, type Hemisphere } from '../../domain/season';
+import { hemisphereOf, isInSeason, type Hemisphere } from '../../domain/season';
 import type { Bouquet, StemAsset } from '../../domain/types';
 import { BowPortrait, HandTiedPortrait, PaperPortrait, VasePortrait } from '../drawing/FinishPortraits';
 import { StemPortrait } from '../drawing/StemPortrait';
-import { PictureGrid, type PictureItem } from '../PictureGrid';
+import { vaseHex } from '../drawing/vaseShapes';
 import { Chips } from '../Chips';
+import { Icon } from '../Icon';
+import { PictureGrid, type PictureItem } from '../PictureGrid';
 import { stemGroups } from '../stemGroups';
 import { findVase, stemLimit, type BuilderAction } from './builderReducer';
 
-const seasons: { id: Hemisphere | 'all'; name: string }[] = [
-  { id: 'all', name: 'All' },
-  { id: 'north', name: 'North now' },
-  { id: 'south', name: 'South now' },
-];
+const stemPortrait = (stemId: string) => <StemPortrait stem={catalog.stems.find(({ id }) => id === stemId)!} />;
+
+/** What the bar sells, in the order you use it. Each section opens on its first shelf. */
+const sections = [
+  { id: 'flowers', name: 'Flowers', portrait: stemPortrait('peony'), shelves: [{ id: 'big', name: 'Big' }, { id: 'medium', name: 'Medium' }, { id: 'small', name: 'Small' }] },
+  { id: 'leaves', name: 'Leaves', portrait: stemPortrait('ruscus'), shelves: [{ id: 'leaves', name: 'Leafy stems' }, { id: 'branches', name: 'Branches' }] },
+  { id: 'vases', name: 'Vases', portrait: <VasePortrait vase={catalog.vases.find(({ id }) => id === 'pitcher')!} />, shelves: [{ id: 'glass', name: 'Clear glass' }, { id: 'pots', name: 'Pots and jugs' }] },
+  { id: 'wrap', name: 'Wrap', portrait: <BowPortrait ribbon={ribbons[0]} />, shelves: [{ id: 'paper', name: 'Paper' }, { id: 'bows', name: 'Bows' }] },
+] as const;
 
 interface Props {
   bouquet: Bouquet;
@@ -22,8 +28,11 @@ interface Props {
 }
 
 export function Shelf({ bouquet, dispatch }: Props) {
-  const [shelfId, setShelfId] = useState(findVase(bouquet.vaseId)?.pins ? 'branches' : 'big');
-  const [season, setSeason] = useState<Hemisphere | 'all'>('all');
+  const [shelfId, setShelfId] = useState<string>(findVase(bouquet.vaseId)?.pins ? 'branches' : 'big');
+  const [isSeasonal, setIsSeasonal] = useState(false);
+  const [hemisphere, setHemisphere] = useState<Hemisphere>(() => hemisphereOf(Intl.DateTimeFormat().resolvedOptions().timeZone));
+  const today = new Date();
+  const section = sections.find(({ shelves }) => shelves.some(({ id }) => id === shelfId))!;
 
   const isFull = bouquet.stems.length >= stemLimit(bouquet.vaseId);
   const stemGroup = stemGroups.find(({ id }) => id === shelfId);
@@ -31,7 +40,7 @@ export function Shelf({ bouquet, dispatch }: Props) {
 
   function stemItems(holds: (stem: StemAsset) => boolean): PictureItem[] {
     return catalog.stems
-      .filter((stem) => holds(stem) && (season === 'all' || isInSeason(stem.id, new Date().getMonth() + 1, season)))
+      .filter((stem) => holds(stem) && (!isSeasonal || isInSeason(stem.id, today.getMonth() + 1, hemisphere)))
       .map((stem) => {
         const used = bouquet.stems.filter(({ stemId }) => stemId === stem.id).length;
         return {
@@ -45,30 +54,39 @@ export function Shelf({ bouquet, dispatch }: Props) {
       });
   }
 
+  function vaseItems(isGlass: boolean): PictureItem[] {
+    return catalog.vases
+      .filter((vase) => (vaseHex(vase) === null) === isGlass)
+      .map((vase) => ({
+        key: vase.id,
+        name: vase.name,
+        portrait: <VasePortrait vase={vase} />,
+        note: bouquet.stems.length > vase.maxStems ? `holds ${vase.maxStems}` : undefined,
+        isChosen: bouquet.vaseId === vase.id,
+        isDisabled: bouquet.stems.length > vase.maxStems,
+        onPick: () => dispatch({ type: 'setVase', vaseId: vase.id }),
+      }));
+  }
+
   function otherShelf(): { hint: string; items: PictureItem[] } {
     const { vaseId, wrapId, ribbonId } = bouquet;
     const isHandTied = vaseId === null;
+    const ribbon = findRibbon(ribbonId);
+    const wrapHint = isHandTied ? 'Mix any paper with any bow' : 'Picking one lifts the flowers out of the vase';
     switch (shelfId) {
-      case 'vases':
+      case 'glass':
         return {
-          hint: 'Drawn to scale, so you can compare sizes',
+          hint: 'All drawn to the same scale',
           items: [
             { key: 'none', name: 'No vase', portrait: <HandTiedPortrait />, isChosen: isHandTied, isDisabled: false, onPick: () => dispatch({ type: 'setVase', vaseId: null }) },
-            ...catalog.vases.map((vase) => ({
-              key: vase.id,
-              name: vase.name,
-              portrait: <VasePortrait vase={vase} />,
-              note: bouquet.stems.length > vase.maxStems ? `holds ${vase.maxStems}` : undefined,
-              isChosen: vaseId === vase.id,
-              isDisabled: bouquet.stems.length > vase.maxStems,
-              onPick: () => dispatch({ type: 'setVase', vaseId: vase.id }),
-            })),
+            ...vaseItems(true),
           ],
         };
-      default: {
-        const ribbon = findRibbon(ribbonId);
+      case 'pots':
+        return { hint: 'All drawn to the same scale', items: vaseItems(false) };
+      case 'paper':
         return {
-          hint: isHandTied ? 'Pick a paper and a bow' : 'Picking one lifts the flowers out of the vase',
+          hint: wrapHint,
           items: [
             { key: 'none', name: 'No paper', portrait: <HandTiedPortrait />, isChosen: isHandTied && !wrapId, isDisabled: false, onPick: () => dispatch({ type: 'finish', ribbonId }) },
             ...wraps.map(({ id, name, hex }) => ({
@@ -79,40 +97,60 @@ export function Shelf({ bouquet, dispatch }: Props) {
               isDisabled: false,
               onPick: () => dispatch({ type: 'finish', wrapId: id, ribbonId }),
             })),
-            ...ribbons.map((item) => ({
-              key: `bow-${item.id}`,
-              name: item.name,
-              portrait: <BowPortrait ribbon={item} />,
-              isChosen: isHandTied && ribbon.id === item.id,
-              isDisabled: false,
-              onPick: () => dispatch({ type: 'finish', wrapId, ribbonId: item.id }),
-            })),
           ],
         };
-      }
+      default:
+        return {
+          hint: wrapHint,
+          items: ribbons.map((item) => ({
+            key: item.id,
+            name: item.name,
+            portrait: <BowPortrait ribbon={item} />,
+            isChosen: isHandTied && ribbon.id === item.id,
+            isDisabled: false,
+            onPick: () => dispatch({ type: 'finish', wrapId, ribbonId: item.id }),
+          })),
+        };
     }
   }
 
-  const tabs = [
-    ...stemGroups.map(({ id, name, portraitId }) => ({ id, name, portrait: <StemPortrait stem={catalog.stems.find((stem) => stem.id === portraitId)!} /> })),
-    { id: 'vases', name: 'Vases', portrait: <VasePortrait vase={catalog.vases.find(({ id }) => id === 'pitcher')!} /> },
-    { id: 'wrap', name: 'Wrap', portrait: <BowPortrait ribbon={ribbons[0]} /> },
-  ];
-
   return (
-    <section className="tray shelf" aria-label="Things to add">
-      <div className="shelf-tabs" role="group" aria-label="Shelves">
-        {tabs.map(({ id, name, portrait }) => (
-          <button key={id} type="button" aria-pressed={id === shelfId} onClick={() => setShelfId(id)}>
+    <section className={`tray shelf ${section.id}`} aria-label="Things to add">
+      <div className="shelf-tabs" role="group" aria-label="Sections">
+        {sections.map(({ id, name, portrait, shelves }) => (
+          <button key={id} type="button" aria-pressed={id === section.id} onClick={() => setShelfId(shelves[0].id)}>
             {portrait}
             {name}
           </button>
         ))}
       </div>
-      <p className="shelf-hint">{stemGroup && isFull ? 'This vase is full. Pick a bigger one, or take a stem out.' : hint}</p>
-      <PictureGrid key={`${shelfId} ${season}`} items={items}>
-        {stemGroup && <Chips label="In season" options={seasons} value={season} onChange={setSeason} />}
-      </PictureGrid>
+      <div className="shelf-panel">
+        <div className="shelf-head">
+          <Chips label={`Kinds of ${section.name.toLowerCase()}`} options={section.shelves} value={shelfId} onChange={setShelfId} />
+          {stemGroup && (
+            <button type="button" className="season-button" aria-pressed={isSeasonal} onClick={() => setIsSeasonal(!isSeasonal)}>
+              <Icon name={isSeasonal ? 'check' : 'season'} />
+              In season only
+            </button>
+          )}
+        </div>
+        <p className={stemGroup && (isFull || isSeasonal) ? 'shelf-hint' : 'shelf-hint quiet'}>{shownHint()}</p>
+        <PictureGrid key={`${shelfId} ${isSeasonal} ${hemisphere}`} items={items} />
+      </div>
     </section>
   );
+
+  function shownHint() {
+    if (stemGroup && isFull) return 'This vase is full. Pick a bigger one, or take a stem out.';
+    if (!stemGroup || !isSeasonal) return hint;
+    const [here, there] = hemisphere === 'north' ? (['north', 'south'] as const) : (['south', 'north'] as const);
+    return (
+      <>
+        {today.toLocaleDateString('en-US', { month: 'long' })}, {here} of the equator.{' '}
+        <button type="button" className="text-button" onClick={() => setHemisphere(there)}>
+          Switch to {there}
+        </button>
+      </>
+    );
+  }
 }

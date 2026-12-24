@@ -12,7 +12,7 @@ type Part = PartReport['part'];
 
 export const PART_NAMES: Record<Part, string> = {
   proportion: 'Height',
-  balance: 'Mix',
+  balance: 'Variety',
   color: 'Color',
   silhouette: 'Shape',
   spiral: 'Spiral',
@@ -60,54 +60,80 @@ export function ScorePanel({ bouquet, report, passScore, onPoint }: Props) {
   const { total, parts, topTip } = report;
   const isIkebana = Boolean(findVase(bouquet.vaseId)?.pins);
   const [openPart, setOpenPart] = useState<Part | null>(null);
+  const opened = parts.find(({ part }) => part === openPart);
   const shownTip = useRewordedTip(report);
   const summary = `Score ${total} out of 100. ${topTip ?? 'Nothing to fix.'}`;
 
   return (
     <section className="score" aria-label="Coach">
-      <p className="score-total">
-        <strong>{total}</strong> <span>{verdict(report, passScore, isIkebana)}</span>
-      </p>
+      <div className="score-total">
+        <ScoreFlower total={total} />
+        <p>{verdict(report, passScore, isIkebana)}</p>
+        <p className="score-note">Score out of 100</p>
+      </div>
       <p className="score-tip">{parts.length === 0 ? (isIkebana ? 'Start with one long branch. The rest will follow it.' : 'Start with one big flower you love. The rest will follow it.') : (shownTip ?? 'Nothing to fix. Send it to someone!')}</p>
       <ul className="rules">
-        {parts.map(({ part, score, tip }) => {
+        {parts.map(({ part, score }) => {
           const state = ruleState(score);
-          const isOpen = part === openPart;
           return (
             <li key={part} className={state}>
               <button
                 type="button"
-                aria-expanded={isOpen}
-                onClick={() => setOpenPart(isOpen ? null : part)}
+                aria-expanded={part === openPart}
+                onClick={() => setOpenPart(part === openPart ? null : part)}
                 onPointerEnter={() => onPoint(part)}
                 onPointerLeave={() => onPoint(null)}
                 onFocus={() => onPoint(part)}
                 onBlur={() => onPoint(null)}
               >
-                <span>{PART_NAMES[part]}</span>
-                <span className="meter" aria-hidden="true">
-                  <span style={{ transform: `scaleX(${score})` }} />
+                <span className="rule-badge">
+                  <Icon name={part} />
+                  <span className="rule-mark">
+                    <Icon name={STATES[state].icon} />
+                  </span>
                 </span>
-                <span className="rule-state">
-                  <Icon name={STATES[state].icon} />
-                  {STATES[state].word}
-                </span>
+                {PART_NAMES[part]}
+                <span className="visually-hidden">: {STATES[state].word}</span>
               </button>
-              {isOpen && (
-                <div className="rule-why">
-                  {tip && tip !== topTip && <p>{tip}</p>}
-                  <p>
-                    {WHY[part]} <a href={isIkebana ? '#/basics/ikebana' : '#/basics/ideas'}>See pictures</a>
-                  </p>
-                  {part === 'spiral' && <TieCrossSection bouquet={bouquet} />}
-                </div>
-              )}
             </li>
           );
         })}
       </ul>
+      {opened ? (
+        <div className="rule-why">
+          <h2>
+            {PART_NAMES[opened.part]}: {STATES[ruleState(opened.score)].word.toLowerCase()}
+          </h2>
+          {opened.tip && opened.tip !== topTip && <p>{opened.tip}</p>}
+          <p>
+            {WHY[opened.part]} <a href={isIkebana ? '#/basics/ikebana' : '#/basics/ideas'}>See pictures</a>
+          </p>
+          {opened.part === 'spiral' && <TieCrossSection bouquet={bouquet} />}
+        </div>
+      ) : (
+        parts.length > 0 && <p className="rules-hint">A check means good. Tap one to see why.</p>
+      )}
       <DelayedAnnouncement text={summary} />
     </section>
+  );
+}
+
+const PETALS = 10;
+
+/** One petal for every ten points, with the score in the middle. */
+function ScoreFlower({ total }: { total: number }) {
+  return (
+    <div className="score-flower">
+      <svg viewBox="-50 -50 100 100" aria-hidden="true">
+        {Array.from({ length: PETALS }, (_, i) => (
+          <path key={i} className={total >= (i + 1) * PETALS ? 'full' : undefined} d="M0 -20C-15 -30 -13 -48 0 -48C13 -48 15 -30 0 -20Z" transform={`rotate(${(i * 360) / PETALS})`} />
+        ))}
+        <circle r={24} />
+      </svg>
+      <p>
+        <strong>{total}</strong>
+      </p>
+    </div>
   );
 }
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { catalog } from '../../domain/catalog';
 import { HARMONIES, hexToOklch, missBy, NEUTRAL_CHROMA, type Harmony } from '../../domain/scoreColor';
 import { Chips } from '../Chips';
+import { paperColor } from '../drawing/mixColor';
 
 const PLAN_NAMES: Record<Exclude<Harmony, 'neutral'>, string> = {
   monochrome: 'One color',
@@ -46,7 +47,7 @@ export function ColorWheel() {
         ))}
         {blooms.map(({ name, hex, hue, chroma }) => {
           const [cx, cy] = pointAt(hue, 8 + Math.min(chroma / 0.2, 1) * 22).split(' ');
-          return <circle key={name} cx={cx} cy={cy} r={2.6} fill={hex} stroke="#fff" strokeWidth={0.6} opacity={missBy(hue, base, plan) === 0 ? 1 : 0.18} />;
+          return <circle key={name} cx={cx} cy={cy} r={2.6} fill={paperColor(hex)} stroke="#fff" strokeWidth={0.6} opacity={missBy(hue, base, plan) === 0 ? 1 : 0.18} />;
         })}
       </svg>
       <div>

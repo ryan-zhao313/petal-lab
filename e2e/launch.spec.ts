@@ -24,8 +24,8 @@ for (const path of PAGES) {
 
 test('a finished bouquet with the gift form open has no accessibility problems', async ({ page }) => {
   await page.goto('./');
-  for (const name of ['Vases', 'No vase', 'Big', 'Rose', 'Medium', 'Carnation', 'Leaves', 'Italian ruscus']) {
-    await page.getByRole('button', { name, exact: true }).click();
+  for (const name of ['Vases', 'No vase', 'Flowers', 'Rose', 'Medium', 'Carnation', 'Leaves', 'Italian ruscus']) {
+    await page.locator('.shelf').getByText(name, { exact: true }).click();
   }
   await page.getByRole('button', { name: 'Send as a gift' }).click();
   const { violations } = await new AxeBuilder({ page }).analyze();
@@ -33,7 +33,7 @@ test('a finished bouquet with the gift form open has no accessibility problems',
 });
 
 test('the built site works from a subfolder', async ({ page }) => {
-  const types: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
+  const types: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' };
   const missing: string[] = [];
   await page.route('http://florist.test/**', async (route) => {
     const path = new URL(route.request().url()).pathname;

@@ -4,7 +4,7 @@ import { flowerFacts, sources } from '../../domain/flowerFacts';
 import { flowerGuide } from '../../domain/flowerGuide';
 import type { StemAsset } from '../../domain/types';
 import { Chips } from '../Chips';
-import { Bloom, stalkColor } from '../drawing/Bloom';
+import { Bloom, Leaves, Stalk } from '../drawing/Bloom';
 import { stalkGapCm } from '../drawing/branchShapes';
 import { StemPortrait } from '../drawing/StemPortrait';
 import { VaseBack, VaseFront } from '../drawing/Vase';
@@ -60,8 +60,9 @@ function SizePicture({ stem }: { stem: StemAsset }) {
       <svg viewBox={`-10 ${top} 44 ${mug.heightCm + 1 - top}`} role="img" aria-label={`${stem.name} next to a mug ${mug.heightCm} cm tall`}>
         <VaseBack vase={mug} />
         <VaseFront vase={mug} />
-        <path d={`M22 ${stalkGapCm(stem.id) + mug.heightCm - 24}V${mug.heightCm}`} stroke={stalkColor(stem)} strokeWidth={stem.stemDiameterMm / 10} />
+        <Stalk stem={stem} d={`M22 ${stalkGapCm(stem.id) + mug.heightCm - 24}V${mug.heightCm}`} width={stem.stemDiameterMm / 10} />
         <g transform={`translate(22 ${mug.heightCm - 24})`}>
+          <Leaves stem={stem} clearCm={20} />
           <Bloom stem={stem} clearCm={20} />
         </g>
       </svg>

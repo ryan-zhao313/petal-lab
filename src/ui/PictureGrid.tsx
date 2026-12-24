@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
 
 /** Every page has the same number of places, so the grid never changes size and never scrolls. */
-const PLACES = 12;
+const PLACES = 9;
 
 export interface PictureItem {
   key: string;
@@ -16,7 +16,7 @@ export interface PictureItem {
 }
 
 /** Give it a `key` that changes with the set of items, so it opens on the first page. */
-export function PictureGrid({ items, children }: { items: readonly PictureItem[]; children?: ReactNode }) {
+export function PictureGrid({ items }: { items: readonly PictureItem[] }) {
   const [page, setPage] = useState(0);
   const pageCount = Math.max(1, Math.ceil(items.length / PLACES));
   const shown = items.slice(page * PLACES, (page + 1) * PLACES);
@@ -41,7 +41,6 @@ export function PictureGrid({ items, children }: { items: readonly PictureItem[]
         ))}
       </ul>
       <div className="places-foot">
-        {children}
         {pageCount > 1 && (
           <div className="pager">
             <button type="button" aria-label="Previous page" disabled={page === 0} onClick={() => setPage(page - 1)}>

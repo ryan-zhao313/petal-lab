@@ -24,10 +24,11 @@ All of them live at the top of `src/styles.css`. Use the variable, never the raw
 | `--sage-deep` | `#2f4a3b` | Hover on sage |
 | `--sage-tint` | `#e4eae2` | A chosen item |
 | `--clay` | `#a14a32` | Only for a rule that needs work, a crossed stem and an error |
+| `--rose-tint`, `--leaf-tint`, `--water-tint`, `--honey-tint` | see file | One color per shelf section: flowers, leaves, vases, wrap. Honey is also the coach's tip, and the tints mark rule states |
 
 **Spacing** is a 4px scale: `--s1` 4, `--s2` 8, `--s3` 12, `--s4` 16, `--s6` 24, `--s8` 32, `--s12` 48, `--s16` 64. More space above a heading than below it.
 
-**Corners:** 8px on controls, 4px on pictures. **Shadows:** none.
+**Corners:** 8px on controls, 4px on pictures. **Shadows:** only inside the paper drawings, never on buttons or panels.
 
 ## Type
 
@@ -47,8 +48,8 @@ import '@fontsource-variable/dm-sans';
 
 - Structure comes from space, scale and hairlines.
 - **The studio** has a top bar (menu, stem count, Send as a gift), a shelf, the stage and one coach panel. Nothing else.
-- **The shelf** shows pictures standing on hairline shelves, twelve to a page. It never scrolls. Long lists get pages.
-- **The coach** shows the score, one thing to do next, and one meter per rule. Clicking a rule opens the reason. Pointing at a rule lights up its stems on the stage.
+- **The shelf** has four sections (Flowers, Leaves, Vases, Wrap), each with its own color and a row of chips. Nine pictures to a page, always on white, because green leaves vanish on a green panel. It never scrolls. Long lists get pages.
+- **The coach** shows the score as a flower with one petal for every ten points, one thing to do next, and one icon per rule. Clicking a rule opens the reason. Under a lesson or the gift form the flower gets small. Pointing at a rule lights up its stems on the stage.
 - **Other pages** show one subject at a time. Long subjects are split with a row of chips.
 - At 390px the stage stays on top, the shelf comes under it and the coach comes last.
 
@@ -61,7 +62,10 @@ import '@fontsource-variable/dm-sans';
 
 ## Pictures
 
-- Flat vector drawings made from the app's own flowers and vases. Real sizes, 1 unit is 1 cm.
+- Simple cut paper: flat shapes, few pieces, one soft shadow. No paper grain, veins or outlines. They were tried and looked crowded.
+- Leaves are light and few. Every flower's portrait has its own leaves. In a bouquet only the biggest flowers keep a set, and fewer do when there is greenery.
+- Bold flower colors. `paperColor` and `leafColor` brighten them for drawing only. The catalog keeps the real color, which the score reads.
+- Everything is made from the app's own flowers and vases. Real sizes, 1 unit is 1 cm.
 - Teaching pictures come in steps. One action and one short sentence per picture.
 - Vases on a shelf are all drawn to one scale, so sizes can be compared.
 

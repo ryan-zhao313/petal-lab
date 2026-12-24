@@ -5,9 +5,9 @@ import { readFile } from 'node:fs/promises';
 test.beforeEach(async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'Rose', exact: true }).click();
-  await page.getByRole('button', { name: 'Medium', exact: true }).click();
+  await page.getByText('Medium', { exact: true }).click();
   await page.getByRole('button', { name: 'Tulip', exact: true }).click();
-  await page.getByRole('link', { name: 'Get the recipe' }).click();
+  await page.getByRole('link', { name: 'See what to buy' }).click();
   await expect(page.getByRole('heading', { name: 'Bouquet recipe' })).toBeVisible();
 });
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { basin, ikebanaStyles, measure, SIDES } from '../../domain/ikebana';
 import { findStem } from '../builder/builderReducer';
 import { Chips } from '../Chips';
-import { Bloom, stalkColor } from '../drawing/Bloom';
+import { Bloom, Leaves, Stalk } from '../drawing/Bloom';
 import { stalkGapCm } from '../drawing/branchShapes';
 
 const PIN_X = basin.pins!.x;
@@ -30,8 +30,9 @@ export function IkebanaTopic() {
             const [labelX, labelY] = along(lengthCm + 3.5);
             return (
               <g key={name}>
-                <path d={`M${PIN_X} 2L${stalkX} ${stalkY}`} stroke={stalkColor(stem)} strokeWidth={0.6} strokeLinecap="round" />
+                <Stalk stem={stem} d={`M${PIN_X} 2L${stalkX} ${stalkY}`} width={0.6} />
                 <g transform={`translate(${x} ${y}) rotate(${turn})`}>
+                  <Leaves stem={stem} clearCm={lengthCm - 5} />
                   <Bloom stem={stem} clearCm={lengthCm - 5} />
                 </g>
                 <text x={labelX} y={labelY} textAnchor={turn < -20 ? 'end' : turn > 20 ? 'start' : 'middle'}>

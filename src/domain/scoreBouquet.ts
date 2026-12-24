@@ -69,14 +69,14 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
     };
     const role = STEM_ROLES.reduce((worst, next) => (shortfall(next) > shortfall(worst) ? next : worst));
     const [min, max] = rubric.idealRoleShare[role];
-    const label = { focal: 'Focal flowers make', secondary: 'Secondary flowers make', filler: 'Filler makes', greenery: 'Greenery makes' }[role];
-    const action = shares[role] < min ? 'add some' : 'remove some, or add more of the rest';
+    const name = { focal: 'big flowers', secondary: 'medium flowers', filler: 'small flowers', greenery: 'leaves' }[role];
+    const action = shares[role] < min ? `Add more ${name}` : `Take out some ${name}, or add more of the rest`;
     // With none of a role there is nothing to point at, so point at the role that takes up its room.
     const largest = STEM_ROLES.reduce((most, next) => (shares[next] > shares[most] ? next : most));
     const shown = shares[role] === 0 ? largest : role;
     return {
       score,
-      tip: `${label} up ${percent(shares[role])}% of the bouquet. Aim for ${percent(min)} to ${percent(max)}%: ${action}.`,
+      tip: `${action}. They make up ${percent(shares[role])}% now, and ${percent(min)} to ${percent(max)}% looks best.`,
       stems: indexesWhere(({ stem }) => stem.role === shown),
     };
   }

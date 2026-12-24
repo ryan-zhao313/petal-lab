@@ -72,7 +72,7 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
           {isEmpty && <p className={style ? 'stage-hint beside-lines' : 'stage-hint'}>{style ? 'Pick a branch, then drag its tip onto a dotted line.' : 'Pick a flower to start. Then drag its bloom to lean or trim it.'}</p>}
           {!isEmpty && (
             <p className="stage-score" aria-hidden="true">
-              {report.total}
+              Score <strong>{report.total}</strong>
             </p>
           )}
           <Stage bouquet={bouquet} selected={selected} pointedRule={report.parts.find(({ part }) => part === pointedPart)} style={style} dispatch={dispatch} />
@@ -85,14 +85,15 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
       ) : (
         <StemTray stemIds={stemIds} stock={stock} used={bouquet.stems} isFull={bouquet.stems.length >= limit} onAdd={(stemId) => dispatch({ type: 'add', stemId })} />
       )}
-      <div className="side">
+      {/* Focusable, so a keyboard can scroll it on a short window. */}
+      <div className="side" tabIndex={0}>
         {isGifting && !isEmpty && <GiftForm bouquet={bouquet} onClose={() => setIsGifting(false)} />}
         {style && <SchoolGuide bouquet={bouquet} style={style} onChange={setStyleId} />}
         {renderGuide?.(report, bouquet)}
         <ScorePanel bouquet={bouquet} report={report} passScore={rubric.passScore} onPoint={setPointedPart} />
         {!isEmpty && (
           <a className="recipe-link" href={`#/recipe/${encodeGift({ bouquet, to: '', from: '', note: '' })}`}>
-            Get the recipe
+            See what to buy
           </a>
         )}
       </div>

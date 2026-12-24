@@ -1,6 +1,6 @@
 import { headPosition } from '../../domain/geometry';
 import type { PlacedStem, StemAsset } from '../../domain/types';
-import { Bloom, stalkColor } from './Bloom';
+import { Bloom, Leaves, Stalk } from './Bloom';
 import { stalkGapCm } from './branchShapes';
 
 interface Props {
@@ -21,22 +21,23 @@ export function StemLine({ placed, stem, depthCm, footLimitCm = Infinity }: Prop
   const tilt = (placed.tiltDeg * Math.PI) / 180;
   const gap = Math.min(stalkGapCm(stem.id), head.y);
   return (
-    <path
+    <Stalk
+      stem={stem}
       d={`M${footX} ${depthCm - 0.6}L${placed.rimX} 0L${head.x - gap * Math.sin(tilt)} ${-head.y + gap * Math.cos(tilt)}`}
-      fill="none"
-      stroke={stalkColor(stem)}
-      strokeWidth={Math.max(0.3, stem.stemDiameterMm / 10)}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      width={Math.max(0.3, stem.stemDiameterMm / 10)}
     />
   );
 }
 
-export function StemHead({ placed, stem, depthCm }: Props) {
+function StemTop({ placed, stem, depthCm, part: Part }: Props & { part: typeof Bloom }) {
   const head = headPosition(placed, depthCm);
   return (
     <g transform={`translate(${head.x} ${-head.y}) rotate(${placed.tiltDeg})`}>
-      <Bloom stem={stem} clearCm={head.y / Math.cos((placed.tiltDeg * Math.PI) / 180)} />
+      <Part stem={stem} clearCm={head.y / Math.cos((placed.tiltDeg * Math.PI) / 180)} />
     </g>
   );
 }
+
+export const StemHead = (props: Props) => <StemTop {...props} part={Bloom} />;
+const TopLeaves = (props: { stem: StemAsset; clearCm?: number }) => <Leaves {...props} most={1} />;
+export const StemLeaves = (props: Props) => <StemTop {...props} part={TopLeaves} />;

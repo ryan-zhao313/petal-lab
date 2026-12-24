@@ -59,7 +59,7 @@ test('a stem that is too tall gets a measured tip with the amount to trim', () =
 
 test('a missing role gets a tip that names it', () => {
   const noLeaves = { ...pinkBouquet, stems: pinkBouquet.stems.slice(0, 8) };
-  expect(partOf(noLeaves, 'balance')?.tip).toBe('Greenery makes up 0% of the bouquet. Aim for 15 to 35%: add some.');
+  expect(partOf(noLeaves, 'balance')?.tip).toBe('Add more leaves. They make up 0% now, and 15 to 35% looks best.');
 });
 
 test('the top tip comes from the part that costs the most marks', () => {

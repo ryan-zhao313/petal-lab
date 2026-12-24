@@ -5,8 +5,8 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 ## Where things stand
 
 - Every page follows `DESIGN.md` (Warm Editorial Studio). Read it before touching the UI.
-- Still open in the PRD: 42 (name quiz), 43 (flower search), 56 (freshness game), 61 (remove one thing), 62 and 63 (new art style, calmer Bouquet bar).
-- Tasks 62 and 63 wait for the user to pick one of six art styles.
+- Still open in the PRD: 42 (name quiz), 43 (flower search), 56 (freshness game), 61 (remove one thing), 64 (match the other pages to the new style).
+- Task 64 waits for the user's go-ahead.
 - Before launch, a person needs to: have a florist check the scoring bands and care notes, have a vet check the pet warnings, have an ikebana teacher check `docs/ikebana.md`, choose a web host, and set up a checkout page if packs will be sold.
 
 ## Assumptions
@@ -26,6 +26,8 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 - Ikebana examples use willow, forsythia and rose, because the common choices are toxic to cats.
 - The ikebana scoring weights and tolerances are our guess. Only the lengths and angles come from the schools.
 - A florist in Singapore trades as Petalab. The name stays for now, but check it before launch.
+- The season switch guesses north or south of the equator from the computer's time zone. One tap changes it.
+- Flowers in a bouquet lose most of their leaves in the drawing, as florists strip them. The score does not count those leaves.
 
 ## Blockers
 
@@ -229,3 +231,9 @@ None.
 - A bowl built for Sogetsu scores 100 there and 46 at Ohara. A test checks both directions.
 - Fixed the ikebana bowl showing up in the Bouquet bar after switching pages.
 - Lint, types, unit tests, build and 76 browser runs pass.
+
+**2026-12-24, Tasks 62 and 63: Simple cut paper and a calmer Bouquet bar**
+- Redrew all 50 stems and 18 vases as simple cut paper. A textured version came first and was dropped, because it looked crowded and dark.
+- The shelf has four colored sections, the score is a flower, and tips start with what to do.
+- Three reviewers critiqued it. Fixed: green on green, page arrows below the screen on phones, an unlabelled phone score and florist words in the coach. Menu and Designs page points are left for Task 64.
+- Lint, types, 393 unit tests, build and 76 browser runs pass.

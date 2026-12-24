@@ -9,7 +9,8 @@ afterEach(() => {
 });
 
 const addStem = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
-const openShelf = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+const openSection = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+const openShelf = (name: string) => fireEvent.click(screen.getByRole('radio', { name }));
 const total = () => Number(document.querySelector('.score-total strong')!.textContent);
 
 test('adding a flower puts it in the vase and changes the score', () => {
@@ -64,7 +65,11 @@ test('screen readers hear the score only after a pause', () => {
 test('the season filter hides flowers that are out of season this month', () => {
   vi.useFakeTimers({ now: new Date(2027, 0, 15) });
   render(<App />);
-  fireEvent.click(screen.getByRole('radio', { name: 'North now' }));
+  fireEvent.click(screen.getByRole('button', { name: 'In season only' }));
+  // The first guess comes from this computer's time zone.
+  const goNorth = screen.queryByRole('button', { name: 'Switch to north' });
+  if (goNorth) fireEvent.click(goNorth);
+  expect(screen.getByText(/January, north of the equator/)).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Sunflower' })).toBeNull();
   openShelf('Medium');
   expect(screen.getByRole('button', { name: 'Anemone' })).toBeTruthy();
@@ -72,19 +77,20 @@ test('the season filter hides flowers that are out of season this month', () => 
 
 test('a shelf with more than one page shows the rest on the next page', () => {
   render(<App />);
-  openShelf('Vases');
-  expect(screen.queryByRole('button', { name: 'Moon jar' })).toBeNull();
+  openSection('Vases');
+  openShelf('Pots and jugs');
+  expect(screen.queryByRole('button', { name: 'Flower basket' })).toBeNull();
 
   fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Moon jar' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Flower basket' }));
 
-  expect(screen.getByRole('group', { name: 'Bouquet in a moon jar: no stems yet' })).toBeTruthy();
+  expect(screen.getByRole('group', { name: 'Bouquet in a flower basket: no stems yet' })).toBeTruthy();
 });
 
 test('picking a paper lifts the flowers out of the vase, and one undo puts them back', () => {
   render(<App />);
   addStem('Rose');
-  openShelf('Wrap');
+  openSection('Wrap');
   fireEvent.click(screen.getByRole('button', { name: 'Brown paper bag' }));
   expect(screen.getByRole('group', { name: 'Hand-tied bouquet in brown paper bag: Rose (1)' })).toBeTruthy();
 

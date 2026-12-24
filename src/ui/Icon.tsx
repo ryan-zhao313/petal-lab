@@ -13,6 +13,16 @@ const PATHS = {
   nudge: 'M5 12h14',
   clash: 'M12 5v9M12 18.5v.5',
   check: 'M5 12l5 5 9-10',
+  season: 'M12 21V11M12 14c-5 0-7-3-7-7 5 0 7 3 7 7M12 11c0-4 2-7 7-7 0 5-3 7-7 7',
+  proportion: 'M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4',
+  balance: 'M9 9.5a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM20 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM17 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  color: 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z',
+  silhouette: 'M4 17a8 8 0 0 1 16 0ZM9 17v3h6v-3',
+  spiral: 'M12 12a2 2 0 1 1 2 2 4 4 0 1 1-4-4 6 6 0 1 1 6 6',
+  length: 'M6 20V5M12 20V9M18 20v-7M4 20h16',
+  angle: 'M5 20h14M5 20 15 5M11 20a6 6 0 0 0-2.7-5',
+  rim: 'M4 9h16l-3 9H7ZM12 9V3',
+  pins: 'M4 18h16M7 18V8M12 18V8M17 18V8',
 } as const;
 
 export function Icon({ name }: { name: keyof typeof PATHS }) {
