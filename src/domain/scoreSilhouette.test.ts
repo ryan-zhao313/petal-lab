@@ -1,0 +1,30 @@
+import { expect, test } from 'vitest';
+import { scoreSilhouette } from './scoreSilhouette';
+import { makeHead } from './testHeads';
+
+const fan = [-60, -40, -20, 0, 20, 40, 60].map((degrees) => {
+  const angle = (degrees * Math.PI) / 180;
+  return makeHead({ x: 20 * Math.sin(angle), y: 20 * Math.cos(angle) });
+});
+
+test('an even fan scores 1', () => {
+  expect(scoreSilhouette(fan).score).toBeCloseTo(1);
+});
+
+test('a one-sided bouquet has no symmetry and names the heavy side', () => {
+  const result = scoreSilhouette(fan.filter((head) => head.x > 1));
+  expect(result.symmetry).toBe(0);
+  expect(result.heavySide).toBe('right');
+});
+
+test('flowers bunched in one spot leave gaps', () => {
+  expect(scoreSilhouette(Array.from({ length: 7 }, () => makeHead())).coverage).toBeCloseTo(1 / 7);
+});
+
+test('a single upright flower is not marked down for gaps', () => {
+  expect(scoreSilhouette([makeHead()]).score).toBe(1);
+});
+
+test('an empty bouquet scores 0, not NaN', () => {
+  expect(scoreSilhouette([]).score).toBe(0);
+});

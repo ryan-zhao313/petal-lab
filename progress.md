@@ -29,3 +29,7 @@ None.
 **2026-12-24, Task 3: Geometry and proportion score**
 - Added head positions, the `band` helper, and height and width scoring.
 - Head height includes half the bloom, so trimming advice matches what the player sees.
+
+**2026-12-24, Task 4: Balance and silhouette scores**
+- Added role shares, left-right symmetry and gap coverage.
+- Coverage uses the 140 degrees above the rim and allows for bouquets with few stems.
