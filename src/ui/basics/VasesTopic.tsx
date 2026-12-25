@@ -4,6 +4,7 @@ import { catalog } from '../../domain/catalog';
 import { vaseAdvice } from '../../domain/vaseAdvice';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
 import { VasePortrait } from '../drawing/FinishPortraits';
+import { Petal } from '../drawing/Petal';
 import { wallForBouquet } from '../drawing/walls';
 import { PictureGrid } from '../PictureGrid';
 
@@ -28,7 +29,8 @@ export function VasesTopic() {
         />
       </div>
       <article className="flower-detail" aria-live="polite">
-        <div className="wall" style={{ background: wallForBouquet(bouquet) }}>
+        <div className="on-petal">
+          <Petal index={0} color={wallForBouquet(bouquet)} />
           <BouquetDrawing bouquet={bouquet} />
         </div>
         <h2>{name}</h2>

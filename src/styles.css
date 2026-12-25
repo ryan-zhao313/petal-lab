@@ -7,20 +7,21 @@
 
 :root {
   --paper: #ffffff;
-  --shade: #edf0ec;
-  --line: #ccd4cd;
+  --shade: rgb(255 255 255 / 55%);
+  --line: rgb(22 36 28 / 16%);
   --ink: #16241c;
-  --ink-soft: #4d5b52;
+  --ink-soft: #3b4840;
   --green: #16573a;
   --green-deep: #0e3f29;
   --mark: #f6cf5e;
-  --red: #c8371b;
+  --red: #a62a10;
 
-  /* Painted walls and the table that stands in front of them. */
+  /* Colored paper. The page itself is a sheet of it, never white. */
   --marigold: #f6cf5e;
   --sky: #9cc9de;
-  --blush: #f3b7a6;
-  --table: #c48a57;
+  --blush: #f6bdb0;
+  --table: #dba873;
+  --ground: #dff0f6;
 
   --s1: 0.25rem;
   --s2: 0.5rem;
@@ -44,6 +45,8 @@
   --edge: max(1.5rem, calc((100vw - 78rem) / 2));
 
   --display: 'PetalLab Cut', sans-serif;
+  --leaf: 1.4rem 0.3rem;
+  --pebble: 1.9rem 1.4rem 2.1rem 1.5rem;
 
   color-scheme: light;
   font-family: 'Alegreya Sans', sans-serif;
@@ -168,7 +171,6 @@ svg {
   gap: 0 var(--s8);
   min-height: 4rem;
   padding: 0 var(--edge);
-  border-bottom: 2px solid var(--ink);
 }
 
 .site-header:has(+ main > .builder) {
@@ -226,15 +228,15 @@ svg {
 /* Actions */
 
 .button {
-  --ground: var(--shade);
+  --ground: #ffffff;
 
-  position: relative;
-  isolation: isolate;
   display: inline-block;
   min-height: 2.75rem;
-  padding: 0.5625rem var(--s4);
+  padding: 0.5625rem 1.25rem;
   border: 0;
-  background: none;
+  /* Two round corners and two pointed ones make a leaf. */
+  border-radius: var(--leaf);
+  background: var(--ground);
   font-weight: 700;
   line-height: 1.625rem;
   text-align: center;
@@ -243,22 +245,8 @@ svg {
   cursor: pointer;
 }
 
-/* A layer of its own keeps the focus ring whole. */
-.button::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--ground);
-}
-
-/* The one main action is cut by hand, so no side is quite straight. */
-.button.primary::before {
-  clip-path: polygon(0 5%, 38% 0, 100% 4%, 99.2% 58%, 100% 97%, 55% 100%, 0.8% 96%, 0 44%);
-}
-
 .button:hover:not(:disabled) {
-  --ground: var(--line);
+  --ground: var(--mark);
 }
 
 .button.primary {
@@ -279,7 +267,7 @@ svg {
 
 .button:disabled,
 .button.primary:disabled {
-  --ground: var(--shade);
+  --ground: rgb(255 255 255 / 45%);
 
   color: var(--ink-soft);
   cursor: default;
@@ -387,127 +375,8 @@ svg {
   height: 4rem;
 }
 
-/* A painted wall with a flower or a bouquet in front of it. */
-.wall {
-  display: block;
-  overflow: hidden;
-  text-decoration: none;
-}
-
-.marigold {
-  background: var(--marigold);
-}
-
-.sky {
-  background: var(--sky);
-}
-
-/* Two walls side by side, edge to edge. */
-.window {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  margin: var(--s8) calc(-1 * var(--edge)) 0;
-}
-
-.window .wall {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--s4);
-  height: 19rem;
-}
-
-.window .wall:first-child {
-  padding-left: var(--edge);
-}
-
-.window .wall:last-child {
-  padding: 0 var(--edge) 0 var(--s8);
-}
-
-.window-text {
-  align-self: start;
-  flex: 0 1 20rem;
-  padding-top: var(--s8);
-}
-
-.window-text strong {
-  display: block;
-  margin: var(--s1) 0 var(--s2);
-  font-family: var(--display);
-  font-size: var(--title-lg);
-  font-weight: 400;
-  line-height: 1;
-}
-
-.window .wall:hover strong,
-.level a:hover strong,
-.orders a:hover strong {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
-.level a > svg {
-  flex: none;
-  width: 5.5rem;
-  height: 5.5rem;
-}
-
-.window .wall > svg {
-  flex: none;
-  width: 15rem;
-  height: 17rem;
-}
-
-.stems {
-  display: flex;
-  flex: none;
-}
-
-.window .stems .portrait {
-  width: 15rem;
-  height: 15rem;
-}
-
-.window .stems .portrait + .portrait {
-  margin-left: -5.5rem;
-}
-
-.level {
-  display: grid;
-  grid-template-columns: 17rem minmax(0, 1fr);
-  gap: var(--s4) var(--s12);
-  margin-top: var(--s12);
-}
-
 .level h2 {
   margin-bottom: var(--s2);
-}
-
-.level ul {
-  border-top: 2px solid var(--ink);
-}
-
-.level li {
-  border-bottom: 1px solid var(--line);
-}
-
-.level a {
-  display: flex;
-  align-items: center;
-  gap: var(--s4);
-  min-height: 6.5rem;
-  text-decoration: none;
-}
-
-.level a > span:nth-child(2) {
-  flex: 1;
-}
-
-.level strong {
-  display: block;
-  font-size: var(--text-lg);
-  line-height: 1.2;
 }
 
 .nowrap {
@@ -524,151 +393,29 @@ svg {
 
 /* Challenges */
 
-.orders {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
-  gap: 0 var(--s12);
-  margin-top: var(--s8);
-}
-
-.orders li {
-  border-top: 1px solid var(--line);
-}
-
-.orders a {
-  display: flex;
-  align-items: center;
-  gap: var(--s6);
-  height: 100%;
-  padding: var(--s4) 0;
-  text-decoration: none;
-}
-
-.orders .bunch-picture {
-  flex: none;
-  width: 9rem;
-  height: 9rem;
-}
-
-.orders strong {
-  display: block;
-  margin-bottom: var(--s2);
-  font-family: var(--display);
-  font-size: var(--title);
-  font-weight: 400;
-  line-height: 1;
-}
-
-.orders .row-note,
-.orders .passed-mark {
-  margin-top: var(--s2);
-}
-
-.orders .row-note {
-  display: block;
-}
-
-/* Buckets stand side by side against one wall. */
-.bunches,
-.surprise {
-  display: flex;
-  flex-wrap: wrap;
-  row-gap: var(--s8);
-  margin: var(--s8) calc(-1 * var(--edge)) 0;
-  text-align: center;
-}
-
-.bunches li,
-.surprise li {
-  flex: 1 1 12rem;
-  min-width: 0;
-}
-
-.bunches button {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.bunches .wall,
-.surprise .wall {
-  margin-bottom: var(--s3);
-  padding-top: var(--s6);
-  border-bottom: 0.625rem solid var(--table);
-  background: var(--blush);
-}
-
-.wall > .bunch-picture {
-  width: 13rem;
-  height: 13rem;
-  margin: 0 auto -6.25rem;
-}
-
-.surprise .wall > .portrait {
-  width: 100%;
-  height: 15.25rem;
-}
-
-.bucket {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 9.5rem;
-  height: 8rem;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-  background: linear-gradient(#4a6054 0.75rem, #35473d 0.75rem);
-  clip-path: polygon(0 0, 100% 1%, 100% 0.75rem, 96% 0.75rem, 88% 100%, 12% 100%, 4% 0.75rem, 0 0.75rem);
-}
-
-.bucket strong {
-  padding: var(--s1) var(--s2);
-  background: #ffffff;
-  line-height: 1.1;
-}
-
-.bunches button:hover:not(:disabled) .bucket {
-  background: var(--green);
-}
-
-.bunches .picked .bucket {
-  background: linear-gradient(var(--green) 0.75rem, var(--green-deep) 0.75rem);
-}
-
-.bunches button > span:not(.wall) {
-  display: block;
-  padding: 0 var(--s4);
-}
-
-.bunches .picked .bucket strong {
-  background: var(--mark);
-}
-
 .picked-count {
   color: var(--green);
 }
 
-.bunches button:disabled {
-  cursor: default;
-}
-
-.bunches button:disabled .bunch-picture {
-  opacity: 0.45;
+/* The basket stands at the front of the same table. */
+.page:has(.basket) {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 4rem);
+  padding-bottom: 0;
 }
 
 .basket {
   position: sticky;
   bottom: 0;
+  flex: 1;
   display: flex;
-  align-items: center;
+  box-shadow: 0 -4px 5px rgb(22 36 28 / 9%);
+  align-items: start;
   gap: var(--s3) var(--s6);
-  margin: var(--s8) calc(-1 * var(--edge)) 0;
-  padding: var(--s3) var(--edge);
-  border-top: 2px solid var(--ink);
-  background: var(--paper);
+  margin: -1px calc(-1 * var(--edge)) 0;
+  padding: var(--s3) var(--edge) var(--s6);
+  background: var(--table);
 }
 
 .basket ul {
@@ -679,7 +426,8 @@ svg {
 .basket li {
   width: 4rem;
   height: 4rem;
-  border: 1px dashed #6d786f;
+  border: 2px dashed rgb(22 36 28 / 45%);
+  border-radius: 50%;
 }
 
 .basket li:has(button) {
@@ -701,6 +449,7 @@ svg {
 }
 
 .basket p {
+  padding-top: 0.6rem;
   flex: 1;
 }
 
@@ -884,7 +633,6 @@ svg {
   gap: var(--s2);
   min-height: 4rem;
   padding: var(--s1) var(--s4);
-  border-top: 1px solid var(--line);
 }
 
 .toolbar-hint {
@@ -904,7 +652,7 @@ svg {
   min-height: 3rem;
   padding: var(--s1);
   border: 0;
-  border-radius: 3px;
+  border-radius: var(--leaf);
   background: transparent;
   font-size: var(--text-xs);
   cursor: pointer;
@@ -936,7 +684,7 @@ svg {
   width: 2.75rem;
   height: 2.75rem;
   border: 0;
-  border-radius: 3px;
+  border-radius: var(--leaf);
   background: transparent;
   cursor: pointer;
 }
@@ -967,7 +715,7 @@ svg {
   min-height: 2.75rem;
   padding: 0 var(--s2);
   border: 1px solid transparent;
-  border-radius: 3px;
+  border-radius: var(--leaf);
   background: var(--paper);
   font-size: var(--text-sm);
   cursor: pointer;
@@ -1049,6 +797,7 @@ svg {
 }
 
 .shelf-tabs button {
+  border-radius: var(--pebble);
   display: grid;
   justify-items: center;
   padding: var(--s2) 0;
@@ -1091,6 +840,7 @@ svg {
 }
 
 .season-button {
+  border-radius: var(--leaf);
   display: flex;
   align-items: center;
   gap: var(--s1);
@@ -1125,6 +875,7 @@ svg {
 }
 
 .tray-stem {
+  border-radius: var(--pebble);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1349,9 +1100,9 @@ div.passed {
 }
 
 .steps > .now {
-  margin-inline: calc(-1 * var(--s6));
-  padding: var(--s3) var(--s6);
-  border-radius: 0;
+  margin-inline: calc(-1 * var(--s4));
+  padding: var(--s4);
+  border-radius: var(--pebble);
   background: var(--mark);
 }
 
@@ -1584,7 +1335,7 @@ div.passed {
   min-height: 2.75rem;
   padding: var(--s2) var(--s3);
   border: 1px solid #6d786f;
-  border-radius: 3px;
+  border-radius: 0.9rem 0.3rem;
   background: #ffffff;
   font-size: 1rem;
   font-weight: 400;
@@ -1602,30 +1353,6 @@ div.passed {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s2);
-}
-
-.gift {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: center;
-  min-height: calc(100dvh - 4rem);
-}
-
-.gift-bouquet {
-  width: 100%;
-  height: calc(100dvh - 4rem);
-  border-bottom: 1.5rem solid var(--table);
-  background: var(--sky);
-}
-
-.gift-card {
-  max-width: 34rem;
-  padding: var(--s8) clamp(var(--s4), 5vw, var(--s16));
-}
-
-.gift-card h1 {
-  overflow-wrap: anywhere;
-  font-size: 3.25rem;
 }
 
 .gift-card p {
@@ -1681,40 +1408,6 @@ div.passed {
   margin-top: var(--s8);
 }
 
-.designs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: var(--s4) calc(-1 * var(--edge)) 0;
-}
-
-.designs .wall,
-.idea .wall,
-.flower-detail > .wall {
-  border-bottom: 0.625rem solid var(--table);
-}
-
-.designs svg {
-  width: 100%;
-  height: 23rem;
-}
-
-.designs li {
-  padding-bottom: var(--s12);
-}
-
-.designs li:hover h2 {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
-.designs h2 {
-  margin: var(--s4) var(--s6) var(--s1);
-}
-
-.designs p {
-  margin: 0 var(--s6);
-}
-
 .flower-book {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1728,34 +1421,6 @@ div.passed {
   grid-template-rows: none;
   grid-auto-rows: 8.5rem;
   margin: var(--s2) calc(-1 * var(--s2)) 0;
-}
-
-.flower-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 12rem;
-  align-items: end;
-  padding: var(--s6) var(--s6) 0;
-}
-
-.flower-stage > svg {
-  width: 100%;
-  height: 20rem;
-}
-
-.flower-detail > .wall:not(.flower-stage) svg {
-  width: 100%;
-  height: 21rem;
-}
-
-.size-picture {
-  display: flex;
-  flex-direction: column-reverse;
-  text-align: center;
-}
-
-.size-picture svg {
-  width: 100%;
-  height: auto;
 }
 
 .flower-detail h2 {
@@ -1795,6 +1460,7 @@ div.passed {
 
 .hint button,
 summary {
+  border-radius: var(--leaf);
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
@@ -1813,6 +1479,7 @@ summary:hover {
 
 /* Floats over the facts, so nothing jumps when the answer shows. */
 .hint p.open {
+  border-radius: var(--pebble);
   position: absolute;
   z-index: 1;
   top: 100%;
@@ -1857,77 +1524,6 @@ details ul {
   text-decoration-thickness: 3px;
 }
 
-.tools {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  gap: var(--s8) var(--s6);
-  margin-top: var(--s8);
-}
-
-.tools svg,
-.checks svg,
-.skill svg,
-.ikebana svg {
-  width: 100%;
-  background: var(--sky);
-}
-
-.tools h2 {
-  margin: var(--s3) 0 var(--s1);
-  font-size: var(--title-sm);
-}
-
-.checks {
-  margin-top: var(--s8);
-}
-
-.checks ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: var(--s8);
-  margin-top: var(--s6);
-}
-
-/* Good and bad touch, so they read as one comparison. */
-.checks li {
-  display: grid;
-  align-content: start;
-  grid-template-columns: 1fr 1fr;
-}
-
-.checks figure:last-child svg {
-  background: var(--blush);
-}
-
-.checks h3 {
-  grid-column: 1 / -1;
-  margin-bottom: var(--s2);
-}
-
-.checks figcaption {
-  margin: var(--s2) var(--s3) 0 0;
-}
-
-.skill {
-  margin-top: var(--s12);
-}
-
-.skill > div p {
-  margin-top: var(--s1);
-}
-
-/* The pictures join up like a comic strip. */
-.skill ol {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--s4) 2px;
-  margin-top: var(--s4);
-}
-
-.skill li p {
-  margin: var(--s2) var(--s4) 0 0;
-}
-
 .advice {
   margin-top: var(--s12);
 }
@@ -1939,12 +1535,10 @@ details ul {
   margin-top: var(--s4);
 }
 
-.ikebana {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--s6) var(--s8);
-  margin-top: var(--s4);
+.ikebana th,
+.ikebana td {
+  padding: var(--s1) var(--s4) var(--s1) 0;
+  text-align: left;
 }
 
 .ikebana text {
@@ -1962,85 +1556,10 @@ details ul {
   margin-top: var(--s4);
 }
 
-.idea {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: start;
-  gap: var(--s4) var(--s8);
-  margin-top: var(--s12);
-}
-
-/* Two walls, then three, each row edge to edge. */
-.styles {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--s12) 0;
-  margin-top: var(--s8);
-}
-
-.styles li {
-  display: grid;
-  grid-column: span 2;
-  grid-template-rows: auto auto auto 1fr auto;
-  justify-items: start;
-  gap: var(--s2);
-}
-
-.styles li:nth-child(-n + 2) {
-  grid-column: span 3;
-}
-
-.styles .wall {
-  width: 100%;
-  border-bottom: 0.625rem solid var(--table);
-}
-
-.styles svg {
-  width: 100%;
-  height: 23rem;
-}
-
-.styles li > :not(.wall) {
-  margin-right: var(--s6);
-}
-
-.styles h2 {
-  margin-top: var(--s2);
-}
-
 .idea-rule {
   margin: var(--s2) 0 var(--s3);
   font-size: var(--text-lg);
   text-wrap: balance;
-}
-
-.idea-pictures {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.idea-pictures figure > svg,
-.idea-pictures .wall svg {
-  width: 100%;
-  height: 20rem;
-}
-
-.idea-pictures figure > svg {
-  background: var(--sky);
-}
-
-.idea-pictures figure + figure > svg {
-  background: var(--marigold);
-}
-
-.idea-pictures .tie svg {
-  width: 5rem;
-  height: auto;
-  background: none;
-}
-
-.idea-pictures figcaption {
-  margin-top: var(--s1);
 }
 
 .wheel {
@@ -2150,6 +1669,8 @@ details ul {
 }
 
 .color-strip {
+  overflow: hidden;
+  border-radius: 2.2rem 1.7rem 2rem 1.5rem;
   display: flex;
   height: 4rem;
   margin-bottom: var(--s3);
@@ -2161,22 +1682,6 @@ details ul {
 
 .color-strip i[style*='255, 255, 255'] {
   box-shadow: inset 0 0 0 1px var(--line);
-}
-
-.puzzle {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--s6) var(--s8);
-  margin-top: var(--s8);
-}
-
-.puzzle figure:only-child {
-  grid-column: 1 / -1;
-}
-
-.puzzle figure > svg:first-child {
-  height: 26rem;
 }
 
 .puzzle-why {
@@ -2198,14 +1703,11 @@ details ul {
   gap: var(--s6) var(--s12);
 }
 
-.recipe svg {
+.recipe .on-petal svg:not(.petal) {
   width: 100%;
-  border-radius: 0;
-  background: var(--sky);
 }
 
 .recipe table,
-.ikebana table,
 .school-guide table {
   width: 100%;
   margin-top: var(--s4);
@@ -2215,8 +1717,6 @@ details ul {
 
 .recipe th,
 .recipe td,
-.ikebana th,
-.ikebana td,
 .school-guide th,
 .school-guide td {
   padding: var(--s2) var(--s3) var(--s2) 0;
@@ -2227,16 +1727,13 @@ details ul {
 }
 
 .recipe thead th,
-.ikebana thead th,
 .school-guide thead th,
 .recipe td,
-.ikebana td,
 .school-guide td {
   font-weight: 400;
 }
 
 .recipe thead th,
-.ikebana thead th,
 .school-guide thead th {
   color: var(--ink-soft);
 }
@@ -2257,9 +1754,941 @@ details ul {
   margin-top: var(--s6);
 }
 
+/* Petals */
+
+.site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--ground);
+}
+
+.site > main {
+  flex: 1;
+}
+
+.site[data-section='lessons'] {
+  --ground: #e6dcf6;
+}
+
+.site[data-section='store'] {
+  --ground: #cfe6ef;
+}
+
+.site[data-section='designs'] {
+  --ground: var(--sky);
+}
+
+.site[data-section='flowers'] {
+  --ground: #fbd9cf;
+}
+
+.site[data-section='basics'] {
+  --ground: #d8ebf2;
+}
+
+.site[data-topic='tools'] {
+  --ground: #fbe6a6;
+}
+
+.site[data-topic='ideas'] {
+  --ground: #fbd9cf;
+}
+
+.site[data-topic='fresh'] {
+  --ground: #fbd6e3;
+}
+
+.site[data-topic='open'] {
+  --ground: #cfe6ef;
+}
+
+.site[data-topic='vases'] {
+  --ground: #e6dcf6;
+}
+
+.site[data-topic='styles'] {
+  --ground: #fddcc6;
+}
+
+.site[data-topic='ikebana'] {
+  --ground: #d8ebf2;
+}
+
+.site[data-section='bench'] {
+  --ground: #e6dcf6;
+}
+
+.site[data-section='gift'] {
+  --ground: #fbd9cf;
+}
+
+/* Three shades of one flower: two for its petals and a full one for a petal that is done. */
+.rose {
+  --petal-0: #f7b3a4;
+  --petal-1: #f9c6b9;
+  --petal-2: #f4a08e;
+  --petal-full: #ee7f69;
+}
+
+.bluebell {
+  --petal-0: #9cc9de;
+  --petal-1: #b7d8e8;
+  --petal-2: #86b9d6;
+  --petal-full: #5fa3cb;
+}
+
+.poppy {
+  --petal-0: #f7a986;
+  --petal-1: #fabf9f;
+  --petal-2: #f3946c;
+  --petal-full: #ef7a4c;
+}
+
+.lilac {
+  --petal-0: #cdbaea;
+  --petal-1: #dccff2;
+  --petal-2: #bda5e2;
+  --petal-full: #a688d8;
+}
+
+.buttercup {
+  --petal-0: #f6cf5e;
+  --petal-1: #f9dc85;
+  --petal-2: #f2c03f;
+  --petal-full: #edae1c;
+}
+
+.cosmos {
+  --petal-0: #f4a9c4;
+  --petal-1: #f8c2d6;
+  --petal-2: #ee90b3;
+  --petal-full: #e6709c;
+}
+
+.petal {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgb(22 36 28 / 14%));
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.petal.tone-1 path {
+  animation-delay: 90ms;
+}
+
+.petal.tone-2 path {
+  animation-delay: 180ms;
+}
+
+@keyframes open-petal {
+  from {
+    transform: scale(0.72);
+  }
+}
+
+.petal path {
+  fill: var(--petal-0, var(--sky));
+  vector-effect: non-scaling-stroke;
+  /* It opens from its narrow end. */
+  transform-origin: 50px 100px;
+  animation: open-petal 800ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.petal.tone-1 path {
+  fill: var(--petal-1, var(--marigold));
+}
+
+.petal.tone-2 path {
+  fill: var(--petal-2, var(--blush));
+}
+
+.on-petal {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Petals side by side, leaning out from one point below them. */
+.fan {
+  --lean: 9deg;
+
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  isolation: isolate;
+  padding-bottom: var(--s8);
+}
+
+.fan > * {
+  position: relative;
+  padding: var(--s8) 14% 15%;
+  text-align: center;
+}
+
+.fan > * > svg:not(.petal) {
+  width: 100%;
+}
+
+.fan > * + * {
+  margin-left: -5%;
+}
+
+/* Moved with top and left, because translate would lift a whole petal over its neighbor's words. */
+.fan > :first-child {
+  top: 1.75rem;
+}
+
+.fan > :first-child .petal {
+  rotate: calc(-1 * var(--lean));
+}
+
+.fan > :last-child:not(:first-child) {
+  top: 1.75rem;
+}
+
+.fan > :last-child:not(:first-child) .petal {
+  rotate: var(--lean);
+}
+
+a:hover > .petal {
+  transform: scale(1.03);
+}
+
+a:focus-visible:has(> .petal) {
+  outline: none;
+}
+
+a:focus-visible > .petal path {
+  stroke: var(--green);
+  stroke-width: 4;
+}
+
+.flower-heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-content: center;
+  place-items: center;
+  translate: -50% -50%;
+  border-radius: 48% 52% 51% 49% / 52% 49% 51% 48%;
+  background: var(--marigold);
+  box-shadow: 0 3px 5px rgb(22 36 28 / 16%);
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Lessons */
+
+.two-ways {
+  max-width: 68rem;
+  margin: var(--s4) auto 0;
+}
+
+.two-ways > a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 19rem;
+  padding: var(--s8) 9% var(--s8) 13%;
+  text-align: left;
+  text-decoration: none;
+}
+
+.two-ways strong {
+  display: block;
+  margin: var(--s1) 0 var(--s2);
+  font-family: var(--display);
+  font-size: var(--title-lg);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.two-ways > a > svg:not(.petal) {
+  width: 12rem;
+  height: 14rem;
+}
+
+.stems {
+  display: flex;
+}
+
+.stems .portrait {
+  width: 9rem;
+  height: 11rem;
+}
+
+.stems .portrait + .portrait {
+  margin-left: -5rem;
+}
+
+.stems .portrait:nth-child(n + 3) {
+  display: none;
+}
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s12) var(--s16);
+  margin-top: var(--s12);
+  padding-bottom: 6rem;
+}
+
+/* The right column hangs lower, like flowers on two stems. */
+.level:nth-child(even) {
+  translate: 0 6rem;
+}
+
+.level {
+  text-align: center;
+}
+
+.level-flower {
+  position: relative;
+  max-width: 33rem;
+  margin: var(--s4) auto 0;
+}
+
+.level-flower ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  isolation: isolate;
+}
+
+.level-flower li,
+.level-flower a {
+  position: relative;
+  display: grid;
+}
+
+.level-flower a {
+  isolation: auto;
+  align-content: center;
+  justify-items: center;
+  min-height: 15rem;
+  padding: var(--s4) 12%;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.level-flower a > svg:not(.petal) {
+  width: 8rem;
+  height: 8rem;
+}
+
+.level-flower strong {
+  max-width: 9.5rem;
+  font-size: var(--text-lg);
+  text-wrap: balance;
+}
+
+.level-flower li:nth-child(1) a {
+  padding-right: 20%;
+}
+
+.level-flower li:nth-child(2) a {
+  padding-left: 20%;
+}
+
+.level-flower li:nth-child(2) .petal {
+  scale: -1 1;
+}
+
+.level-flower li:nth-child(3) .petal {
+  scale: 1 -1;
+}
+
+.level-flower li:nth-child(4) .petal {
+  scale: -1 -1;
+}
+
+.petals-3 li:nth-child(3) {
+  grid-column: 1 / -1;
+  width: 56%;
+  margin: -1rem auto 0;
+}
+
+.petals-3 .flower-heart {
+  top: 48%;
+}
+
+.passed-petal .petal path {
+  fill: var(--petal-full);
+}
+
+.level-flower .passed-mark {
+  color: var(--ink);
+}
+
+.level-flower .flower-heart {
+  width: 5rem;
+  height: 5rem;
+  font-weight: 700;
+}
+
+/* Challenges */
+
+.challenge-list {
+  position: relative;
+  overflow-x: clip;
+}
+
+.big-flower {
+  position: relative;
+  width: min(47rem, 100%);
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+.big-flower ul {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+
+.big-flower .petal {
+  inset: 0 29% auto;
+  width: 42%;
+  height: 50%;
+  transform-origin: 50% 100%;
+  rotate: var(--turn);
+}
+
+.petal-text {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  justify-items: center;
+  width: 9.5rem;
+  translate: -50% -50%;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.big-flower a {
+  text-decoration: none;
+}
+
+.big-flower strong,
+.basket strong {
+  font-size: var(--text-lg);
+}
+
+.big-flower .bunch-picture {
+  width: 8.5rem;
+  height: 8.5rem;
+}
+
+.big-flower .passed-mark {
+  color: var(--ink);
+}
+
+.big-flower > .flower-heart {
+  z-index: 1;
+  width: 24%;
+  height: 24%;
+}
+
+.flower-heart .bunch-picture {
+  width: 6rem;
+  height: 6rem;
+}
+
+a.flower-heart {
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+a.flower-heart:hover {
+  transform: scale(1.05);
+}
+
+@media (min-width: 72.01rem) {
+  .challenge-list .page-head {
+    position: absolute;
+    max-width: 24rem;
+  }
+
+  .big-flower.rose {
+    margin: -1rem -1rem 0 auto;
+  }
+
+  .big-flower.bluebell {
+    margin: -17rem 0 0;
+  }
+}
+
+/* The buckets stand on one long table that runs off both sides of the page. */
+.bunches,
+.surprise {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--s8);
+  margin: var(--s4) calc(-1 * var(--edge)) 0;
+  padding: 0 var(--s6) var(--s8);
+  isolation: isolate;
+  text-align: center;
+}
+
+.bunches::before,
+.surprise::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 13.5rem 0 0;
+  background: var(--table);
+  clip-path: ellipse(75% 100% at 47% 100%);
+}
+
+.bunches li,
+.surprise li {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+
+.bunches button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.in-bucket {
+  display: block;
+  margin-bottom: var(--s3);
+}
+
+.in-bucket > .bunch-picture {
+  display: block;
+  width: 13rem;
+  max-width: 100%;
+  height: 13rem;
+  margin: 0 auto -6.25rem;
+}
+
+.in-bucket > .portrait {
+  width: 100%;
+  height: 14.75rem;
+}
+
+.bucket {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 9.5rem;
+  max-width: 100%;
+  height: 8rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  background: linear-gradient(#3f8f7c 0.75rem, #2f7565 0.75rem);
+  clip-path: path('M4 4C40 -1 110 -1 148 4C152 7 151 11 147 12C143 50 139 90 134 124C110 130 42 130 18 124C12 90 8 50 5 12C1 11 0 7 4 4Z');
+}
+
+.bucket strong {
+  padding: var(--s1) var(--s3);
+  border-radius: var(--leaf);
+  background: #ffffff;
+  line-height: 1.1;
+}
+
+.bunches button:hover:not(:disabled) .bucket,
+.bunches .picked .bucket {
+  background: linear-gradient(var(--green) 0.75rem, var(--green-deep) 0.75rem);
+}
+
+.bunches button > span:not(.in-bucket) {
+  display: block;
+  padding: 0 var(--s2);
+}
+
+.bunches .picked .bucket strong {
+  background: var(--mark);
+}
+
+.bunches button:disabled {
+  cursor: default;
+}
+
+.bunches button:disabled .bunch-picture {
+  opacity: 0.45;
+}
+
+/* Designs: each hill is the sky for the next one. */
+
+.designs-page {
+  padding-bottom: 0;
+}
+
+.hill {
+  --tall: 25rem;
+
+  position: relative;
+  height: calc(var(--tall) + 11.5rem);
+  margin: 0 calc(-1 * var(--edge));
+  background: linear-gradient(var(--behind) calc(var(--tall) + 7.5rem), var(--ground) 0);
+}
+
+.hill > svg {
+  position: absolute;
+  top: var(--tall);
+  width: 100%;
+  height: 8rem;
+  fill: var(--ground);
+  filter: drop-shadow(0 -3px 3px rgb(22 36 28 / 10%));
+}
+
+.hill ul {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  padding: 0 calc(var(--edge) / 2);
+}
+
+.hill li {
+  position: relative;
+  translate: 0 var(--drop);
+  text-align: center;
+}
+
+.hill a svg {
+  overflow: visible;
+  width: 100%;
+  height: calc(var(--tall) + 0.3rem);
+}
+
+.hill h2 {
+  margin: var(--s3) var(--s3) var(--s1);
+  font-size: var(--title-sm);
+}
+
+.hill li:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.hill p {
+  max-width: 17rem;
+  margin: 0 auto;
+  padding: 0 var(--s3);
+  line-height: 1.25;
+}
+
+.last-hill {
+  min-height: 9rem;
+  margin: -1px calc(-1 * var(--edge)) 0;
+  padding: var(--s4);
+  text-align: center;
+}
+
+/* How to */
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s6) var(--s4);
+  margin-top: var(--s6);
+  text-align: center;
+}
+
+.tools li:nth-child(even) {
+  translate: 0 2rem;
+}
+
+.tools .on-petal {
+  padding: 12%;
+}
+
+.tools h2 {
+  margin: var(--s2) 0 var(--s1);
+  font-size: var(--title-sm);
+}
+
+.checks {
+  margin-top: var(--s8);
+}
+
+.checks ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--s4) var(--s12);
+  margin-top: var(--s4);
+}
+
+.checks h3 {
+  font-size: var(--text-lg);
+  text-align: center;
+}
+
+.fresh .petal path {
+  fill: var(--sky);
+}
+
+/* A petal past its best. */
+.tired .petal path {
+  fill: #d9c3a0;
+}
+
+.skill {
+  margin-top: var(--s8);
+}
+
+/* The title is the heart of a flower and the steps hang from it. */
+.skill-heart {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  width: min(25rem, 88%);
+  min-height: 9.5rem;
+  margin: 0 auto -5.5rem;
+  padding: var(--s4) var(--s8) var(--s6);
+  border-radius: 49% 51% 52% 48% / 54% 50% 50% 46%;
+  background: var(--heart, var(--marigold));
+  box-shadow: 0 3px 5px rgb(22 36 28 / 16%);
+  text-align: center;
+}
+
+.skill-heart h2 {
+  font-size: var(--title-lg);
+}
+
+.skill-heart p {
+  margin-top: var(--s1);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.buttercup {
+  --heart: #f7a986;
+}
+
+.skill ol {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  padding: 0 4% 0 1%;
+  isolation: isolate;
+}
+
+.skill li {
+  position: relative;
+  padding: 7rem 9% 15%;
+  top: calc(var(--rise) * -4.5rem + 1.5rem);
+  text-align: center;
+}
+
+.skill li .petal {
+  inset: 5% -8% 0;
+  width: 116%;
+  height: 95%;
+  rotate: var(--turn);
+  scale: 1 -1;
+}
+
+.skill li > svg:not(.petal) {
+  width: 100%;
+}
+
+.skill li p,
+.fan figcaption {
+  margin-top: var(--s2);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.styles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s12) var(--s16);
+  margin-top: var(--s6);
+}
+
+.styles li {
+  text-align: center;
+}
+
+.styles li:nth-child(even) {
+  translate: 0 5rem;
+}
+
+.styles .on-petal {
+  padding: 6% 10% 9%;
+}
+
+.styles .on-petal > svg:not(.petal) {
+  width: 100%;
+  height: 21rem;
+}
+
+.styles li > * {
+  margin-bottom: var(--s2);
+}
+
+.idea {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  align-items: center;
+  gap: var(--s4) var(--s6);
+  margin-top: var(--s6);
+}
+
+.idea:nth-of-type(even) {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 2fr);
+}
+
+.idea:nth-of-type(even) > div:first-child {
+  order: 1;
+}
+
+.idea .fan > * {
+  padding: 8% 12% 16%;
+}
+
+.idea .fan > * > svg:not(.petal) {
+  height: 19rem;
+}
+
+.ikebana {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s6) var(--s8);
+  margin-top: var(--s4);
+}
+
+.ikebana .on-petal {
+  padding: 5% 7% 7%;
+}
+
+.puzzle {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 2fr);
+  align-items: center;
+  gap: var(--s6) var(--s12);
+}
+
+.puzzle .fan > :only-child {
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.puzzle .fan > * > svg:not(.petal) {
+  height: 21rem;
+}
+
+.puzzle .tie {
+  justify-content: center;
+}
+
+.recipe .on-petal {
+  padding: 6% 8% 12%;
+}
+
+.flower-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11rem;
+  align-items: end;
+  padding: var(--s8) 9% 13%;
+}
+
+.flower-stage > svg:not(.petal) {
+  width: 100%;
+  height: 20rem;
+}
+
+.flower-detail > .on-petal:not(.flower-stage) {
+  padding: 5% 8% 11%;
+}
+
+.flower-detail > .on-petal > svg:not(.petal) {
+  width: 100%;
+  height: 21rem;
+}
+
+.size-picture {
+  display: flex;
+  flex-direction: column-reverse;
+  text-align: center;
+}
+
+.size-picture svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Gifts */
+
+.gift {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: calc(100dvh - 4rem);
+}
+
+.gift-flower {
+  position: relative;
+  isolation: isolate;
+  height: calc(100dvh - 4rem);
+}
+
+/* Three big petals open behind the bouquet. */
+.gift-flower .petal {
+  inset: 2% 25% auto;
+  width: 50%;
+  height: 92%;
+  transform-origin: 50% 100%;
+}
+
+.gift-flower .tone-1 {
+  rotate: -32deg;
+}
+
+.gift-flower .tone-2 {
+  rotate: 32deg;
+}
+
+.gift-bouquet {
+  width: 100%;
+  height: 100%;
+  padding: 3% 0;
+}
+
+.gift-card {
+  position: relative;
+  max-width: 34rem;
+  padding: var(--s8) clamp(var(--s4), 5vw, var(--s16));
+}
+
+.gift-card h1 {
+  overflow-wrap: anywhere;
+  font-size: 3.25rem;
+}
+
+/* The bench is one sheet of paper with a hole cut in it, and the bouquet stands behind the hole. */
+
+.workbench {
+  margin: 0 var(--s2) var(--s4);
+  overflow: clip;
+  border-radius: 3.5rem 2.75rem 3.25rem 4rem / 3rem 3.75rem 3rem 3.5rem;
+}
+
+.toolbar {
+  padding-inline: var(--s8);
+  background: var(--table);
+}
+
 @media print {
   .site-header,
-  .recipe-actions {
+.recipe-actions {
     display: none;
   }
 
@@ -2273,7 +2702,7 @@ details ul {
 
 @media (max-width: 72rem) {
   .builder,
-  .with-shelf {
+.with-shelf {
     grid-template-columns: 20rem minmax(0, 1fr);
     grid-template-areas: 'tray bench' 'side side';
     grid-template-rows: calc(100dvh - 4rem) auto;
@@ -2285,16 +2714,12 @@ details ul {
   }
 
   .site-header,
-  .site-header nav {
+.site-header nav {
     gap: 0 var(--s3);
   }
 
   .side {
     border-top: 1px solid var(--line);
-  }
-
-  .designs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .how-to {
@@ -2319,7 +2744,7 @@ details ul {
   }
 
   .site-header,
-  .site-header:has(+ main > .builder) {
+.site-header:has(+ main > .builder) {
     flex-wrap: wrap;
     padding: var(--s1) var(--s4) 0;
   }
@@ -2348,70 +2773,6 @@ details ul {
     padding-block: var(--s6) var(--s12);
   }
 
-  .window {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .window .wall,
-  .window .wall:first-child,
-  .window .wall:last-child {
-    height: 12rem;
-    padding: 0 0 0 var(--s4);
-  }
-
-  .window-text {
-    padding-top: var(--s4);
-  }
-
-  .window .wall > svg {
-    width: 9rem;
-    height: 11rem;
-  }
-
-  .window .stems .portrait {
-    width: 10rem;
-    height: 10rem;
-  }
-
-  .window .stems .portrait + .portrait {
-    display: none;
-  }
-
-  .level {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .level a > svg {
-    width: 4.5rem;
-    height: 4.5rem;
-  }
-
-  .orders .bunch-picture {
-    width: 7rem;
-    height: 7rem;
-  }
-
-  .orders a {
-    gap: var(--s4);
-  }
-
-  .designs {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .designs svg {
-    height: 16rem;
-  }
-
-  .designs li {
-    padding-bottom: var(--s8);
-  }
-
-  .designs h2,
-  .designs p {
-    margin-inline: var(--s4) var(--s2);
-  }
-
   .topics {
     display: grid;
     grid-template-columns: repeat(4, auto);
@@ -2419,14 +2780,14 @@ details ul {
   }
 
   .builder,
-  .with-shelf {
+.with-shelf {
     display: flex;
     flex-direction: column;
     min-height: 0;
   }
 
   .workbench,
-  .side {
+.side {
     display: contents;
   }
 
@@ -2477,8 +2838,7 @@ details ul {
   }
 
   .steps > .now {
-    margin-inline: calc(-1 * var(--s4));
-    padding-inline: var(--s4);
+    margin-inline: calc(-1 * var(--s2));
   }
 
   .step-bar {
@@ -2579,7 +2939,7 @@ details ul {
   }
 
   .score,
-  .gift-form {
+.gift-form {
     margin: 0;
     padding: var(--s6) var(--s4) var(--s4);
   }
@@ -2589,29 +2949,8 @@ details ul {
   }
 
   .flower-book,
-  .ikebana,
-  .idea,
-  .puzzle,
-  .recipe {
+.recipe {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .flower-stage > svg {
-    height: 13rem;
-  }
-
-  .styles li,
-  .styles li:nth-child(-n + 2) {
-    grid-column: 1 / -1;
-  }
-
-  .styles svg {
-    height: 18rem;
-  }
-
-  .flower-stage {
-    grid-template-columns: minmax(0, 1fr) 8rem;
-    padding: var(--s4) var(--s4) 0;
   }
 
   .flower-book {
@@ -2620,19 +2959,6 @@ details ul {
 
   .flower-book .places {
     grid-auto-rows: 6.5rem;
-  }
-
-  .tools {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--s6) var(--s4);
-  }
-
-  .skill ol {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .puzzle figure > svg:first-child {
-    height: 17rem;
   }
 
   .basket {
@@ -2653,31 +2979,266 @@ details ul {
     margin-left: auto;
   }
 
+  .fan {
+    grid-auto-flow: row;
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+
+  .fan > * {
+    padding: 9% 18% 13%;
+  }
+
+  .fan > * + * {
+    margin: -6% 0 0;
+  }
+
+  .fan > :nth-child(odd),
+  .fan > :first-child {
+    top: 0;
+    left: -4%;
+  }
+
+  .fan > :nth-child(even),
+  .fan > :last-child:nth-child(even) {
+    top: 0;
+    left: 4%;
+  }
+
+  .idea .fan,
+  .checks .fan {
+    grid-auto-flow: column;
+  }
+
+  .idea .fan > *,
+  .checks .fan > * {
+    padding: 10% 14% 18%;
+    margin-top: 0;
+  }
+
+  .idea .fan > * > svg:not(.petal) {
+    height: 12rem;
+  }
+
+  .two-ways > a {
+    min-height: 11rem;
+    padding: var(--s6) 8% var(--s6) 13%;
+  }
+
+  .two-ways > a > svg:not(.petal),
+  .stems .portrait {
+    width: 6.5rem;
+    height: 9rem;
+  }
+
+  .stems .portrait + .portrait {
+    display: none;
+  }
+
+  .levels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s12);
+  }
+
+  .level:nth-child(even) {
+    translate: none;
+  }
+
+  .levels {
+    padding-bottom: 0;
+  }
+
+  .level-flower a {
+    min-height: 10.75rem;
+  }
+
+  .level-flower a > svg:not(.petal) {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .level-flower strong {
+    font-size: var(--text-sm);
+  }
+
+  .level-flower .flower-heart {
+    width: 3.75rem;
+    height: 3.75rem;
+    font-size: var(--text-xs);
+  }
+
+  .hill {
+    --tall: 17rem;
+
+    height: calc(var(--tall) + 12.5rem);
+  }
+
+  .hill p {
+    font-size: var(--text-sm);
+  }
+
+  .tools {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .styles,
+  .idea:nth-of-type(n),
+  .puzzle,
+  .ikebana {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .idea:nth-of-type(n) > div:first-child {
+    order: 0;
+  }
+
+  .styles li:nth-child(even) {
+    translate: none;
+  }
+
+  .styles .on-petal > svg:not(.petal),
+  .puzzle .fan > * > svg:not(.petal) {
+    height: 16rem;
+  }
+
+  .flower-stage {
+    grid-template-columns: minmax(0, 1fr) 7rem;
+  }
+
+  .flower-stage > svg:not(.petal) {
+    height: 13rem;
+  }
+
   .bunches li,
   .surprise li {
     flex: 0 0 50%;
   }
 
-  .wall > .bunch-picture {
-    width: 100%;
+  .bunches,
+  .surprise {
+    padding-inline: var(--s2);
   }
 
   .gift {
     display: block;
   }
 
-  .gift-bouquet {
-    height: min(100vw, 60dvh);
+  .gift-flower {
+    height: min(110vw, 62dvh);
+  }
+}
+
+@media (max-width: 52rem) {
+  .bunches::before,
+  .surprise::before {
+    clip-path: ellipse(120% 100% at 47% 100%);
   }
 
-  .gift-card h1 {
-    font-size: var(--title-lg);
+  .bunches::before {
+    inset-block-start: 13rem;
+  }
+
+  .idea .fan,
+  .checks .fan {
+    width: 100%;
+  }
+
+  .workbench {
+    margin: 0;
+  }
+
+  .skill-heart {
+    margin-bottom: -4rem;
+  }
+
+  .skill ol {
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+  }
+
+  .skill li {
+    top: 0;
+    padding: 4.5rem 9% 16%;
+  }
+
+  .skill li:nth-child(even) {
+    top: 1.5rem;
+  }
+
+  .skill li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: 54%;
+    margin: 0 auto;
+    padding-top: 2rem;
+  }
+
+  .skill li .petal {
+    rotate: -24deg;
+  }
+
+  .skill li:nth-child(even) .petal {
+    rotate: 24deg;
+  }
+
+  .skill li:nth-child(n + 3) .petal {
+    rotate: none;
+  }
+
+  .big-flower {
+    aspect-ratio: auto;
+    margin-top: var(--s6);
+    padding-top: 9rem;
+  }
+
+  .big-flower ul {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .big-flower li {
+    position: relative;
+    min-height: 14rem;
+  }
+
+  .big-flower li:nth-child(even) {
+    top: 3rem;
+  }
+
+  .big-flower .petal {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    rotate: none;
+    scale: 1 -1;
+    transform-origin: center;
+  }
+
+  .petal-text {
+    top: 56%;
+    left: 50%;
+  }
+
+  .big-flower .bunch-picture {
+    width: 7rem;
+    height: 7rem;
+  }
+
+  .big-flower > .flower-heart {
+    top: 4.25rem;
+    width: 11rem;
+    height: 8.5rem;
+  }
+
+  .big-flower > .flower-heart .bunch-picture {
+    width: 4.5rem;
+    height: 4.5rem;
   }
 }
 
 @media (max-width: 23rem) {
   .toolbar,
-  .tool-group {
+.tool-group {
     gap: 0;
   }
 
@@ -2686,8 +3247,9 @@ details ul {
     padding-inline: 0.1875rem;
   }
 
-  .site-header nav a {
-    font-size: var(--text-xs);
+  .site-header nav {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
   }
 
   .stem-count {
@@ -2697,9 +3259,13 @@ details ul {
 
 @media (prefers-reduced-motion: reduce) {
   *,
-  *::before,
-  *::after {
+*::before,
+*::after {
     transition: none !important;
+  }
+
+  .petal path {
+    animation: none;
   }
 
   /* A soft fade in place of the growing blooms. */

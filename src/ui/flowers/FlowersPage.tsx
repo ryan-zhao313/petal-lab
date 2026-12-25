@@ -6,6 +6,7 @@ import { openingTips } from '../../domain/openingTips';
 import type { StemAsset } from '../../domain/types';
 import { Chips } from '../Chips';
 import { Bloom, Leaves, Stalk } from '../drawing/Bloom';
+import { Petal } from '../drawing/Petal';
 import { stalkGapCm } from '../drawing/branchShapes';
 import { paperColor } from '../drawing/mixColor';
 import { StemPortrait } from '../drawing/StemPortrait';
@@ -100,7 +101,8 @@ function FlowerDetail({ stem }: { stem: StemAsset }) {
   const facts = flowerFacts[stem.id];
   return (
     <article className="flower-detail" aria-live="polite">
-      <div className="flower-stage wall" style={{ background: wallFor([paperColor(stem.colorHex), vaseHex(mug)!]) }}>
+      <div className="flower-stage on-petal">
+        <Petal index={2} color={wallFor([paperColor(stem.colorHex), vaseHex(mug)!])} />
         <StemPortrait stem={stem} />
         <SizePicture stem={stem} />
       </div>

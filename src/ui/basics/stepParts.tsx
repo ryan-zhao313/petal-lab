@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { catalog } from '../../domain/catalog';
 import { findStem } from '../builder/builderReducer';
 import { Bloom, Stalk } from '../drawing/Bloom';
 import { Paper } from '../drawing/Paper';
+import { Petal } from '../drawing/Petal';
 import { leaf } from '../drawing/paperShapes';
 import { VaseBack, VaseFront } from '../drawing/Vase';
 
@@ -55,7 +56,8 @@ export const Vase = ({ x, y, vaseId = 'classic-cylinder', children }: { x: numbe
 
 export const Guide = ({ d }: { d: string }) => <path d={d} fill="none" stroke="#16241c" strokeWidth={0.45} strokeDasharray="1.4 1.2" />;
 export const Arrow = ({ d, head }: { d: string; head: string }) => <path d={`${d}${head}`} fill="none" stroke="#16241c" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" />;
-export const Table = ({ y }: { y: number }) => <rect x={0} y={y} width={60} height={60 - y} fill="var(--table)" />;
+/** A round table top, seen from a little above. */
+export const Table = ({ y }: { y: number }) => <path d={`M5 ${y + 0.4}C12 ${y - 2.6} 46 ${y - 3} 55 ${y + 0.2}C58 ${y + 3.4} 40 ${y + 5} 28 ${y + 4.8}C14 ${y + 4.6} 1 ${y + 3} 5 ${y + 0.4}Z`} fill="var(--table)" />;
 
 export interface Skill {
   title: string;
@@ -63,17 +65,27 @@ export interface Skill {
   steps: readonly { picture: ReactNode; caption: string }[];
 }
 
-/** One job, taught in a row of pictures on a 60 by 60 frame. */
-export function SkillSteps({ title, text, steps }: Skill) {
+/** Each job is one flower with its own color. */
+const FLOWER_COLORS = ['rose', 'bluebell', 'poppy', 'lilac', 'buttercup', 'cosmos'];
+
+/** Turns a petal so its narrow end points at the heart above the middle of the row. */
+function hangFromHeart(place: number, count: number): CSSProperties {
+  const across = (place - (count - 1) / 2) / count;
+  return { '--turn': `${-Math.atan(across * 3.6) * 42}deg`, '--rise': Math.abs(across) } as CSSProperties;
+}
+
+/** One job, taught on a fan of petals. Each picture is 60 by 60. */
+export function SkillSteps({ title, text, steps, index }: Skill & { index: number }) {
   return (
-    <section className="skill">
-      <div>
+    <section className={`skill ${FLOWER_COLORS[index % FLOWER_COLORS.length]}`}>
+      <div className="skill-heart">
         <h2>{title}</h2>
         <p>{text}</p>
       </div>
-      <ol>
-        {steps.map(({ picture, caption }) => (
-          <li key={caption}>
+      <ol style={{ '--count': steps.length } as CSSProperties}>
+        {steps.map(({ picture, caption }, i) => (
+          <li key={caption} style={hangFromHeart(i, steps.length)}>
+            <Petal index={i + index} />
             <svg viewBox="0 0 60 60" aria-hidden="true">
               {picture}
             </svg>

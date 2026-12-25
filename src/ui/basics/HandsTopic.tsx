@@ -80,7 +80,6 @@ const skills: readonly Skill[] = [
         caption: 'Untie the bunch and lay everything flat.',
         picture: (
           <>
-            <Table y={0} />
             <Flower id="ruscus" x={13} y={16} turn={-38} length={32} />
             <Flower id="carnation" x={24} y={11} turn={-14} length={38} />
             <Flower id="waxflower" x={48} y={13} turn={34} length={34} />
@@ -95,7 +94,6 @@ const skills: readonly Skill[] = [
         caption: 'Make four piles: big, medium, small and leaves.',
         picture: (
           <>
-            <Table y={0} />
             <Flower id="peony" x={9} y={16} length={34} />
             {[-1, 1].map((side) => (
               <Flower key={side} id="carnation" x={23.5 + side * 2.6} y={17 + side * 2} turn={side * 4} length={32} />
@@ -113,7 +111,6 @@ const skills: readonly Skill[] = [
         caption: 'Look for a gap. A missing pile is what your bouquet needs.',
         picture: (
           <>
-            <Table y={0} />
             <Flower id="peony" x={9} y={16} length={34} />
             {[-1, 1].map((side) => (
               <Flower key={side} id="carnation" x={23.5 + side * 2.6} y={17 + side * 2} turn={side * 4} length={32} />
@@ -312,4 +309,4 @@ const skills: readonly Skill[] = [
   },
 ];
 
-export const HandsTopic = () => skills.map((skill) => <SkillSteps key={skill.title} {...skill} />);
+export const HandsTopic = () => skills.map((skill, i) => <SkillSteps key={skill.title} index={i} {...skill} />);

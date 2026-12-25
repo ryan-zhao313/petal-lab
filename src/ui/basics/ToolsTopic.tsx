@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { darken, lighten } from '../drawing/mixColor';
+import { Petal } from '../drawing/Petal';
 import { Bow } from '../drawing/Wrapping';
 import { Flower, Snips, Table, Vase } from './stepParts';
 
@@ -101,11 +102,14 @@ const tools: readonly { name: string; text: string; picture: ReactNode }[] = [
 
 export const ToolsTopic = () => (
   <ul className="tools">
-    {tools.map(({ name, text, picture }) => (
+    {tools.map(({ name, text, picture }, i) => (
       <li key={name}>
-        <svg viewBox="0 0 60 60" aria-hidden="true">
-          {picture}
-        </svg>
+        <div className="on-petal">
+          <Petal index={i} />
+          <svg viewBox="0 0 60 60" aria-hidden="true">
+            {picture}
+          </svg>
+        </div>
         <h2>{name}</h2>
         <p>{text}</p>
       </li>

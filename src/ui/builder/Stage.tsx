@@ -171,7 +171,7 @@ export function Stage({ bouquet, selected, pointedRule, style, row, dispatch }: 
       onPointerUp={release}
       onPointerCancel={endDrag}
     >
-      <rect className="stage-table" x={-300} y={baseHeightCm} width={600} height={300} />
+      <path className="stage-table" d={`M-300 ${baseHeightCm + 14}C-120 ${baseHeightCm + 6} -40 ${baseHeightCm} 0 ${baseHeightCm}C46 ${baseHeightCm} 120 ${baseHeightCm + 5} 300 ${baseHeightCm + 18}V300H-300Z`} />
       {pointedRule?.part === 'proportion' && <HeightBand heightCm={baseHeightCm} range={base.idealHeightRatio} left={parseFloat(frame)} />}
       {style && <SchoolLines bouquet={bouquet} style={style} />}
       <BouquetScene

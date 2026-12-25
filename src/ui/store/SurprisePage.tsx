@@ -31,7 +31,7 @@ export function SurprisePage({ surprise }: { surprise: Surprise }) {
         </PageHead>
         <ul className="surprise">
           <li>
-            <span className="wall">
+            <span className="in-bucket">
               <VasePortrait vase={vase} />
             </span>
             <span>{vase.name}</span>

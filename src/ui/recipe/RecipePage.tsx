@@ -4,6 +4,8 @@ import { careSteps } from '../../domain/flowerGuide';
 import { decodeGift } from '../../domain/gift';
 import { cutListOf } from '../../domain/recipe';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
+import { Petal } from '../drawing/Petal';
+import { wallForBouquet } from '../drawing/walls';
 import { GiftPage } from '../gift/GiftPage';
 import { savePicture } from './savePicture';
 
@@ -27,8 +29,11 @@ export function RecipePage({ link }: { link: string }) {
 
   return (
     <article className="page recipe">
-      <div ref={pictureRef}>
-        <BouquetDrawing bouquet={bouquet} />
+      <div className="on-petal">
+        <Petal index={0} color={wallForBouquet(bouquet)} />
+        <div ref={pictureRef}>
+          <BouquetDrawing bouquet={bouquet} />
+        </div>
       </div>
       <div>
         <h1>Bouquet recipe</h1>

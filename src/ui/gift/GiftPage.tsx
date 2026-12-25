@@ -1,5 +1,6 @@
 import { decodeGift } from '../../domain/gift';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
+import { Petal } from '../drawing/Petal';
 import { PageHead } from '../PageHead';
 
 export function GiftPage({ link }: { link: string }) {
@@ -23,7 +24,12 @@ export function GiftPage({ link }: { link: string }) {
   const { bouquet, to, from, note } = gift;
   return (
     <article className="gift">
-      <BouquetDrawing bouquet={bouquet} className="gift-bouquet" />
+      <div className="gift-flower rose">
+        <Petal index={0} kind="slim" />
+        <Petal index={1} kind="slim" />
+        <Petal index={2} kind="slim" />
+        <BouquetDrawing bouquet={bouquet} className="gift-bouquet" />
+      </div>
       <div className="gift-card">
         <h1>{to ? `For ${to}` : 'A bouquet for you'}</h1>
         {note && <p className="gift-note">{note}</p>}

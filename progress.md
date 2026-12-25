@@ -309,3 +309,13 @@ None.
 - Assumption: the five-stem start and the wall colors are our own choices, not from a source.
 - When every rule is good, the coach says there is nothing to fix.
 - Lint, types, 448 unit tests, build and 101 browser runs pass (1 skipped).
+
+**2026-12-24, Task 83: The page is a flower**
+- The owner found the shop look too boxy and regular, with harsh picture edges, white gaps between tiles and less color than before.
+- Three directions were mocked up with the real flowers: rolling hills, pictures on loose petals, and a page shaped like one big flower. The third became the look, and the hills became Designs.
+- Every page now sits on its own colored paper. No picture has a frame. Steps, lessons and challenges are petals around a heart.
+- Cut: one-line descriptions in the lesson and challenge lists (each page still has its own), the square walls, and the lines around the bench.
+- Assumption: with a flower per level, a passed petal turns its full color, so progress shows without more words.
+- Assumption: designs are planted on the hill whose color shows them best, so their order on the page changes a little.
+
+- Lint, types, 449 unit tests, build and 101 browser runs pass (1 skipped).

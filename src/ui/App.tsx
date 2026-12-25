@@ -54,7 +54,7 @@ export function App() {
   }, [route]);
 
   return (
-    <>
+    <div className="site" data-section={isGift ? 'gift' : (current || 'bench')} data-topic={current === 'basics' ? id : undefined}>
       <header className="site-header">
         <a className="brand" href="#/">
           PetalLab
@@ -71,7 +71,7 @@ export function App() {
       <main>
         <BarEnd value={barEnd}>{isGift ? <GiftPage link={route.slice(GIFT_PREFIX.length)} /> : <Page section={section} id={id} />}</BarEnd>
       </main>
-    </>
+    </div>
   );
 }
 
