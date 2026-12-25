@@ -133,9 +133,6 @@ function FlowerDetail({ stem }: { stem: StemAsset }) {
           <a className="button" href="#/basics/fresh">
             Keep flowers fresh
           </a>
-          <a className="button" href="#/basics/open">
-            Help a bud open
-          </a>
         </p>
       </div>
       <SizePicture stem={stem} />

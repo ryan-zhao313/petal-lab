@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useId, type CSSProperties, type ReactNode } from 'react';
 import { catalog } from '../../domain/catalog';
 import { findRibbon, findWrap } from '../../domain/finish';
 import { placeHeads, resolveStem } from '../../domain/geometry';
@@ -11,7 +11,7 @@ import { STEM_ROLES, type Bouquet, type PlacedStem, type StemAsset } from '../..
 import { StemHead, StemLeaves, StemLine } from './StemDrawing';
 import { VaseBack, VaseFront } from './Vase';
 import { footRadiusCm } from './vaseShapes';
-import { Bow, WrapBack, WrapFront } from './Wrapping';
+import { Bow, insideWrap, WrapBack, WrapFront, wrapAround } from './Wrapping';
 
 export const STAGE_WIDTH_CM = 84;
 export const STAGE_HEIGHT_CM = 80;
@@ -99,10 +99,10 @@ export function BouquetScene({ bouquet, row = null, renderHead = (head) => head 
   const wrap = placedStems.length > 0 ? findWrap(bouquet.wrapId) : undefined;
   const ribbon = findRibbon(bouquet.ribbonId);
   const heads = placeHeads(bouquet.stems, catalog.stems, depthCm);
-  const wrapSize = {
-    halfWidth: Math.max(9, ...heads.map(({ x, stem }) => Math.abs(x) + stem.headDiameterCm / 2)) + 1.5,
-    height: Math.max(12, (vase?.rimDiameterCm ?? 0) / 2 + 2, ...heads.map(({ y }) => y)),
-  };
+  const wrapShape = wrapAround(heads);
+  const wrapId = useId();
+  /** Changes when the paper or bow does, or has to grow, and that plays their small settling move again. */
+  const rustle = [bouquet.wrapId, bouquet.ribbonId, Math.round(wrapShape.left.reach), Math.round(wrapShape.right.reach)].join(' ');
 
   const main = mainLean(bouquet.stems.flatMap(({ lean }) => lean ?? []));
   const isCrossed = ({ lean }: PlacedStem) => lean !== undefined && lean !== main;
@@ -115,25 +115,46 @@ export function BouquetScene({ bouquet, row = null, renderHead = (head) => head 
     <>
       <ellipse cy={baseHeightCm} rx={vase ? vase.rimDiameterCm * 0.75 : 9} ry={0.9} fill="#2b4149" fillOpacity={0.16} />
       {vase && <VaseBack vase={vase} />}
-      {wrap && <WrapBack hex={wrap.hex} size={wrapSize} />}
+      {wrap && (
+        <g key={`back ${rustle}`} className="wrap-paper">
+          <WrapBack hex={wrap.hex} shape={wrapShape} />
+        </g>
+      )}
       {crossedLast.map(({ index, stem, props }) => (
         <g key={index} opacity={fade(props.placed, stem)}>
           <StemLine {...props} isCrossed={isCrossed(props.placed)} />
         </g>
       ))}
       {vase && <VaseFront vase={vase} />}
-      {keepsLeaves(placedStems).map(({ index, stem, props }) => (
-        <g key={index} opacity={fade(props.placed, stem)}>
-          <StemLeaves {...props} />
+      {wrap && (
+        <clipPath id={wrapId}>
+          <path d={insideWrap(wrapShape)} />
+        </clipPath>
+      )}
+      <g clipPath={wrap && `url(#${wrapId})`}>
+        {keepsLeaves(placedStems).map(({ index, stem, props }) => (
+          <g key={index} opacity={fade(props.placed, stem)}>
+            <StemLeaves {...props} />
+          </g>
+        ))}
+        {backToFront.map(({ index, stem, props }, order) => (
+          <g key={index} className="head" style={{ '--order': order } as CSSProperties}>
+            {renderHead(<StemHead {...props} isFar={rowOf(props.placed, stem) === 'back'} />, props.placed, stem, index)}
+          </g>
+        ))}
+      </g>
+      {wrap && (
+        <g key={`front ${rustle}`} className="wrap-paper">
+          <WrapFront hex={wrap.hex} shape={wrapShape} />
         </g>
-      ))}
-      {backToFront.map(({ index, stem, props }, order) => (
-        <g key={index} className="head" style={{ '--order': order } as CSSProperties}>
-          {renderHead(<StemHead {...props} isFar={rowOf(props.placed, stem) === 'back'} />, props.placed, stem, index)}
+      )}
+      {!vase && placedStems.length > 0 && (
+        <g transform={`scale(${wrapShape.bowScale})`}>
+          <g key={`bow ${rustle}`} className="wrap-bow">
+            <Bow hex={ribbon.hex} isTwine={ribbon.id === 'twine'} />
+          </g>
         </g>
-      ))}
-      {wrap && <WrapFront hex={wrap.hex} size={wrapSize} />}
-      {!vase && placedStems.length > 0 && <Bow hex={ribbon.hex} isTwine={ribbon.id === 'twine'} />}
+      )}
     </>
   );
 }

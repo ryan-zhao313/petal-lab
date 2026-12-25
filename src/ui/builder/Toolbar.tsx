@@ -11,13 +11,13 @@ interface Props {
 interface ToolbarProps extends Props {
   /** A phone has room for the few tools that matter most. */
   isPhone: boolean;
-  /** False when the flowers find their own places, so only their length can be changed. */
-  canLean: boolean;
+  /** False when the flowers find their own places, so their shape is not the player's to change. */
+  canShape: boolean;
   /** Stands after the tools, such as the colors. */
   children?: ReactNode;
 }
 
-export function Toolbar({ state, isPhone, canLean, dispatch, children }: ToolbarProps) {
+export function Toolbar({ state, isPhone, canShape, dispatch, children }: ToolbarProps) {
   const { bouquet, selected } = state;
   const placed = selected === null ? undefined : bouquet.stems[selected];
 
@@ -29,14 +29,14 @@ export function Toolbar({ state, isPhone, canLean, dispatch, children }: Toolbar
         </p>
       ) : (
         <div className="tool-group" role="group" aria-label="Selected stem">
-          {canLean && (
+          {canShape && (
             <>
               <Tool icon="leanLeft" label="Left" onClick={() => dispatch({ type: 'nudge', tiltDeg: -5 })} />
               <Tool icon="leanRight" label="Right" onClick={() => dispatch({ type: 'nudge', tiltDeg: 5 })} />
+              <Tool icon="shorter" label="Trim" onClick={() => dispatch({ type: 'nudge', lengthCm: -2 })} />
+              <Tool icon="longer" label="Longer" onClick={() => dispatch({ type: 'nudge', lengthCm: 2 })} />
             </>
           )}
-          <Tool icon="shorter" label="Trim" onClick={() => dispatch({ type: 'nudge', lengthCm: -2 })} />
-          <Tool icon="longer" label="Longer" onClick={() => dispatch({ type: 'nudge', lengthCm: 2 })} />
           {!isPhone && (
             <>
               <Tool
@@ -48,7 +48,7 @@ export function Toolbar({ state, isPhone, canLean, dispatch, children }: Toolbar
               <Tool icon="toFront" label="Front" disabled={placed.row === 'front'} onClick={() => dispatch({ type: 'moveRow', step: 1 })} />
             </>
           )}
-          {canLean && bouquet.vaseId === null && <Tool icon="flip" label="Flip" onClick={() => dispatch({ type: 'flipLean' })} />}
+          {canShape && bouquet.vaseId === null && <Tool icon="flip" label="Flip" onClick={() => dispatch({ type: 'flipLean' })} />}
           <Tool icon="remove" label="Remove" onClick={() => dispatch({ type: 'remove' })} />
         </div>
       )}

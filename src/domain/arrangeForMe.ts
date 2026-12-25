@@ -5,20 +5,22 @@ import { STEM_ROLES, type Bouquet, type GradingRubric, type PlacedStem, type Sto
 
 /**
  * Stands the same flowers in the best shape we know for the vase. It gives back the bouquet it was given when none of
- * them scores higher, so pressing the button never makes a bouquet worse.
+ * them scores higher, so arranging never makes a bouquet worse.
  */
 export function arrangeForMe(bouquet: Bouquet, rubric: GradingRubric, stock?: Stock): Bouquet {
-  const roleOf = ({ stemId }: PlacedStem) => STEM_ROLES.indexOf(catalog.stems.find(({ id }) => id === stemId)!.role);
-  const asPicked = bouquet.stems.map(nameWithColor);
-  const bigOnesFirst = bouquet.stems.toSorted((a, b) => roleOf(a) - roleOf(b)).map(nameWithColor);
+  const roleOf = (index: number) => STEM_ROLES.indexOf(catalog.stems.find(({ id }) => id === bouquet.stems[index]!.stemId)!.role);
+  const asPicked = bouquet.stems.map((_, index) => index);
+  const bigOnesFirst = asPicked.toSorted((a, b) => roleOf(a) - roleOf(b));
 
   let best = { total: scoreBouquet(bouquet, catalog, rubric, stock).total, bouquet };
-  for (const next of [
-    arrangeDome(bouquet.vaseId, bigOnesFirst, BY_HAND),
-    arrangeDome(bouquet.vaseId, asPicked, BY_HAND),
-    arrangeDome(bouquet.vaseId, bigOnesFirst),
-  ]) {
-    const arranged = { ...bouquet, stems: next.stems };
+  for (const [order, looseness] of [[bigOnesFirst, BY_HAND], [asPicked, BY_HAND], [bigOnesFirst]] as const) {
+    const { stems } = arrangeDome(
+      bouquet.vaseId,
+      order.map((index) => nameWithColor(bouquet.stems[index]!)),
+      looseness,
+    );
+    // Back in the order they were picked, so the chosen flower stays the chosen one.
+    const arranged = { ...bouquet, stems: asPicked.map((index) => stems[order.indexOf(index)]!) };
     const { total } = scoreBouquet(arranged, catalog, rubric, stock);
     if (total > best.total) best = { total, bouquet: arranged };
   }

@@ -99,7 +99,8 @@ test('every shelf fits on one screen, so nobody has to scroll to find a flower o
   await forEachShelf(page, () => expect(page.locator('.places')).toBeInViewport({ ratio: 1 }));
 });
 
-test('pointing at a rule lights up its stems and fades the rest', async ({ page }) => {
+test('pointing at a rule lights up its stems and fades the rest', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Phones arrange the flowers, so they show no Height rule');
   await page.getByRole('button', { name: 'Peony', exact: true }).click();
   await page.getByRole('button', { name: 'Leaves', exact: true }).click();
   await page.getByRole('button', { name: 'Salal', exact: true }).click();
@@ -123,7 +124,8 @@ test('an ikebana bowl is scored by the chosen school and stays out of the bouque
   await expect(tip).toHaveText('Shu is 54 cm. Ohara would trim it to about 36 cm.');
 
   await page.getByRole('link', { name: 'Bouquet bar' }).click();
-  await expect(page.getByText(/^0 of \d+ stems/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Bouquet bar' })).toBeAttached();
+  await expect(page.locator('.stem')).toHaveCount(0);
 });
 
 test('a flower behind others can be reached by tapping again, or by showing its row', async ({ page, isMobile }) => {

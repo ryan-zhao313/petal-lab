@@ -766,27 +766,33 @@ svg {
   cursor: default;
 }
 
-.arrange {
-  position: absolute;
-  right: var(--s2);
-  bottom: var(--s2);
-  display: flex;
-  align-items: center;
-  gap: var(--s1);
-  min-height: 2.75rem;
-  padding: 0 var(--s3);
-  border: 0;
-  border-radius: var(--leaf);
-  background: var(--paper);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  cursor: pointer;
+/* Paper and bow give a small rustle around the tie, which is at 0,0. */
+.stage .wrap-paper {
+  animation: paper-settle 520ms var(--ease) backwards;
 }
 
-.arrange:disabled {
-  background: none;
-  color: var(--ink);
-  cursor: default;
+.stage .wrap-bow {
+  animation: bow-settle 700ms var(--ease) backwards;
+}
+
+@keyframes paper-settle {
+  from {
+    transform: scale(0.93, 0.97) rotate(-1.5deg);
+  }
+
+  55% {
+    transform: scale(1.02, 1) rotate(0.6deg);
+  }
+}
+
+@keyframes bow-settle {
+  from {
+    transform: scale(0.8) rotate(-9deg);
+  }
+
+  50% {
+    transform: scale(1.05) rotate(4deg);
+  }
 }
 
 /* The back row on top and the front row below, as they stand in the vase. */
@@ -2174,6 +2180,10 @@ details ul {
     padding-left: var(--s2);
   }
 
+  .history button:last-child {
+    display: none;
+  }
+
   .toolbar .swatches {
     position: static;
     flex-flow: row;
@@ -2293,6 +2303,11 @@ details ul {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .stage .wrap-paper,
+  .stage .wrap-bow {
+    animation: none;
+  }
+
   /* A soft fade in place of the growing blooms. */
   .gift .head {
     animation: fade 500ms ease-out backwards;

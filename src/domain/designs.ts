@@ -4,12 +4,6 @@ import type { Bouquet } from './types';
 export const MOMENTS = ['Birthday', 'Thank you', 'Romance', 'Sympathy', 'Dinner table', 'At home', 'Holiday'] as const;
 export type Moment = (typeof MOMENTS)[number];
 
-export const SIZES = ['Small', 'Medium', 'Large'] as const;
-export type Size = (typeof SIZES)[number];
-
-/** Small sits on a desk, medium on a table and large in a hall. */
-export const sizeOf = ({ stems }: Bouquet): Size => (stems.length <= 8 ? 'Small' : stems.length <= 14 ? 'Medium' : 'Large');
-
 interface Design {
   id: string;
   name: string;

@@ -33,7 +33,7 @@ test.each([['classic-cylinder'], ['low-bowl'], [null]])('flowers in %s get a goo
   const picked = pick(vaseId, MIXED);
   const arranged = arrangeForMe(picked, rubric);
   expect(totalOf(arranged)).toBeGreaterThan(totalOf(picked));
-  expect(arranged.stems.map(({ stemId }) => stemId).sort()).toEqual([...MIXED].sort());
+  expect(arranged.stems.map(({ stemId }) => stemId)).toEqual(MIXED);
 });
 
 test('colors, paper and ribbon stay as they were chosen', () => {

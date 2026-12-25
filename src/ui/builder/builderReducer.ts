@@ -1,10 +1,11 @@
 import { catalog } from '../../domain/catalog';
 import { addStem } from '../../domain/arrange';
+import { arrangeForMe } from '../../domain/arrangeForMe';
 import type { Point } from '../../domain/geometry';
 import { MAX_STEMS } from '../../domain/parseBouquet';
 import { aimStem, cutStem, moveToVase, tiltStem } from '../../domain/placement';
 import { ROWS, rowOf, type Row } from '../../domain/rows';
-import type { Bouquet, PlacedStem } from '../../domain/types';
+import type { Bouquet, GradingRubric, PlacedStem, Stock } from '../../domain/types';
 
 const MAX_UNDO_STEPS = 100;
 
@@ -26,6 +27,8 @@ export type BuilderAction =
   | { type: 'select'; index: number | null }
   | { type: 'setVase'; vaseId: string | null }
   | { type: 'finish'; wrapId?: string; ribbonId?: string }
+  /** Does the change and arranges the flowers after it, as one step to undo. */
+  | { type: 'arranged'; change: BuilderAction; rubric: GradingRubric; stock?: Stock }
   | { type: 'load'; bouquet: Bouquet }
   | { type: 'undo' }
   | { type: 'redo' };
@@ -104,6 +107,10 @@ export function builderReducer(state: BuilderState, action: BuilderAction): Buil
       const { wrapId, ribbonId } = action;
       const stems = bouquet.vaseId === null ? bouquet.stems : moveToVase(bouquet.stems, null);
       return commitChange({ vaseId: null, stems, ...(wrapId && { wrapId }), ...(ribbonId && { ribbonId }) });
+    }
+    case 'arranged': {
+      const next = builderReducer(state, action.change);
+      return next.bouquet === bouquet ? next : { ...next, bouquet: arrangeForMe(next.bouquet, action.rubric, action.stock) };
     }
     case 'load':
       return commit(action.bouquet, null);

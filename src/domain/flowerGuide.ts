@@ -331,9 +331,7 @@ export const careSteps = [
 
 export const buyingTips = [
   { title: 'Squeeze a rose', text: 'Press gently just below the petals. Firm is fresh, and soft is already old.' },
-  { title: 'Look at the leaves', text: 'Leaves age before flowers do. Yellow or slimy leaves mean the bunch has stood too long.' },
   { title: 'Choose buds that show color', text: 'Half-open flowers give you the most days. Tight green buds may never open.' },
-  { title: 'Check the bucket', text: 'Cloudy water in the bucket means blocked stems. Pick a bunch from a clean one.' },
   { title: 'Buy them last', text: 'Get flowers at the end of the trip, and never leave them in a hot car.' },
 ] as const;
 

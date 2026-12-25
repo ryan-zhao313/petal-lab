@@ -92,7 +92,7 @@
   background: linear-gradient(90deg, #79b87f 55%, #5f9f69 0);
 }
 
-.home-neck {
+.home-bent-stem {
   display: none;
 }
 
@@ -219,52 +219,6 @@
 
 .home-idea:hover strong {
   color: var(--berry);
-}
-
-.home-strip .home-words {
-  min-height: calc(430 * var(--k));
-}
-
-.home-strip .home-words > * {
-  max-width: calc(480 * var(--k));
-}
-
-.home-below {
-  position: relative;
-  padding: calc(60 * var(--k)) 0 calc(250 * var(--k));
-}
-
-/* The rim of the vase. */
-.home-below::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: calc(var(--at) - 100cqw);
-  left: calc(-1 * var(--edge));
-  border-top: calc(4 * var(--k)) dashed var(--ink);
-}
-
-.home-below p {
-  max-width: calc(320 * var(--k));
-}
-
-/* One unit of the picture is 20 units of the page. */
-.home-leaves {
-  position: absolute;
-  top: 0;
-  left: calc(var(--at) - var(--edge));
-  width: calc(180 * var(--k));
-  overflow: visible;
-  pointer-events: none;
-}
-
-.home-leaves[data-seen='false'] .falling-leaf,
-.home-leaves[data-seen='false'] .falling-leaf g {
-  animation: none;
-}
-
-.home-leaves .falling-leaf {
-  --gone: 0;
 }
 
 /* A leaf bends at its joint, lets go, and sways down. Falling, swaying and turning each keep their own time. */
@@ -839,11 +793,6 @@
   margin: 0 auto;
   padding: 0 var(--s2) var(--s6);
   line-height: 1.3;
-}
-
-.counter .designs-empty {
-  width: auto;
-  margin: calc(var(--tall) + 3rem) 2rem 0;
 }
 
 /* Flowers: one flower at a time, bigger than the page. */
@@ -1488,25 +1437,23 @@
   }
 
   .home-stem {
-    top: calc(450 * var(--k));
-    width: calc(13 * var(--k));
-    bottom: calc(90 * var(--k));
+    display: none;
   }
 
   /* The stem leaves the bloom from its middle and bends over to the left edge. */
-  .home-neck {
+  .home-bent-stem {
     position: absolute;
     top: calc(215 * var(--k));
     left: calc(var(--at) - 6.5 * var(--k));
     display: block;
     width: calc(120 * var(--k));
-    height: calc(235 * var(--k));
+    height: calc(100% - 273 * var(--k));
     fill: none;
     stroke: #5f9f69;
     stroke-width: 13;
   }
 
-  .home-neck path:last-child {
+  .home-bent-stem path:last-child {
     stroke: #79b87f;
     stroke-width: 7.15;
   }
@@ -1551,8 +1498,14 @@
 
   .home-idea:nth-child(n) {
     display: block;
+    justify-self: start;
     width: calc(300 * var(--k));
     margin: calc(30 * var(--k)) 0 0 -2.25rem;
+  }
+
+  /* Two are enough before the vase. The rest are under See every design. */
+  .home-idea:nth-of-type(n + 3) {
+    display: none;
   }
 
   .home-idea > svg:first-child {
@@ -1566,39 +1519,6 @@
 
   .home-idea strong {
     font-size: calc(24 * var(--k));
-  }
-
-  .home-strip .home-words {
-    min-height: calc(330 * var(--k));
-  }
-
-  .home-strip .home-words > * {
-    max-width: none;
-  }
-
-  .home-below {
-    padding: calc(300 * var(--k)) 0 4rem;
-  }
-
-  .home-below::before {
-    right: -1rem;
-    left: -10rem;
-  }
-
-  /* There is no room to the left of the stem. */
-  .home-leaves {
-    left: -2.25rem;
-    width: calc(108 * var(--k));
-  }
-
-  .home-leaves .falling-leaf {
-    --side: 1 !important;
-    --drop: 7px !important;
-  }
-
-  .home-leaves > :first-child,
-  .home-leaves > :nth-child(even):not(:nth-child(2)) {
-    display: none;
   }
 
   .home .home-vase {
@@ -1649,6 +1569,11 @@
 
   .home-flowers .head-picture {
     width: calc(72 * var(--k));
+  }
+
+  /* Its size is in the facts above. */
+  .size-picture {
+    display: none;
   }
 
   .meadow {

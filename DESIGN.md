@@ -14,16 +14,16 @@ Looks that were tried and dropped, so do not bring them back: cream and sage (lo
 
 All of them live at the top of `src/styles.css`. Use the variable, never the raw value.
 
-| Variable | Use |
-| --- | --- |
-| `--ground` | The page itself, one color per page. Never white, never cream |
-| `--paper` | Small labels and plain buttons |
-| `--ink`, `--ink-soft` | Plum text, second-level text |
-| `--berry`, `--berry-deep` | The main button |
-| `--green` | A passed rule and guide lines, never decoration |
-| `--mark` | The chosen item and the current step |
-| `--red` | Only for a rule that needs work, a crossed stem and an error |
-| `--table`, `--stem`, `--leaf-green` | Wood, stems and leaves in a layout |
+| Variable                            | Use                                                           |
+| ----------------------------------- | ------------------------------------------------------------- |
+| `--ground`                          | The page itself, one color per page. Never white, never cream |
+| `--paper`                           | Small labels and plain buttons                                |
+| `--ink`, `--ink-soft`               | Plum text, second-level text                                  |
+| `--berry`, `--berry-deep`           | The main button                                               |
+| `--green`                           | A passed rule and guide lines, never decoration               |
+| `--mark`                            | The chosen item and the current step                          |
+| `--red`                             | Only for a rule that needs work, a crossed stem and an error  |
+| `--table`, `--stem`, `--leaf-green` | Wood, stems and leaves in a layout                            |
 
 **Behind a flower's portrait** `src/ui/drawing/walls.ts` picks a paper that keeps clear of its colors. The portrait itself is framed by measuring the drawing, so no petal or leaf is ever cut off.
 
@@ -54,7 +54,7 @@ All three are open source (OFL) and served by the app. Nothing loads from anothe
 
 Page layouts live in `src/layouts.css`, one block per page. Shared pieces live in `src/styles.css`.
 
-- **Home** is one peony stem from top to bottom. Four designs stand on its leaves, the lower leaves fall off at the water line, and the stem ends in a vase the visitor can fill. "Keep arranging" opens those flowers at the bench. On phones the stem bends out of the bloom and runs down the left side.
+- **Home** is one peony stem from top to bottom. Four designs stand on its leaves, two on a phone, and the stem ends in a vase the visitor can fill. It invites and never teaches: chores and warnings belong in How to. "Keep arranging" opens those flowers at the bench. On phones the stem bends out of the bloom and runs down the left side.
 - **Lessons** is a meadow. Six flowers, one per level, stand at rising heights and grow as lessons are passed. The chosen level's lessons are in the ground below.
 - **Challenges** is a wreath in the middle of the page, with the title in the corner it leaves free. It has one flower per challenge and a bow for Surprise bunch. The middle shows the chosen one.
 - **Designs** is one long counter that slides sideways, all at one scale. It draws twelve at a time.
@@ -62,6 +62,8 @@ Page layouts live in `src/layouts.css`, one block per page. Shared pieces live i
 - **How to** has a dahlia at the left edge with the topics around it. On phones the topics are two rows of words.
 - **The bench** is at `#/bar`: shelf, stage, coach.
 - **The studio** has a top bar (menu, stem count), a shelf, the stage and one coach panel. Nothing else.
+- **Paper and bow** are shaped by the flowers inside them: each side reaches past its widest bloom, the rim rises and dips with the heads, and a bigger bunch gets a bigger bow. No bloom ever hangs below the paper. They rustle a little when they change.
+- **Say it once.** A page never repeats a tip, a link or a count that another part of it shows, and a count of zero is not shown.
 - **The shelf** has four sections (Flowers, Leaves, Vases, Wrap), each with a row of chips. Nine pictures to a page, or eight on a phone. It never scrolls. Long lists get pages.
 - **The coach** shows the score as a potted peony that grows and opens fully at 90, with the number on the pot, one thing to do next, and one row per rule with a word and a mark. When every rule says Good, it says "Nothing to fix". Clicking a rule opens the reason. Under a lesson the plant gets small. It always says what to add, never what to take out unless blooms are hidden. Pointing at a rule lights up its stems on the stage.
 - **Hand-tied stems** sweep one way below the tie. A crossed stem kicks out on the other side, and keeps its red ring while selected, so Flip always changes the picture.
@@ -78,7 +80,7 @@ Page layouts live in `src/layouts.css`, one block per page. Shared pieces live i
 - **The color wheel** follows the hand exactly. Its flowers hang on springs: they trail, swing past and settle, and make room for the pointer. Facing flowers match, so each color is spread evenly. It only moves when the player moves it, so it also moves with reduced motion on.
 - **A job in How to** is one big picture with its steps beside it. Pressing a step, or Next step, changes the picture.
 - At 390px the stage and its tools stay on top, the shelf comes under them and the coach comes last.
-- **On a phone nobody places a flower by hand**, because the vase is smaller than a thumb. Tap a flower to trim it, make it longer, recolor it or take it out. "Arrange for me" finds the best shape and never lowers the score, and the coach points to it instead of asking to lean a stem. Lessons keep Left, Right and Flip, because that is what they teach. Only an ikebana bowl can be dragged, because three stems on three lines are the whole task.
+- **On a phone nobody places a flower by hand**, because the vase is smaller than a thumb. The flowers arrange themselves after every change, as one step to undo, and a bouquet someone opened stays as it is until they change it. Tap a flower to recolor it or take it out. The coach only talks about which flowers to choose. Lessons keep Left, Right and Flip, because that is what they teach. Only an ikebana bowl can be dragged, because three stems on three lines are the whole task.
 - **Phone browsers float their own buttons over the bottom of the page.** Nothing is fixed there, the bench fits above them, and every page can scroll its last button clear of them (5.5rem).
 
 ## Words
@@ -101,20 +103,20 @@ Page layouts live in `src/layouts.css`, one block per page. Shared pieces live i
 
 ## Shared pieces, use these first
 
-| Piece | File | For |
-| --- | --- | --- |
-| `PictureGrid` | `src/ui/PictureGrid.tsx` | Any set of flowers, vases or papers to pick from |
-| `PageHead` | `src/ui/PageHead.tsx` | The title and its lead line |
-| `HeadPicture` | `src/ui/drawing/HeadPicture.tsx` | One bloom without its stem |
-| `useGlide` | `src/ui/useGlide.ts` | A row that slides sideways by wheel or buttons |
-| `wallFor` | `src/ui/drawing/walls.ts` | The paper color behind a flower's portrait |
-| `lessonPicture`, `challengePicture` | `src/domain/pictures.ts` | The finished bouquet for a lesson or challenge |
-| `Icon` | `src/ui/Icon.tsx` | Tool buttons and rule marks only. Menus and facts are plain words |
-| `Chips` | `src/ui/Chips.tsx` | One choice from a few. Used in place of a dropdown |
-| `.button`, `.button.primary` | `src/styles.css` | Actions. One primary button per screen |
-| `PassedMark` | `src/ui/PassedMark.tsx` | A finished lesson, bowl or challenge |
-| `SkillSteps` | `src/ui/basics/stepParts.tsx` | Teaching one job, one picture at a time |
-| `BouquetDrawing`, `StemPortrait`, `VasePortrait` | `src/ui/drawing/` | Every picture of a flower or vase |
+| Piece                                            | File                             | For                                                               |
+| ------------------------------------------------ | -------------------------------- | ----------------------------------------------------------------- |
+| `PictureGrid`                                    | `src/ui/PictureGrid.tsx`         | Any set of flowers, vases or papers to pick from                  |
+| `PageHead`                                       | `src/ui/PageHead.tsx`            | The title and its lead line                                       |
+| `HeadPicture`                                    | `src/ui/drawing/HeadPicture.tsx` | One bloom without its stem                                        |
+| `useGlide`                                       | `src/ui/useGlide.ts`             | A row that slides sideways by wheel or buttons                    |
+| `wallFor`                                        | `src/ui/drawing/walls.ts`        | The paper color behind a flower's portrait                        |
+| `lessonPicture`, `challengePicture`              | `src/domain/pictures.ts`         | The finished bouquet for a lesson or challenge                    |
+| `Icon`                                           | `src/ui/Icon.tsx`                | Tool buttons and rule marks only. Menus and facts are plain words |
+| `Chips`                                          | `src/ui/Chips.tsx`               | One choice from a few. Used in place of a dropdown                |
+| `.button`, `.button.primary`                     | `src/styles.css`                 | Actions. One primary button per screen                            |
+| `PassedMark`                                     | `src/ui/PassedMark.tsx`          | A finished lesson, bowl or challenge                              |
+| `SkillSteps`                                     | `src/ui/basics/stepParts.tsx`    | Teaching one job, one picture at a time                           |
+| `BouquetDrawing`, `StemPortrait`, `VasePortrait` | `src/ui/drawing/`                | Every picture of a flower or vase                                 |
 
 ## Coming back
 

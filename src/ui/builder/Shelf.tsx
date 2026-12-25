@@ -65,7 +65,8 @@ export function Shelf({ bouquet, dispatch }: Props) {
   const [shelfId, setShelfId] = useState<string>(findVase(bouquet.vaseId)?.pins ? 'branches' : 'big');
   const [isSeasonal, setIsSeasonal] = useState(false);
   const [hemisphere, setHemisphere] = useState<Hemisphere>(() => hemisphereOf(Intl.DateTimeFormat().resolvedOptions().timeZone));
-  const places = useMedia(NARROW) ? 8 : 9;
+  const isNarrow = useMedia(NARROW);
+  const places = isNarrow ? 8 : 9;
   const today = new Date();
   const section = sections.find(({ shelves }) => shelves.some(({ id }) => id === shelfId))!;
 
@@ -176,7 +177,7 @@ export function Shelf({ bouquet, dispatch }: Props) {
       <div className="shelf-panel">
         <div className="shelf-head">
           <Chips label={`Kinds of ${section.name.toLowerCase()}`} options={section.shelves} value={shelfId} onChange={setShelfId} />
-          {stemGroup && (
+          {stemGroup && !isNarrow && (
             <button type="button" className="season-button" aria-pressed={isSeasonal} onClick={() => setIsSeasonal(!isSeasonal)}>
               <Icon name={isSeasonal ? 'check' : 'season'} />
               In season only

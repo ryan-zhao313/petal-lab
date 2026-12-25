@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { designs, MOMENTS, SIZES, sizeOf, type Moment, type Size } from '../../domain/designs';
+import { designs, MOMENTS, type Moment } from '../../domain/designs';
 import { bouquetLink } from '../../domain/gift';
 import { Chips } from '../Chips';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
@@ -8,7 +8,6 @@ import { PageHead } from '../PageHead';
 import { useGlide } from '../useGlide';
 import { isNumber, readVisit, useVisitState, writeVisit } from '../visit';
 
-const sizes = [{ id: 'all' as const, name: 'Any size' }, ...SIZES.map((size) => ({ id: size, name: size }))];
 const choices = [{ id: 'all' as const, name: 'All' }, ...MOMENTS.map((moment) => ({ id: moment, name: moment }))];
 
 /** Tall enough for the biggest design. */
@@ -18,18 +17,16 @@ const TALLEST_CM = 56;
 const PER_STRETCH = 12;
 
 const isMoment = (value: unknown): value is Moment | 'all' => choices.some(({ id }) => id === value);
-const isSize = (value: unknown): value is Size | 'all' => sizes.some(({ id }) => id === value);
 
 export function DesignsPage() {
   const [moment, setMoment] = useVisitState<Moment | 'all'>('moment', () => 'all', isMoment);
-  const [size, setSize] = useVisitState<Size | 'all'>('size', () => 'all', isSize);
   const [limit, setLimit] = useVisitState('limit', () => PER_STRETCH, isNumber);
   const { ref, glideBy, goToStart } = useGlide<HTMLUListElement>();
   useEffect(() => {
     const place = readVisit('place');
     if (isNumber(place)) ref.current!.scrollLeft = place;
   }, [ref]);
-  const found = designs.filter(({ moments, bouquet }) => (moment === 'all' || moments.includes(moment)) && (size === 'all' || sizeOf(bouquet) === size));
+  const found = designs.filter(({ moments }) => moment === 'all' || moments.includes(moment));
   const walk = (side: number) => glideBy(side * ref.current!.clientWidth * 0.8);
   const backToStart = () => {
     goToStart();
@@ -38,7 +35,7 @@ export function DesignsPage() {
   return (
     <div className="page counter-page">
       <PageHead title="Designs">
-        <p className="lead">Walk along the counter. Open one and change it.</p>
+        <p className="lead">Open one you like and make it yours.</p>
       </PageHead>
       <div className="filters">
         <Chips
@@ -47,15 +44,6 @@ export function DesignsPage() {
           value={moment}
           onChange={(id) => {
             setMoment(id);
-            backToStart();
-          }}
-        />
-        <Chips
-          label="Size"
-          options={sizes}
-          value={size}
-          onChange={(id) => {
-            setSize(id);
             backToStart();
           }}
         />
@@ -85,7 +73,6 @@ export function DesignsPage() {
             <p>{lesson}</p>
           </li>
         ))}
-        {found.length === 0 && <li className="designs-empty">None here yet. Try another size.</li>}
       </ul>
     </div>
   );

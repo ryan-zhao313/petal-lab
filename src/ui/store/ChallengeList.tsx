@@ -47,9 +47,11 @@ export function ChallengeList() {
     <div className="page challenge-list">
       <PageHead title="Challenges">
         <p className="lead">Someone needs flowers. Pick a bloom on the wreath, then make one good bouquet from a few bunches.</p>
-        <p>
-          {passedCount} of {challenges.length} passed
-        </p>
+        {passedCount > 0 && (
+          <p>
+            {passedCount} of {challenges.length} passed
+          </p>
+        )}
       </PageHead>
       <div className="wreath">
         <svg className="wreath-leaves" viewBox="-50 -50 100 100" aria-hidden="true">
