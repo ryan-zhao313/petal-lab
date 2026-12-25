@@ -10,7 +10,7 @@ export function RemixPage({ link }: { link: string }) {
   return (
     <>
       <h1 className="visually-hidden">Rearrange a bouquet</h1>
-      <Builder key={link} slot="remix" rubric={catalog.rubrics[0]!} start={gift.bouquet} isResumed={false} hasShelf canChangeColor />
+      <Builder key={link} rubric={catalog.rubrics[0]!} start={gift.bouquet} hasShelf canChangeColor />
     </>
   );
 }

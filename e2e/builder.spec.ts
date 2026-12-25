@@ -153,3 +153,16 @@ test('a flower behind others can be reached by tapping again, or by showing its 
   await expect(carnation).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.stem.out')).toHaveCount(3);
 });
+
+test('a phone on its side still shows every flower picture', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  const smallest = () =>
+    page.locator('.places .portrait').evaluateAll((pictures) => Math.min(...pictures.map((picture) => picture.getBoundingClientRect().height)));
+  expect(await smallest()).toBeGreaterThan(40);
+  await page.getByRole('button', { name: 'In season only' }).click();
+  expect(await smallest()).toBeGreaterThan(40);
+
+  await page.getByRole('button', { name: 'Vases', exact: true }).click();
+  await page.locator('.places button').last().click();
+  await expect(page.locator('.places button').last()).toHaveAttribute('aria-pressed', 'true');
+});

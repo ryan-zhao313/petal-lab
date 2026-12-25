@@ -11,7 +11,7 @@ import { BarEnd } from '../barEnd';
 import { builderReducer, findVase, startBuilder, stemLimit, type BuilderAction } from './builderReducer';
 import { ColorPicker } from './ColorPicker';
 import { SchoolGuide } from './SchoolGuide';
-import { loadBouquet, saveBouquet } from './savedBouquet';
+import { loadBouquet, loadVisitBouquet, saveBouquet, saveVisitBouquet } from './savedBouquet';
 import { ScorePanel } from './ScorePanel';
 import { Shelf } from './Shelf';
 import { RowPicker } from './RowPicker';
@@ -23,8 +23,8 @@ import { History, Toolbar } from './Toolbar';
 const MIN_STEMS_FOR_ROWS = 4;
 
 interface Props {
-  /** Names the saved copy, so each mode keeps its own bouquet. */
-  slot: string;
+  /** Names the saved copy, so each mode keeps its own bouquet. Leave out to keep it only for this visit to the page. */
+  slot?: string;
   rubric: GradingRubric;
   start: Bouquet;
   stemIds?: readonly string[];
@@ -33,8 +33,6 @@ interface Props {
   hasShelf?: boolean;
   /** Lessons and challenges keep each flower's usual color, because choosing between colors is part of the task. */
   canChangeColor?: boolean;
-  /** False always begins from `start`, even when this slot has a saved bouquet. */
-  isResumed?: boolean;
   /** The ikebana shape to begin with, for a bowl with a pin holder. */
   startStyleId?: string;
   /** Shown above the score, such as lesson steps. `restart` empties the bench, and Undo brings it back. */
@@ -51,12 +49,11 @@ export function Builder({
   stock,
   hasShelf = false,
   canChangeColor = false,
-  isResumed = true,
   startStyleId = ikebanaStyles[0]!.id,
   renderGuide,
   guideGivesTips = false,
 }: Props) {
-  const [state, change] = useReducer(builderReducer, null, () => startBuilder((isResumed && loadBouquet(slot)) || start));
+  const [state, change] = useReducer(builderReducer, null, () => startBuilder((slot ? loadBouquet(slot) : loadVisitBouquet()) ?? start));
   const [pointedPart, setPointedPart] = useState<PartReport['part'] | null>(null);
   const [row, setRow] = useState<Row | null>(null);
   const barEnd = useContext(BarEnd);
@@ -74,7 +71,7 @@ export function Builder({
     change(action);
   }
 
-  useEffect(() => saveBouquet(slot, bouquet), [slot, bouquet]);
+  useEffect(() => (slot ? saveBouquet(slot, bouquet) : saveVisitBouquet(bouquet)), [slot, bouquet]);
 
   return (
     <div className={hasShelf ? 'builder with-shelf' : 'builder'}>

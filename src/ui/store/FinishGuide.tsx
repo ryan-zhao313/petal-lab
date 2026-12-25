@@ -17,12 +17,13 @@ interface Props {
 
 /** The end of a challenge is always the player's own choice, from the pass score on. */
 export function FinishGuide({ title, brief, total, problem = null, onFinish, next, back, children }: Props) {
-  const [isDone, setIsDone] = useState(false);
+  /** The score at the finish. Undo still works after it, and must not change what was scored. */
+  const [finishedAt, setFinishedAt] = useState<number | null>(null);
   const isGoodEnough = total >= passScore;
 
   function finish() {
     onFinish();
-    setIsDone(true);
+    setFinishedAt(total);
   }
 
   return (
@@ -31,15 +32,15 @@ export function FinishGuide({ title, brief, total, problem = null, onFinish, nex
       <p>{brief}</p>
       {children}
       <div className="guide-actions">
-        {isDone ? (
+        {finishedAt !== null ? (
           <>
             <p className="passed" role="status">
-              Done, with {total} points.
+              Done, with {finishedAt} points.
             </p>
             <a className="button primary" href={next.href}>
               {next.label}
             </a>
-            <button type="button" className="button" onClick={() => setIsDone(false)}>
+            <button type="button" className="button" onClick={() => setFinishedAt(null)}>
               Keep arranging
             </button>
           </>

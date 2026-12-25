@@ -147,6 +147,11 @@ label {
   outline-offset: 2px;
 }
 
+/* Focused by the app when a page opens. It is not a control. */
+h1:focus-visible {
+  outline: 0;
+}
+
 svg {
   display: block;
 }
@@ -1837,6 +1842,26 @@ details ul {
 
   .side {
     border-top: 1px solid var(--line);
+  }
+}
+
+/* A phone on its side. The shelf scrolls, because squeezed rows would leave names without pictures. */
+@media (min-width: 52.01rem) and (max-width: 72rem) and (max-height: 36rem) {
+  .shelf {
+    overflow-y: auto;
+  }
+
+  .shelf-tabs .portrait {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .shelf-panel {
+    flex: none;
+  }
+
+  .shelf .places {
+    grid-template-rows: repeat(3, 6.5rem);
   }
 }
 

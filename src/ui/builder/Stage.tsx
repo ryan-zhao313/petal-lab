@@ -30,6 +30,8 @@ interface Props {
 }
 
 interface Drag {
+  /** The finger or mouse that holds the flower. Any other one is ignored. */
+  pointerId: number;
   index: number;
   startX: number;
   startY: number;
@@ -92,11 +94,12 @@ export function Stage({ bouquet, selected, pointedRule, style, row, dispatch }: 
   }
 
   function startDrag(event: PointerEvent, index: number, placed: PlacedStem) {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || dragRef.current) return;
     setHeld(true);
     const pointer = toCentimeters(event);
     const head = headPosition(placed, depthCm);
     dragRef.current = {
+      pointerId: event.pointerId,
       index,
       startX: event.clientX,
       startY: event.clientY,
@@ -111,7 +114,7 @@ export function Stage({ bouquet, selected, pointedRule, style, row, dispatch }: 
 
   function continueDrag(event: PointerEvent) {
     const drag = dragRef.current;
-    if (!drag) return;
+    if (drag?.pointerId !== event.pointerId) return;
     const isNewDrag = !drag.hasMoved;
     if (isNewDrag && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < DRAG_THRESHOLD_PX) return;
 
@@ -121,15 +124,17 @@ export function Stage({ bouquet, selected, pointedRule, style, row, dispatch }: 
     dispatch({ type: 'aim', index: drag.index, target, isNewDrag });
   }
 
-  function endDrag() {
+  function endDrag(event: PointerEvent) {
+    if (dragRef.current?.pointerId !== event.pointerId) return;
     dragRef.current = null;
     setHeld(false);
   }
 
   function release(event: PointerEvent) {
     const drag = dragRef.current;
-    endDrag();
-    if (!drag || drag.hasMoved || !drag.isSecondTap) return;
+    if (drag?.pointerId !== event.pointerId) return;
+    endDrag(event);
+    if (drag.hasMoved || !drag.isSecondTap) return;
     const under = document.elementsFromPoint(event.clientX, event.clientY).flatMap((element) => element.closest<SVGGElement>('.stem')?.dataset.index ?? []);
     const stack = [...new Set(under)].map(Number);
     const next = stack[(stack.indexOf(drag.index) + 1) % stack.length];
@@ -165,7 +170,7 @@ export function Stage({ bouquet, selected, pointedRule, style, row, dispatch }: 
       role="group"
       aria-label={describeBouquet(bouquet)}
       onPointerDown={(event) => {
-        if (!(event.target as Element).closest('.stem')) dispatch({ type: 'select', index: null });
+        if (!dragRef.current && !(event.target as Element).closest('.stem')) dispatch({ type: 'select', index: null });
       }}
       onPointerMove={continueDrag}
       onPointerUp={release}

@@ -36,3 +36,13 @@ test('the bouquet downloads as a PNG', async ({ page }) => {
   // A blank picture of this size compresses to a few kilobytes, so this proves the flowers were drawn.
   expect(file.length).toBeGreaterThan(15_000);
 });
+
+test('the recipe names the paper and the tie that were chosen', async ({ page }) => {
+  await page.getByRole('link', { name: 'Rearrange' }).click();
+  await page.getByRole('button', { name: 'Wrap', exact: true }).click();
+  await page.getByRole('button', { name: 'Blush paper' }).click();
+  await page.getByText('Bows', { exact: true }).click();
+  await page.getByRole('button', { name: 'Garden twine' }).click();
+  await page.getByRole('link', { name: 'See what to buy' }).click();
+  await expect(page.getByText('Tied by hand, no vase. Blush paper and garden twine.')).toBeVisible();
+});

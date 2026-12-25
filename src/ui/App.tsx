@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { catalog } from '../domain/catalog';
 import { basin, ikebanaStyles } from '../domain/ikebana';
 import { lessons } from '../domain/lessons';
@@ -9,6 +9,7 @@ import { BarEnd } from './barEnd';
 import { Builder } from './builder/Builder';
 import { DesignsPage } from './designs/DesignsPage';
 import { FlowersPage } from './flowers/FlowersPage';
+import { focusHeading } from './focusHeading';
 import { GiftPage } from './gift/GiftPage';
 import { RemixPage } from './gift/RemixPage';
 import { HomePage } from './home/HomePage';
@@ -20,6 +21,7 @@ import { RecipePage } from './recipe/RecipePage';
 import { ChallengeList } from './store/ChallengeList';
 import { ChallengePage } from './store/ChallengePage';
 import { SurprisePage } from './store/SurprisePage';
+import { useHeightOnPage } from './useHeightOnPage';
 import { useRoute } from './useRoute';
 
 const EMPTY_BOUQUET = { vaseId: 'classic-cylinder', stems: [] };
@@ -47,11 +49,16 @@ export function App() {
   const isGift = route.startsWith(GIFT_PREFIX);
   const current = isGift ? undefined : (PARENTS[section] ?? section);
 
+  useHeightOnPage(route);
+  const shownRoute = useRef(route);
+
   useEffect(() => {
     // The page heading is the best name for the tab, whichever page is showing.
     const heading = document.querySelector('h1')?.textContent;
     document.title = heading ? `${heading} | PetalLab` : 'PetalLab';
-    window.scrollTo(0, 0);
+    if (shownRoute.current === route) return;
+    shownRoute.current = route;
+    focusHeading();
   }, [route]);
 
   return (

@@ -46,6 +46,8 @@ export function builderReducer(state: BuilderState, action: BuilderAction): Buil
     past: [...past, bouquet].slice(-MAX_UNDO_STEPS),
     future: [],
   });
+  /** Trimming the shortest stem or picking the same paper changes nothing, and Undo would seem broken if it counted. */
+  const commitChange = (next: Bouquet) => (JSON.stringify(next) === JSON.stringify(bouquet) ? state : commit(next));
   const withStem = (index: number, stem: PlacedStem): Bouquet => ({ ...bouquet, stems: bouquet.stems.with(index, stem) });
 
   switch (action.type) {
@@ -66,14 +68,14 @@ export function builderReducer(state: BuilderState, action: BuilderAction): Buil
       const stem = placed && findStem(placed.stemId);
       if (selected === null || !stem) return state;
       const tilted = tiltStem(placed, placed.tiltDeg + (action.tiltDeg ?? 0), vase);
-      return commit(withStem(selected, cutStem(tilted, stem, placed.cutLengthCm + (action.lengthCm ?? 0))));
+      return commitChange(withStem(selected, cutStem(tilted, stem, placed.cutLengthCm + (action.lengthCm ?? 0))));
     }
     case 'moveRow': {
       const placed = selected === null ? undefined : bouquet.stems[selected];
       const stem = placed && findStem(placed.stemId);
       if (selected === null || !stem) return state;
       const place = Math.max(0, Math.min(ROWS.length - 1, ROWS.indexOf(rowOf(placed, stem)) + action.step));
-      return commit(withStem(selected, { ...placed, row: ROWS[place]! }));
+      return commitChange(withStem(selected, { ...placed, row: ROWS[place]! }));
     }
     case 'flipLean': {
       const placed = selected === null ? undefined : bouquet.stems[selected];
@@ -86,7 +88,7 @@ export function builderReducer(state: BuilderState, action: BuilderAction): Buil
       const recolored = { ...placed };
       if (action.colorId) recolored.colorId = action.colorId;
       else delete recolored.colorId;
-      return commit(withStem(selected, recolored));
+      return commitChange(withStem(selected, recolored));
     }
     case 'remove': {
       if (selected === null || !bouquet.stems[selected]) return state;
@@ -101,7 +103,7 @@ export function builderReducer(state: BuilderState, action: BuilderAction): Buil
     case 'finish': {
       const { wrapId, ribbonId } = action;
       const stems = bouquet.vaseId === null ? bouquet.stems : moveToVase(bouquet.stems, null);
-      return commit({ vaseId: null, stems, ...(wrapId && { wrapId }), ...(ribbonId && { ribbonId }) });
+      return commitChange({ vaseId: null, stems, ...(wrapId && { wrapId }), ...(ribbonId && { ribbonId }) });
     }
     case 'load':
       return commit(action.bouquet, null);
