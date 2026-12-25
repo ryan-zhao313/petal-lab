@@ -24,7 +24,7 @@ test('every set can be passed with its own bunches and twist', () => {
 
 test('each twist says what is wrong, and stops once it is met', () => {
   const bunches = ['roses', 'greens', 'tulips'];
-  expect(twistProblem({ kind: 'few', count: 2 }, bunches, ['rose', 'rose', 'ruscus'])).toBe('1 too many for this twist.');
+  expect(twistProblem({ kind: 'few', count: 2 }, bunches, ['rose', 'rose', 'ruscus'])).toBe('1 too many for this rule.');
   expect(twistProblem({ kind: 'few', count: 3 }, bunches, ['rose', 'rose', 'ruscus'])).toBeNull();
   expect(twistProblem({ kind: 'many', count: 4 }, bunches, ['rose', 'rose', 'ruscus'])).toBe('1 more to go.');
   expect(twistProblem({ kind: 'many', count: 3 }, bunches, ['rose', 'rose', 'ruscus'])).toBeNull();

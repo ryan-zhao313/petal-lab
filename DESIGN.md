@@ -114,6 +114,10 @@ Page layouts live in `src/layouts.css`, one block per page. Shared pieces live i
 | `SkillSteps` | `src/ui/basics/stepParts.tsx` | Teaching one job, one picture at a time |
 | `BouquetDrawing`, `StemPortrait`, `VasePortrait` | `src/ui/drawing/` | Every picture of a flower or vase |
 
+## Coming back
+
+Back and a reload show a page as it was left. Keep a choice that would be annoying to make twice with `useVisitState` (`src/ui/visit.ts`). A link always opens its page fresh.
+
 ## States every screen covers
 
 Empty, in use, nothing to fix, needs work, not allowed (say why, such as "This vase is full"), keyboard focus, and 390px wide.

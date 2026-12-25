@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PUZZLE_ANSWERS, puzzles, type Puzzle } from '../../domain/puzzles';
 import { TieCrossSection } from '../builder/ScorePanel';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
+import { useStepStart } from '../focusHeading';
 import { PageHead } from '../PageHead';
 
 const CHOICES: Record<Puzzle['answer'], string> = {
@@ -17,6 +18,7 @@ export function PuzzlePage() {
   const [guess, setGuess] = useState<Puzzle['answer'] | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const puzzle = puzzles[index];
+  useStepStart(index);
 
   if (!puzzle) {
     return (

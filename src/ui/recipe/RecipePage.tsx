@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { catalog } from '../../domain/catalog';
+import { findRibbon, findWrap } from '../../domain/finish';
 import { careSteps } from '../../domain/flowerGuide';
 import { decodeGift } from '../../domain/gift';
 import { cutListOf } from '../../domain/recipe';
@@ -15,6 +16,8 @@ export function RecipePage({ link }: { link: string }) {
 
   const { bouquet } = gift;
   const vase = catalog.vases.find(({ id }) => id === bouquet.vaseId);
+  const [ribbon, wrap] = [findRibbon(bouquet.ribbonId).name, findWrap(bouquet.wrapId)?.name];
+  const finish = wrap ? `${wrap} and ${ribbon.toLowerCase()}` : ribbon;
 
   async function save() {
     try {
@@ -32,7 +35,7 @@ export function RecipePage({ link }: { link: string }) {
       </div>
       <div>
         <h1>Bouquet recipe</h1>
-        <p className="lead">{vase ? `${vase.name}, ${vase.heightCm} cm tall` : 'Hand-tied with ribbon, no vase'}</p>
+        <p className="lead">{vase ? `${vase.name}, ${vase.heightCm} cm tall` : `Tied by hand, no vase. ${finish}.`}</p>
         <table>
           <thead>
             <tr>

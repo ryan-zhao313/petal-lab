@@ -201,3 +201,12 @@ test('the home flower stands clear of the menu', async ({ page }) => {
   ]);
   expect(bloom!.y).toBeGreaterThanOrEqual(menu!.y + menu!.height);
 });
+
+test('a full basket has no accessibility problems', async ({ page }) => {
+  await page.goto('./#/store/corner-shop-trio');
+  for (const name of ['Half dozen roses', 'Carnation bunch', 'Ten tulips']) await page.getByRole('button', { name: `Add ${name}` }).click();
+  await expect(page.getByText('Your basket is full.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Add Ten tulips 10 stems 1 picked' })).toBeVisible();
+  await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { catalog } from '../../domain/catalog';
 import { flowerFacts } from '../../domain/flowerFacts';
 import { flowerGuide } from '../../domain/flowerGuide';
@@ -16,12 +16,16 @@ import { Hint } from '../Hint';
 import { PageHead } from '../PageHead';
 import { PictureGrid } from '../PictureGrid';
 import { stemGroups } from '../stemGroups';
+import { useVisitState } from '../visit';
 
 const mug = catalog.vases.find(({ id }) => id === 'mug')!;
 
+const isGroup = (value: unknown): value is string => stemGroups.some(({ id }) => id === value);
+const isFlower = (value: unknown): value is string => catalog.stems.some(({ id }) => id === value);
+
 export function FlowersPage() {
-  const [groupId, setGroupId] = useState('big');
-  const [stemId, setStemId] = useState('peony');
+  const [groupId, setGroupId] = useVisitState('group', () => 'big', isGroup);
+  const [stemId, setStemId] = useVisitState('flower', () => 'peony', isFlower);
   const group = stemGroups.find(({ id }) => id === groupId)!;
   const stems = catalog.stems.filter(group.holds);
   const chosen = catalog.stems.find(({ id }) => id === stemId)!;

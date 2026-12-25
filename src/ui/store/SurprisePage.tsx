@@ -1,23 +1,22 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { catalog } from '../../domain/catalog';
 import { findBunch, stockFrom } from '../../domain/store';
 import { newSurpriseId, twistProblem, twistText, type Surprise } from '../../domain/surprise';
 import { Builder } from '../builder/Builder';
 import { findVase } from '../builder/builderReducer';
 import { VasePortrait } from '../drawing/FinishPortraits';
+import { useStepStart } from '../focusHeading';
 import { PageHead } from '../PageHead';
 import { addSurpriseMade } from '../savedIds';
+import { isTrueOrFalse, useVisitState } from '../visit';
 import { BucketPicture } from './ChallengeList';
 import { describeContents } from './describeContents';
 import { FinishGuide } from './FinishGuide';
 
 export function SurprisePage({ surprise }: { surprise: Surprise }) {
   const { id, vaseId, bunchIds, twist } = surprise;
-  const [isArranging, setIsArranging] = useState(false);
-  // Both steps share one address, so the page is not scrolled up for us.
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [isArranging]);
+  const [isArranging, setIsArranging] = useVisitState('is-arranging', () => false, isTrueOrFalse);
+  useStepStart(isArranging);
   const [nextHref] = useState(() => `#/store/${newSurpriseId()}`);
   const stock = useMemo(() => stockFrom(bunchIds), [bunchIds]);
   const vase = findVase(vaseId)!;

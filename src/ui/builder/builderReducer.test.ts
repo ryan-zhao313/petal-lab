@@ -60,3 +60,23 @@ test('a flower steps between rows, and stops at the front', () => {
   const forward: BuilderAction = { type: 'moveRow', step: 1 };
   expect([forward, forward, forward].reduce(builderReducer, state).bouquet.stems[0]?.row).toBe('front');
 });
+
+test('a step that changes nothing is not one to undo', () => {
+  const wrapped = run(add('rose'), { type: 'finish', wrapId: 'brown-bag' }, { type: 'finish', wrapId: 'brown-bag' });
+  expect(wrapped.past).toHaveLength(2);
+
+  const shortest = run(add('rose'), { type: 'nudge', lengthCm: -100 }, { type: 'nudge', lengthCm: -2 });
+  expect(shortest.past).toHaveLength(2);
+});
+
+test('a drag that begins with no change can still be undone', () => {
+  const start = run(add('rose'));
+  const aimed = [
+    { x: 9, y: 18 },
+    { x: 9, y: 18 },
+    { x: 0, y: 25 },
+  ].reduce((state, target, i) => builderReducer(state, { type: 'aim', index: 0, target, isNewDrag: i < 2 }), start);
+  expect(builderReducer(aimed, { type: 'undo' }).bouquet.stems[0]).toMatchObject(
+    builderReducer(start, { type: 'aim', index: 0, target: { x: 9, y: 18 }, isNewDrag: true }).bouquet.stems[0]!,
+  );
+});

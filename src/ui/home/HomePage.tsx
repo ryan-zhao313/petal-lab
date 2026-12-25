@@ -6,6 +6,7 @@ import { FallingLeaf, Leaf } from '../basics/stepParts';
 import { findStem } from '../builder/builderReducer';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
 import { HeadPicture } from '../drawing/HeadPicture';
+import { useVisitState } from '../visit';
 
 /** The flower this page is drawn on. Its stem runs down into the vase, so it counts as the first one there. */
 const THE_STEM = 'peony';
@@ -71,8 +72,11 @@ export function HomePage() {
   );
 }
 
+const isAdded = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.length <= SPOTS.length && value.every((id) => FLOWERS.includes(id as string));
+
 function FillTheVase() {
-  const [added, setAdded] = useState<readonly string[]>([]);
+  const [added, setAdded] = useVisitState<readonly string[]>('added', () => [], isAdded);
   const isFull = added.length === SPOTS.length;
   return (
     <section className="home-vase" aria-labelledby="home-vase">

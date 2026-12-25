@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
 import { catalog } from '../../domain/catalog';
 import { challengePicture } from '../../domain/pictures';
 import { findBunch, stockFrom, type Challenge } from '../../domain/store';
 import { Builder } from '../builder/Builder';
+import { useStepStart } from '../focusHeading';
 import { PageHead } from '../PageHead';
 import { markFinished } from '../savedIds';
+import { isTrueOrFalse, useVisitState } from '../visit';
 import { BucketPicture, BunchPicture } from './ChallengeList';
 import { describeContents } from './describeContents';
 import { FinishGuide } from './FinishGuide';
@@ -12,12 +13,11 @@ import { FinishGuide } from './FinishGuide';
 const rubric = catalog.rubrics[0]!;
 
 export function ChallengePage({ challenge }: { challenge: Challenge }) {
-  const [basket, setBasket] = useState<string[]>([]);
-  const [isArranging, setIsArranging] = useState(false);
-  // Both steps share one address, so the page is not scrolled up for us.
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [isArranging]);
+  const isBasket = (value: unknown): value is string[] =>
+    Array.isArray(value) && value.length <= challenge.maxBunches && value.every((id) => challenge.bunchIds.includes(id as string));
+  const [basket, setBasket] = useVisitState('basket', () => [], isBasket);
+  const [isArranging, setIsArranging] = useVisitState('is-arranging', () => false, isTrueOrFalse);
+  useStepStart(isArranging);
 
   if (!isArranging) {
     return <Buckets challenge={challenge} basket={basket} onChange={setBasket} onDone={() => setIsArranging(true)} />;
@@ -63,9 +63,13 @@ function Buckets({ challenge: { title, brief, bunchIds, maxBunches }, basket, on
           const picked = basket.filter((other) => other === id).length;
           return (
             <li key={id} className={picked > 0 ? 'picked' : undefined}>
-              <button type="button" aria-label={`Add ${name} ${inside}`} disabled={isFull} onClick={() => onChange([...basket, id])}>
-                <BucketPicture bunchId={id} name={name} /> <span>{inside}</span>
-                {picked > 0 && <strong className="picked-count">{picked} picked</strong>}
+              <button
+                type="button"
+                aria-label={`Add ${name} ${inside}${picked > 0 ? ` ${picked} picked` : ''}`}
+                disabled={isFull}
+                onClick={() => onChange([...basket, id])}
+              >
+                <BucketPicture bunchId={id} name={name} /> <span>{inside}</span> {picked > 0 && <strong className="picked-count">{picked} picked</strong>}
               </button>
             </li>
           );

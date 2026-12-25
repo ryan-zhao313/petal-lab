@@ -1,6 +1,7 @@
 import { catalog } from '../../domain/catalog';
 import { parseBouquet } from '../../domain/parseBouquet';
 import type { Bouquet } from '../../domain/types';
+import { readVisit, writeVisit } from '../visit';
 
 const keyFor = (slot: string) => `petal-lab:bouquet:${slot}`;
 
@@ -19,3 +20,7 @@ export function saveBouquet(slot: string, bouquet: Bouquet) {
     // Storage can be full or blocked. Playing still works without it.
   }
 }
+
+/** For a bouquet opened from a link: Back and a reload find the changes, and the link itself still opens as it was sent. */
+export const loadVisitBouquet = () => parseBouquet(readVisit('bouquet'), catalog);
+export const saveVisitBouquet = (bouquet: Bouquet) => writeVisit('bouquet', bouquet);

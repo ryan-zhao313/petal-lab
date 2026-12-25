@@ -75,7 +75,7 @@ export function twistText(twist: Twist): { title: string; text?: string } {
 export function twistProblem(twist: Twist, bunchIds: readonly string[], stemIds: readonly string[]): string | null {
   switch (twist.kind) {
     case 'few':
-      return stemIds.length > twist.count ? `${stemIds.length - twist.count} too many for this twist.` : null;
+      return stemIds.length > twist.count ? `${stemIds.length - twist.count} too many for this rule.` : null;
     case 'many':
       return stemIds.length < twist.count ? `${twist.count - stemIds.length} more to go.` : null;
     case 'every-bunch': {
