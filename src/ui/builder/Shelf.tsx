@@ -120,7 +120,7 @@ export function Shelf({ bouquet, dispatch }: Props) {
         {sections.map(({ id, name, portrait, shelves }) => (
           <button key={id} type="button" aria-pressed={id === section.id} onClick={() => setShelfId(shelves[0].id)}>
             {portrait}
-            {name}
+            <span>{name}</span>
           </button>
         ))}
       </div>

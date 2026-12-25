@@ -34,7 +34,7 @@ export function HowToPage({ topicId }: { topicId?: string }) {
         </span>
         {topics.map(({ id, name }, i) => (
           <a key={id} style={{ '--at': i - (topics.length - 1) / 2 } as CSSProperties} href={`#/basics/${id}`} aria-current={id === topic.id ? 'page' : undefined}>
-            {name}
+            <span>{name}</span>
           </a>
         ))}
       </nav>

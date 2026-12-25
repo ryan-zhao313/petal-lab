@@ -29,7 +29,7 @@ All of them live at the top of `src/styles.css`. Use the variable, never the raw
 
 **Spacing** is a 4px scale from `--s1` 4 to `--s16` 64. `--edge` is the one page margin. More space above a heading than below it.
 
-**Edges.** Pictures stand straight on the page, with no frame, tile or backing. Buttons are leaves (`--leaf`: two round corners, two pointed). A chosen picture gets a pebble (`--pebble`). **Shadows** are one soft shadow under a sheet of paper.
+**Edges.** Pictures stand straight on the page, with no frame, tile or backing. Buttons are leaves (`--leaf`: two round corners, two pointed). Panels that need a ground use `--round`. **Shadows** are one soft shadow under a sheet of paper.
 
 **Motion** has a job: the home bloom turns and leaves fall as you scroll, the wreath turns to the challenge you pick, the How to flower turns to the topic, and the counter glides. Scroll motion is CSS only. With reduced motion on, the big turns stop and small moves stay.
 
@@ -45,18 +45,22 @@ Both are open source (OFL) and served by the app. Nothing loads from another sit
 
 ## Layout
 
+- **The menu** is centered in the window and never moves between pages. The name is on the left, and the bench puts its stem count on the right.
+- **One set of margins.** Titles, shelves, buckets and the bench all start at `--edge`. Page titles sit at the top left.
+- **The chosen one** of a few always gets a plum pill behind its name: tabs, pictures, lesson levels. In tabs it slides over from the last choice. The menu uses a pale pill, so it stays quieter. Never an underline, and never a shape behind a picture. A chosen picture grows a little.
+- **Names under pictures** start on one line and wrap to two, so a long name never pushes its picture up.
 Page layouts live in `src/layouts.css`, one block per page. Shared pieces live in `src/styles.css`.
 
 - **Home** is one peony stem from top to bottom. Four designs stand on its leaves, the lower leaves fall off at the water line, and the stem ends in a vase the visitor can fill. "Keep arranging" opens those flowers at the bench. On phones the stem runs down the left side.
 - **Lessons** is a meadow. Six flowers, one per level, stand at rising heights and grow as lessons are passed. The chosen level's lessons are in the ground below.
-- **Challenges** is a wreath with one flower per challenge and a bow for Surprise bunch. The middle shows the chosen one.
+- **Challenges** is a wreath in the middle of the page, with the title in the corner it leaves free. It has one flower per challenge and a bow for Surprise bunch. The middle shows the chosen one.
 - **Designs** is one long counter that slides sideways, all at one scale. It draws twelve at a time.
 - **Flowers** is one giant portrait beside its facts, with a row of small pictures to pick from.
 - **How to** has a dahlia at the left edge with the topics around it. On phones the topics are two rows of words.
 - **The bench** is at `#/bar`: shelf, stage, coach.
-- **The studio** has a top bar (menu, stem count, Send as a gift), a shelf, the stage and one coach panel. Nothing else.
+- **The studio** has a top bar (menu, stem count), a shelf, the stage and one coach panel. Nothing else.
 - **The shelf** has four sections (Flowers, Leaves, Vases, Wrap), each with a row of chips. Nine pictures to a page. It never scrolls. Long lists get pages.
-- **The coach** shows the score as a potted peony that grows and opens fully at 90, with the number on the pot, one thing to do next, and one row per rule with a word and a mark. When every rule says Good, it says "Nothing to fix". Clicking a rule opens the reason. Under a lesson or the gift form the plant gets small. It always says what to add, never what to take out unless blooms are hidden. Pointing at a rule lights up its stems on the stage.
+- **The coach** shows the score as a potted peony that grows and opens fully at 90, with the number on the pot, one thing to do next, and one row per rule with a word and a mark. When every rule says Good, it says "Nothing to fix". Clicking a rule opens the reason. Under a lesson the plant gets small. It always says what to add, never what to take out unless blooms are hidden. Pointing at a rule lights up its stems on the stage.
 - **Hand-tied stems** sweep one way below the tie. A crossed stem kicks out on the other side, and keeps its red ring while selected, so Flip always changes the picture.
 - **Lessons** follow one path of six numbered levels. "Up next" is the first stop not passed yet, and nothing is locked. Each lesson shows a finished bouquet.
 - **A lesson about taking away** opens with a full vase and shows how many stems are left to take out.
@@ -69,7 +73,6 @@ Page layouts live in `src/layouts.css`, one block per page. Shared pieces live i
 - **Any flower can be reached.** Tap one again for the flower behind it, or show one row at a time. Flowers that cover the chosen one turn see-through.
 - **Surprise bunch** deals a vase, three bunches and one twist. Every set is checked to be passable first, and its link always gives the same set.
 - **The color wheel** follows the hand exactly. Its flowers hang on springs: they trail, swing past and settle, and make room for the pointer. Facing flowers match, so each color is spread evenly. It only moves when the player moves it, so it also moves with reduced motion on.
-- **Support me** sits at the right of the top bar on reading pages, never beside the bench or in a challenge.
 - **A job in How to** is one big picture with its steps beside it. Pressing a step, or Next step, changes the picture.
 - At 390px the stage stays on top, the shelf comes under it and the coach comes last.
 
@@ -96,7 +99,7 @@ Page layouts live in `src/layouts.css`, one block per page. Shared pieces live i
 | Piece | File | For |
 | --- | --- | --- |
 | `PictureGrid` | `src/ui/PictureGrid.tsx` | Any set of flowers, vases or papers to pick from |
-| `PageHead` | `src/ui/PageHead.tsx` | The title, its lead line and Support me in the bar |
+| `PageHead` | `src/ui/PageHead.tsx` | The title and its lead line |
 | `HeadPicture` | `src/ui/drawing/HeadPicture.tsx` | One bloom without its stem |
 | `useGlide` | `src/ui/useGlide.ts` | A row that slides sideways by wheel or buttons |
 | `wallFor` | `src/ui/drawing/walls.ts` | The paper color behind a flower's portrait |

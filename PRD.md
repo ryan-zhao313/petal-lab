@@ -38,7 +38,7 @@ Accounts, cloud saves, public galleries, flower delivery, real store price feeds
 2. Pick a vase, then add stems from the tray.
 3. Move, tilt and trim each stem.
 4. Read the live score and its top fix.
-5. Share the result as a gift link.
+5. See what to buy and make it for real.
 
 Every pointer action must also work from the keyboard.
 
@@ -345,16 +345,16 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 82: A look of its own.** *Done when:* no page shares a template it does not need, pictures match their words, and every page has been seen at phone and desktop size.
 - [x] **Task 83: The page is a flower.** *Done when:* no picture has a hard edge or a gap line, every page has its own color, and lessons, steps and challenges sit on petals at 320 to 1920 px. Replaced by Task 84.
 - [x] **Task 84: One stem.** A home page that follows one stem down to a vase, and a different layout for every other page. *Done when:* flowers picked on the home page open at the bench, and every page fits from 320 to 1920 px.
+- [x] **Task 85: Tidy placement.** A centered menu that never moves, one tab style, one set of margins, and no Support me or Send as a gift (Tasks 15 and 80). *Done when:* a test finds the menu in the same place on every page, and gift links sent earlier still open.
 
 ## 6. Price and distribution
 
 ### Everything is free
 
-The Bouquet bar, every lesson, every challenge and unlimited gift links. Lessons form a path of six levels, and none of them is locked. Paid packs were built, never sold and then removed.
+The Bouquet bar, every lesson and every challenge. Lessons form a path of six levels, and none of them is locked. Paid packs were built, never sold and then removed.
 
 ### Distribution
 
-- **Gift links.** Each one opens a finished bouquet and invites the recipient to build their own.
 - **Recipe view.** Budget results list what to buy, which suits photos of the real bouquet.
 
 ### What to measure

@@ -328,3 +328,12 @@ None.
 - Assumption: the bench moved from `#/` to `#/bar`, because the home page needs the first address. Gift links and lesson links are unchanged.
 - Assumption: with reduced motion on, only the big turns stop. The owner's own computer asks for less motion, and they asked for more of it.
 - Lint, types, unit tests, build and the browser tests on desktop and phone sizes pass.
+
+**2026-12-25, Task 85: Tidy placement**
+- The owner liked the new layouts and asked for better placement, tabs without underlines, picture names that fit, and no Support me or Send as a gift.
+- The menu is centered in the window on every page. The bench, buckets and shelves now share the page margins.
+- The chosen tab, flower, vase or level gets a plum pill behind its name instead of an underline or a colored shape.
+- Moved: the wreath to the middle, the mug picture under the flower facts, and Spot the problem and Surprise bunch onto full-width tables.
+- Assumption: links from gifts already sent keep working, so the page that opens them stays. Only the form that makes them is gone.
+- The bucket list (See what to buy) stays, because it is not a gift.
+- Lint, types, unit tests, build and the browser tests pass.

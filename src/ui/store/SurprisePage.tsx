@@ -46,18 +46,18 @@ export function SurprisePage({ surprise }: { surprise: Surprise }) {
             );
           })}
         </ul>
-        <section className="twist">
+        <section className="surprise-foot">
           <h2>{title}</h2>
           {text && <p>{text}</p>}
+          <div className="surprise-actions">
+            <button type="button" className="button primary" onClick={() => setIsArranging(true)}>
+              Start arranging
+            </button>
+            <a className="button" href={nextHref}>
+              Deal another
+            </a>
+          </div>
         </section>
-        <div className="surprise-actions">
-          <button type="button" className="button primary" onClick={() => setIsArranging(true)}>
-            Start arranging
-          </button>
-          <a className="button" href={nextHref}>
-            Deal another
-          </a>
-        </div>
       </div>
     );
   }

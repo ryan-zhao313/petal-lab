@@ -6,7 +6,6 @@ import type { Bouquet } from '../../domain/types';
 import { findStem } from '../builder/builderReducer';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
 import { HeadPicture } from '../drawing/HeadPicture';
-import { SupportButton } from '../SupportButton';
 
 /** The flower this page is drawn on. It is already in the vase at the bottom. */
 const THE_STEM = 'peony';
@@ -29,7 +28,6 @@ const openAtBar = (bouquet: Bouquet) => `#/remix/${encodeGift({ bouquet, to: '',
 export function HomePage() {
   return (
     <div className="home">
-      <SupportButton />
       <div className="home-stem" aria-hidden="true" />
       <section className="home-start">
         <HeadPicture id={THE_STEM} className="home-bloom" />

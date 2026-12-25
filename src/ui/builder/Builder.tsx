@@ -8,7 +8,6 @@ import { scoreIkebana } from '../../domain/scoreIkebana';
 import type { Row } from '../../domain/rows';
 import type { Bouquet, GradingRubric, PartReport, ScoreReport, Stock } from '../../domain/types';
 import { BarEnd } from '../barEnd';
-import { GiftForm } from '../gift/GiftForm';
 import { builderReducer, findVase, startBuilder, stemLimit, type BuilderAction } from './builderReducer';
 import { ColorPicker } from './ColorPicker';
 import { SchoolGuide } from './SchoolGuide';
@@ -48,7 +47,6 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
   const [state, change] = useReducer(builderReducer, null, () => startBuilder((isResumed && loadBouquet(slot)) || start));
   const [pointedPart, setPointedPart] = useState<PartReport['part'] | null>(null);
   const [row, setRow] = useState<Row | null>(null);
-  const [isGifting, setIsGifting] = useState(false);
   const barEnd = useContext(BarEnd);
   const { bouquet, selected } = state;
   const [styleId, setStyleId] = useState(startStyleId);
@@ -70,16 +68,9 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
     <div className={hasShelf ? 'builder with-shelf' : 'builder'}>
       {barEnd &&
         createPortal(
-          <>
-            <p className="stem-count">
-              {bouquet.stems.length} of {limit} stems
-            </p>
-            {!isEmpty && (
-              <button type="button" className={renderGuide ? 'button' : 'button primary'} onClick={() => setIsGifting(true)}>
-                Send as a gift
-              </button>
-            )}
-          </>,
+          <p className="stem-count">
+            {bouquet.stems.length} of {limit} stems
+          </p>,
           barEnd,
         )}
       <div className="workbench">
@@ -104,7 +95,6 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
       )}
       {/* Focusable, so a keyboard can scroll it on a short window. */}
       <div className="side" tabIndex={0}>
-        {isGifting && !isEmpty && <GiftForm bouquet={bouquet} onClose={() => setIsGifting(false)} />}
         {style && <SchoolGuide bouquet={bouquet} style={style} isGoodEnough={report.total >= rubric.passScore} onChange={setStyleId} />}
         {renderGuide?.(report, bouquet, () => dispatch({ type: 'load', bouquet: start }))}
         <ScorePanel bouquet={bouquet} report={report} passScore={rubric.passScore} hasTip={!guideGivesTips} onPoint={setPointedPart} />

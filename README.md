@@ -5,7 +5,6 @@ Learn real floral design by building bouquets in the browser. No login.
 - Arrange stems in a vase and get scored on proportion, balance, color, silhouette and spiral technique.
 - Pick a few shop bunches and turn them into one bouquet in the challenges.
 - Learn to strip, sort, cut, tie and wrap from step-by-step pictures, and try a first ikebana.
-- Send the finished bouquet to someone as a gift link.
 
 See [DESIGN.md](DESIGN.md) for how it should look, [PRD.md](PRD.md) for the plan and [progress.md](progress.md) for what is done.
 
@@ -17,10 +16,6 @@ npm run dev
 ```
 
 `npm run check` runs lint, types, unit tests and the build. `npm run e2e` runs the browser tests, after `npx playwright install chromium` the first time. The build in `dist/` is plain files that work on any static host, in any folder.
-
-## Donation link
-
-The Support me button opens the address in `src/ui/support.ts`.
 
 ## Reword tips with a model (optional)
 

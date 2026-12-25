@@ -63,7 +63,7 @@ export function App() {
         <nav aria-label="Main">
           {NAV.map(({ section: id, label }) => (
             <a key={id} href={`#/${id}`} aria-current={id === current ? 'page' : undefined}>
-              {label}
+              <span>{label}</span>
             </a>
           ))}
         </nav>

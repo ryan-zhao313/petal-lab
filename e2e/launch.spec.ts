@@ -1,7 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
+
+/** Text that is still fading in has too little contrast for a moment. */
+const settle = (page: Page) => page.waitForFunction(() => document.getAnimations().every(({ playState, timeline }) => playState !== 'running' || timeline !== document.timeline));
 
 const PAGES = ['#/', '#/bar', '#/lessons', '#/lessons/right-height', '#/lessons/low-and-lush', '#/store', '#/store/corner-shop-trio', '#/designs', '#/flowers', '#/basics', '#/basics/tools', '#/basics/ideas', '#/basics/fresh', '#/basics/vases', '#/basics/ikebana', '#/basics/styles', '#/basics/open', '#/store/surprise-abc12', '#/lessons/take-some-away', '#/ikebana', '#/spot', '#g=broken'];
 
@@ -12,8 +15,7 @@ for (const path of PAGES) {
     page.on('pageerror', ({ message }) => errors.push(message));
     await page.goto(`./${path}`);
     await expect(page.getByRole('heading', { level: 1 })).toBeAttached();
-    // Text that is still fading in has too little contrast for a moment.
-    await page.waitForFunction(() => document.getAnimations().every(({ playState, timeline }) => playState !== 'running' || timeline !== document.timeline));
+    await settle(page);
 
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`)).toEqual([]);
@@ -24,7 +26,7 @@ for (const path of PAGES) {
   });
 }
 
-test('the menu and the gift button fit at every width', async ({ page }) => {
+test('the menu fits at every width', async ({ page }) => {
   await page.goto('./#/bar');
   await page.getByRole('button', { name: 'Rose', exact: true }).click();
   for (const width of [320, 390, 840, 1000, 1160]) {
@@ -34,12 +36,22 @@ test('the menu and the gift button fit at every width', async ({ page }) => {
   }
 });
 
-test('a finished bouquet with the gift form open has no accessibility problems', async ({ page }) => {
+test('the menu stands in the same place on every page', async ({ page }) => {
+  const menu = page.getByRole('navigation', { name: 'Main' });
+  await page.goto('./#/');
+  const home = await menu.boundingBox();
+  for (const path of ['bar', 'lessons', 'flowers', 'basics/ikebana', 'store/corner-shop-trio']) {
+    await page.goto(`./#/${path}`);
+    expect(await menu.boundingBox(), path).toEqual(home);
+  }
+});
+
+test('a finished bouquet has no accessibility problems', async ({ page }) => {
   await page.goto('./#/bar');
   for (const name of ['Vases', 'No vase', 'Flowers', 'Rose', 'Medium', 'Carnation', 'Leaves', 'Italian ruscus']) {
     await page.locator('.shelf').getByText(name, { exact: true }).click();
   }
-  await page.getByRole('button', { name: 'Send as a gift' }).click();
+  await settle(page);
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`)).toEqual([]);
 });

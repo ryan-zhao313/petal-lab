@@ -30,7 +30,7 @@ export function PictureGrid({ items, places = 9 }: Props) {
           <li key={key}>
             <button type="button" className="tray-stem" aria-pressed={isChosen} disabled={isDisabled} onClick={onPick}>
               {portrait}
-              <span>{name}</span>
+              <span className="place-name">{name}</span>
               {note && (
                 <span className="place-note" aria-hidden="true">
                   {note}
