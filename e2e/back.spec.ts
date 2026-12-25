@@ -102,8 +102,9 @@ test('the next puzzle starts at its heading', async ({ page }) => {
 
 test('a second finger does not pull the flower away from the first', async ({ page, hasTouch }) => {
   test.skip(!hasTouch, 'Needs a touch screen');
-  await page.goto('./#/bar');
-  await add(page, 'Rose');
+  // The only bench where a phone can drag.
+  await page.goto('./#/ikebana/sogetsu-upright');
+  await add(page, 'Winterberry');
   await page.waitForTimeout(400);
   const bloom = (await page.locator('.stem .stem-ring').boundingBox())!;
   const stage = (await page.locator('.stage').boundingBox())!;

@@ -26,6 +26,8 @@ interface Props {
   style?: IkebanaStyle;
   /** The only row that can be reached. The others fade. */
   row: Row | null;
+  /** False where a finger is too big to place a flower. Tapping one still chooses it. */
+  canDrag: boolean;
   dispatch: (action: BuilderAction) => void;
 }
 
@@ -37,8 +39,8 @@ interface Drag {
   startY: number;
   grabOffset: Point;
   hasMoved: boolean;
-  /** It was already chosen, so another tap means the flower behind it. */
-  isSecondTap: boolean;
+  /** The flower that was already chosen by hand. Tapping the same spot again means the one behind it. */
+  chosenBefore: number | null;
 }
 
 const grabRadiusOf = (stem: StemAsset) => Math.max(MIN_GRAB_RADIUS_CM, stem.headDiameterCm / 2 + 0.6);
@@ -63,7 +65,7 @@ function HeightBand({ heightCm, range: [low, high], left }: { heightCm: number; 
   );
 }
 
-export function Stage({ bouquet, selected, pointedRule, style, row, dispatch }: Props) {
+export function Stage({ bouquet, selected, pointedRule, style, row, canDrag, dispatch }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const dragRef = useRef<Drag | null>(null);
   const base = findVase(bouquet.vaseId) ?? HAND_TIED_HANDLE;
@@ -95,7 +97,7 @@ export function Stage({ bouquet, selected, pointedRule, style, row, dispatch }: 
 
   function startDrag(event: PointerEvent, index: number, placed: PlacedStem) {
     if (event.button !== 0 || dragRef.current) return;
-    setHeld(true);
+    if (canDrag) setHeld(true);
     const pointer = toCentimeters(event);
     const head = headPosition(placed, depthCm);
     dragRef.current = {
@@ -105,10 +107,15 @@ export function Stage({ bouquet, selected, pointedRule, style, row, dispatch }: 
       startY: event.clientY,
       grabOffset: { x: head.x - pointer.x, y: head.y - pointer.y },
       hasMoved: false,
-      isSecondTap: index === selected && index === peekedAt,
+      chosenBefore: selected === peekedAt ? selected : null,
     };
-    setPeekedAt(index);
     svgRef.current!.setPointerCapture(event.pointerId);
+    // Without dragging, a finger on a flower may be scrolling the page. Wait for the tap to end.
+    if (canDrag) choose(index);
+  }
+
+  function choose(index: number) {
+    setPeekedAt(index);
     dispatch({ type: 'select', index });
   }
 
@@ -119,6 +126,7 @@ export function Stage({ bouquet, selected, pointedRule, style, row, dispatch }: 
     if (isNewDrag && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < DRAG_THRESHOLD_PX) return;
 
     drag.hasMoved = true;
+    if (!canDrag) return;
     const pointer = toCentimeters(event);
     const target = { x: pointer.x + drag.grabOffset.x, y: pointer.y + drag.grabOffset.y };
     dispatch({ type: 'aim', index: drag.index, target, isNewDrag });
@@ -134,13 +142,12 @@ export function Stage({ bouquet, selected, pointedRule, style, row, dispatch }: 
     const drag = dragRef.current;
     if (drag?.pointerId !== event.pointerId) return;
     endDrag(event);
-    if (drag.hasMoved || !drag.isSecondTap) return;
+    if (drag.hasMoved) return;
+    if (drag.chosenBefore === null) return choose(drag.index);
     const under = document.elementsFromPoint(event.clientX, event.clientY).flatMap((element) => element.closest<SVGGElement>('.stem')?.dataset.index ?? []);
     const stack = [...new Set(under)].map(Number);
-    const next = stack[(stack.indexOf(drag.index) + 1) % stack.length];
-    if (next === undefined) return;
-    dispatch({ type: 'select', index: next });
-    setPeekedAt(next);
+    const place = stack.indexOf(drag.chosenBefore);
+    choose(place < 0 ? drag.index : stack[(place + 1) % stack.length]!);
   }
 
   function handleKey(event: KeyboardEvent) {
@@ -165,7 +172,7 @@ export function Stage({ bouquet, selected, pointedRule, style, row, dispatch }: 
   return (
     <svg
       ref={svgRef}
-      className="stage"
+      className={canDrag ? 'stage' : 'stage tap-only'}
       preserveAspectRatio="xMidYMax meet"
       role="group"
       aria-label={describeBouquet(bouquet)}

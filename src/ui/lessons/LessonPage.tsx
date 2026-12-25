@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { catalog } from '../../domain/catalog';
 import { countExtras, countNeeds, hasRightStems, isStepDone, nextStop, startOf, tipForStep, type Lesson, type LessonStep } from '../../domain/lessons';
 import type { Bouquet, ScoreReport, StemRole } from '../../domain/types';
 import { Builder } from '../builder/Builder';
 import { findStem } from '../builder/builderReducer';
+import { StageTop } from '../builder/stageTop';
 import { ROLE_NAMES } from '../builder/StemTray';
 import { markFinished, useFinished } from '../savedIds';
 import { Icon } from '../Icon';
@@ -139,8 +141,11 @@ function LessonGuide({ lesson, report, bouquet, onRestart }: GuideProps) {
   );
 }
 
-/** Phones only: the steps scroll away while the player picks stems, so the current one stays at the bottom. */
-const StepBar = ({ children }: { children: ReactNode }) => <div className="step-bar">{children}</div>;
+/** Phones only: the steps scroll away while the player picks stems, so the current one stays above the vase. */
+function StepBar({ children }: { children: ReactNode }) {
+  const stageTop = useContext(StageTop);
+  return stageTop && createPortal(<div className="step-bar">{children}</div>, stageTop);
+}
 
 const nameOf = (id: string) => (id === 'any' ? 'Stems' : id in ROLE_NAMES ? ROLE_NAMES[id as StemRole] : findStem(id)?.name);
 

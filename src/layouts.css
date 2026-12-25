@@ -92,6 +92,10 @@
   background: linear-gradient(90deg, #79b87f 55%, #5f9f69 0);
 }
 
+.home-neck {
+  display: none;
+}
+
 .home section {
   position: relative;
   padding: 0 calc(100cqw - var(--at)) 0 var(--edge);
@@ -1484,8 +1488,27 @@
   }
 
   .home-stem {
+    top: calc(450 * var(--k));
     width: calc(13 * var(--k));
     bottom: calc(90 * var(--k));
+  }
+
+  /* The stem leaves the bloom from its middle and bends over to the left edge. */
+  .home-neck {
+    position: absolute;
+    top: calc(215 * var(--k));
+    left: calc(var(--at) - 6.5 * var(--k));
+    display: block;
+    width: calc(120 * var(--k));
+    height: calc(235 * var(--k));
+    fill: none;
+    stroke: #5f9f69;
+    stroke-width: 13;
+  }
+
+  .home-neck path:last-child {
+    stroke: #79b87f;
+    stroke-width: 7.15;
   }
 
   .home section {
@@ -1513,8 +1536,8 @@
 
   .home-bloom {
     top: calc(80 * var(--k));
-    left: calc(var(--at) + 98 * var(--k));
-    width: calc(300 * var(--k));
+    left: calc(var(--at) + 110 * var(--k));
+    width: calc(270 * var(--k));
   }
 
   .home .home-ideas {

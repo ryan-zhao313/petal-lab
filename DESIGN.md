@@ -54,7 +54,7 @@ All three are open source (OFL) and served by the app. Nothing loads from anothe
 
 Page layouts live in `src/layouts.css`, one block per page. Shared pieces live in `src/styles.css`.
 
-- **Home** is one peony stem from top to bottom. Four designs stand on its leaves, the lower leaves fall off at the water line, and the stem ends in a vase the visitor can fill. "Keep arranging" opens those flowers at the bench. On phones the stem runs down the left side.
+- **Home** is one peony stem from top to bottom. Four designs stand on its leaves, the lower leaves fall off at the water line, and the stem ends in a vase the visitor can fill. "Keep arranging" opens those flowers at the bench. On phones the stem bends out of the bloom and runs down the left side.
 - **Lessons** is a meadow. Six flowers, one per level, stand at rising heights and grow as lessons are passed. The chosen level's lessons are in the ground below.
 - **Challenges** is a wreath in the middle of the page, with the title in the corner it leaves free. It has one flower per challenge and a bow for Surprise bunch. The middle shows the chosen one.
 - **Designs** is one long counter that slides sideways, all at one scale. It draws twelve at a time.
@@ -62,12 +62,12 @@ Page layouts live in `src/layouts.css`, one block per page. Shared pieces live i
 - **How to** has a dahlia at the left edge with the topics around it. On phones the topics are two rows of words.
 - **The bench** is at `#/bar`: shelf, stage, coach.
 - **The studio** has a top bar (menu, stem count), a shelf, the stage and one coach panel. Nothing else.
-- **The shelf** has four sections (Flowers, Leaves, Vases, Wrap), each with a row of chips. Nine pictures to a page. It never scrolls. Long lists get pages.
+- **The shelf** has four sections (Flowers, Leaves, Vases, Wrap), each with a row of chips. Nine pictures to a page, or eight on a phone. It never scrolls. Long lists get pages.
 - **The coach** shows the score as a potted peony that grows and opens fully at 90, with the number on the pot, one thing to do next, and one row per rule with a word and a mark. When every rule says Good, it says "Nothing to fix". Clicking a rule opens the reason. Under a lesson the plant gets small. It always says what to add, never what to take out unless blooms are hidden. Pointing at a rule lights up its stems on the stage.
 - **Hand-tied stems** sweep one way below the tie. A crossed stem kicks out on the other side, and keeps its red ring while selected, so Flip always changes the picture.
 - **Lessons** follow one path of six numbered levels. "Up next" is the first stop not passed yet, and nothing is locked. Each lesson shows a finished bouquet.
 - **A lesson about taking away** opens with a full vase and shows how many stems are left to take out.
-- **A lesson** opens one step at a time, in order. Each step says what to add, with a live count, and gives the only tip on the page. A finished step stays checked, whatever happens to the bouquet later. On phones the current step stays at the bottom of the screen.
+- **A lesson** opens one step at a time, in order. Each step says what to add, with a live count, and gives the only tip on the page. A finished step stays checked, whatever happens to the bouquet later. On phones the current step stays above the vase.
 - **A challenge** shows one possible answer, from `src/domain/pictures.ts`, and starts with the same vase. The bunches stand in named buckets on one long table, and the basket is at its front.
 - **It** never ends by itself. From 70 points the player can press Finish challenge, and can keep arranging afterwards. The coach only asks for stems still left in the bunches, or points to Change bunches.
 - **Actions are buttons.** Pages show no source links. The sources are in `docs/`.
@@ -77,7 +77,9 @@ Page layouts live in `src/layouts.css`, one block per page. Shared pieces live i
 - **Surprise bunch** deals a vase, three bunches and one twist. Every set is checked to be passable first, and its link always gives the same set.
 - **The color wheel** follows the hand exactly. Its flowers hang on springs: they trail, swing past and settle, and make room for the pointer. Facing flowers match, so each color is spread evenly. It only moves when the player moves it, so it also moves with reduced motion on.
 - **A job in How to** is one big picture with its steps beside it. Pressing a step, or Next step, changes the picture.
-- At 390px the stage stays on top, the shelf comes under it and the coach comes last.
+- At 390px the stage and its tools stay on top, the shelf comes under them and the coach comes last.
+- **On a phone nobody places a flower by hand**, because the vase is smaller than a thumb. Tap a flower to trim it, make it longer, recolor it or take it out. "Arrange for me" finds the best shape and never lowers the score, and the coach points to it instead of asking to lean a stem. Lessons keep Left, Right and Flip, because that is what they teach. Only an ikebana bowl can be dragged, because three stems on three lines are the whole task.
+- **Phone browsers float their own buttons over the bottom of the page.** Nothing is fixed there, the bench fits above them, and every page can scroll its last button clear of them (5.5rem).
 
 ## Words
 
