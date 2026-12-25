@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const add = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
-const stemCount = (page: Page) => page.locator('.stem-count');
+const stems = (page: Page) => page.locator('.stem');
 
 async function openFirstDesign(page: Page) {
   await page.goto('./#/designs');
@@ -11,25 +11,25 @@ async function openFirstDesign(page: Page) {
 
 test('changes to a design survive the shopping list and a reload', async ({ page }) => {
   await openFirstDesign(page);
-  const before = await stemCount(page).textContent();
+  const before = await stems(page).count();
   await add(page, 'Rose');
-  await expect(stemCount(page)).not.toHaveText(before!);
-  const after = await stemCount(page).textContent();
+  const after = before + 1;
+  await expect(stems(page)).toHaveCount(after);
 
   await page.getByRole('link', { name: 'See what to buy' }).click();
   await expect(page.getByRole('table')).toBeVisible();
   await page.goBack();
-  await expect(stemCount(page)).toHaveText(after!);
+  await expect(stems(page)).toHaveCount(after);
   await page.reload();
-  await expect(stemCount(page)).toHaveText(after!);
+  await expect(stems(page)).toHaveCount(after);
 });
 
 test('opening the same design again starts from the design', async ({ page }) => {
   await openFirstDesign(page);
-  const before = await stemCount(page).textContent();
+  const before = await stems(page).count();
   await add(page, 'Rose');
   await openFirstDesign(page);
-  await expect(stemCount(page)).toHaveText(before!);
+  await expect(stems(page)).toHaveCount(before);
 });
 
 test('a challenge keeps its bunches after the shopping list', async ({ page }) => {

@@ -187,7 +187,7 @@ test('choosing a filter goes back to the first design, even while the counter is
   test.skip(isMobile, 'phones swipe, so they have no Walk on button');
   await page.goto('./#/designs');
   await page.getByRole('button', { name: 'Walk on' }).click();
-  await page.getByText('Medium', { exact: true }).click();
+  await page.getByText('Birthday', { exact: true }).click();
   await page.waitForTimeout(800);
   expect(await page.locator('.counter').evaluate((row) => row.scrollLeft)).toBe(0);
 });

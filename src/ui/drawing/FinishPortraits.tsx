@@ -6,7 +6,7 @@ import type { VasePreset } from '../../domain/types';
 import { BouquetScene } from './BouquetDrawing';
 import { Bloom } from './Bloom';
 import { VaseBack, VaseFront } from './Vase';
-import { Bow, WrapBack, WrapFront } from './Wrapping';
+import { Bow, wrapAround, WrapBack, WrapFront } from './Wrapping';
 
 type Ribbon = (typeof ribbons)[number];
 
@@ -36,17 +36,18 @@ export const HandTiedPortrait = () => (
 
 const flowers = ['rose', 'carnation', 'ranunculus'].map((stemId) => catalog.stems.find(({ id }) => id === stemId)!);
 
+const PORTRAIT_SHAPE = wrapAround(flowers.map((stem, i) => ({ stem, x: (i - 1) * 7, y: i === 1 ? 19 : 17 })));
+
 export const PaperPortrait = ({ hex, ribbon }: { hex: string; ribbon: Ribbon }) => {
-  const size = { halfWidth: 13, height: 26 };
   return (
     <Portrait viewBox="-18 -22 36 36">
-      <WrapBack hex={hex} size={size} />
+      <WrapBack hex={hex} shape={PORTRAIT_SHAPE} />
       {flowers.map((stem, i) => (
         <g key={stem.id} transform={`translate(${(i - 1) * 6} ${i === 1 ? -16 : -13.5})`}>
           <Bloom stem={stem} />
         </g>
       ))}
-      <WrapFront hex={hex} size={size} />
+      <WrapFront hex={hex} shape={PORTRAIT_SHAPE} />
       <Bow hex={ribbon.hex} isTwine={ribbon.id === 'twine'} />
     </Portrait>
   );

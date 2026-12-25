@@ -1,7 +1,6 @@
 import { useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { catalog } from '../../domain/catalog';
-import { arrangeForMe } from '../../domain/arrangeForMe';
 import { bouquetLink } from '../../domain/gift';
 import { ikebanaStyles } from '../../domain/ikebana';
 import { scoreBouquet } from '../../domain/scoreBouquet';
@@ -9,7 +8,6 @@ import { scoreIkebana } from '../../domain/scoreIkebana';
 import type { Row } from '../../domain/rows';
 import type { Bouquet, GradingRubric, PartReport, ScoreReport, Stock } from '../../domain/types';
 import { BarEnd } from '../barEnd';
-import { Icon } from '../Icon';
 import { PHONE, useMedia } from '../useMedia';
 import { builderReducer, findVase, startBuilder, stemLimit, type BuilderAction } from './builderReducer';
 import { ColorPicker } from './ColorPicker';
@@ -26,8 +24,8 @@ import { History, Toolbar } from './Toolbar';
 
 /** With fewer, every flower is easy to reach. */
 const MIN_STEMS_FOR_ROWS = 4;
-/** One or two flowers have no shape to improve. */
-const MIN_STEMS_TO_ARRANGE = 3;
+/** After these the flowers need new places. */
+const CHANGES_SHAPE: readonly BuilderAction['type'][] = ['add', 'remove', 'setVase', 'finish'];
 
 interface Props {
   /** Names the saved copy, so each mode keeps its own bouquet. Leave out to keep it only for this visit to the page. */
@@ -75,30 +73,23 @@ export function Builder({
   const [stageTop, setStageTop] = useState<HTMLElement | null>(null);
   /** A lesson teaches where to put each flower and a bowl has its own lines, so those are never arranged for the player. */
   const isArrangedForPlayer = isPhone && !style && !guideGivesTips;
-  const canArrange = isArrangedForPlayer && bouquet.stems.length >= MIN_STEMS_TO_ARRANGE;
-  /** The bouquet as the button left it. Pressing it again would change nothing. */
-  const [arranged, setArranged] = useState<Bouquet | null>(null);
-  const isArranged = canArrange && arranged === bouquet;
-  const report = useMemo(() => (canArrange ? forPhone(fullReport, isArranged) : fullReport), [fullReport, canArrange, isArranged]);
+  const report = useMemo(() => (isArrangedForPlayer ? forPhone(fullReport) : fullReport), [fullReport, isArrangedForPlayer]);
 
   function dispatch(action: BuilderAction) {
+    if (isArrangedForPlayer && CHANGES_SHAPE.includes(action.type)) return change({ type: 'arranged', change: action, rubric, stock });
     if (action.type === 'add') return change({ ...action, row: row ?? undefined });
     // The flower could leave the row on show, and undo can empty it.
     if (action.type !== 'aim' && action.type !== 'nudge' && action.type !== 'select' && action.type !== 'recolor') setRow(null);
     change(action);
   }
 
-  function arrange() {
-    const next = arrangeForMe(bouquet, rubric, stock);
-    setArranged(next);
-    dispatch(next === bouquet ? { type: 'select', index: null } : { type: 'load', bouquet: next });
-  }
-
   useEffect(() => (slot ? saveBouquet(slot, bouquet) : saveVisitBouquet(bouquet)), [slot, bouquet]);
 
   return (
     <div className={hasShelf ? 'builder with-shelf' : 'builder'}>
+      {/* On a phone the bouquet itself shows how full it is. Lessons may ask for a number. */}
       {barEnd &&
+        !isArrangedForPlayer &&
         createPortal(
           <p className="stem-count">
             {bouquet.stems.length} of {limit} stems
@@ -134,15 +125,9 @@ export function Builder({
             />
             <History state={state} dispatch={dispatch} />
             {bouquet.stems.length >= MIN_STEMS_FOR_ROWS && !style && !isPhone && <RowPicker bouquet={bouquet} row={row} onChange={setRow} />}
-            {canArrange && (
-              <button type="button" className="arrange" disabled={isArranged} onClick={arrange}>
-                {isArranged && <Icon name="check" />}
-                {isArranged ? 'Arranged' : 'Arrange for me'}
-              </button>
-            )}
             {canChangeColor && !isPhone && <ColorPicker state={state} dispatch={dispatch} />}
           </div>
-          <Toolbar state={state} isPhone={isPhone} canLean={!isArrangedForPlayer} dispatch={dispatch}>
+          <Toolbar state={state} isPhone={isPhone} canShape={!isArrangedForPlayer} dispatch={dispatch}>
             {canChangeColor && isPhone && <ColorPicker state={state} dispatch={dispatch} />}
           </Toolbar>
         </div>

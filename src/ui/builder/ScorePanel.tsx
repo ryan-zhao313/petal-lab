@@ -77,7 +77,7 @@ export function ScorePanel({ bouquet, report, passScore, hasTip, onPoint }: Prop
     return isEarly && state !== 'pass' && NEEDS_MORE_STEMS.includes(part) ? 'todo' : state;
   };
   // A fault named beside four rows that all say Good would contradict them.
-  const isAllGood = parts.every((part) => stateOf(part) === 'pass');
+  const isAllGood = total >= passScore && parts.every((part) => stateOf(part) === 'pass');
   const coachTip = (!isAllGood && shownTip) || 'Nothing to fix.';
   const summary = `Score ${total} out of 100. ${parts.length === 0 ? topTip : coachTip}`;
 

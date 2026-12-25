@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { arrangeDome } from './arrange';
 import { catalog } from './catalog';
-import { designs, SIZES, sizeOf } from './designs';
+import { designs } from './designs';
 import { placeHeads } from './geometry';
 import { HAND_TIED_HANDLE, scoreBouquet } from './scoreBouquet';
 import { scoreSilhouette } from './scoreSilhouette';
@@ -23,5 +23,5 @@ test('a design can ask for a color, and a misspelled one is caught', () => {
 
 test('there is a holiday design in every size', () => {
   const holiday = designs.filter(({ moments }) => moments.includes('Holiday'));
-  expect(new Set(holiday.map(({ bouquet }) => sizeOf(bouquet)))).toEqual(new Set(SIZES));
+  expect(new Set(holiday.map(({ bouquet: { stems } }) => (stems.length <= 8 ? 'small' : stems.length <= 14 ? 'medium' : 'large'))).size).toBe(3);
 });

@@ -51,9 +51,11 @@ export function LessonList() {
         <div>
           <h2 id="level">{title}</h2>
           <p>{promise}</p>
-          <p>
-            {countPassed(ids)} of {ids.length} passed
-          </p>
+          {countPassed(ids) > 0 && (
+            <p>
+              {countPassed(ids)} of {ids.length} passed
+            </p>
+          )}
         </div>
         <ul>
           {ids.map(pathStop).map((stop) => (
