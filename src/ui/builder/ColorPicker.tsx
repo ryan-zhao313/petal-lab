@@ -17,13 +17,7 @@ export function ColorPicker({ state: { bouquet, selected }, dispatch }: Props) {
       <legend className="visually-hidden">{stem.name} color</legend>
       {[{ id: undefined, name: 'Usual', hex: stem.colorHex }, ...stem.otherColors].map(({ id, name, hex }) => (
         <label key={name} title={name}>
-          <input
-            type="radio"
-            name="stem-color"
-            aria-label={name}
-            checked={placed.colorId === id}
-            onChange={() => dispatch({ type: 'recolor', colorId: id })}
-          />
+          <input type="radio" name="stem-color" aria-label={name} checked={placed.colorId === id} onChange={() => dispatch({ type: 'recolor', colorId: id })} />
           <span style={{ background: paperColor(hex) }} />
         </label>
       ))}

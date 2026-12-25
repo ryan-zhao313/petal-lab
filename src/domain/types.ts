@@ -8,8 +8,7 @@ export const SCORE_PARTS = ['proportion', 'balance', 'color', 'silhouette', 'spi
 export type ScorePart = (typeof SCORE_PARTS)[number];
 
 /** Ikebana is judged on its own terms, so these never mix with the bouquet parts. */
-export const IKEBANA_PARTS = ['length', 'angle', 'rim', 'pins'] as const;
-export type IkebanaPart = (typeof IKEBANA_PARTS)[number];
+export type IkebanaPart = 'length' | 'angle' | 'rim' | 'pins';
 
 export type Range = readonly [min: number, max: number];
 

@@ -17,13 +17,15 @@ export function VasesTopic() {
       <div>
         <PictureGrid
           places={16}
-          items={catalog.vases.filter(({ pins }) => !pins).map((vase) => ({
-            key: vase.id,
-            name: vase.name,
-            portrait: <VasePortrait vase={vase} />,
-            isChosen: vase.id === vaseId,
-            onPick: () => setVaseId(vase.id),
-          }))}
+          items={catalog.vases
+            .filter(({ pins }) => !pins)
+            .map((vase) => ({
+              key: vase.id,
+              name: vase.name,
+              portrait: <VasePortrait vase={vase} />,
+              isChosen: vase.id === vaseId,
+              onPick: () => setVaseId(vase.id),
+            }))}
         />
       </div>
       <article className="flower-detail" aria-live="polite">

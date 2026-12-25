@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { designs } from '../domain/designs';
-import { encodeGift } from '../domain/gift';
+import { bouquetLink } from '../domain/gift';
 import { App } from './App';
 
 beforeEach(() => {
@@ -114,13 +114,20 @@ test('picking a paper lifts the flowers out of the vase, and one undo puts them 
 
 test('the coach finds no fault when every rule is good', () => {
   const bouquet = designs.find(({ id }) => id === 'first-dates')!.bouquet;
-  window.location.hash = `#/remix/${encodeGift({ bouquet, to: '', from: '', note: '' })}`;
+  window.location.hash = bouquetLink('remix', bouquet);
   render(<App />);
   expect(screen.getAllByText('Good', { selector: '.rule-state' })).toHaveLength(4);
   expect(screen.getByText('Nothing to fix.')).toBeTruthy();
 });
 
 test('flowers picked on the home page come along to the bouquet bar', () => {
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  );
   window.location.hash = '';
   render(<App />);
   fireEvent.click(screen.getByRole('button', { name: 'Sunflower' }));

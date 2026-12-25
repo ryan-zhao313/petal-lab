@@ -18,7 +18,11 @@ export function IkebanaTopic() {
       <Chips label="Style" options={ikebanaStyles} value={styleId} onChange={setStyleId} />
       <div className="ikebana">
         <div>
-          <svg viewBox="-46 -60 92 72" role="img" aria-label={`${style.name}: ${stems.map(({ name, angle, lengthCm }) => `${name} ${lengthCm} cm at ${angle} degrees`).join(', ')}`}>
+          <svg
+            viewBox="-46 -60 92 72"
+            role="img"
+            aria-label={`${style.name}: ${stems.map(({ name, angle, lengthCm }) => `${name} ${lengthCm} cm at ${angle} degrees`).join(', ')}`}
+          >
             <path d="M-40 6.4C-26 3.6 22 3 38 6C42 10 18 11.6 -2 11.4C-24 11.2 -44 10 -40 6.4Z" fill="var(--table)" />
             <path d={`M${PIN_X} 0V-58`} stroke="#16241c" strokeWidth={0.25} strokeDasharray="1.2 1" />
             {stems.map(({ name, angle, lengthCm, stemId }, i) => {
@@ -45,7 +49,10 @@ export function IkebanaTopic() {
               );
             })}
             <path d={`M${PIN_X - 3.8} 3.4H${PIN_X + 3.8}V5H${PIN_X - 3.8}Z`} fill="#8d949b" />
-            <path d={`M${-basin.rimDiameterCm / 2} 0H${basin.rimDiameterCm / 2}L${basin.rimDiameterCm / 2 - 1.6} 6H${-basin.rimDiameterCm / 2 + 1.6}Z`} fill="#46585f" />
+            <path
+              d={`M${-basin.rimDiameterCm / 2} 0H${basin.rimDiameterCm / 2}L${basin.rimDiameterCm / 2 - 1.6} 6H${-basin.rimDiameterCm / 2 + 1.6}Z`}
+              fill="#46585f"
+            />
             <path d={`M${-basin.rimDiameterCm / 2} 0H${basin.rimDiameterCm / 2}`} stroke="#7d9098" strokeWidth={0.7} />
           </svg>
         </div>

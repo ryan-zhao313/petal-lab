@@ -27,7 +27,7 @@ export const newSurpriseId = () => PREFIX + Math.floor(Math.random() * 36 ** 5).
 export function dealSurprise(id: string): Surprise | null {
   if (!id.startsWith(PREFIX) || !/^[a-z0-9]{1,5}$/.test(id.slice(PREFIX.length))) return null;
   const random = seededRandom(parseInt(id.slice(PREFIX.length), 36));
-  const pick = <T,>(items: readonly T[]) => items[Math.floor(random() * items.length)]!;
+  const pick = <T>(items: readonly T[]) => items[Math.floor(random() * items.length)]!;
   for (;;) {
     const vase = pick(vases);
     const bunchIds: string[] = [];
@@ -47,10 +47,13 @@ export function dealSurprise(id: string): Surprise | null {
 }
 
 /** A season twist needs something to leave out. */
-const isWorthPlaying = ({ twist, bunchIds }: Surprise) => twist.kind !== 'season' || Object.keys(stockFrom(bunchIds)).some((stemId) => !isInSeason(stemId, twist.month, 'north'));
+const isWorthPlaying = ({ twist, bunchIds }: Surprise) =>
+  twist.kind !== 'season' || Object.keys(stockFrom(bunchIds)).some((stemId) => !isInSeason(stemId, twist.month, 'north'));
 
 function canPass({ vaseId, bunchIds, twist }: Surprise): boolean {
-  const stock: Stock = Object.fromEntries(Object.entries(stockFrom(bunchIds)).filter(([stemId]) => twist.kind !== 'season' || isInSeason(stemId, twist.month, 'north')));
+  const stock: Stock = Object.fromEntries(
+    Object.entries(stockFrom(bunchIds)).filter(([stemId]) => twist.kind !== 'season' || isInSeason(stemId, twist.month, 'north')),
+  );
   const maxStems = twist.kind === 'few' ? twist.count : undefined;
   return findPassingBouquet(stock, vaseId, ({ total }, stemIds) => total >= passScore && twistProblem(twist, bunchIds, stemIds) === null, maxStems) !== null;
 }

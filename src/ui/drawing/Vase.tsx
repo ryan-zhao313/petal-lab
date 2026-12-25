@@ -42,11 +42,12 @@ const PATTERNS: Record<string, (r: number, h: number) => ReactNode> = {
       ))}
     </g>
   ),
-  bottle: (r, h) => <path d={`M${-r * 1.5} ${h * 0.6}Q${-r * 1.8} ${h * 0.72} ${-r * 1.6} ${h * 0.88}`} fill="none" stroke="#86ab9d" strokeWidth={0.5} strokeLinecap="round" />,
+  bottle: (r, h) => (
+    <path d={`M${-r * 1.5} ${h * 0.6}Q${-r * 1.8} ${h * 0.72} ${-r * 1.6} ${h * 0.88}`} fill="none" stroke="#86ab9d" strokeWidth={0.5} strokeLinecap="round" />
+  ),
 };
 
-const pathOf = (side: [number, number][]) =>
-  `M${[...side.map(([x, y]) => `${-x} ${y}`), ...side.toReversed().map(([x, y]) => `${x} ${y}`)].join('L')}Z`;
+const pathOf = (side: [number, number][]) => `M${[...side.map(([x, y]) => `${-x} ${y}`), ...side.toReversed().map(([x, y]) => `${x} ${y}`)].join('L')}Z`;
 
 const PIN_HOLDER_WIDTH_CM = 7.6;
 
@@ -96,12 +97,16 @@ export function VaseFront({ vase }: { vase: VasePreset }) {
   const handle = HANDLES[vase.id]?.(r, h);
   return (
     <g>
-      {handle && (
-        <path d={handle} fill="none" stroke={deepen(hex, 0.2)} strokeWidth={1.2} strokeLinecap="round" />
-      )}
+      {handle && <path d={handle} fill="none" stroke={deepen(hex, 0.2)} strokeWidth={1.2} strokeLinecap="round" />}
       <path d={body} fill={SHADOW} opacity={0.14} transform="translate(.3 .25)" />
       <path d={body} fill={hex} />
-      <path d={`M${side.map(([x, y]) => `${x} ${y}`).join('L')}L${side.toReversed().map(([x, y]) => `${x * 0.62} ${y}`).join('L')}Z`} fill={deepen(hex, 0.4)} />
+      <path
+        d={`M${side.map(([x, y]) => `${x} ${y}`).join('L')}L${side
+          .toReversed()
+          .map(([x, y]) => `${x * 0.62} ${y}`)
+          .join('L')}Z`}
+        fill={deepen(hex, 0.4)}
+      />
       {PATTERNS[vase.id]?.(r, h)}
       <ellipse rx={r} ry={Math.min(0.8, r * 0.3)} fill={darken(hex, 0.45)} />
       <path d={`M${-r} 0A${r} ${Math.min(0.8, r * 0.3)} 0 0 0 ${r} 0`} fill="none" stroke={RIM_COLORS[vase.id] ?? lighten(hex, 0.25)} strokeWidth={0.35} />

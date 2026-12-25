@@ -12,7 +12,21 @@ import { PageHead } from '../PageHead';
 import { useFinished, useSurprisesMade } from '../savedIds';
 
 /** The flower that stands for each challenge on the wreath, so neighbors differ in color. */
-const WREATH_FLOWERS = ['rose', 'sunflower', 'hydrangea', 'gerbera', 'tulip', 'lily', 'dahlia', 'anemone', 'ranunculus', 'garden-rose', 'amaryllis', 'zinnia', 'peony'];
+const WREATH_FLOWERS = [
+  'rose',
+  'sunflower',
+  'hydrangea',
+  'gerbera',
+  'tulip',
+  'lily',
+  'dahlia',
+  'anemone',
+  'ranunculus',
+  'garden-rose',
+  'amaryllis',
+  'zinnia',
+  'peony',
+];
 
 /** The bow sits at the bottom, and the flowers share the rest of the ring. */
 function onRing(place: number, count: number): CSSProperties {
@@ -41,7 +55,12 @@ export function ChallengeList() {
         <svg className="wreath-leaves" viewBox="-50 -50 100 100" aria-hidden="true">
           <circle r={41} />
           {LEAVES.map((i) => (
-            <path key={i} className={`leaf-${i % 3}`} transform={`rotate(${(i * 360) / LEAVES.length}) translate(0 -41) rotate(${i % 2 ? 28 : -28 + 180})`} d="M0 0C2.6 -2.6 8 -3 11.6 -0.8C8.6 2.6 3 3 0 0Z" />
+            <path
+              key={i}
+              className={`leaf-${i % 3}`}
+              transform={`rotate(${(i * 360) / LEAVES.length}) translate(0 -41) rotate(${i % 2 ? 28 : -28 + 180})`}
+              d="M0 0C2.6 -2.6 8 -3 11.6 -0.8C8.6 2.6 3 3 0 0Z"
+            />
           ))}
         </svg>
         <ul>

@@ -11,7 +11,10 @@ export function WrapBack({ hex, size: { halfWidth: w, height: h } }: { hex: stri
   const top = h * HIGH;
   return (
     <g>
-      <path d={`M0 1L${-w * 0.98} ${-top * 0.86}L${-w * 0.5} ${-top * 1.06}L${-w * 0.08} ${-top * 0.94}L${w * 0.46} ${-top * 1.1}L${w} ${-top * 0.84}Z`} fill={darken(hex, 0.12)} />
+      <path
+        d={`M0 1L${-w * 0.98} ${-top * 0.86}L${-w * 0.5} ${-top * 1.06}L${-w * 0.08} ${-top * 0.94}L${w * 0.46} ${-top * 1.1}L${w} ${-top * 0.84}Z`}
+        fill={darken(hex, 0.12)}
+      />
       <path d={`M0 1L${-w * 0.5} ${-top * 1.06}L${-w * 0.08} ${-top * 0.94}Z`} fill={darken(hex, 0.05)} />
     </g>
   );

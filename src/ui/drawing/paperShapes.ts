@@ -114,7 +114,10 @@ export const strip = (d: string, stroke: string, width: number): Strip => ({ d, 
 
 /** A flower color from light (0) to usual (1) to deep (3). */
 export type Tones = (depth: number) => string;
-export const tonesOf = (hex: string): Tones => (depth) => (depth < 1 ? lighten(hex, (1 - depth) * 0.3) : deepen(hex, (depth - 1) * 0.34));
+export const tonesOf =
+  (hex: string): Tones =>
+  (depth) =>
+    depth < 1 ? lighten(hex, (1 - depth) * 0.3) : deepen(hex, (depth - 1) * 0.34);
 
 interface Place {
   x?: number;

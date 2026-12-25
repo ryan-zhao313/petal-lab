@@ -36,15 +36,6 @@
   --ground: #f9d5cc;
 }
 
-.site {
-  transition: background-color 500ms;
-}
-
-.site-header {
-  position: relative;
-  z-index: 2;
-}
-
 .head-picture {
   overflow: visible;
   filter: drop-shadow(0 0.2rem 0.15rem rgb(75 20 48 / 18%));
@@ -115,9 +106,11 @@
 }
 
 .home p {
-  max-width: 24em;
+  max-width: 21em;
   margin-top: var(--s4);
-  font-size: var(--text-lg);
+  font-family: var(--lead);
+  font-size: var(--text-xl);
+  text-wrap: balance;
 }
 
 .home .button {
@@ -144,7 +137,8 @@
 
 .home-bloom {
   position: absolute;
-  top: calc(-10 * var(--k));
+  /* Its petals start just under the menu. */
+  top: calc(4.25rem - 26 * var(--k));
   left: var(--at);
   width: calc(620 * var(--k));
   translate: -50% 0;
@@ -152,7 +146,9 @@
     open-bloom 1400ms var(--ease) backwards,
     turn linear both;
   animation-timeline: auto, scroll();
-  animation-range: normal, 0 130vh;
+  animation-range:
+    normal,
+    0 130vh;
   will-change: transform, rotate;
 }
 
@@ -248,99 +244,104 @@
   max-width: calc(320 * var(--k));
 }
 
+/* One unit of the picture is 20 units of the page. */
 .home-leaves {
   position: absolute;
-  top: calc(210 * var(--k));
-  left: var(--at);
+  top: 0;
+  left: calc(var(--at) - var(--edge));
+  width: calc(180 * var(--k));
+  overflow: visible;
+  pointer-events: none;
 }
 
-.home-leaves svg {
-  --drop: 0;
-
-  position: absolute;
-  width: calc(190 * var(--k));
-  fill: var(--leaf-green);
-  transform-origin: 0 57%;
-  top: calc(var(--y) * var(--k));
-  scale: var(--side, 1) 1;
+.home-leaves[data-seen='false'] .falling-leaf,
+.home-leaves[data-seen='false'] .falling-leaf g {
+  animation: none;
 }
 
-.home-leaves svg:nth-child(even) {
-  --side: -1;
-
-  left: calc(-190 * var(--k));
-  transform-origin: 100% 57%;
+.home-leaves .falling-leaf {
+  --gone: 0;
 }
 
-/* Two greens, so leaves that land together stay apart. */
-.home-leaves svg:nth-child(3n) {
-  fill: var(--stem);
+/* A leaf bends at its joint, lets go, and sways down. Falling, swaying and turning each keep their own time. */
+.falling-leaf {
+  --wait: calc(0.5s + var(--order) * 0.55s);
+
+  scale: var(--side) 1;
+  animation: leaf-fall 3.4s var(--wait) both;
 }
 
-.home-leaves svg:nth-child(1) {
-  --y: -40;
+.falling-leaf > g {
+  animation: leaf-sway 3.4s var(--wait) both;
 }
 
-.home-leaves svg:nth-child(2) {
-  --y: 60;
+.falling-leaf > g > g {
+  animation: leaf-turn 3.4s var(--wait) both;
 }
 
-.home-leaves svg:nth-child(3) {
-  --y: 260;
-}
-
-.home-leaves svg:nth-child(4) {
-  --y: 310;
-}
-
-.home-leaves svg:nth-child(5) {
-  --y: 390;
-}
-
-.home-leaves svg:nth-child(6) {
-  --y: 440;
-}
-
-@keyframes fall {
-  40% {
-    translate: calc(var(--dx) * 0.9 * var(--k)) calc(var(--dy) * 0.3 * var(--k));
-    rotate: calc(var(--spin) * -0.6);
+@keyframes leaf-fall {
+  0%,
+  20% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.75, 0.75);
   }
 
-  to {
-    translate: calc(var(--dx) * var(--k)) calc(var(--dy) * var(--k));
-    rotate: var(--spin);
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    translate: 0 var(--drop);
+    opacity: var(--gone, 1);
   }
 }
 
-.home-leaves svg:nth-child(n + 3) {
-  animation: fall linear both;
-  animation-timeline: view();
-  animation-range: cover 38% cover 74%;
+@keyframes leaf-sway {
+  0%,
+  20% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+
+  45% {
+    translate: calc(var(--drift) * 1.3) 0;
+    animation-timing-function: ease-in-out;
+  }
+
+  72% {
+    translate: calc(var(--drift) * 0.6) 0;
+    animation-timing-function: ease-in-out;
+  }
+
+  100% {
+    translate: var(--drift) 0;
+  }
 }
 
-.home-leaves svg:nth-child(3) {
-  --dx: 30;
-  --dy: 330;
-  --spin: 48deg;
-}
+@keyframes leaf-turn {
+  0% {
+    rotate: 0deg;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.7, 1);
+  }
 
-.home-leaves svg:nth-child(4) {
-  --dx: -50;
-  --dy: 270;
-  --spin: -34deg;
-}
+  20% {
+    rotate: 46deg;
+    animation-timing-function: ease-in-out;
+  }
 
-.home-leaves svg:nth-child(5) {
-  --dx: 270;
-  --dy: 90;
-  --spin: 74deg;
-}
+  45% {
+    rotate: 4deg;
+    animation-timing-function: ease-in-out;
+  }
 
-.home-leaves svg:nth-child(6) {
-  --dx: -190;
-  --dy: 160;
-  --spin: -70deg;
+  72% {
+    rotate: 52deg;
+    animation-timing-function: ease-in-out;
+  }
+
+  100% {
+    rotate: var(--rest);
+  }
 }
 
 .home .home-vase {
@@ -532,7 +533,9 @@
   padding: 0.25rem 0.875rem;
   border-radius: 1.25rem;
   font-weight: 700;
-  transition: background-color 250ms, color 250ms;
+  transition:
+    background-color 250ms,
+    color 250ms;
 }
 
 .meadow-flowers button:hover .head-picture {
@@ -626,6 +629,7 @@
 .challenge-list .page-head p {
   max-width: 17rem;
   margin-top: var(--s4);
+  font-size: var(--text-lg);
 }
 
 .wreath {
@@ -753,7 +757,8 @@
 
 .wreath-more p {
   max-width: 21rem;
-  line-height: 1.3;
+  font-family: var(--lead);
+  line-height: 1.35;
 }
 
 /* Designs: a shop counter. Everything stands on one line, at one scale. */
@@ -1153,8 +1158,7 @@
 
 .idea-rule {
   margin: var(--s2) 0 var(--s3);
-  font-size: var(--text-lg);
-  font-weight: 700;
+  font-size: var(--text-xl);
   text-wrap: balance;
 }
 
@@ -1344,6 +1348,7 @@
   position: relative;
   width: 100%;
   height: 91%;
+  padding: 3% 0;
 }
 
 .gift-card {
@@ -1381,9 +1386,6 @@
     position: static;
     margin: 0;
     transform: none;
-  }
-
-  .topics a {
     font-weight: 400;
   }
 
@@ -1506,13 +1508,13 @@
 
   .home-start > div {
     max-width: none;
-    padding-top: calc(440 * var(--k));
+    padding-top: calc(400 * var(--k));
   }
 
   .home-bloom {
     top: calc(80 * var(--k));
-    left: calc(var(--at) + 75 * var(--k));
-    width: calc(350 * var(--k));
+    left: calc(var(--at) + 98 * var(--k));
+    width: calc(300 * var(--k));
   }
 
   .home .home-ideas {
@@ -1552,7 +1554,7 @@
   }
 
   .home-below {
-    padding: calc(240 * var(--k)) 0 4rem;
+    padding: calc(300 * var(--k)) 0 4rem;
   }
 
   .home-below::before {
@@ -1560,48 +1562,20 @@
     left: -10rem;
   }
 
+  /* There is no room to the left of the stem. */
   .home-leaves {
-    top: calc(190 * var(--k));
+    left: -2.25rem;
+    width: calc(108 * var(--k));
   }
 
-  .home-leaves svg {
-    width: calc(110 * var(--k));
+  .home-leaves .falling-leaf {
+    --side: 1 !important;
+    --drop: 7px !important;
   }
 
-  .home-leaves svg:nth-child(even) {
-    left: calc(-110 * var(--k));
-  }
-
-  .home-leaves svg:nth-child(1) {
-    --y: 10;
-  }
-
-  .home-leaves svg:nth-child(2) {
-    --y: 50;
-  }
-
-  .home-leaves svg:nth-child(3) {
-    --y: 155;
-    --dx: 120;
-    --dy: 130;
-  }
-
-  .home-leaves svg:nth-child(4) {
-    --y: 190;
-    --dx: 150;
-    --dy: 40;
-  }
-
-  .home-leaves svg:nth-child(5) {
-    --y: 230;
-    --dx: 210;
-    --dy: 30;
-  }
-
-  .home-leaves svg:nth-child(6) {
-    --y: 270;
-    --dx: 160;
-    --dy: 50;
+  .home-leaves > :first-child,
+  .home-leaves > :nth-child(even):not(:nth-child(2)) {
+    display: none;
   }
 
   .home .home-vase {
@@ -1741,9 +1715,10 @@
 
   .flowers-page .flower-detail > .portrait {
     top: 1rem;
-    right: -4rem;
-    width: 26rem;
-    height: 26rem;
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: 25rem;
   }
 
   .topics {
@@ -1752,10 +1727,7 @@
     justify-content: space-between;
   }
 
-  .topics a {
-    font-size: var(--text-sm);
-  }
-
+  .topics a,
   .topics a[aria-current] {
     font-size: var(--text-sm);
   }
@@ -1851,10 +1823,7 @@
     font-size: 0.6875rem;
   }
 
-  .topics a {
-    font-size: 0.8125rem;
-  }
-
+  .topics a,
   .topics a[aria-current] {
     font-size: 0.8125rem;
   }

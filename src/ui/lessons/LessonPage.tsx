@@ -122,7 +122,9 @@ function LessonGuide({ lesson, report, bouquet, onRestart }: GuideProps) {
         {isPassed ? (
           <>
             <strong>Lesson passed</strong>
-            <a className="button primary" href={next?.href ?? '#/lessons'}>{next ? 'Next lesson' : 'All lessons'}</a>
+            <a className="button primary" href={next?.href ?? '#/lessons'}>
+              {next ? 'Next lesson' : 'All lessons'}
+            </a>
           </>
         ) : (
           <>

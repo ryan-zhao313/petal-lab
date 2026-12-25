@@ -100,7 +100,8 @@ test('a challenge ends when the player finishes it, not by itself', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Start arranging' }));
   const finish = () => screen.getByRole<HTMLButtonElement>('button', { name: 'Finish challenge' });
   expect(finish().disabled).toBe(true);
-  for (const name of [/^Sunflower \d/, /^Sunflower \d/, /^Sunflower \d/, /^Italian ruscus \d/, /^Silver dollar eucalyptus \d/]) fireEvent.click(screen.getByRole('button', { name }));
+  for (const name of [/^Sunflower \d/, /^Sunflower \d/, /^Sunflower \d/, /^Italian ruscus \d/, /^Silver dollar eucalyptus \d/])
+    fireEvent.click(screen.getByRole('button', { name }));
   expect(finish().disabled).toBe(false);
   expect(localStorage.getItem('petal-lab:finished')).toBeNull();
 

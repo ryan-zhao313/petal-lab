@@ -52,7 +52,10 @@ export function PuzzlePage() {
     <div className="page">
       <PageHead title="Spot the problem">
         <p className="lead">
-          One thing is wrong. What would you change? <span className="nowrap">({index + 1} of {puzzles.length})</span>
+          One thing is wrong. What would you change?{' '}
+          <span className="nowrap">
+            ({index + 1} of {puzzles.length})
+          </span>
         </p>
       </PageHead>
       <div className="puzzle">

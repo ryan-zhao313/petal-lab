@@ -13,7 +13,13 @@ test('the shopping list counts each flower once', () => {
 
 test('the cutting list groups equal lengths, longest first', () => {
   expect(cutListOf(bouquet)).toEqual([
-    { name: 'Rose', cuts: [{ lengthCm: 42, count: 2 }, { lengthCm: 38, count: 1 }] },
+    {
+      name: 'Rose',
+      cuts: [
+        { lengthCm: 42, count: 2 },
+        { lengthCm: 38, count: 1 },
+      ],
+    },
     { name: 'Tulip', cuts: [{ lengthCm: 30, count: 1 }] },
   ]);
 });

@@ -68,7 +68,11 @@ export function SurprisePage({ surprise }: { surprise: Surprise }) {
       start={{ vaseId, stems: [] }}
       stock={stock}
       renderGuide={({ total }, { stems }) => {
-        const problem = twistProblem(twist, bunchIds, stems.map(({ stemId }) => stemId));
+        const problem = twistProblem(
+          twist,
+          bunchIds,
+          stems.map(({ stemId }) => stemId),
+        );
         return (
           <FinishGuide
             title="Surprise bunch"

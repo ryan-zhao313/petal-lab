@@ -78,7 +78,13 @@ const tools: readonly { name: string; text: string; picture: ReactNode }[] = [
         <Table y={50} />
         <path d="M12 26H48L42 50H18Z" fill="#8fa89a" />
         <path d="M14 26C14 12 46 12 46 26" fill="none" stroke="#6f767d" strokeWidth={0.9} />
-        <path d="M17 20L22 16L27 20L32 16L37 20L42 17M14 25L19 21L24 25L29 21L34 25L39 21L45 25M22 16V14M32 16V13M27 20L24 25M37 20L34 25M17 20L19 21" fill="none" stroke="#6f767d" strokeWidth={0.9} strokeLinejoin="round" />
+        <path
+          d="M17 20L22 16L27 20L32 16L37 20L42 17M14 25L19 21L24 25L29 21L34 25L39 21L45 25M22 16V14M32 16V13M27 20L24 25M37 20L34 25M17 20L19 21"
+          fill="none"
+          stroke="#6f767d"
+          strokeWidth={0.9}
+          strokeLinejoin="round"
+        />
       </>
     ),
   },
@@ -91,7 +97,14 @@ const tools: readonly { name: string; text: string; picture: ReactNode }[] = [
         <path d="M12 26L20 19H50L42 26Z" fill="#7fa37c" />
         <path d="M42 26L50 19V41L42 48Z" fill="#557a55" />
         <path d="M12 26H42V48H12Z" fill="#668f65" />
-        {[[18, 32], [26, 38], [35, 31], [21, 43], [37, 43], [30, 29]].map(([x, y]) => (
+        {[
+          [18, 32],
+          [26, 38],
+          [35, 31],
+          [21, 43],
+          [37, 43],
+          [30, 29],
+        ].map(([x, y]) => (
           <circle key={x} cx={x} cy={y} r={0.9} fill="#4d704d" />
         ))}
       </>

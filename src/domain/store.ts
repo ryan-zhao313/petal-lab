@@ -25,12 +25,18 @@ export const bunches: readonly Bunch[] = [
   {
     id: 'purple-filler',
     name: 'Statice and fern',
-    contents: [{ stemId: 'statice', count: 4 }, { stemId: 'leatherleaf-fern', count: 4 }],
+    contents: [
+      { stemId: 'statice', count: 4 },
+      { stemId: 'leatherleaf-fern', count: 4 },
+    ],
   },
   {
     id: 'greens',
     name: 'Mixed greens',
-    contents: [{ stemId: 'ruscus', count: 3 }, { stemId: 'silver-dollar-eucalyptus', count: 3 }],
+    contents: [
+      { stemId: 'ruscus', count: 3 },
+      { stemId: 'silver-dollar-eucalyptus', count: 3 },
+    ],
   },
   {
     id: 'garden-mix',
@@ -59,7 +65,10 @@ export const bunches: readonly Bunch[] = [
   {
     id: 'spring-green',
     name: 'Waxflower and olive',
-    contents: [{ stemId: 'waxflower', count: 4 }, { stemId: 'olive', count: 4 }],
+    contents: [
+      { stemId: 'waxflower', count: 4 },
+      { stemId: 'olive', count: 4 },
+    ],
   },
   { id: 'dahlias', name: 'Dahlia five', contents: [{ stemId: 'dahlia', count: 5 }] },
   { id: 'lavender', name: 'Lavender bundle', contents: [{ stemId: 'lavender', count: 8 }] },
@@ -67,13 +76,19 @@ export const bunches: readonly Bunch[] = [
   {
     id: 'hedgerow',
     name: 'Hedgerow greens',
-    contents: [{ stemId: 'salal', count: 3 }, { stemId: 'olive', count: 3 }],
+    contents: [
+      { stemId: 'salal', count: 3 },
+      { stemId: 'olive', count: 3 },
+    ],
   },
   { id: 'amaryllis', name: 'Amaryllis pair', contents: [{ stemId: 'amaryllis', count: 2 }] },
   {
     id: 'holiday-greens',
     name: 'Fir and berries',
-    contents: [{ stemId: 'noble-fir', count: 4 }, { stemId: 'hypericum', count: 4 }],
+    contents: [
+      { stemId: 'noble-fir', count: 4 },
+      { stemId: 'hypericum', count: 4 },
+    ],
   },
   { id: 'lisianthus', name: 'Lisianthus bunch', contents: [{ stemId: 'lisianthus', count: 5 }] },
   {
@@ -89,7 +104,14 @@ export const bunches: readonly Bunch[] = [
   { id: 'irises', name: 'Five irises', contents: [{ stemId: 'iris', count: 5 }] },
   { id: 'stock', name: 'Stock bunch', contents: [{ stemId: 'stock', count: 5 }] },
   { id: 'sweet-peas', name: 'Sweet peas', contents: [{ stemId: 'sweet-pea', count: 8 }] },
-  { id: 'billy-buttons', name: 'Billy buttons and olive', contents: [{ stemId: 'craspedia', count: 5 }, { stemId: 'olive', count: 3 }] },
+  {
+    id: 'billy-buttons',
+    name: 'Billy buttons and olive',
+    contents: [
+      { stemId: 'craspedia', count: 5 },
+      { stemId: 'olive', count: 3 },
+    ],
+  },
 ];
 
 export const challenges: readonly Challenge[] = [

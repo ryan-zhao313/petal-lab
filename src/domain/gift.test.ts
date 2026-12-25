@@ -34,7 +34,10 @@ test('paper and ribbon survive a gift link, together or alone', () => {
 });
 
 test('a 25-stem gift with a full note stays under 2,000 characters', () => {
-  const big = arrangeDome('classic-cylinder', Array.from({ length: 25 }, (_, i) => ['silver-dollar-eucalyptus', 'alstroemeria', 'rose'][i % 3]!));
+  const big = arrangeDome(
+    'classic-cylinder',
+    Array.from({ length: 25 }, (_, i) => ['silver-dollar-eucalyptus', 'alstroemeria', 'rose'][i % 3]!),
+  );
   const link = encodeGift({ bouquet: big, to: 'a'.repeat(40), from: 'b'.repeat(40), note: 'c'.repeat(280) });
   expect(link.length).toBeLessThan(2000);
   expect(link).toMatch(/^[\w-]+$/);

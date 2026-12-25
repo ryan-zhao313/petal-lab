@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { arrangeDome } from '../../domain/arrange';
 import { hueName, isWarm, pickPosy, type PlanName, type PosyFlower as PosyPick } from '../../domain/colorPosy';
-import { encodeGift } from '../../domain/gift';
+import { bouquetLink } from '../../domain/gift';
 import { HARMONIES } from '../../domain/scoreColor';
 import { Chips } from '../Chips';
 import { Head } from '../drawing/Bloom';
@@ -43,7 +43,9 @@ function ringPart(from: number, to: number, inner: number, outer: number) {
 
 const Slices = memo(() =>
   Array.from({ length: 360 / SLICE_DEGREES }, (_, i) => i * SLICE_DEGREES).flatMap((hue) =>
-    BANDS.map(({ shade, inner, outer }) => <path key={`${hue} ${outer}`} d={ringPart(hue - SLICE_DEGREES / 2 - 0.15, hue + SLICE_DEGREES / 2 + 0.15, inner, outer)} fill={shade(hue)} />),
+    BANDS.map(({ shade, inner, outer }) => (
+      <path key={`${hue} ${outer}`} d={ringPart(hue - SLICE_DEGREES / 2 - 0.15, hue + SLICE_DEGREES / 2 + 0.15, inner, outer)} fill={shade(hue)} />
+    )),
   ),
 );
 
@@ -166,7 +168,7 @@ export function ColorWheel() {
 
   function build() {
     const bouquet = arrangeDome('classic-cylinder', [...posy.map(({ key }) => key), ...LEAVES]);
-    window.location.hash = `#/remix/${encodeGift({ bouquet, to: '', from: '', note: '' })}`;
+    window.location.hash = bouquetLink('remix', bouquet);
   }
 
   return (

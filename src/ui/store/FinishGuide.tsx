@@ -46,7 +46,12 @@ export function FinishGuide({ title, brief, total, problem = null, onFinish, nex
         ) : (
           <>
             <p className="guide-note">
-              {!isGoodEnough ? `You can finish from ${passScore} points.` : problem ? 'You still need to meet the extra rule.' : "Finish whenever you're happy with it."} You don't have to use every stem.
+              {!isGoodEnough
+                ? `You can finish from ${passScore} points.`
+                : problem
+                  ? 'You still need to meet the extra rule.'
+                  : "Finish whenever you're happy with it."}{' '}
+              You don't have to use every stem.
             </p>
             <button type="button" className="button primary" disabled={!isGoodEnough || problem !== null} onClick={finish}>
               Finish challenge

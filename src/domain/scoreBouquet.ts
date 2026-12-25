@@ -119,7 +119,9 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
     if (vase && heads.length >= vase.maxStems) return `The vase is full. Swap one or two ${ROLE_WORDS[largest]} for ${ROLE_WORDS[needed]}.`;
     if (needed === 'focal' && hasNone) return 'Add one big flower.';
     if (heads.length <= 2) return `Now add a few ${ROLE_WORDS[needed]} around ${heads.length === 1 ? 'it' : 'them'}.`;
-    return hasNone ? `Next, add a few ${ROLE_WORDS[needed]}. There are none yet.` : `Add a few more ${ROLE_WORDS[needed]} to go with the ${ROLE_WORDS[largest]}.`;
+    return hasNone
+      ? `Next, add a few ${ROLE_WORDS[needed]}. There are none yet.`
+      : `Add a few more ${ROLE_WORDS[needed]} to go with the ${ROLE_WORDS[largest]}.`;
   }
 
   function gradeColor() {
@@ -153,11 +155,15 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
       const lightSide = heavySide === 'left' ? 'right' : 'left';
       return {
         score,
-        tip: isJustStarted(bouquet, catalog) && rolesLeft.length > 0 ? `Put the next flower on the ${lightSide} side, to even it out.` : `The ${heavySide} side is heavier. Move a flower to the ${lightSide}.`,
+        tip:
+          isJustStarted(bouquet, catalog) && rolesLeft.length > 0
+            ? `Put the next flower on the ${lightSide} side, to even it out.`
+            : `The ${heavySide} side is heavier. Move a flower to the ${lightSide}.`,
         stems: indexesWhere(({ x }) => (heavySide === 'left' ? x < 0 : x > 0)),
       };
     }
-    if (costs.gaps === worst) return { score, tip: 'There are gaps in the outline. Fan the stems out so each fills its own space.', stems: indexesWhere(() => true) };
+    if (costs.gaps === worst)
+      return { score, tip: 'There are gaps in the outline. Fan the stems out so each fills its own space.', stems: indexesWhere(() => true) };
     return { score, tip: 'The flowers all stand level. Keep one tall, and trim the outer ones a few centimeters shorter.', stems: indexesWhere(isBloom) };
   }
 
@@ -196,7 +202,9 @@ function proportionTip(
     const missingCm = Math.ceil((minHeight - heightRatio) * baseHeightCm);
     return `A little short for ${isHandTied ? 'the handle' : 'this vase'}. Make the tallest stem about ${missingCm} cm longer.`;
   }
-  if (width < minWidth) return shouldAddMore ? 'A good height. Add more flowers on both sides to make it wider.' : 'A little narrow. Lean the outer stems further out.';
-  if (width > maxWidth) return areLeavesWidest ? 'The leaves reach very far out. Lean them in, or trim them.' : 'The flowers spread very wide. Lean the outer ones in.';
+  if (width < minWidth)
+    return shouldAddMore ? 'A good height. Add more flowers on both sides to make it wider.' : 'A little narrow. Lean the outer stems further out.';
+  if (width > maxWidth)
+    return areLeavesWidest ? 'The leaves reach very far out. Lean them in, or trim them.' : 'The flowers spread very wide. Lean the outer ones in.';
   return null;
 }

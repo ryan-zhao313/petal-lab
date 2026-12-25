@@ -7,7 +7,21 @@ import { Arrow, SkillSteps, Snips, Table, Vase, type Skill } from './stepParts';
 const PINK = ['#f7b7c8', '#ee7f9b', '#d9607f'] as const;
 
 /** A shut or half-open flower. `spread` runs from 0, tight, to 1, half open. */
-function Bud({ x, y, spread = 0, tones = PINK, length = 36, turn = 0 }: { x: number; y: number; spread?: number; tones?: readonly [string, string, string]; length?: number; turn?: number }) {
+function Bud({
+  x,
+  y,
+  spread = 0,
+  tones = PINK,
+  length = 36,
+  turn = 0,
+}: {
+  x: number;
+  y: number;
+  spread?: number;
+  tones?: readonly [string, string, string];
+  length?: number;
+  turn?: number;
+}) {
   const [light, main, deep] = tones;
   const lean = spread * 5.5;
   const top = -13 + spread * 1.5;
@@ -29,7 +43,9 @@ function Bud({ x, y, spread = 0, tones = PINK, length = 36, turn = 0 }: { x: num
 }
 
 const Sun = ({ x, y }: { x: number; y: number }) => <circle cx={x} cy={y} r={5} fill="#f6c445" />;
-const Steam = ({ x, y }: { x: number; y: number }) => <path d={`M${x} ${y}q-2 -2.5 0 -5t0 -5M${x + 5} ${y}q-2 -2.5 0 -5t0 -5`} fill="none" stroke="#e08a5a" strokeWidth={0.9} strokeLinecap="round" />;
+const Steam = ({ x, y }: { x: number; y: number }) => (
+  <path d={`M${x} ${y}q-2 -2.5 0 -5t0 -5M${x + 5} ${y}q-2 -2.5 0 -5t0 -5`} fill="none" stroke="#e08a5a" strokeWidth={0.9} strokeLinecap="round" />
+);
 const LILY = ['#fbc27a', '#f59a3c', '#dd7c22'] as const;
 
 const skills: readonly Skill[] = [

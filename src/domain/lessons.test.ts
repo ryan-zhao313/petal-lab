@@ -39,7 +39,11 @@ function stemsByStep({ steps, stemIds, start = [] }: Lesson) {
   const bouquet = () => ({ vaseId: null, stems: chosen.map((stemId) => ({ stemId, rimX: 0, tiltDeg: 0, cutLengthCm: 40 })) });
   return steps.map((step) => {
     for (const { id, extra } of countExtras(step, bouquet())) {
-      for (let i = 0; i < extra; i++) chosen.splice(chosen.findLastIndex((stemId) => matches(stemId, id)), 1);
+      for (let i = 0; i < extra; i++)
+        chosen.splice(
+          chosen.findLastIndex((stemId) => matches(stemId, id)),
+          1,
+        );
     }
     for (const { id, count, wanted } of countNeeds(step, bouquet())) {
       const options = stemIds.filter((stemId) => matches(stemId, id));

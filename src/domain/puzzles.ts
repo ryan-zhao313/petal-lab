@@ -16,12 +16,84 @@ const changeEach = ({ vaseId, stems }: Bouquet, change: (stem: PlacedStem) => Pa
   stems: stems.map((stem) => ({ ...stem, ...change(stem) })),
 });
 
-const pinks = arrangeDome('classic-cylinder', ['rose', 'rose', 'rose', 'carnation', 'carnation', 'waxflower', 'waxflower', 'carnation', 'ruscus', 'ruscus', 'silver-dollar-eucalyptus']);
-const reds = arrangeDome('classic-cylinder', ['rose:red', 'rose:red', 'rose:red', 'carnation:red', 'carnation:red', 'babys-breath', 'babys-breath', 'carnation:red', 'salal', 'salal', 'ruscus']);
-const golds = arrangeDome('classic-cylinder', ['sunflower', 'snapdragon', 'snapdragon', 'goldenrod', 'goldenrod', 'sunflower', 'snapdragon', 'olive', 'olive', 'olive', 'olive']);
-const whites = arrangeDome('classic-cylinder', ['chrysanthemum', 'chrysanthemum', 'chrysanthemum', 'babys-breath', 'babys-breath', 'rose', 'rose', 'rose', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'ruscus']);
-const bowl = arrangeDome('low-bowl', ['hydrangea:white', 'carnation:white', 'carnation:white', 'babys-breath', 'babys-breath', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'olive', 'olive']);
-const peaches = arrangeDome(null, ['rose:peach', 'rose:peach', 'spray-rose', 'spray-rose', 'waxflower', 'waxflower', 'rose:peach', 'spray-rose', 'spray-rose', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'olive', 'olive']);
+const pinks = arrangeDome('classic-cylinder', [
+  'rose',
+  'rose',
+  'rose',
+  'carnation',
+  'carnation',
+  'waxflower',
+  'waxflower',
+  'carnation',
+  'ruscus',
+  'ruscus',
+  'silver-dollar-eucalyptus',
+]);
+const reds = arrangeDome('classic-cylinder', [
+  'rose:red',
+  'rose:red',
+  'rose:red',
+  'carnation:red',
+  'carnation:red',
+  'babys-breath',
+  'babys-breath',
+  'carnation:red',
+  'salal',
+  'salal',
+  'ruscus',
+]);
+const golds = arrangeDome('classic-cylinder', [
+  'sunflower',
+  'snapdragon',
+  'snapdragon',
+  'goldenrod',
+  'goldenrod',
+  'sunflower',
+  'snapdragon',
+  'olive',
+  'olive',
+  'olive',
+  'olive',
+]);
+const whites = arrangeDome('classic-cylinder', [
+  'chrysanthemum',
+  'chrysanthemum',
+  'chrysanthemum',
+  'babys-breath',
+  'babys-breath',
+  'rose',
+  'rose',
+  'rose',
+  'silver-dollar-eucalyptus',
+  'silver-dollar-eucalyptus',
+  'ruscus',
+]);
+const bowl = arrangeDome('low-bowl', [
+  'hydrangea:white',
+  'carnation:white',
+  'carnation:white',
+  'babys-breath',
+  'babys-breath',
+  'silver-dollar-eucalyptus',
+  'silver-dollar-eucalyptus',
+  'olive',
+  'olive',
+]);
+const peaches = arrangeDome(null, [
+  'rose:peach',
+  'rose:peach',
+  'spray-rose',
+  'spray-rose',
+  'waxflower',
+  'waxflower',
+  'rose:peach',
+  'spray-rose',
+  'spray-rose',
+  'silver-dollar-eucalyptus',
+  'silver-dollar-eucalyptus',
+  'olive',
+  'olive',
+]);
 const crossEvery = (step: number): Bouquet => ({ ...peaches, stems: peaches.stems.map((stem, i) => ({ ...stem, lean: i % step === 0 ? 'ccw' : 'cw' })) });
 
 export const puzzles: readonly Puzzle[] = [
@@ -50,7 +122,19 @@ export const puzzles: readonly Puzzle[] = [
     id: 'one-loud-guest',
     answer: 'color',
     why: 'Orange, blue, purple and yellow clash. Try pink with white.',
-    broken: arrangeDome('classic-cylinder', ['gerbera', 'tulip', 'anemone', 'alstroemeria', 'snapdragon', 'statice', 'goldenrod', 'ruscus', 'ruscus', 'olive', 'gerbera']),
+    broken: arrangeDome('classic-cylinder', [
+      'gerbera',
+      'tulip',
+      'anemone',
+      'alstroemeria',
+      'snapdragon',
+      'statice',
+      'goldenrod',
+      'ruscus',
+      'ruscus',
+      'olive',
+      'gerbera',
+    ]),
     fixed: pinks,
   },
   {
@@ -64,7 +148,17 @@ export const puzzles: readonly Puzzle[] = [
     id: 'all-leaves',
     answer: 'balance',
     why: 'The leaves have taken over and the flowers look lost. Leaves should fill about a quarter of the bouquet.',
-    broken: arrangeDome('classic-cylinder', ['carnation:white', 'babys-breath', 'salal', 'salal', 'salal', 'leatherleaf-fern', 'leatherleaf-fern', 'salal', 'ruscus']),
+    broken: arrangeDome('classic-cylinder', [
+      'carnation:white',
+      'babys-breath',
+      'salal',
+      'salal',
+      'salal',
+      'leatherleaf-fern',
+      'leatherleaf-fern',
+      'salal',
+      'ruscus',
+    ]),
     fixed: whites,
   },
   {
@@ -78,8 +172,31 @@ export const puzzles: readonly Puzzle[] = [
     id: 'one-of-each',
     answer: 'color',
     why: 'Yellow, purple, blue, pink and red are one plan too many. Purple with a little yellow is enough.',
-    broken: arrangeDome('classic-cylinder', ['sunflower', 'tulip', 'anemone', 'alstroemeria', 'carnation:red', 'statice', 'goldenrod', 'ruscus', 'ruscus', 'olive', 'olive']),
-    fixed: arrangeDome('classic-cylinder', ['sunflower', 'tulip', 'tulip', 'statice', 'statice', 'tulip', 'tulip', 'leatherleaf-fern', 'leatherleaf-fern', 'ruscus']),
+    broken: arrangeDome('classic-cylinder', [
+      'sunflower',
+      'tulip',
+      'anemone',
+      'alstroemeria',
+      'carnation:red',
+      'statice',
+      'goldenrod',
+      'ruscus',
+      'ruscus',
+      'olive',
+      'olive',
+    ]),
+    fixed: arrangeDome('classic-cylinder', [
+      'sunflower',
+      'tulip',
+      'tulip',
+      'statice',
+      'statice',
+      'tulip',
+      'tulip',
+      'leatherleaf-fern',
+      'leatherleaf-fern',
+      'ruscus',
+    ]),
   },
   {
     id: 'tangled-hand-tie',

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { designs, MOMENTS, SIZES, sizeOf, type Moment, type Size } from '../../domain/designs';
-import { encodeGift } from '../../domain/gift';
+import { bouquetLink } from '../../domain/gift';
 import { Chips } from '../Chips';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
 import { Icon } from '../Icon';
@@ -20,11 +20,11 @@ export function DesignsPage() {
   const [moment, setMoment] = useState<Moment | 'all'>('all');
   const [size, setSize] = useState<Size | 'all'>('all');
   const [limit, setLimit] = useState(PER_STRETCH);
-  const { ref, glideBy } = useGlide<HTMLUListElement>();
+  const { ref, glideBy, goToStart } = useGlide<HTMLUListElement>();
   const found = designs.filter(({ moments, bouquet }) => (moment === 'all' || moments.includes(moment)) && (size === 'all' || sizeOf(bouquet) === size));
   const walk = (side: number) => glideBy(side * ref.current!.clientWidth * 0.8);
   const backToStart = () => {
-    ref.current!.scrollLeft = 0;
+    goToStart();
     setLimit(PER_STRETCH);
   };
   return (
@@ -69,7 +69,7 @@ export function DesignsPage() {
       >
         {found.slice(0, limit).map(({ id, name, lesson, bouquet }) => (
           <li key={id}>
-            <a href={`#/remix/${encodeGift({ bouquet, to: '', from: '', note: '' })}`} aria-label={`Open ${name}`}>
+            <a href={bouquetLink('remix', bouquet)} aria-label={`Open ${name}`}>
               <BouquetDrawing bouquet={bouquet} heightCm={TALLEST_CM} />
             </a>
             <h2>{name}</h2>

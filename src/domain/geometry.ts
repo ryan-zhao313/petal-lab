@@ -37,11 +37,7 @@ export function resolveStem(placed: PlacedStem, stems: readonly StemAsset[]): St
   return known;
 }
 
-export function placeHeads(
-  placed: readonly PlacedStem[],
-  stems: readonly StemAsset[],
-  vaseHeightCm: number,
-): PlacedHead[] {
+export function placeHeads(placed: readonly PlacedStem[], stems: readonly StemAsset[], vaseHeightCm: number): PlacedHead[] {
   return placed.flatMap((item) => {
     const stem = resolveStem(item, stems);
     return stem ? [{ stem, ...headPosition(item, vaseHeightCm) }] : [];

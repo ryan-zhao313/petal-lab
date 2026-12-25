@@ -1,7 +1,7 @@
 import { useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { catalog } from '../../domain/catalog';
-import { encodeGift } from '../../domain/gift';
+import { bouquetLink } from '../../domain/gift';
 import { ikebanaStyles } from '../../domain/ikebana';
 import { scoreBouquet } from '../../domain/scoreBouquet';
 import { scoreIkebana } from '../../domain/scoreIkebana';
@@ -43,7 +43,19 @@ interface Props {
   guideGivesTips?: boolean;
 }
 
-export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false, canChangeColor = false, isResumed = true, startStyleId = ikebanaStyles[0]!.id, renderGuide, guideGivesTips = false }: Props) {
+export function Builder({
+  slot,
+  rubric,
+  start,
+  stemIds,
+  stock,
+  hasShelf = false,
+  canChangeColor = false,
+  isResumed = true,
+  startStyleId = ikebanaStyles[0]!.id,
+  renderGuide,
+  guideGivesTips = false,
+}: Props) {
   const [state, change] = useReducer(builderReducer, null, () => startBuilder((isResumed && loadBouquet(slot)) || start));
   const [pointedPart, setPointedPart] = useState<PartReport['part'] | null>(null);
   const [row, setRow] = useState<Row | null>(null);
@@ -75,13 +87,24 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
         )}
       <div className="workbench">
         <div className="stage-frame">
-          {isEmpty && <p className={style ? 'stage-hint beside-lines' : 'stage-hint'}>{style ? 'Pick a branch, then drag its tip onto a dotted line.' : 'Pick a flower to start. Then drag its bloom to lean or trim it.'}</p>}
+          {isEmpty && (
+            <p className={style ? 'stage-hint beside-lines' : 'stage-hint'}>
+              {style ? 'Pick a branch, then drag its tip onto a dotted line.' : 'Pick a flower to start. Then drag its bloom to lean or trim it.'}
+            </p>
+          )}
           {!isEmpty && (
             <p className="stage-score" aria-hidden="true">
               Score <strong>{report.total}</strong>
             </p>
           )}
-          <Stage bouquet={bouquet} selected={selected} pointedRule={report.parts.find(({ part }) => part === pointedPart)} style={style} row={row} dispatch={dispatch} />
+          <Stage
+            bouquet={bouquet}
+            selected={selected}
+            pointedRule={report.parts.find(({ part }) => part === pointedPart)}
+            style={style}
+            row={row}
+            dispatch={dispatch}
+          />
           <History state={state} dispatch={dispatch} />
           {bouquet.stems.length >= MIN_STEMS_FOR_ROWS && !style && <RowPicker bouquet={bouquet} row={row} onChange={setRow} />}
           {canChangeColor && <ColorPicker state={state} dispatch={dispatch} />}
@@ -91,7 +114,13 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
       {hasShelf ? (
         <Shelf bouquet={bouquet} dispatch={dispatch} />
       ) : (
-        <StemTray stemIds={stemIds} stock={stock} used={bouquet.stems} isFull={bouquet.stems.length >= limit} onAdd={(stemId) => dispatch({ type: 'add', stemId })} />
+        <StemTray
+          stemIds={stemIds}
+          stock={stock}
+          used={bouquet.stems}
+          isFull={bouquet.stems.length >= limit}
+          onAdd={(stemId) => dispatch({ type: 'add', stemId })}
+        />
       )}
       {/* Focusable, so a keyboard can scroll it on a short window. */}
       <div className="side" tabIndex={0}>
@@ -99,7 +128,7 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
         {renderGuide?.(report, bouquet, () => dispatch({ type: 'load', bouquet: start }))}
         <ScorePanel bouquet={bouquet} report={report} passScore={rubric.passScore} hasTip={!guideGivesTips} onPoint={setPointedPart} />
         {!isEmpty && (
-          <a className="button recipe-link" href={`#/recipe/${encodeGift({ bouquet, to: '', from: '', note: '' })}`}>
+          <a className="button recipe-link" href={bouquetLink('recipe', bouquet)}>
             See what to buy
           </a>
         )}

@@ -13,13 +13,7 @@ export function findCatalogProblems({ stems, vases, rubrics }: Catalog): string[
     ...findRepeatedIds('rubric', rubrics),
 
     ...stems.flatMap((stem) => {
-      const problems = findNonPositive(stem, [
-        'headDiameterCm',
-        'headCount',
-        'stemDiameterMm',
-        'minLengthCm',
-        'maxLengthCm',
-      ]);
+      const problems = findNonPositive(stem, ['headDiameterCm', 'headCount', 'stemDiameterMm', 'minLengthCm', 'maxLengthCm']);
       if (!HEX_COLOR.test(stem.colorHex)) problems.push('colorHex must look like #rrggbb');
       for (const { id, hex } of stem.otherColors ?? []) {
         if (!HEX_COLOR.test(hex)) problems.push(`color ${id} must look like #rrggbb`);

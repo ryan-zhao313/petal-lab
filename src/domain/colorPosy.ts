@@ -14,7 +14,29 @@ export interface PosyFlower {
 }
 
 /** Flowers with round heads, which read well from above. */
-const ROUND = ['rose', 'ranunculus', 'dahlia', 'gerbera', 'zinnia', 'anemone', 'lisianthus', 'carnation', 'chrysanthemum', 'garden-rose', 'hydrangea', 'scabiosa', 'pompon-dahlia', 'cosmos', 'sunflower', 'peony', 'camellia', 'allium', 'daffodil', 'craspedia', 'thistle'];
+const ROUND = [
+  'rose',
+  'ranunculus',
+  'dahlia',
+  'gerbera',
+  'zinnia',
+  'anemone',
+  'lisianthus',
+  'carnation',
+  'chrysanthemum',
+  'garden-rose',
+  'hydrangea',
+  'scabiosa',
+  'pompon-dahlia',
+  'cosmos',
+  'sunflower',
+  'peony',
+  'camellia',
+  'allium',
+  'daffodil',
+  'craspedia',
+  'thistle',
+];
 
 const flowers: readonly PosyFlower[] = ROUND.map((id) => catalog.stems.find((stem) => stem.id === id)!).flatMap((stem) =>
   [{ id: '', name: '', hex: stem.colorHex }, ...(stem.otherColors ?? [])].map((color) => {

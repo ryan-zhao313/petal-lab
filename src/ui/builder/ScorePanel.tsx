@@ -150,8 +150,11 @@ export function TieCrossSection({ bouquet }: { bouquet: Bouquet }) {
           <circle key={i} cx={x} cy={y} r={radius - 0.2} className={stems[i]!.lean === main ? undefined : 'crossed'} />
         ))}
       </svg>
-      <figcaption>Stems at the tie, {(diameterMm / 10).toFixed(1)} cm across
-        <span className="visually-hidden">, {stems.filter(({ lean }) => lean !== main).length} of {stems.length} crossed</span>
+      <figcaption>
+        Stems at the tie, {(diameterMm / 10).toFixed(1)} cm across
+        <span className="visually-hidden">
+          , {stems.filter(({ lean }) => lean !== main).length} of {stems.length} crossed
+        </span>
       </figcaption>
     </figure>
   );

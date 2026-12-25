@@ -1,6 +1,6 @@
 import { arrangeAt, arrangeDome } from '../../domain/arrange';
 import { designs } from '../../domain/designs';
-import { encodeGift } from '../../domain/gift';
+import { bouquetLink } from '../../domain/gift';
 import type { Bouquet } from '../../domain/types';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
 
@@ -19,9 +19,24 @@ const styles: readonly FlowerStyle[] = [
     idea: 'A soft ball of flowers with no gaps. It looks good from every side, so it suits a table.',
     tryIt: 'Turn the bouquet as you build. No side should look like the back.',
     bouquet: arrangeAt('low-bowl', [
-      ['ruscus', -12, 3], ['ruscus', 12, 3], ['salal', -7, 2], ['salal', 8, 2], ['salal', 0, 2], ['waxflower', -6, 14.5], ['waxflower', 6.5, 14.5],
-      ['rose', -10.5, 5], ['rose', 10.5, 5.5], ['ranunculus:pink', -8, 10.5], ['ranunculus:pink', 8, 11],
-      ['rose', -3, 13.5], ['ranunculus:pink', 3, 14], ['rose', 3.5, 8.5], ['ranunculus:pink', -3, 8], ['ranunculus:pink', -4.5, 3.5], ['rose', 1.5, 3.5], ['ranunculus:pink', 6.5, 3.5],
+      ['ruscus', -12, 3],
+      ['ruscus', 12, 3],
+      ['salal', -7, 2],
+      ['salal', 8, 2],
+      ['salal', 0, 2],
+      ['waxflower', -6, 14.5],
+      ['waxflower', 6.5, 14.5],
+      ['rose', -10.5, 5],
+      ['rose', 10.5, 5.5],
+      ['ranunculus:pink', -8, 10.5],
+      ['ranunculus:pink', 8, 11],
+      ['rose', -3, 13.5],
+      ['ranunculus:pink', 3, 14],
+      ['rose', 3.5, 8.5],
+      ['ranunculus:pink', -3, 8],
+      ['ranunculus:pink', -4.5, 3.5],
+      ['rose', 1.5, 3.5],
+      ['ranunculus:pink', 6.5, 3.5],
     ]),
   },
   {
@@ -29,9 +44,14 @@ const styles: readonly FlowerStyle[] = [
     idea: 'Tall stems draw a shape in the air. Round flowers gather low down and give it weight.',
     tryIt: 'Place the tall stems first and stop to look. Then fill in only at the bottom.',
     bouquet: arrangeAt('pitcher', [
-      ['delphinium', -2, 40], ['delphinium', 4, 33], ['delphinium', -8, 30],
-      ['silver-dollar-eucalyptus', -13, 9], ['silver-dollar-eucalyptus', 14, 10],
-      ['garden-rose', 7, 11], ['garden-rose', -5, 8.5], ['hydrangea:white', 3, 6],
+      ['delphinium', -2, 40],
+      ['delphinium', 4, 33],
+      ['delphinium', -8, 30],
+      ['silver-dollar-eucalyptus', -13, 9],
+      ['silver-dollar-eucalyptus', 14, 10],
+      ['garden-rose', 7, 11],
+      ['garden-rose', -5, 8.5],
+      ['hydrangea:white', 3, 6],
     ]),
   },
   {
@@ -39,8 +59,16 @@ const styles: readonly FlowerStyle[] = [
     idea: 'Constance Spry made this famous with flowers from the hedgerow. Stems lean, heights differ and a few flowers stick out.',
     tryIt: 'Let one stem fall outside the shape on purpose.',
     bouquet: arrangeAt('jam-jar', [
-      ['olive', -14, 13], ['olive', 11, 20], ['cosmos', -7, 24], ['cosmos', 15, 12], ['astilbe', 5, 17],
-      ['sweet-pea', -13, 7], ['garden-rose', -2, 13], ['cosmos:white', -11, 16], ['sweet-pea', 9, 8], ['cosmos:white', 2, 5],
+      ['olive', -14, 13],
+      ['olive', 11, 20],
+      ['cosmos', -7, 24],
+      ['cosmos', 15, 12],
+      ['astilbe', 5, 17],
+      ['sweet-pea', -13, 7],
+      ['garden-rose', -2, 13],
+      ['cosmos:white', -11, 16],
+      ['sweet-pea', 9, 8],
+      ['cosmos:white', 2, 5],
     ]),
   },
   {
@@ -69,7 +97,7 @@ export function StylesTopic() {
             <p>
               <strong>Try it.</strong> {tryIt}
             </p>
-            <a className="button" href={`#/remix/${encodeGift({ bouquet, to: '', from: '', note: '' })}`}>
+            <a className="button" href={bouquetLink('remix', bouquet)}>
               Open this bouquet
             </a>
           </div>

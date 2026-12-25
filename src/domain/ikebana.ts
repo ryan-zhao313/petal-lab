@@ -3,8 +3,6 @@ import { catalog } from './catalog';
 export interface IkebanaStyle {
   id: string;
   name: string;
-  /** What the player learns from it, for the learning path. */
-  goal: string;
   school: string;
   /** The longest stem, as a multiple of the basin's width plus its depth. */
   longest: number;
@@ -25,7 +23,6 @@ export const ikebanaStyles: readonly IkebanaStyle[] = [
   {
     id: 'sogetsu-upright',
     name: 'Sogetsu, upright',
-    goal: 'Set three stems so the longest one rises and half of the water stays open.',
     school: 'Sogetsu',
     longest: 1.5,
     stems: [
@@ -39,7 +36,6 @@ export const ikebanaStyles: readonly IkebanaStyle[] = [
   {
     id: 'sogetsu-slanting',
     name: 'Sogetsu, slanting',
-    goal: 'Swap two leans and see the whole mood change.',
     school: 'Sogetsu',
     longest: 1.5,
     stems: [
@@ -53,7 +49,6 @@ export const ikebanaStyles: readonly IkebanaStyle[] = [
   {
     id: 'ohara-upright',
     name: 'Ohara, upright',
-    goal: 'Build the same idea by another school’s rules.',
     school: 'Ohara',
     longest: 1,
     stems: [

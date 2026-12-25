@@ -32,7 +32,10 @@ test('a lesson can start full and be solved by taking stems out', async ({ page 
   await expect(page.getByText('20 of 25 stems')).toBeVisible();
   for (const name of ['Sunflower', 'Sunflower', 'Anemone', 'Anemone', 'Gerbera daisy', 'Statice']) {
     await expect(done).toHaveCount(0);
-    await page.getByRole('button', { name: new RegExp(`^${name}, `) }).first().focus();
+    await page
+      .getByRole('button', { name: new RegExp(`^${name}, `) })
+      .first()
+      .focus();
     await page.getByRole('button', { name: 'Remove', exact: true }).click();
   }
   await expect(done).toHaveCount(1);
@@ -45,7 +48,8 @@ test('a bowl that follows the school is passed and leads to the next one', async
     const stem = page.getByRole('button', { name: new RegExp(`^${name}, `) }).last();
     await stem.focus();
     for (let i = 0; i < 60; i++) {
-      const [, degrees = '0', side = '', cm = ''] = /(?:leaning (\d+) degrees (left|right))?, (\d+) cm long/.exec((await stem.getAttribute('aria-label')) ?? '') ?? [];
+      const [, degrees = '0', side = '', cm = ''] =
+        /(?:leaning (\d+) degrees (left|right))?, (\d+) cm long/.exec((await stem.getAttribute('aria-label')) ?? '') ?? [];
       const now = side === 'left' ? -Number(degrees) : Number(degrees);
       if (Math.abs(now - lean) > 2) await page.keyboard.press(now > lean ? 'ArrowLeft' : 'ArrowRight');
       else if (Math.abs(Number(cm) - length) > 1) await page.keyboard.press(Number(cm) > length ? 'ArrowDown' : 'ArrowUp');

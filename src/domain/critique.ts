@@ -9,12 +9,7 @@ type Send = (url: string, options: RequestInit) => Promise<Response>;
  * Asks an optional hosted model to reword the top tip. The score never changes. Any problem at all returns the built-in
  * tip, so the player never sees an error.
  */
-export async function rewordTip(
-  report: ScoreReport,
-  endpoint: string | undefined,
-  send: Send = fetch,
-  timeoutMs = TIMEOUT_MS,
-): Promise<string | null> {
+export async function rewordTip(report: ScoreReport, endpoint: string | undefined, send: Send = fetch, timeoutMs = TIMEOUT_MS): Promise<string | null> {
   if (!endpoint || !report.topTip) return report.topTip;
   try {
     const response = await send(endpoint, {

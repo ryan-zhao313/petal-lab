@@ -16,10 +16,43 @@ const stemPortrait = (stemId: string) => <StemPortrait stem={catalog.stems.find(
 
 /** What the bar sells, in the order you use it. Each section opens on its first shelf. */
 const sections = [
-  { id: 'flowers', name: 'Flowers', portrait: stemPortrait('peony'), shelves: [{ id: 'big', name: 'Big' }, { id: 'medium', name: 'Medium' }, { id: 'small', name: 'Small' }] },
-  { id: 'leaves', name: 'Leaves', portrait: stemPortrait('ruscus'), shelves: [{ id: 'leaves', name: 'Leafy stems' }, { id: 'branches', name: 'Branches' }] },
-  { id: 'vases', name: 'Vases', portrait: <VasePortrait vase={catalog.vases.find(({ id }) => id === 'pitcher')!} />, shelves: [{ id: 'glass', name: 'Clear glass' }, { id: 'pots', name: 'Pots and jugs' }] },
-  { id: 'wrap', name: 'Wrap', portrait: <BowPortrait ribbon={ribbons[0]} />, shelves: [{ id: 'paper', name: 'Paper' }, { id: 'bows', name: 'Bows' }] },
+  {
+    id: 'flowers',
+    name: 'Flowers',
+    portrait: stemPortrait('peony'),
+    shelves: [
+      { id: 'big', name: 'Big' },
+      { id: 'medium', name: 'Medium' },
+      { id: 'small', name: 'Small' },
+    ],
+  },
+  {
+    id: 'leaves',
+    name: 'Leaves',
+    portrait: stemPortrait('ruscus'),
+    shelves: [
+      { id: 'leaves', name: 'Leafy stems' },
+      { id: 'branches', name: 'Branches' },
+    ],
+  },
+  {
+    id: 'vases',
+    name: 'Vases',
+    portrait: <VasePortrait vase={catalog.vases.find(({ id }) => id === 'pitcher')!} />,
+    shelves: [
+      { id: 'glass', name: 'Clear glass' },
+      { id: 'pots', name: 'Pots and jugs' },
+    ],
+  },
+  {
+    id: 'wrap',
+    name: 'Wrap',
+    portrait: <BowPortrait ribbon={ribbons[0]} />,
+    shelves: [
+      { id: 'paper', name: 'Paper' },
+      { id: 'bows', name: 'Bows' },
+    ],
+  },
 ] as const;
 
 interface Props {
@@ -78,7 +111,14 @@ export function Shelf({ bouquet, dispatch }: Props) {
         return {
           hint: 'All drawn to the same scale',
           items: [
-            { key: 'none', name: 'No vase', portrait: <HandTiedPortrait />, isChosen: isHandTied, isDisabled: false, onPick: () => dispatch({ type: 'setVase', vaseId: null }) },
+            {
+              key: 'none',
+              name: 'No vase',
+              portrait: <HandTiedPortrait />,
+              isChosen: isHandTied,
+              isDisabled: false,
+              onPick: () => dispatch({ type: 'setVase', vaseId: null }),
+            },
             ...vaseItems(true),
           ],
         };
@@ -88,7 +128,14 @@ export function Shelf({ bouquet, dispatch }: Props) {
         return {
           hint: wrapHint,
           items: [
-            { key: 'none', name: 'No paper', portrait: <HandTiedPortrait />, isChosen: isHandTied && !wrapId, isDisabled: false, onPick: () => dispatch({ type: 'finish', ribbonId }) },
+            {
+              key: 'none',
+              name: 'No paper',
+              portrait: <HandTiedPortrait />,
+              isChosen: isHandTied && !wrapId,
+              isDisabled: false,
+              onPick: () => dispatch({ type: 'finish', ribbonId }),
+            },
             ...wraps.map(({ id, name, hex }) => ({
               key: id,
               name,

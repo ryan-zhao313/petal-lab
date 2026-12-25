@@ -13,7 +13,12 @@ const LEVEL_FLOWERS = ['gerbera', 'anemone', 'dahlia', 'peony', 'sunflower', 'ca
 export function LessonList() {
   const finished = useFinished();
   const next = nextStop(finished);
-  const [open, setOpen] = useState(() => Math.max(0, levels.findIndex(({ ids }) => next && ids.includes(next.id))));
+  const [open, setOpen] = useState(() =>
+    Math.max(
+      0,
+      levels.findIndex(({ ids }) => next && ids.includes(next.id)),
+    ),
+  );
   const { title, promise, ids } = levels[open]!;
   const countPassed = (stops: readonly string[]) => stops.filter((id) => finished.has(id)).length;
   return (

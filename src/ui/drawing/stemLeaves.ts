@@ -47,10 +47,14 @@ const feather =
   (y, side) => {
     const along = (reach: number) => polar(reach * size, side * lean, [0, y]);
     const tip = along(3.4 + (pairs - 1) * 1.6);
-    const leaflet = (from: Pt, angle: number, length: number, green: string) => leaf(from, polar(length * size, side * angle, from), width * size, green, { teeth: teeth * size });
+    const leaflet = (from: Pt, angle: number, length: number, green: string) =>
+      leaf(from, polar(length * size, side * angle, from), width * size, green, { teeth: teeth * size });
     return [
       strip(smooth([[0, y + 0.4], along(1.6), tip], false), STEM_GREEN, 0.24),
-      ...Array.from({ length: pairs }, (_, i) => along(1.7 + i * 1.7)).flatMap((from) => [leaflet(from, lean - 62, 2.5, greens[1]), leaflet(from, lean + 58, 2.4, greens[0])]),
+      ...Array.from({ length: pairs }, (_, i) => along(1.7 + i * 1.7)).flatMap((from) => [
+        leaflet(from, lean - 62, 2.5, greens[1]),
+        leaflet(from, lean + 58, 2.4, greens[0]),
+      ]),
       leaflet(tip, lean + 2, 3, greenOf(greens, side)),
     ];
   };
@@ -63,7 +67,11 @@ const hand =
     const cuts = Array.from({ length: fingers }, (_, i) => (i / (fingers - 1) - 0.5) * spread);
     return [
       strip(smooth([[0, y + 0.3], base], false), STEM_GREEN, 0.24),
-      sheet(cuts.map((cut) => petalPath(base, polar(length * (1 - Math.abs(cut) / 260), side * 66 + cut, base), width, { peak: 0.6 })).join(''), greenOf(greens, side), 0.25),
+      sheet(
+        cuts.map((cut) => petalPath(base, polar(length * (1 - Math.abs(cut) / 260), side * 66 + cut, base), width, { peak: 0.6 })).join(''),
+        greenOf(greens, side),
+        0.25,
+      ),
     ];
   };
 
@@ -82,13 +90,24 @@ const threads =
   ];
 
 const pairAt = (y: number, shape: LeafShape): LeafNode => ({ joinY: y, pieces: SIDES.flatMap((side) => shape(y, side)) });
-const pairs = (shape: LeafShape, gap: number, count = 3) => (start: number) => Array.from({ length: count }, (_, i) => pairAt(start + i * gap, shape));
-const alternate = (shape: LeafShape, gap: number, count = 5) => (start: number) =>
-  Array.from({ length: count }, (_, i): LeafNode => ({ joinY: start + i * gap, pieces: shape(start + i * gap, i % 2 ? 1 : -1) }));
+const pairs =
+  (shape: LeafShape, gap: number, count = 3) =>
+  (start: number) =>
+    Array.from({ length: count }, (_, i) => pairAt(start + i * gap, shape));
+const alternate =
+  (shape: LeafShape, gap: number, count = 5) =>
+  (start: number) =>
+    Array.from({ length: count }, (_, i): LeafNode => ({ joinY: start + i * gap, pieces: shape(start + i * gap, i % 2 ? 1 : -1) }));
 
 const roseLeaves = alternate(feather(1, 1, 0.98, DEEP, 0.12), 3.4, 4);
 const tulipLeaves = (start: number): LeafNode[] => [
-  { joinY: start + 5.5, pieces: [leaf([0, start + 5.5], [6, start - 4], 1.35, GRAY[1], { bend: -1.6, peak: 0.36 }), leaf([0, start + 5.5], [-6.4, start - 2.6], 1.5, FRESH[0], { bend: 1.8, peak: 0.36 })] },
+  {
+    joinY: start + 5.5,
+    pieces: [
+      leaf([0, start + 5.5], [6, start - 4], 1.35, GRAY[1], { bend: -1.6, peak: 0.36 }),
+      leaf([0, start + 5.5], [-6.4, start - 2.6], 1.5, FRESH[0], { bend: 1.8, peak: 0.36 }),
+    ],
+  },
 ];
 
 /**
@@ -110,12 +129,23 @@ const LEAVES: Record<string, (start: number) => LeafNode[]> = {
   alstroemeria: alternate(simple(5.2, 0.7, FRESH, { bend: 0.8, lean: 60 }), 1.9, 7),
   tulip: tulipLeaves,
   'parrot-tulip': tulipLeaves,
-  daffodil: (start) => [{ joinY: start + 7, pieces: [leaf([0, start + 7], [3.6, start - 5], 0.5, FRESH[1], { bend: -0.6 }), leaf([0, start + 7], [-3.8, start - 4], 0.55, FRESH[0], { bend: 0.7 })] }],
+  daffodil: (start) => [
+    {
+      joinY: start + 7,
+      pieces: [leaf([0, start + 7], [3.6, start - 5], 0.5, FRESH[1], { bend: -0.6 }), leaf([0, start + 7], [-3.8, start - 4], 0.55, FRESH[0], { bend: 0.7 })],
+    },
+  ],
   ranunculus: alternate(hand(3.6, 5, 0.42, 120, LIME), 3.4, 3),
   snapdragon: alternate(simple(4.6, 0.62, FRESH, { lean: 50 }), 1.7, 7),
   chrysanthemum: alternate(hand(3.6, 5, 0.7, 130, DEEP), 2.6, 5),
   anemone: (start) => [
-    { joinY: start, pieces: [sheet([-104, -80, -56, 56, 80, 104].map((angle) => petalPath([0, start], polar(3.4, angle, [0, start]), 0.42, { peak: 0.6 })).join(''), LIME[1], 0.2), sheet([-92, -66, 66, 92].map((angle) => petalPath([0, start], polar(2.8, angle, [0, start]), 0.4, { peak: 0.6 })).join(''), LIME[0], 0.2)] },
+    {
+      joinY: start,
+      pieces: [
+        sheet([-104, -80, -56, 56, 80, 104].map((angle) => petalPath([0, start], polar(3.4, angle, [0, start]), 0.42, { peak: 0.6 })).join(''), LIME[1], 0.2),
+        sheet([-92, -66, 66, 92].map((angle) => petalPath([0, start], polar(2.8, angle, [0, start]), 0.4, { peak: 0.6 })).join(''), LIME[0], 0.2),
+      ],
+    },
   ],
   lisianthus: pairs(simple(4.8, 1.25, GRAY, { lean: 56 }), 4),
   delphinium: alternate(hand(5.4, 5, 0.85, 130, FRESH, 1.8), 4, 4),
@@ -129,7 +159,12 @@ const LEAVES: Record<string, (start: number) => LeafNode[]> = {
   goldenrod: alternate(simple(4.8, 0.52, DEEP, { lean: 56 }), 1.6, 8),
   thistle: alternate(simple(4.6, 0.8, GRAY, { teeth: 0.55, lean: 60 }), 2.8, 5),
   hypericum: pairs(simple(3.8, 1, DEEP, { lean: 58 }), 2.8, 4),
-  iris: (start) => [{ joinY: start + 7, pieces: [leaf([0, start + 7], [3.4, start - 5], 0.8, FRESH[1], { bend: -0.7 }), leaf([0, start + 7], [-3.8, start - 3], 0.85, FRESH[0], { bend: 0.8 })] }],
+  iris: (start) => [
+    {
+      joinY: start + 7,
+      pieces: [leaf([0, start + 7], [3.4, start - 5], 0.8, FRESH[1], { bend: -0.7 }), leaf([0, start + 7], [-3.8, start - 3], 0.85, FRESH[0], { bend: 0.8 })],
+    },
+  ],
   stock: alternate(simple(5, 0.6, GRAY, { lean: 48, peak: 0.6 }), 1.9, 6),
   'sweet-pea': pairs(simple(3, 0.85, FRESH, { lean: 54 }), 4, 2),
   hellebore: alternate(hand(4.2, 5, 0.62, 130, DEEP), 3.2, 3),

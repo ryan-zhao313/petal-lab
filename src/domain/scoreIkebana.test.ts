@@ -16,7 +16,10 @@ const bowlOf = (...stems: [stemId: string, cutLengthCm: number, tiltDeg: number]
   vaseId: basin.id,
   stems: stems.map(([stemId, cutLengthCm, tiltDeg]) => tiltStem({ stemId, cutLengthCm, tiltDeg, rimX: 0 }, tiltDeg, basin)),
 });
-const helpers: [string, number, number][] = [['waxflower', 13, -10], ['waxflower', 12, 20]];
+const helpers: [string, number, number][] = [
+  ['waxflower', 13, -10],
+  ['waxflower', 12, 20],
+];
 const sogetsuBowl = bowlOf(['curly-willow', 54, -15], ['curly-willow', 41, -45], ['rose', 30, 75], ...helpers);
 const oharaBowl = bowlOf(['pussy-willow', 36, 0], ['pussy-willow', 25, -45], ['rose', 18, 60], ...helpers);
 
@@ -49,7 +52,11 @@ test('the pins count as hidden only once short stems surround them', () => {
 test('every stem in a basin stands on the pins, wherever its tip is dragged', () => {
   const branch = catalog.stems.find(({ id }) => id === 'curly-willow')!;
   const start = sogetsuBowl.stems[0]!;
-  for (const target of [{ x: 25, y: 8 }, { x: -30, y: 30 }, { x: -7, y: 45 }]) {
+  for (const target of [
+    { x: 25, y: 8 },
+    { x: -30, y: 30 },
+    { x: -7, y: 45 },
+  ]) {
     const aimed = aimStem(start, branch, target, basin);
     const head = headPosition(aimed, stemDepthCm(basin));
     expect(head.x).toBeCloseTo(target.x, 0);

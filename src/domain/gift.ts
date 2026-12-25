@@ -6,8 +6,8 @@ import type { Bouquet, PlacedStem } from './types';
 
 const VERSION = 1;
 const MAX_LINK_LENGTH = 8000;
-export const MAX_NAME_LENGTH = 40;
-export const MAX_NOTE_LENGTH = 280;
+const MAX_NAME_LENGTH = 40;
+const MAX_NOTE_LENGTH = 280;
 
 export interface Gift {
   bouquet: Bouquet;
@@ -36,6 +36,9 @@ export function encodeGift({ bouquet, to, from, note }: Gift): string {
   const binary = Array.from(new TextEncoder().encode(json), (byte) => String.fromCharCode(byte)).join('');
   return btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 }
+
+/** The address that opens a bouquet at the Bouquet bar, or as a list of what to buy. */
+export const bouquetLink = (page: 'remix' | 'recipe', bouquet: Bouquet) => `#/${page}/${encodeGift({ bouquet, to: '', from: '', note: '' })}`;
 
 /** Links can be edited by anyone, so every part is checked. Returns null when anything is wrong. */
 export function decodeGift(link: string): Gift | null {
@@ -79,5 +82,4 @@ export function decodeGift(link: string): Gift | null {
 
 const withColor = ({ stemId, colorId }: PlacedStem) => (colorId ? `${stemId}:${colorId}` : stemId);
 
-const isText = (value: unknown, maxLength: number): value is string =>
-  typeof value === 'string' && value.length <= maxLength;
+const isText = (value: unknown, maxLength: number): value is string => typeof value === 'string' && value.length <= maxLength;

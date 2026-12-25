@@ -55,14 +55,14 @@ export function App() {
   }, [route]);
 
   return (
-    <div className="site" data-section={isGift ? 'gift' : (current || 'home')} data-topic={current === 'basics' ? id : undefined}>
+    <div className="site" data-section={isGift ? 'gift' : current || 'home'} data-topic={current === 'basics' ? id : undefined}>
       <header className="site-header">
         <a className="brand" href="#/">
           PetalLab
         </a>
         <nav aria-label="Main">
-          {NAV.map(({ section: id, label }) => (
-            <a key={id} href={`#/${id}`} aria-current={id === current ? 'page' : undefined}>
+          {NAV.map(({ section: to, label }) => (
+            <a key={to} href={`#/${to}`} aria-current={to === current ? 'page' : undefined}>
               <span>{label}</span>
             </a>
           ))}

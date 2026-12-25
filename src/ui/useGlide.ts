@@ -11,15 +11,23 @@ export function useGlide<T extends HTMLElement>() {
     goal.current = Math.max(0, Math.min(row.scrollWidth - row.clientWidth, (goal.current ?? row.scrollLeft) + distance));
     if (isMoving) return;
     const step = () => {
-      const left = goal.current! - row.scrollLeft;
-      if (Math.abs(left) < 2 || !row.isConnected) {
+      if (goal.current === null) return;
+      const from = row.scrollLeft;
+      const left = goal.current - from;
+      if (Math.abs(left) >= 2) row.scrollLeft += left * 0.12 + Math.sign(left);
+      // It is there, or the row got shorter and cannot go further.
+      if (row.scrollLeft === from) {
         goal.current = null;
         return;
       }
-      row.scrollLeft += left * 0.12 + Math.sign(left);
       requestAnimationFrame(step);
     };
     step();
+  }, []);
+
+  const goToStart = useCallback(() => {
+    goal.current = null;
+    ref.current!.scrollLeft = 0;
   }, []);
 
   useEffect(() => {
@@ -36,5 +44,5 @@ export function useGlide<T extends HTMLElement>() {
     return () => row.removeEventListener('wheel', onWheel);
   }, [glideBy]);
 
-  return { ref, glideBy };
+  return { ref, glideBy, goToStart };
 }

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { catalog } from '../../domain/catalog';
 import { findStem } from '../builder/builderReducer';
 import { Bloom, Stalk } from '../drawing/Bloom';
@@ -10,7 +10,25 @@ const LEAF = '#84c088';
 const STEEL = '#8d949b';
 
 /** Leaves hang on the stalk at these depths below the bloom, in cm. */
-export function Flower({ id, x, y, turn = 0, length, leaves = [], leafHex, pivotY = 0 }: { id: string; x: number; y: number; turn?: number; length: number; leaves?: readonly number[]; leafHex?: string; pivotY?: number }) {
+export function Flower({
+  id,
+  x,
+  y,
+  turn = 0,
+  length,
+  leaves = [],
+  leafHex,
+  pivotY = 0,
+}: {
+  id: string;
+  x: number;
+  y: number;
+  turn?: number;
+  length: number;
+  leaves?: readonly number[];
+  leafHex?: string;
+  pivotY?: number;
+}) {
   const stem = findStem(id)!;
   return (
     <g transform={`translate(${x} ${y}) rotate(${turn}) translate(0 ${-pivotY})`}>
@@ -29,13 +47,48 @@ export const Leaf = ({ x, y, turn = 0, side = 1, hex = LEAF }: { x: number; y: n
   </g>
 );
 
+/** A leaf that bends at its joint, lets go and sways down by `drop`. It comes to rest `drift` from the stem, turned by `rest`. */
+export const FallingLeaf = ({
+  x,
+  y,
+  side = 1,
+  order,
+  drop,
+  drift,
+  rest,
+}: {
+  x: number;
+  y: number;
+  side?: 1 | -1;
+  order: number;
+  drop: number;
+  drift: number;
+  rest: number;
+}) => (
+  <g transform={`translate(${x} ${y})`}>
+    <g
+      className="falling-leaf"
+      style={{ '--side': side, '--order': order, '--drop': `${drop}px`, '--drift': `${drift}px`, '--rest': `${rest}deg` } as CSSProperties}
+    >
+      <g>
+        <g>
+          <Leaf x={0} y={0} />
+        </g>
+      </g>
+    </g>
+  </g>
+);
+
 /** The blades meet at 0,0 and point right. */
 export const Snips = ({ x, y, turn = 0, size = 1 }: { x: number; y: number; turn?: number; size?: number }) => (
   <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${size})`}>
     {[-1, 1].map((side) => (
       <g key={side} transform={`rotate(${side * 13} -7 0)`}>
         <path d={`M-9 ${side * 0.2}L2.5 ${-side * 0.4}L-7 ${side * 1.7}Z`} fill={STEEL} />
-        <path d={`M-8 ${side * 0.6}C-12 ${side * 1.4} -13 ${side * 3.6} -18 ${side * 3.4}C-22 ${side * 3.2} -22 ${side * 0.4} -17 ${side * 0.7}C-13 ${side * 1} -11 ${side * 0.2} -8 ${side * 0.6}Z`} fill="#c8371b" />
+        <path
+          d={`M-8 ${side * 0.6}C-12 ${side * 1.4} -13 ${side * 3.6} -18 ${side * 3.4}C-22 ${side * 3.2} -22 ${side * 0.4} -17 ${side * 0.7}C-13 ${side * 1} -11 ${side * 0.2} -8 ${side * 0.6}Z`}
+          fill="#c8371b"
+        />
       </g>
     ))}
     <circle cx={-7} r={0.8} fill="#16241c" />
@@ -45,18 +98,25 @@ export const Snips = ({ x, y, turn = 0, size = 1 }: { x: number; y: number; turn
 export const Vase = ({ x, y, vaseId = 'classic-cylinder', children }: { x: number; y: number; vaseId?: string; children?: ReactNode }) => {
   const vase = catalog.vases.find(({ id }) => id === vaseId)!;
   return (
-  <g transform={`translate(${x} ${y})`}>
-    <VaseBack vase={vase} />
-    {children}
-    <VaseFront vase={vase} />
-  </g>
+    <g transform={`translate(${x} ${y})`}>
+      <VaseBack vase={vase} />
+      {children}
+      <VaseFront vase={vase} />
+    </g>
   );
 };
 
 export const Guide = ({ d }: { d: string }) => <path d={d} fill="none" stroke="#16241c" strokeWidth={0.45} strokeDasharray="1.4 1.2" />;
-export const Arrow = ({ d, head }: { d: string; head: string }) => <path d={`${d}${head}`} fill="none" stroke="#16241c" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" />;
+export const Arrow = ({ d, head }: { d: string; head: string }) => (
+  <path d={`${d}${head}`} fill="none" stroke="#16241c" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" />
+);
 /** A round table top, seen from a little above. */
-export const Table = ({ y }: { y: number }) => <path d={`M5 ${y + 0.4}C12 ${y - 2.6} 46 ${y - 3} 55 ${y + 0.2}C58 ${y + 3.4} 40 ${y + 5} 28 ${y + 4.8}C14 ${y + 4.6} 1 ${y + 3} 5 ${y + 0.4}Z`} fill="var(--table)" />;
+export const Table = ({ y }: { y: number }) => (
+  <path
+    d={`M5 ${y + 0.4}C12 ${y - 2.6} 46 ${y - 3} 55 ${y + 0.2}C58 ${y + 3.4} 40 ${y + 5} 28 ${y + 4.8}C14 ${y + 4.6} 1 ${y + 3} 5 ${y + 0.4}Z`}
+    fill="var(--table)"
+  />
+);
 
 export interface Skill {
   title: string;

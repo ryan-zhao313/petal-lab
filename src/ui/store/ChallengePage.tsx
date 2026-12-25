@@ -64,8 +64,7 @@ function Buckets({ challenge: { title, brief, bunchIds, maxBunches }, basket, on
           return (
             <li key={id} className={picked > 0 ? 'picked' : undefined}>
               <button type="button" aria-label={`Add ${name} ${inside}`} disabled={isFull} onClick={() => onChange([...basket, id])}>
-                <BucketPicture bunchId={id} name={name} />{' '}
-                <span>{inside}</span>
+                <BucketPicture bunchId={id} name={name} /> <span>{inside}</span>
                 {picked > 0 && <strong className="picked-count">{picked} picked</strong>}
               </button>
             </li>

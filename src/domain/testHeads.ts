@@ -23,6 +23,4 @@ export function makeHead(overrides: Partial<StemAsset> & { x?: number; y?: numbe
 }
 
 export const headsOfRoles = (counts: Partial<Record<StemRole, number>>) =>
-  Object.entries(counts).flatMap(([role, count]) =>
-    Array.from({ length: count }, () => makeHead({ role: role as StemRole })),
-  );
+  Object.entries(counts).flatMap(([role, count]) => Array.from({ length: count }, () => makeHead({ role: role as StemRole })));

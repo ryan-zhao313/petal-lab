@@ -16,7 +16,10 @@ export function findPassingBouquet(
   while (chosen.length < maxStems) {
     const options = Object.keys(limits)
       .filter((id) => chosen.filter((used) => used === id).length < limits[id]!)
-      .flatMap((id) => [[...chosen, id], [id, ...chosen]])
+      .flatMap((id) => [
+        [...chosen, id],
+        [id, ...chosen],
+      ])
       .map((ids) => ({ ids, report: scoreBouquet(arrangeDome(vaseId, ids), catalog, rubric) }));
     if (options.length === 0) break;
     const done = options.find(({ report, ids }) => isDone(report, ids));

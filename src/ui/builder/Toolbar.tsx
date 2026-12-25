@@ -21,7 +21,12 @@ export function Toolbar({ state, dispatch }: Props) {
           <Tool icon="leanRight" label="Right" onClick={() => dispatch({ type: 'nudge', tiltDeg: 5 })} />
           <Tool icon="shorter" label="Trim" onClick={() => dispatch({ type: 'nudge', lengthCm: -2 })} />
           <Tool icon="longer" label="Longer" onClick={() => dispatch({ type: 'nudge', lengthCm: 2 })} />
-          <Tool icon="toBack" label="Back" disabled={rowOf(placed, findStem(placed.stemId)!) === 'back'} onClick={() => dispatch({ type: 'moveRow', step: -1 })} />
+          <Tool
+            icon="toBack"
+            label="Back"
+            disabled={rowOf(placed, findStem(placed.stemId)!) === 'back'}
+            onClick={() => dispatch({ type: 'moveRow', step: -1 })}
+          />
           <Tool icon="toFront" label="Front" disabled={placed.row === 'front'} onClick={() => dispatch({ type: 'moveRow', step: 1 })} />
           {bouquet.vaseId === null && <Tool icon="flip" label="Flip" onClick={() => dispatch({ type: 'flipLean' })} />}
           <Tool icon="remove" label="Remove" onClick={() => dispatch({ type: 'remove' })} />

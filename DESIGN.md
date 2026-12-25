@@ -1,8 +1,8 @@
 # PetalLab design rules
 
-Direction: **every page is laid out from a flower, and no two pages the same way.** The home page is one stem that you follow down. Lessons grow in a meadow, challenges sit on a wreath, designs stand along a counter. Where things stand matters more than their color. Every session that touches the UI follows this file. If a screen needs to break a rule, change the rule here first.
+Direction: **every page is laid out from a flower, and no two pages the same way.** The home page is one stem that you follow down. Lessons grow in a meadow, challenges sit on a wreath, designs stand along a counter. Where things stand matters more than their color. Read this before changing the UI. If a screen needs to break a rule, change the rule here first.
 
-Looks that were tried and dropped, so do not bring them back: cream and sage (looked AI-made), square painted walls (boxy), pictures on petals (did not blend in), and 3D. Who it is for: young men and women who want to make something pretty and have never arranged flowers.
+Looks that were tried and dropped, so do not bring them back: cream and sage (looked like a template), square painted walls (boxy), pictures on petals (did not blend in), and 3D. Who it is for: young men and women who want to make something pretty and have never arranged flowers.
 
 ## What it should feel like
 
@@ -25,19 +25,20 @@ All of them live at the top of `src/styles.css`. Use the variable, never the raw
 | `--red` | Only for a rule that needs work, a crossed stem and an error |
 | `--table`, `--stem`, `--leaf-green` | Wood, stems and leaves in a layout |
 
-**Behind a flower's portrait** `src/ui/drawing/walls.ts` picks a paper that keeps clear of its colors.
+**Behind a flower's portrait** `src/ui/drawing/walls.ts` picks a paper that keeps clear of its colors. The portrait itself is framed by measuring the drawing, so no petal or leaf is ever cut off.
 
 **Spacing** is a 4px scale from `--s1` 4 to `--s16` 64. `--edge` is the one page margin. More space above a heading than below it.
 
 **Edges.** Pictures stand straight on the page, with no frame, tile or backing. Buttons are leaves (`--leaf`: two round corners, two pointed). Panels that need a ground use `--round`. **Shadows** are one soft shadow under a sheet of paper.
 
-**Motion** has a job: the home bloom turns and leaves fall as you scroll, the wreath turns to the challenge you pick, the How to flower turns to the topic, and the counter glides. Scroll motion is CSS only. With reduced motion on, the big turns stop and small moves stay.
+**Motion** has a job: the home bloom turns as you scroll, the wreath turns to the challenge you pick, the How to flower turns to the topic, and the counter glides. A leaf that is pulled off bends, lets go, sways down and settles (`FallingLeaf`), on its own time and never tied to the scroll. With reduced motion on, the big turns stop and small moves stay.
 
 ## Type
 
-Both are open source (OFL) and served by the app. Nothing loads from another site.
+All three are open source (OFL) and served by the app. Nothing loads from another site.
 
-- **Yeseva One** for titles, names and the score. The owner chose it for its curves. Never for buttons or small text.
+- **Yeseva One** for titles, names and the score. Chosen for its curves. Never for buttons or small text.
+- **Lora** for the line under a title. It has the same soft curves, and is large enough (`--text-xl`) to belong to the title.
 - **Figtree** 400 and 700 for everything else, at 18px for reading.
 - Sizes are variables, from `--text-sm` to `--title-xl`.
 - `font-variant-numeric: lining-nums tabular-nums` on scores, heights and counts, so numbers do not jump.
@@ -49,6 +50,8 @@ Both are open source (OFL) and served by the app. Nothing loads from another sit
 - **One set of margins.** Titles, shelves, buckets and the bench all start at `--edge`. Page titles sit at the top left.
 - **The chosen one** of a few always gets a plum pill behind its name: tabs, pictures, lesson levels. In tabs it slides over from the last choice. The menu uses a pale pill, so it stays quieter. Never an underline, and never a shape behind a picture. A chosen picture grows a little.
 - **Names under pictures** start on one line and wrap to two, so a long name never pushes its picture up.
+- **The home peony** starts under the menu. Nothing on a page touches the menu.
+
 Page layouts live in `src/layouts.css`, one block per page. Shared pieces live in `src/styles.css`.
 
 - **Home** is one peony stem from top to bottom. Four designs stand on its leaves, the lower leaves fall off at the water line, and the stem ends in a vase the visitor can fill. "Keep arranging" opens those flowers at the bench. On phones the stem runs down the left side.
@@ -119,7 +122,7 @@ Empty, in use, nothing to fix, needs work, not allowed (say why, such as "This v
 
 - Square picture tiles, white pages, or tiles that touch with a gap line.
 - The same layout on two pages, or a petal, card or blob behind a picture.
-- What makes a site look AI-made: a cream page with a serif title, rounded cards in a grid, an icon beside every label, the same page head everywhere.
+- Template looks: a cream page with a serif title, rounded cards in a grid, an icon beside every label, the same page head everywhere.
 - Praise that fits anything ("Beautiful work"). Say what is true.
 - Inter, Roboto, Open Sans, Arial or a bare system font.
 - Purple or indigo gradients, neon glows, heavy shadows, blurred glass, gradient text.
@@ -131,4 +134,4 @@ Empty, in use, nothing to fix, needs work, not allowed (say why, such as "This v
 
 ## Check before calling a screen done
 
-Look at it at 1280x800 and 390x844 with a full vase and with an empty one. `npm run test:e2e` checks that shelves fit, nothing overlaps, contrast passes and the console stays clean.
+Look at it at 1280x800 and 390x844 with a full vase and with an empty one. `npm run e2e` checks that shelves fit, nothing overlaps, contrast passes and the console stays clean.

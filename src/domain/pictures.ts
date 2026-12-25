@@ -30,8 +30,15 @@ const LESSON_STEMS: Record<string, readonly string[]> = {
 
 /** The dome would hide the spikes this lesson is about. */
 const tallAndSlim = arrangeAt('classic-cylinder', [
-  ['olive', -15, 14], ['olive', 15, 15], ['delphinium', 0, 35], ['delphinium', -9, 30], ['delphinium', 10, 28], ['delphinium', 5, 23],
-  ['babys-breath', -9, 14], ['babys-breath', 9, 12], ['hydrangea', -1, 9],
+  ['olive', -15, 14],
+  ['olive', 15, 15],
+  ['delphinium', 0, 35],
+  ['delphinium', -9, 30],
+  ['delphinium', 10, 28],
+  ['delphinium', 5, 23],
+  ['babys-breath', -9, 14],
+  ['babys-breath', 9, 12],
+  ['hydrangea', -1, 9],
 ]);
 
 const lessonPictures: Record<string, Bouquet> = Object.fromEntries([
@@ -56,11 +63,17 @@ const CHALLENGE_BOUQUETS: Record<string, readonly [vaseId: string | null, stemId
   'spring-market': ['basket', ['peony', ...times(4, 'ranunculus'), 'peony', ...times(3, 'waxflower'), ...times(3, 'olive')]],
   'white-dinner': ['low-bowl', [...times(5, 'chrysanthemum'), ...times(4, 'babys-breath'), 'ruscus', ...times(3, 'silver-dollar-eucalyptus')]],
   'autumn-doorstep': ['terracotta-pot', [...times(3, 'dahlia'), ...times(4, 'spray-rose'), ...times(3, 'salal'), 'olive']],
-  'lavender-lunch': ['cube', ['anemone', ...times(3, 'lavender'), ...times(2, 'anemone'), ...times(3, 'lavender'), 'ruscus', ...times(2, 'silver-dollar-eucalyptus')]],
+  'lavender-lunch': [
+    'cube',
+    ['anemone', ...times(3, 'lavender'), ...times(2, 'anemone'), ...times(3, 'lavender'), 'ruscus', ...times(2, 'silver-dollar-eucalyptus')],
+  ],
   'thank-the-teacher': ['mug', ['sunflower', ...times(4, 'alstroemeria'), ...times(2, 'statice'), ...times(2, 'leatherleaf-fern')]],
   'anniversary-bouquet': [null, ['peony', ...times(2, 'rose'), 'peony', ...times(4, 'spray-rose'), ...times(3, 'waxflower'), ...times(2, 'olive')]],
   'holiday-host': [null, ['amaryllis', ...times(3, 'carnation'), ...times(3, 'hypericum'), ...times(4, 'noble-fir')]],
-  'new-year-table': ['compote', [...times(2, 'lisianthus'), ...times(4, 'chrysanthemum'), ...times(2, 'babys-breath'), ...times(3, 'salal'), ...times(2, 'olive')]],
+  'new-year-table': [
+    'compote',
+    [...times(2, 'lisianthus'), ...times(4, 'chrysanthemum'), ...times(2, 'babys-breath'), ...times(3, 'salal'), ...times(2, 'olive')],
+  ],
   'one-big-bloom': ['bottle', ['amaryllis', 'ruscus', 'silver-dollar-eucalyptus']],
 };
 

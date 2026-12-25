@@ -4,8 +4,7 @@ import { puzzles } from './puzzles';
 import { scoreBouquet } from './scoreBouquet';
 import type { Bouquet } from './types';
 
-const partScores = (bouquet: Bouquet) =>
-  Object.fromEntries(scoreBouquet(bouquet, catalog, catalog.rubrics[0]!).parts.map(({ part, score }) => [part, score]));
+const partScores = (bouquet: Bouquet) => Object.fromEntries(scoreBouquet(bouquet, catalog, catalog.rubrics[0]!).parts.map(({ part, score }) => [part, score]));
 
 test.each(puzzles.map((puzzle) => [puzzle.id, puzzle] as const))('%s has one clear fault, and fixing it helps', (_id, { answer, broken, fixed }) => {
   const { [answer]: faulty, ...others } = partScores(broken);

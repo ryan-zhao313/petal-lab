@@ -33,8 +33,11 @@ test.each([
 });
 
 test('gives up on a slow reply', async () => {
-  const never = vi.fn<typeof fetch>((_url, options) => new Promise<Response>((_resolve, reject) => {
-    options!.signal!.addEventListener('abort', () => reject(new Error('aborted')));
-  }));
+  const never = vi.fn<typeof fetch>(
+    (_url, options) =>
+      new Promise<Response>((_resolve, reject) => {
+        options!.signal!.addEventListener('abort', () => reject(new Error('aborted')));
+      }),
+  );
   expect(await rewordTip(report, URL, never, 20)).toBe('Swap it.');
 });

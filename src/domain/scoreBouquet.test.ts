@@ -28,8 +28,7 @@ const pinkBouquet: Bouquet = {
     put('ruscus', -50, 42),
   ],
 };
-const partOf = (bouquet: Bouquet, name: string) =>
-  scoreBouquet(bouquet, catalog, rubric).parts.find(({ part }) => part === name);
+const partOf = (bouquet: Bouquet, name: string) => scoreBouquet(bouquet, catalog, rubric).parts.find(({ part }) => part === name);
 
 test('a well-made vase bouquet passes', () => {
   expect(scoreBouquet(pinkBouquet, catalog, rubric).total).toBeGreaterThanOrEqual(85);
@@ -53,9 +52,7 @@ test('the total is the weighted average of the parts', () => {
 
 test('a stem that is too tall gets a measured tip with the amount to trim', () => {
   const tall = { ...pinkBouquet, stems: [put('sunflower', 0, 65), ...pinkBouquet.stems.slice(1)] };
-  expect(partOf(tall, 'proportion')?.tip).toBe(
-    'Too tall for this vase. Trim the tallest stem by about 17 cm.',
-  );
+  expect(partOf(tall, 'proportion')?.tip).toBe('Too tall for this vase. Trim the tallest stem by about 17 cm.');
 });
 
 test('a missing role gets a tip that names it', () => {

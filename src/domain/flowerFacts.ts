@@ -1,7 +1,7 @@
 import type { Range } from './types';
 
 /** Where a size was checked. `docs/research-notes.md` has the pages. */
-export type SourceId = 'thursd' | 'dahliaSociety' | 'johnnys' | 'ncState' | 'fiftyFlowers' | 'tulips' | 'floralife' | 'clemson' | 'wisconsin' | 'flowerShop';
+type SourceId = 'thursd' | 'dahliaSociety' | 'johnnys' | 'ncState' | 'fiftyFlowers' | 'tulips' | 'floralife' | 'clemson' | 'wisconsin' | 'flowerShop';
 
 interface Kind {
   name: string;
@@ -16,7 +16,6 @@ interface FlowerFacts {
   /** True when the ASPCA lists it as non-toxic to both cats and dogs. */
   isPetSafe?: boolean;
   kinds?: readonly Kind[];
-  kindsSource?: SourceId;
 }
 
 const dahliaKinds: readonly Kind[] = [
@@ -47,18 +46,17 @@ export const flowerFacts: Record<string, FlowerFacts> = {
       { name: 'Spray', text: 'Four to six small blooms on one branching stem.' },
       { name: 'Garden', text: 'Packed with petals and often scented. It opens wide and fades sooner.' },
     ],
-    kindsSource: 'thursd',
   },
   sunflower: { acrossCm: [10, 15], sizeSource: 'johnnys' },
   gerbera: { acrossCm: [8, 15], sizeSource: 'ncState', isPetSafe: true },
-  dahlia: { acrossCm: [3, 30], sizeSource: 'dahliaSociety', kinds: dahliaKinds, kindsSource: 'dahliaSociety' },
-  'pompon-dahlia': { acrossCm: [3, 5], sizeSource: 'dahliaSociety', kinds: dahliaKinds, kindsSource: 'dahliaSociety' },
+  dahlia: { acrossCm: [3, 30], sizeSource: 'dahliaSociety', kinds: dahliaKinds },
+  'pompon-dahlia': { acrossCm: [3, 5], sizeSource: 'dahliaSociety', kinds: dahliaKinds },
   amaryllis: { acrossCm: [13, 20], sizeSource: 'ncState' },
   'king-protea': { acrossCm: [15, 25], sizeSource: 'fiftyFlowers' },
   carnation: { acrossCm: [3, 8], sizeSource: 'ncState' },
   alstroemeria: { acrossCm: [3, 8], sizeSource: 'ncState', isPetSafe: true },
-  tulip: { kinds: tulipKinds, kindsSource: 'tulips' },
-  'parrot-tulip': { kinds: tulipKinds, kindsSource: 'tulips' },
+  tulip: { kinds: tulipKinds },
+  'parrot-tulip': { kinds: tulipKinds },
   ranunculus: { acrossCm: [3, 8], sizeSource: 'johnnys' },
   snapdragon: { isPetSafe: true },
   anemone: { acrossCm: [3, 8], sizeSource: 'ncState' },
@@ -76,10 +74,3 @@ export const flowerFacts: Record<string, FlowerFacts> = {
   aspidistra: { acrossCm: [8, 15], sizeSource: 'ncState', isPetSafe: true },
   'bells-of-ireland': { acrossCm: [2, 3], sizeSource: 'wisconsin' },
 };
-
-/** Everyday things to hold a flower against. */
-export const sizeReferences = [
-  { name: 'Golf ball', acrossCm: 4.3 },
-  { name: 'Tennis ball', acrossCm: 6.7 },
-  { name: 'Dinner plate', acrossCm: 26 },
-] as const;

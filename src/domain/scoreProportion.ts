@@ -4,12 +4,7 @@ import type { Range } from './types';
 
 const { heightWeight, widthWeight, heightFalloff, widthFalloff, leafReach } = RULES.proportion;
 
-export function scoreProportion(
-  heads: readonly PlacedHead[],
-  vaseHeightCm: number,
-  idealHeightRatio: Range,
-  idealWidthRatio: Range,
-) {
+export function scoreProportion(heads: readonly PlacedHead[], vaseHeightCm: number, idealHeightRatio: Range, idealWidthRatio: Range) {
   const height = Math.max(0, ...heads.map((head) => head.y + head.stem.headDiameterCm / 2));
   if (height === 0) return { score: 0, heightRatio: 0, widthRatio: 0, areLeavesWidest: false };
 
@@ -21,8 +16,7 @@ export function scoreProportion(
   const widthRatio = Math.max(flowerRatio, Math.min(fullRatio, Math.max(maxWidth, fullRatio / leafReach)));
 
   return {
-    score:
-      heightWeight * band(heightRatio, idealHeightRatio, heightFalloff) + widthWeight * band(widthRatio, idealWidthRatio, widthFalloff),
+    score: heightWeight * band(heightRatio, idealHeightRatio, heightFalloff) + widthWeight * band(widthRatio, idealWidthRatio, widthFalloff),
     heightRatio,
     widthRatio,
     areLeavesWidest: widthRatio > flowerRatio,

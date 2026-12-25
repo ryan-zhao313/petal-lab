@@ -1,38 +1,41 @@
 # PetalLab
 
-Learn real floral design by building bouquets in the browser. No login.
+Learn real floral design by building bouquets in the browser. Free, with no login.
 
-- Arrange stems in a vase and get scored on proportion, balance, color, silhouette and spiral technique.
-- Pick a few shop bunches and turn them into one bouquet in the challenges.
-- Learn to strip, sort, cut, tie and wrap from step-by-step pictures, and try a first ikebana.
+![The PetalLab home page: one big peony on a long stem](docs/screenshot.png)
 
-See [DESIGN.md](DESIGN.md) for how it should look, [PRD.md](PRD.md) for the plan and [progress.md](progress.md) for what is done.
+- **Bouquet bar:** arrange flowers in a vase and get a score for height, variety, color and shape, with one tip at a time.
+- **Lessons:** six levels, from a first jar of flowers to ikebana.
+- **Challenges:** pick a few shop bunches and turn them into one bouquet.
+- **Designs and flowers:** ready-made bouquets to change, and what to know about each flower.
+- **How to:** strip, sort, cut, tie and wrap, one picture at a time.
 
 ## Run it
+
+You need Node 22 or newer.
 
 ```sh
 npm install
 npm run dev
 ```
 
-`npm run check` runs lint, types, unit tests and the build. `npm run e2e` runs the browser tests, after `npx playwright install chromium` the first time. The build in `dist/` is plain files that work on any static host, in any folder.
+| Command | What it does |
+| --- | --- |
+| `npm run check` | Lint, types, unit tests and the build |
+| `npm run e2e` | Browser tests. Run `npx playwright install chromium` once first |
+| `npm run build` | Makes `dist/`, plain files that work on any static host, in any folder |
+
+## Find your way around
+
+| Folder | What is in it |
+| --- | --- |
+| `src/domain` | Flowers, vases, scoring, lessons and challenges. No drawing |
+| `src/ui` | The pages, and the drawings in `src/ui/drawing` |
+| `data` | The flower and lesson lists |
+| `docs` | The floral rules behind the score, and the sources |
+
+[DESIGN.md](DESIGN.md) explains how the app should look. Built with React, TypeScript and Vite. Every flower is drawn in code.
 
 ## Reword tips with a model (optional)
 
 Build with `VITE_CRITIQUE_URL` set to your own small server. It receives `{ "report": … }` as a POST and answers `{ "tip": "…" }`. Keep any API key on that server, because everything in this app is public. Without it, or if it fails, players see the built-in tips.
-
-## Work through the PRD overnight
-
-`scripts/overnight.sh` gives Claude one unchecked PRD task at a time and skips every permission prompt, so it only runs inside the dev container. With Docker running:
-
-1. Build it: `docker build -t petal-lab-dev .devcontainer`
-2. Open a shell in it:
-
-   ```sh
-   docker run -it --rm -v "${PWD}:/work" -v petal-lab-modules:/work/node_modules -v petal-lab-claude:/home/node/.claude -v petal-lab-cache:/home/node/.cache petal-lab-dev bash
-   ```
-
-3. Inside, the first time only: `npm ci && npx playwright install chromium`, then `claude` to sign in.
-4. Start it: `scripts/overnight.sh 20`
-
-The container can change this folder and use the internet, but it has no GitHub login. Push the commits from your own machine in the morning.

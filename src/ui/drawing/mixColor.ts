@@ -14,7 +14,14 @@ export const lighten = (hex: string, amount: number) => mixColor(hex, '#ffffff',
 export const darken = (hex: string, amount: number) => mixColor(hex, '#1d2a2e', amount);
 
 const channelsOf = (hex: string) => [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16));
-const toHex = (channels: readonly number[]) => `#${channels.map((value) => Math.max(0, Math.min(255, Math.round(value))).toString(16).padStart(2, '0')).join('')}`;
+const toHex = (channels: readonly number[]) =>
+  `#${channels
+    .map((value) =>
+      Math.max(0, Math.min(255, Math.round(value)))
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('')}`;
 
 const isPale = (hex: string) => Math.min(...channelsOf(hex)) > 180;
 

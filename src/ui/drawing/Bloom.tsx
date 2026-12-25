@@ -78,8 +78,6 @@ function placeHeadOnStem(index: number, diameter: number, layout: Layout) {
 
 /** One long frond, so it loses leaflets near the rim where other stems lose whole heads. */
 const FERN = 'leatherleaf-fern';
-/** One leaf far longer than it is wide, so its portrait needs more room. */
-const BLADE = 'aspidistra';
 
 const headsOf = (stem: StemAsset) =>
   Array.from({ length: stem.headCount }, (_, index) => ({ index, ...placeHeadOnStem(index, stem.headDiameterCm, LAYOUTS[stem.id] ?? 'spray') }));
@@ -88,7 +86,14 @@ function branchPieces({ id, headDiameterCm, colorHex }: StemAsset, clearCm: numb
   const { twigs, buds } = branchShape(id);
   const bark = barkOf(id);
   const tones = tonesOf(paperColor(colorHex));
-  const lines = twigs.filter(([start]) => -start![1] < clearCm).map((twig) => smooth(twig.map(([x, y]) => [x, -y] as const), false));
+  const lines = twigs
+    .filter(([start]) => -start![1] < clearCm)
+    .map((twig) =>
+      smooth(
+        twig.map(([x, y]) => [x, -y] as const),
+        false,
+      ),
+    );
   return [
     strip(lines.join(''), bark, 0.42),
     ...buds
@@ -110,7 +115,18 @@ function bloomPieces(stem: StemAsset, clearCm: number): Piece[] {
   const heads = headsOf(stem)
     .filter(({ index, joinY }) => index === 0 || joinY < clearCm)
     .toReversed();
-  const joints = heads.filter(({ index }) => index > 0).map(({ x, y, joinY }) => smooth([[0, joinY], [x * 0.6, y + (joinY - y) * 0.55], [x, y]], false));
+  const joints = heads
+    .filter(({ index }) => index > 0)
+    .map(({ x, y, joinY }) =>
+      smooth(
+        [
+          [0, joinY],
+          [x * 0.6, y + (joinY - y) * 0.55],
+          [x, y],
+        ],
+        false,
+      ),
+    );
   return [
     ...(joints.length ? [strip(joints.join(''), STEM_GREEN, 0.26)] : []),
     ...heads
@@ -119,7 +135,8 @@ function bloomPieces(stem: StemAsset, clearCm: number): Piece[] {
   ];
 }
 
-const pointsOf = (pieces: readonly Piece[]) => pieces.flatMap(({ d }) => Array.from(d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g), ([, x, y]): Pt => [Number(x), Number(y)]));
+const pointsOf = (pieces: readonly Piece[]) =>
+  pieces.flatMap(({ d }) => Array.from(d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g), ([, x, y]): Pt => [Number(x), Number(y)]));
 
 /** Every point of a leaf must clear the rim, or it would hang over the vase. */
 const lowestY = (pieces: readonly Piece[]) => Math.max(...pointsOf(pieces).map(([, y]) => y));
@@ -147,11 +164,16 @@ interface Props {
 }
 
 const HAZE = '#f4efe6';
-const fade = (piece: Piece): Piece => ('stroke' in piece ? { ...piece, stroke: mixColor(piece.stroke, HAZE, 0.2) } : { ...piece, fill: mixColor(piece.fill, HAZE, 0.2) });
+const fade = (piece: Piece): Piece =>
+  'stroke' in piece ? { ...piece, stroke: mixColor(piece.stroke, HAZE, 0.2) } : { ...piece, fill: mixColor(piece.fill, HAZE, 0.2) };
 
 /** The flowers at the top of a stem, in cm, pointing up from 0,0. */
 export function Bloom({ stem, clearCm = Infinity, isFar = false }: Props) {
-  const depths = isBranch(stem.id) ? branchShape(stem.id).buds.map(({ at }) => -at[1]).concat(branchShape(stem.id).twigs.map(([start]) => -start![1])) : headsOf(stem).map(({ joinY }) => joinY);
+  const depths = isBranch(stem.id)
+    ? branchShape(stem.id)
+        .buds.map(({ at }) => -at[1])
+        .concat(branchShape(stem.id).twigs.map(([start]) => -start![1]))
+    : headsOf(stem).map(({ joinY }) => joinY);
   const shown = stem.id === FERN ? Math.min(12, Math.floor(clearCm)) : depths.filter((depth) => depth < clearCm).length;
   return reuse(`${stem.id} ${stem.colorHex} ${shown} ${isFar}`, () => {
     const pieces = bloomPieces(stem, stem.id === FERN ? shown : clearCm);
@@ -170,15 +192,22 @@ export function Leaves({ stem, clearCm = Infinity, most = Infinity }: Props & { 
   return reuse(`leaves ${stem.id} ${nodes.length}`, () => nodes.toReversed().flatMap(({ pieces }) => pieces));
 }
 
-/** A square, in cm, that shows the blooms and the first leaves whole. */
-export function portraitFrame(stem: StemAsset) {
-  const radius = stem.headDiameterCm / 2;
-  const leaves = nodesOf(stem)[0];
-  const heads = headsOf(stem);
-  const xs = [...heads.flatMap(({ x }) => [x - radius, x + radius]), ...pointsOf(leaves?.pieces ?? []).map(([x]) => x)];
-  const isWide = isBranch(stem.id) || leaves === undefined || heads.length === 1;
-  const [left, right] = isWide ? [-1, 1].map((side) => side * Math.max(...xs.map(Math.abs))) : [Math.min(...xs), Math.max(...xs)];
-  const closeUp = isBranch(stem.id) ? 20 : heads.length === 1 ? stem.headDiameterCm * (stem.id === BLADE ? 1.7 : 1) : stem.role === 'greenery' ? Math.max(9, stem.headDiameterCm * 2.6) : 9;
-  const size = Math.max(closeUp * 1.25, (right! - left!) * 1.05, radius + (leaves ? lowestOf(leaves) + 0.9 : 0));
-  return { x: (left! + right! - size) / 2, y: -radius - size * 0.04, size };
+/** How far down a stem its portrait looks, in cm, so tall spikes and small sprigs both fill the picture. */
+const portraitDepth = (stem: StemAsset) => {
+  if (isBranch(stem.id)) return 20;
+  if (stem.id === FERN) return 12;
+  if (stem.headCount === 1) return stem.headDiameterCm;
+  return Math.max(stem.role === 'greenery' ? 8 : 9, stem.headDiameterCm * 2.2);
+};
+
+/** What a portrait shows, and the square, in cm, that holds all of it. The stalk ends inside the square too. */
+export function portraitOf(stem: StemAsset) {
+  const clearCm = portraitDepth(stem);
+  const node = nodesOf(stem)[0];
+  const points = pointsOf([...bloomPieces(stem, clearCm), ...(node?.pieces ?? [])]);
+  const [xs, ys] = [points.map(([x]) => x).concat(0), points.map(([, y]) => y)];
+  const [left, right, top] = [Math.min(...xs), Math.max(...xs), Math.min(...ys)];
+  const stalkEnd = Math.max(...ys, node ? node.joinY : 0) + (node ? 1 : stem.headDiameterCm * 0.3);
+  const size = Math.max(right - left, stalkEnd - top) * 1.08;
+  return { clearCm, leafCount: node ? 1 : 0, stalkEnd, viewBox: [(left + right - size) / 2, stalkEnd + size * 0.03 - size, size, size].join(' ') };
 }

@@ -1,6 +1,6 @@
 import { darken, lighten } from '../drawing/mixColor';
 import { Bow } from '../drawing/Wrapping';
-import { Arrow, Flower, Guide, Leaf, SkillSteps, Snips, Table, Vase, type Skill } from './stepParts';
+import { Arrow, FallingLeaf, Flower, Guide, SkillSteps, Snips, Table, Vase, type Skill } from './stepParts';
 
 const PAPER = '#cfa878';
 const STRING = '#a98358';
@@ -50,12 +50,11 @@ const skills: readonly Skill[] = [
         caption: 'Pull off every leaf below that line.',
         picture: (
           <>
+            <Table y={54} />
             <Flower id="rose" x={30} y={9} length={45} leaves={[12, 18]} />
             <Guide d="M6 34H54" />
-            <Leaf x={37} y={45} turn={50} />
-            <Leaf x={22} y={51} turn={-38} side={-1} />
-            <Arrow d="M32 38C35 37.5 38 38.5 39.5 41.5" head="M37.2 40.6L39.7 41.7L40.6 39.2" />
-            <Arrow d="M28 43C25 42.5 22 43.5 20.5 46.5" head="M22.8 45.6L20.3 46.7L19.4 44.2" />
+            <FallingLeaf x={30} y={39} order={0} drop={15} drift={5} rest={22} />
+            <FallingLeaf x={30} y={45} side={-1} order={1} drop={10} drift={6} rest={20} />
           </>
         ),
       },

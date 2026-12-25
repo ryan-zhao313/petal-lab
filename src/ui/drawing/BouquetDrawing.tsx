@@ -50,9 +50,8 @@ export function frameAround(bouquet: Bouquet): string {
 function croppedViewBox(bouquet: Bouquet, baseHeightCm: number): string {
   const vase = catalog.vases.find(({ id }) => id === bouquet.vaseId) ?? null;
   const heads = placeHeads(bouquet.stems, catalog.stems, stemDepthCm(vase));
-  const reach = (head: (typeof heads)[number]) => head.stem.headDiameterCm;
-  const top = Math.max(10, ...heads.map((head) => head.y + reach(head)));
-  const halfWidth = Math.max(12, (vase?.rimDiameterCm ?? 0) / 2 + 2, ...heads.map((head) => Math.abs(head.x) + reach(head)));
+  const top = Math.max(10, ...heads.map((head) => head.y + head.stem.headDiameterCm));
+  const halfWidth = Math.max(12, (vase?.rimDiameterCm ?? 0) / 2 + 2, ...heads.map((head) => Math.abs(head.x) + head.stem.headDiameterCm));
   const size = Math.max(top + baseHeightCm + 3, halfWidth * 2);
   return `${-size / 2} ${baseHeightCm + 3 - size} ${size} ${size}`;
 }
@@ -129,7 +128,9 @@ export function BouquetScene({ bouquet, row = null, renderHead = (head) => head 
         </g>
       ))}
       {backToFront.map(({ index, stem, props }, order) => (
-        <g key={index} className="head" style={{ '--order': order } as CSSProperties}>{renderHead(<StemHead {...props} isFar={rowOf(props.placed, stem) === 'back'} />, props.placed, stem, index)}</g>
+        <g key={index} className="head" style={{ '--order': order } as CSSProperties}>
+          {renderHead(<StemHead {...props} isFar={rowOf(props.placed, stem) === 'back'} />, props.placed, stem, index)}
+        </g>
       ))}
       {wrap && <WrapFront hex={wrap.hex} size={wrapSize} />}
       {!vase && placedStems.length > 0 && <Bow hex={ribbon.hex} isTwine={ribbon.id === 'twine'} />}
@@ -147,7 +148,12 @@ interface DrawingProps {
 export function BouquetDrawing({ bouquet, className, heightCm }: DrawingProps) {
   const base = catalog.vases.find(({ id }) => id === bouquet.vaseId) ?? HAND_TIED_HANDLE;
   return (
-    <svg className={className} viewBox={heightCm ? `-15 ${base.heightCm + 0.6 - heightCm} 30 ${heightCm}` : croppedViewBox(bouquet, base.heightCm)} role="img" aria-label={describeBouquet(bouquet)}>
+    <svg
+      className={className}
+      viewBox={heightCm ? `-15 ${base.heightCm + 0.6 - heightCm} 30 ${heightCm}` : croppedViewBox(bouquet, base.heightCm)}
+      role="img"
+      aria-label={describeBouquet(bouquet)}
+    >
       <BouquetScene bouquet={bouquet} />
     </svg>
   );

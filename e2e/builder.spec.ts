@@ -67,17 +67,18 @@ test('a flower can change color, and the next one matches it', async ({ page }) 
 
 test('every flower name fits its button', async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
-  const findTooWide = () => page.locator('.tray-stem').evaluateAll((buttons) =>
-    buttons
-      .filter((button) => {
-        const name = button.querySelector('span')!;
-        const range = document.createRange();
-        // Every line of a name should hold whole words, so a one-word name must stay on one line.
-        range.selectNodeContents(name);
-        return new Set([...range.getClientRects()].map(({ top }) => top)).size > name.textContent!.split(' ').length;
-      })
-      .map((button) => button.textContent),
-  );
+  const findTooWide = () =>
+    page.locator('.tray-stem').evaluateAll((buttons) =>
+      buttons
+        .filter((button) => {
+          const name = button.querySelector('span')!;
+          const range = document.createRange();
+          // Every line of a name should hold whole words, so a one-word name must stay on one line.
+          range.selectNodeContents(name);
+          return new Set([...range.getClientRects()].map(({ top }) => top)).size > name.textContent!.split(' ').length;
+        })
+        .map((button) => button.textContent),
+    );
   await forEachShelf(page, async () => expect(await findTooWide()).toEqual([]));
 });
 

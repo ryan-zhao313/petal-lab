@@ -7,8 +7,7 @@ export const MAX_STEMS = 60;
 const MAX_RIM_OFFSET_CM = 30;
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
-const isBetween = (value: unknown, min: number, max: number): value is number =>
-  typeof value === 'number' && value >= min && value <= max;
+const isBetween = (value: unknown, min: number, max: number): value is number => typeof value === 'number' && value >= min && value <= max;
 
 /** Checks a bouquet from outside the app (a link or local storage). Returns null when any part is wrong. */
 export function parseBouquet(input: unknown, catalog: Catalog): Bouquet | null {
@@ -37,7 +36,15 @@ export function parseBouquet(input: unknown, catalog: Catalog): Bouquet | null {
     ) {
       return null;
     }
-    stems.push({ stemId: stem.id, rimX, tiltDeg, cutLengthCm, ...(lean && { lean }), ...(colorId !== undefined && { colorId: colorId as string }), ...(row !== undefined && { row: row as PlacedStem['row'] }) });
+    stems.push({
+      stemId: stem.id,
+      rimX,
+      tiltDeg,
+      cutLengthCm,
+      ...(lean && { lean }),
+      ...(colorId !== undefined && { colorId: colorId as string }),
+      ...(row !== undefined && { row: row as PlacedStem['row'] }),
+    });
   }
   return {
     vaseId: vaseId as string | null,

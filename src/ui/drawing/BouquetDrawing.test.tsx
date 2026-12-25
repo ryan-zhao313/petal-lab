@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { expect, test } from 'vitest';
 import { catalog } from '../../domain/catalog';
+import { StemPortrait } from './StemPortrait';
 import { BouquetDrawing, BouquetScene } from './BouquetDrawing';
 import { hasDrawing } from './Bloom';
 import { isBranch } from './branchShapes';
@@ -8,11 +9,7 @@ import { leafNodes } from './stemLeaves';
 
 test('describes the bouquet for people who cannot see it', () => {
   const rose = { stemId: 'rose', rimX: 0, tiltDeg: 0, cutLengthCm: 45 };
-  render(
-    <BouquetDrawing
-      bouquet={{ vaseId: 'classic-cylinder', stems: [rose, { ...rose, tiltDeg: 20 }, { ...rose, stemId: 'ruscus' }] }}
-    />,
-  );
+  render(<BouquetDrawing bouquet={{ vaseId: 'classic-cylinder', stems: [rose, { ...rose, tiltDeg: 20 }, { ...rose, stemId: 'ruscus' }] }} />);
 
   expect(screen.getByRole('img', { name: 'Bouquet in a classic cylinder: Rose (2), Italian ruscus (1)' })).toBeTruthy();
 });
@@ -69,4 +66,13 @@ test('a crossed stem kicks out past the bunch until it is flipped', () => {
   };
 
   expect(widestFoot('ccw')).toBeGreaterThan(widestFoot('cw') + 4);
+});
+
+test.each(catalog.stems.map((stem) => [stem.name, stem] as const))('the picture of %s is not cut off', (_, stem) => {
+  const { container } = render(<StemPortrait stem={stem} />);
+  const [left, top, size] = container.querySelector('svg')!.getAttribute('viewBox')!.split(' ').map(Number) as [number, number, number];
+  const points = [...container.querySelectorAll('path')].flatMap((path) =>
+    [...path.getAttribute('d')!.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map(([, x, y]) => [Number(x), Number(y)] as const),
+  );
+  expect(points.filter(([x, y]) => x < left || x > left + size || y < top || y > top + size)).toEqual([]);
 });

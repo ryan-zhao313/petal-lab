@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 /** Made while bouquets could still be sent as gifts. Links like this one are out in the world. */
-const SENT = 'WzEsImNsYXNzaWMtY3lsaW5kZXIiLFsicm9zZSIsImNhcm5hdGlvbiIsInJ1c2N1cyJdLFtbMCwwLDQ2LjVdLFsxLDAsMzguNF0sWzIsLTM1LjEsNDQuM11dLCJab8OrIiwiIiwiSGFwcHkgYmlydGhkYXkg8J-OiSA8Yj5mcmllbmQ8L2I-Il0';
+const SENT =
+  'WzEsImNsYXNzaWMtY3lsaW5kZXIiLFsicm9zZSIsImNhcm5hdGlvbiIsInJ1c2N1cyJdLFtbMCwwLDQ2LjVdLFsxLDAsMzguNF0sWzIsLTM1LjEsNDQuM11dLCJab8OrIiwiIiwiSGFwcHkgYmlydGhkYXkg8J-OiSA8Yj5mcmllbmQ8L2I-Il0';
 
 test('a gift sent earlier still opens, and leaves your own bouquet alone', async ({ page }) => {
   await page.goto(`./#g=${SENT}`);

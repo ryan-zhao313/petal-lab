@@ -1,8 +1,7 @@
 import { expect, test } from 'vitest';
 import { builderReducer, startBuilder, type BuilderAction } from './builderReducer';
 
-const run = (...actions: BuilderAction[]) =>
-  actions.reduce(builderReducer, startBuilder({ vaseId: 'classic-cylinder', stems: [] }));
+const run = (...actions: BuilderAction[]) => actions.reduce(builderReducer, startBuilder({ vaseId: 'classic-cylinder', stems: [] }));
 const add = (stemId: string): BuilderAction => ({ type: 'add', stemId });
 
 test('adding a stem selects it', () => {

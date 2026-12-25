@@ -2,7 +2,7 @@ import { catalog } from './catalog';
 import { resolveStem } from './geometry';
 import type { Bouquet } from './types';
 
-export interface CutListItem {
+interface CutListItem {
   name: string;
   cuts: { lengthCm: number; count: number }[];
 }

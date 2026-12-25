@@ -1,13 +1,13 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { arrangeDome, BY_HAND } from '../../domain/arrange';
 import { designs } from '../../domain/designs';
-import { encodeGift } from '../../domain/gift';
-import type { Bouquet } from '../../domain/types';
+import { bouquetLink } from '../../domain/gift';
+import { FallingLeaf, Leaf } from '../basics/stepParts';
 import { findStem } from '../builder/builderReducer';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
 import { HeadPicture } from '../drawing/HeadPicture';
 
-/** The flower this page is drawn on. It is already in the vase at the bottom. */
+/** The flower this page is drawn on. Its stem runs down into the vase, so it counts as the first one there. */
 const THE_STEM = 'peony';
 
 const IDEAS = ['white-linen', 'market-gold', 'blue-hour', 'three-stems'].flatMap((id) => designs.filter((design) => design.id === id));
@@ -22,8 +22,6 @@ const SPOTS = [
   [-19, 40, 12],
   [19, 39, 12],
 ] as const;
-
-const openAtBar = (bouquet: Bouquet) => `#/remix/${encodeGift({ bouquet, to: '', from: '', note: '' })}`;
 
 export function HomePage() {
   return (
@@ -48,7 +46,7 @@ export function HomePage() {
           </a>
         </div>
         {IDEAS.map(({ id, name, bouquet }) => (
-          <a key={id} className="home-idea" href={openAtBar(bouquet)}>
+          <a key={id} className="home-idea" href={bouquetLink('remix', bouquet)}>
             <BouquetDrawing bouquet={bouquet} heightCm={50} />
             <BigLeaf />
             <strong>{name}</strong>
@@ -60,12 +58,8 @@ export function HomePage() {
           <h2 id="home-strip">Strip the bottom</h2>
           <p>Hold the stem beside the vase and see where the rim sits.</p>
         </div>
-        <div className="home-leaves" aria-hidden="true">
-          {Array.from({ length: 6 }, (_, i) => (
-            <SmallLeaf key={i} />
-          ))}
-        </div>
         <div className="home-below">
+          <StrippedLeaves />
           <p>Pull off every leaf below that line. Leaves rot under water.</p>
           <a className="button" href="#/basics/hands">
             See how to cut and tie
@@ -84,10 +78,16 @@ function FillTheVase() {
     <section className="home-vase" aria-labelledby="home-vase">
       <div className="home-words">
         <h2 id="home-vase">Then fill the vase</h2>
-        <p role="status">{added.length === 0 ? 'Tap a flower to add it.' : isFull ? 'That is a bouquet. Now lean and trim each stem.' : `${added.length + 1} stems in. Keep going.`}</p>
+        <p role="status">
+          {added.length === 0
+            ? 'Tap a flower to add it.'
+            : isFull
+              ? 'That is a bouquet. Now lean and trim each stem.'
+              : `${added.length + 1} stems in. Keep going.`}
+        </p>
         {added.length > 0 && (
           <p className="head-actions">
-            <a className="button primary" href={openAtBar(arrangeDome('classic-cylinder', [THE_STEM, ...added], BY_HAND))}>
+            <a className="button primary" href={bouquetLink('remix', arrangeDome('classic-cylinder', [THE_STEM, ...added], BY_HAND))}>
               Keep arranging
             </a>
             <button type="button" className="button" onClick={() => setAdded(added.slice(0, -1))}>
@@ -134,8 +134,22 @@ const BigLeaf = () => (
   </svg>
 );
 
-const SmallLeaf = () => (
-  <svg viewBox="0 0 100 60">
-    <path d="M0 34C18 8 56 -4 100 12C84 46 40 62 0 34Z" />
-  </svg>
-);
+/** The rim of the vase is at 0. The leaves below it come off when they are in view, and grow back when they are not. */
+function StrippedLeaves() {
+  const ref = useRef<SVGSVGElement>(null);
+  const [isSeen, setIsSeen] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setIsSeen(entry!.isIntersecting), { rootMargin: '0px 0px -45% 0px' });
+    observer.observe(ref.current!);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <svg ref={ref} className="home-leaves" data-seen={isSeen} viewBox="0 0 9 20" aria-hidden="true">
+      <Leaf x={0} y={-13} />
+      <Leaf x={0} y={-6.5} />
+      {[6, 10, 14, 18].map((y, i) => (
+        <FallingLeaf key={y} x={0} y={y} side={i % 2 ? -1 : 1} order={i} drop={21 - y / 2} drift={5 + i} rest={35} />
+      ))}
+    </svg>
+  );
+}

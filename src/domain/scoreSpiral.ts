@@ -8,7 +8,7 @@ const PULL_STEPS = 60;
 const SETTLE_STEPS = 60;
 const PULL_STRENGTH = 0.08;
 
-export interface Disc {
+interface Disc {
   x: number;
   y: number;
   radius: number;

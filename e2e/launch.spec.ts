@@ -4,9 +4,33 @@ import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
 /** Text that is still fading in has too little contrast for a moment. */
-const settle = (page: Page) => page.waitForFunction(() => document.getAnimations().every(({ playState, timeline }) => playState !== 'running' || timeline !== document.timeline));
+const settle = (page: Page) =>
+  page.waitForFunction(() => document.getAnimations().every(({ playState, timeline }) => playState !== 'running' || timeline !== document.timeline));
 
-const PAGES = ['#/', '#/bar', '#/lessons', '#/lessons/right-height', '#/lessons/low-and-lush', '#/store', '#/store/corner-shop-trio', '#/designs', '#/flowers', '#/basics', '#/basics/tools', '#/basics/ideas', '#/basics/fresh', '#/basics/vases', '#/basics/ikebana', '#/basics/styles', '#/basics/open', '#/store/surprise-abc12', '#/lessons/take-some-away', '#/ikebana', '#/spot', '#g=broken'];
+const PAGES = [
+  '#/',
+  '#/bar',
+  '#/lessons',
+  '#/lessons/right-height',
+  '#/lessons/low-and-lush',
+  '#/store',
+  '#/store/corner-shop-trio',
+  '#/designs',
+  '#/flowers',
+  '#/basics',
+  '#/basics/tools',
+  '#/basics/ideas',
+  '#/basics/fresh',
+  '#/basics/vases',
+  '#/basics/ikebana',
+  '#/basics/styles',
+  '#/basics/open',
+  '#/store/surprise-abc12',
+  '#/lessons/take-some-away',
+  '#/ikebana',
+  '#/spot',
+  '#g=broken',
+];
 
 for (const path of PAGES) {
   test(`${path} has no accessibility problems and fits the screen`, async ({ page }) => {
@@ -157,4 +181,23 @@ test('starting a surprise set brings the bench to the top', async ({ page }) => 
   await page.getByRole('button', { name: 'Start arranging' }).click();
   await expect(page.locator('.stage')).toBeVisible();
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test('choosing a filter goes back to the first design, even while the counter is moving', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'phones swipe, so they have no Walk on button');
+  await page.goto('./#/designs');
+  await page.getByRole('button', { name: 'Walk on' }).click();
+  await page.getByText('Medium', { exact: true }).click();
+  await page.waitForTimeout(800);
+  expect(await page.locator('.counter').evaluate((row) => row.scrollLeft)).toBe(0);
+});
+
+test('the home flower stands clear of the menu', async ({ page }) => {
+  await page.goto('./#/');
+  await settle(page);
+  const [menu, bloom] = await Promise.all([
+    page.getByRole('navigation', { name: 'Main' }).boundingBox(),
+    page.locator('.home-bloom path').first().boundingBox(),
+  ]);
+  expect(bloom!.y).toBeGreaterThanOrEqual(menu!.y + menu!.height);
 });

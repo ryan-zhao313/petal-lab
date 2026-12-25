@@ -10,7 +10,7 @@ const TILTS = Array.from({ length: 27 }, (_, i) => (i - 13) * 4);
 const DEPTHS = [1, 0.84, 0.68, 0.54, 0.4];
 
 /** How far a bouquet strays from a perfect dome: the lean of the first stem, and how much shorter or longer each next one is cut. */
-export interface Looseness {
+interface Looseness {
   firstTilt: number;
   cuts: readonly number[];
 }
@@ -105,7 +105,9 @@ export function addStem(stems: readonly PlacedStem[], stem: StemAsset, vase: Vas
       const angle = (tilt * Math.PI) / 180;
       const placed = aimStem(fresh, stem, { x: Math.sin(angle) * top * share, y: Math.cos(angle) * top * share }, vase);
       const head = { stem, ...headPosition(placed, depthCm) };
-      const cost = Math.max(...bloomsOf(head, placed.tiltDeg).map((bloom) => placementCost(bloom, tilt, 1, stem, blooms) + overRim(bloom))) + (isInColumn(head.x, stem, heads) ? 1 : 0);
+      const cost =
+        Math.max(...bloomsOf(head, placed.tiltDeg).map((bloom) => placementCost(bloom, tilt, 1, stem, blooms) + overRim(bloom))) +
+        (isInColumn(head.x, stem, heads) ? 1 : 0);
       if (cost < best.cost - 1e-9) best = { cost, placed };
     }
   }

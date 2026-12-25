@@ -41,18 +41,18 @@ export function FlowersPage() {
   return (
     <div className="page flowers-page" style={{ background: wallFor([paperColor(chosen.colorHex), vaseHex(mug)!]) }}>
       <PageHead title="Flowers" />
-          <Chips label="Kind" options={stemGroups} value={groupId} onChange={openGroup} />
-          <PictureGrid
-            key={groupId}
-            places={16}
-            items={stems.map((stem) => ({
-              key: stem.id,
-              name: stem.name,
-              portrait: <StemPortrait stem={stem} />,
-              isChosen: stem.id === stemId,
-              onPick: () => pick(stem.id),
-            }))}
-          />
+      <Chips label="Kind" options={stemGroups} value={groupId} onChange={openGroup} />
+      <PictureGrid
+        key={groupId}
+        places={16}
+        items={stems.map((stem) => ({
+          key: stem.id,
+          name: stem.name,
+          portrait: <StemPortrait stem={stem} />,
+          isChosen: stem.id === stemId,
+          onPick: () => pick(stem.id),
+        }))}
+      />
       <div ref={detail}>
         <FlowerDetail stem={chosen} />
       </div>
@@ -89,56 +89,50 @@ function FlowerDetail({ stem }: { stem: StemAsset }) {
     <article className="flower-detail" aria-live="polite">
       <StemPortrait key={stem.id} stem={stem} />
       <div>
-      <h2>{stem.name}</h2>
-      <p>{guide.care}</p>
-      {openingTips[stem.id] && <Hint key={`hint ${stem.id}`} label="How do I open it?" text={openingTips[stem.id]!} />}
-      <dl>
-        <div>
-          <dt>
-            In season
-          </dt>
-          <dd>{guide.season}</dd>
-        </div>
-        <div>
-          <dt>
-            Lasts
-          </dt>
-          <dd>{toRange(guide.vaseLifeDays)} days</dd>
-        </div>
-        <div>
-          <dt>
-            Size
-          </dt>
-          <dd>{facts?.acrossCm ? toRange(facts.acrossCm) : `About ${stem.headDiameterCm}`} cm across</dd>
-        </div>
-        <div>
-          <dt>
-            Pets
-          </dt>
-          <dd>{guide.petWarning ?? (facts?.isPetSafe ? 'Listed as non-toxic to cats and dogs.' : 'Not checked here. Ask your vet before you bring it home.')}</dd>
-        </div>
-      </dl>
-      {facts?.kinds && (
-        <details key={stem.id}>
-          <summary>{facts.kinds.length} kinds to look for</summary>
-          <ul>
-            {facts.kinds.map(({ name, acrossCm, text }) => (
-              <li key={name}>
-                <strong>{name}</strong>
-                {acrossCm && `, ${toRange(acrossCm)} cm`}. {text}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-      <p className="head-actions">
-        <a className="button" href="#/basics/fresh">
-          Keep flowers fresh
-        </a>
-        <a className="button" href="#/basics/open">
-          Help a bud open
-        </a>
-      </p>
+        <h2>{stem.name}</h2>
+        <p>{guide.care}</p>
+        {openingTips[stem.id] && <Hint key={`hint ${stem.id}`} label="How do I open it?" text={openingTips[stem.id]!} />}
+        <dl>
+          <div>
+            <dt>In season</dt>
+            <dd>{guide.season}</dd>
+          </div>
+          <div>
+            <dt>Lasts</dt>
+            <dd>{toRange(guide.vaseLifeDays)} days</dd>
+          </div>
+          <div>
+            <dt>Size</dt>
+            <dd>{facts?.acrossCm ? toRange(facts.acrossCm) : `About ${stem.headDiameterCm}`} cm across</dd>
+          </div>
+          <div>
+            <dt>Pets</dt>
+            <dd>
+              {guide.petWarning ?? (facts?.isPetSafe ? 'Listed as non-toxic to cats and dogs.' : 'Not checked here. Ask your vet before you bring it home.')}
+            </dd>
+          </div>
+        </dl>
+        {facts?.kinds && (
+          <details key={stem.id}>
+            <summary>{facts.kinds.length} kinds to look for</summary>
+            <ul>
+              {facts.kinds.map(({ name, acrossCm, text }) => (
+                <li key={name}>
+                  <strong>{name}</strong>
+                  {acrossCm && `, ${toRange(acrossCm)} cm`}. {text}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        <p className="head-actions">
+          <a className="button" href="#/basics/fresh">
+            Keep flowers fresh
+          </a>
+          <a className="button" href="#/basics/open">
+            Help a bud open
+          </a>
+        </p>
       </div>
       <SizePicture stem={stem} />
     </article>
