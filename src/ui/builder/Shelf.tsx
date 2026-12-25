@@ -8,6 +8,7 @@ import { StemPortrait } from '../drawing/StemPortrait';
 import { vaseHex } from '../drawing/vaseShapes';
 import { Chips } from '../Chips';
 import { Icon } from '../Icon';
+import { NARROW, useMedia } from '../useMedia';
 import { PictureGrid, type PictureItem } from '../PictureGrid';
 import { stemGroups } from '../stemGroups';
 import { findVase, stemLimit, type BuilderAction } from './builderReducer';
@@ -64,6 +65,7 @@ export function Shelf({ bouquet, dispatch }: Props) {
   const [shelfId, setShelfId] = useState<string>(findVase(bouquet.vaseId)?.pins ? 'branches' : 'big');
   const [isSeasonal, setIsSeasonal] = useState(false);
   const [hemisphere, setHemisphere] = useState<Hemisphere>(() => hemisphereOf(Intl.DateTimeFormat().resolvedOptions().timeZone));
+  const places = useMedia(NARROW) ? 8 : 9;
   const today = new Date();
   const section = sections.find(({ shelves }) => shelves.some(({ id }) => id === shelfId))!;
 
@@ -182,7 +184,7 @@ export function Shelf({ bouquet, dispatch }: Props) {
           )}
         </div>
         <p className={stemGroup && (isFull || isSeasonal) ? 'shelf-hint' : 'shelf-hint quiet'}>{shownHint()}</p>
-        <PictureGrid key={`${shelfId} ${isSeasonal} ${hemisphere}`} items={items} />
+        <PictureGrid key={`${shelfId} ${isSeasonal} ${hemisphere} ${places}`} items={items} places={places} />
       </div>
     </section>
   );

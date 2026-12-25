@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { rowOf } from '../../domain/rows';
 import { Icon } from '../Icon';
 import { findStem, type BuilderAction, type BuilderState } from './builderReducer';
@@ -7,31 +8,51 @@ interface Props {
   dispatch: (action: BuilderAction) => void;
 }
 
-export function Toolbar({ state, dispatch }: Props) {
+interface ToolbarProps extends Props {
+  /** A phone has room for the few tools that matter most. */
+  isPhone: boolean;
+  /** False when the flowers find their own places, so only their length can be changed. */
+  canLean: boolean;
+  /** Stands after the tools, such as the colors. */
+  children?: ReactNode;
+}
+
+export function Toolbar({ state, isPhone, canLean, dispatch, children }: ToolbarProps) {
   const { bouquet, selected } = state;
   const placed = selected === null ? undefined : bouquet.stems[selected];
 
   return (
     <div className="toolbar">
       {!placed ? (
-        <p className="toolbar-hint">{bouquet.stems.length > 0 && 'Tap a flower to move it. Tap again for the one behind.'}</p>
+        <p className="toolbar-hint">
+          {bouquet.stems.length > 0 && (isPhone ? 'Tap a flower to change it.' : 'Tap a flower to move it. Tap again for the one behind.')}
+        </p>
       ) : (
         <div className="tool-group" role="group" aria-label="Selected stem">
-          <Tool icon="leanLeft" label="Left" onClick={() => dispatch({ type: 'nudge', tiltDeg: -5 })} />
-          <Tool icon="leanRight" label="Right" onClick={() => dispatch({ type: 'nudge', tiltDeg: 5 })} />
+          {canLean && (
+            <>
+              <Tool icon="leanLeft" label="Left" onClick={() => dispatch({ type: 'nudge', tiltDeg: -5 })} />
+              <Tool icon="leanRight" label="Right" onClick={() => dispatch({ type: 'nudge', tiltDeg: 5 })} />
+            </>
+          )}
           <Tool icon="shorter" label="Trim" onClick={() => dispatch({ type: 'nudge', lengthCm: -2 })} />
           <Tool icon="longer" label="Longer" onClick={() => dispatch({ type: 'nudge', lengthCm: 2 })} />
-          <Tool
-            icon="toBack"
-            label="Back"
-            disabled={rowOf(placed, findStem(placed.stemId)!) === 'back'}
-            onClick={() => dispatch({ type: 'moveRow', step: -1 })}
-          />
-          <Tool icon="toFront" label="Front" disabled={placed.row === 'front'} onClick={() => dispatch({ type: 'moveRow', step: 1 })} />
-          {bouquet.vaseId === null && <Tool icon="flip" label="Flip" onClick={() => dispatch({ type: 'flipLean' })} />}
+          {!isPhone && (
+            <>
+              <Tool
+                icon="toBack"
+                label="Back"
+                disabled={rowOf(placed, findStem(placed.stemId)!) === 'back'}
+                onClick={() => dispatch({ type: 'moveRow', step: -1 })}
+              />
+              <Tool icon="toFront" label="Front" disabled={placed.row === 'front'} onClick={() => dispatch({ type: 'moveRow', step: 1 })} />
+            </>
+          )}
+          {canLean && bouquet.vaseId === null && <Tool icon="flip" label="Flip" onClick={() => dispatch({ type: 'flipLean' })} />}
           <Tool icon="remove" label="Remove" onClick={() => dispatch({ type: 'remove' })} />
         </div>
       )}
+      {children}
     </div>
   );
 }

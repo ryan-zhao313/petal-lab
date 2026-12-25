@@ -567,6 +567,10 @@ svg {
   fill: var(--table);
 }
 
+.stage-stick {
+  display: contents;
+}
+
 .stage-hint {
   position: absolute;
   inset: 22% var(--s6) auto;
@@ -602,6 +606,11 @@ svg {
   outline: none;
   touch-action: none;
   transition: opacity 160ms ease-out;
+}
+
+.tap-only .stem {
+  cursor: pointer;
+  touch-action: pan-y;
 }
 
 .stem.faded {
@@ -696,7 +705,6 @@ svg {
 }
 
 .toolbar-hint {
-  color: var(--ink-soft);
   font-size: var(--text-sm);
 }
 
@@ -755,6 +763,29 @@ svg {
 
 .history button:disabled {
   opacity: 0.35;
+  cursor: default;
+}
+
+.arrange {
+  position: absolute;
+  right: var(--s2);
+  bottom: var(--s2);
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 2.75rem;
+  padding: 0 var(--s3);
+  border: 0;
+  border-radius: var(--leaf);
+  background: var(--paper);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.arrange:disabled {
+  background: none;
+  color: var(--ink);
   cursor: default;
 }
 
@@ -1922,11 +1953,14 @@ details ul {
     display: contents;
   }
 
-  .stage-frame {
+  .stage-stick {
     position: sticky;
     top: 0;
     z-index: 1;
-    flex: none;
+    display: block;
+  }
+
+  .stage-frame {
     height: min(76vw, 30dvh);
   }
 
@@ -1972,25 +2006,19 @@ details ul {
     margin-inline: calc(-1 * var(--s2));
   }
 
+  /* Not at the bottom, where phone browsers float their own buttons over the page. */
   .step-bar {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 2;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--s1) var(--s3);
-    padding: var(--s3) var(--s4);
+    padding: var(--s2) var(--s4);
     background: var(--mark);
   }
 
   .step-bar .step-needs {
     margin-top: 0;
-  }
-
-  .builder:has(.step-bar) {
-    padding-bottom: 6rem;
   }
 
   .toolbar {
@@ -2126,7 +2154,115 @@ details ul {
   }
 }
 
+/* A phone held upright. The bench, two rows of pictures and the pager fit above the buttons that phone browsers float
+   over the page. The same width is in `useMedia.ts`. */
+@media (max-width: 40rem) {
+  .stage-frame {
+    height: clamp(10.5rem, 32dvh, 60vw);
+  }
+
+  .stage-hint {
+    inset-block-start: 14%;
+  }
+
+  .toolbar {
+    min-height: 3.25rem;
+    padding: 0 var(--s2);
+  }
+
+  .toolbar-hint {
+    padding-left: var(--s2);
+  }
+
+  .toolbar .swatches {
+    position: static;
+    flex-flow: row;
+    max-height: none;
+  }
+
+  .swatches label {
+    width: 2.125rem;
+    height: 2.75rem;
+  }
+
+  .shelf-tabs {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--s4) 0 var(--s3);
+  }
+
+  .shelf-tabs button {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    min-height: 2.75rem;
+    padding: 0;
+  }
+
+  .shelf-tabs .portrait {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+
+  .tray.shelf {
+    padding-block: 0 var(--s2);
+  }
+
+  /* Room to scroll the last button clear of the browser's own. */
+  .builder,
+  .with-shelf,
+  .basket,
+  .surprise-foot,
+  .page > .puzzle,
+  .site .meadow-ground,
+  .page:not(.meadow, .counter-page, :has(.basket, .surprise-foot, .puzzle)) {
+    padding-bottom: 5.5rem;
+  }
+
+  .school-lines text,
+  .height-band text {
+    font-size: 4px;
+  }
+
+  .shelf .places {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 4.875rem);
+  }
+
+  .shelf-head {
+    font-size: var(--text-sm);
+  }
+
+  .tray h2 {
+    font-size: var(--text-lg, 1.125rem);
+  }
+
+  .guide-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--s2);
+  }
+
+  .guide-actions > p {
+    grid-column: 1 / -1;
+  }
+
+  .guide-actions .button {
+    padding-inline: var(--s2);
+  }
+}
+
 @media (max-width: 23rem) {
+  .shelf-tabs .portrait {
+    display: none;
+  }
+
+  .shelf .places {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 4.875rem);
+  }
+
   .shelf-head {
     font-size: var(--text-sm);
   }

@@ -29,6 +29,10 @@ export function HomePage() {
     <div className="home">
       <div className="home-stem" aria-hidden="true" />
       <section className="home-start">
+        <svg className="home-neck" viewBox="0 0 120 235" aria-hidden="true">
+          <path d="M116.5 0C68.5 108 6.5 110 6.5 235" />
+          <path d="M113.6 0C65.6 108 3.6 110 3.6 235" />
+        </svg>
         <HeadPicture id={THE_STEM} className="home-bloom" />
         <div>
           <h1>Start with one stem</h1>

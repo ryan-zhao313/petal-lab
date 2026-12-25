@@ -14,7 +14,8 @@ test.beforeEach(async ({ page }) => {
   await page.goto('./#/bar');
 });
 
-test('build a bouquet by pointer and see the score change', async ({ page }) => {
+test('build a bouquet by pointer and see the score change', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Phones have no dragging');
   await page.getByRole('button', { name: 'Rose', exact: true }).click();
   const stem = page.getByRole('button', { name: /^Rose, upright/ });
   const scoreBefore = await page.locator('.score-total strong').textContent();
@@ -125,7 +126,8 @@ test('an ikebana bowl is scored by the chosen school and stays out of the bouque
   await expect(page.getByText(/^0 of \d+ stems/)).toBeVisible();
 });
 
-test('a flower behind others can be reached by tapping again, or by showing its row', async ({ page }) => {
+test('a flower behind others can be reached by tapping again, or by showing its row', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Phones have no rows');
   for (const name of ['Rose', 'Sunflower', 'Peony']) await page.getByRole('button', { name, exact: true }).click();
   await page.getByText('Medium', { exact: true }).click();
   await page.getByRole('button', { name: 'Carnation', exact: true }).click();
