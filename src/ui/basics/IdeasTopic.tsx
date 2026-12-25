@@ -3,8 +3,6 @@ import { beginnerLean } from '../../domain/placement';
 import type { Bouquet, ScorePart } from '../../domain/types';
 import { PART_NAMES } from '../builder/ScorePanel';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
-import { Petal } from '../drawing/Petal';
-import { wallsFor } from '../drawing/walls';
 import { ColorWheel } from './ColorWheel';
 
 const IDEA_HEIGHT_CM = 54;
@@ -72,23 +70,19 @@ const ideas: readonly Idea[] = [
   },
 ];
 
-/** Both pictures of a pair share one wall, so only the flowers differ. */
-const walls = wallsFor(ideas.map(({ before, after }) => [before.bouquet, after.bouquet]));
-
 export function IdeasTopic() {
   return (
     <>
-      {ideas.map(({ part, rule, why, before, after }, i) => (
+      {ideas.map(({ part, rule, why, before, after }) => (
         <section key={part} className="idea">
           <div>
             <h2>{PART_NAMES[part]}</h2>
             <p className="idea-rule">{rule}</p>
             <p>{why}</p>
           </div>
-          <div className="fan">
-            {[before, after].map(({ bouquet, caption }, side) => (
+          <div className="pair on-table">
+            {[before, after].map(({ bouquet, caption }) => (
               <figure key={caption}>
-                <Petal index={i + side} color={walls[i]} />
                 <BouquetDrawing bouquet={bouquet} heightCm={part === 'proportion' ? UNCUT_HEIGHT_CM : IDEA_HEIGHT_CM} />
                 <figcaption>{caption}</figcaption>
               </figure>

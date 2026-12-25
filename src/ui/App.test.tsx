@@ -1,8 +1,12 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { designs } from '../domain/designs';
 import { encodeGift } from '../domain/gift';
 import { App } from './App';
+
+beforeEach(() => {
+  window.location.hash = '#/bar';
+});
 
 afterEach(() => {
   cleanup();
@@ -114,4 +118,19 @@ test('the coach finds no fault when every rule is good', () => {
   render(<App />);
   expect(screen.getAllByText('Good', { selector: '.rule-state' })).toHaveLength(4);
   expect(screen.getByText('Nothing to fix.')).toBeTruthy();
+});
+
+test('flowers picked on the home page come along to the bouquet bar', () => {
+  window.location.hash = '';
+  render(<App />);
+  fireEvent.click(screen.getByRole('button', { name: 'Sunflower' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Dahlia' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Take one out' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Hydrangea' }));
+  window.location.hash = screen.getByRole('link', { name: 'Keep arranging' }).getAttribute('href')!;
+  cleanup();
+  render(<App />);
+  const names = screen.getByRole('group', { name: /^Bouquet in a classic cylinder: / }).getAttribute('aria-label')!;
+  for (const name of ['Peony (1)', 'Sunflower (1)', 'Hydrangea (1)']) expect(names).toContain(name);
+  expect(names).not.toContain('Dahlia');
 });

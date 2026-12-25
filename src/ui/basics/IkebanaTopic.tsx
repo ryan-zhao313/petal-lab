@@ -3,7 +3,6 @@ import { basin, ikebanaStyles, measure, SIDES } from '../../domain/ikebana';
 import { findStem } from '../builder/builderReducer';
 import { Chips } from '../Chips';
 import { Bloom, Leaves, Stalk } from '../drawing/Bloom';
-import { Petal } from '../drawing/Petal';
 import { isBranch, stalkGapCm } from '../drawing/branchShapes';
 
 const PIN_X = basin.pins!.x;
@@ -18,8 +17,7 @@ export function IkebanaTopic() {
     <>
       <Chips label="Style" options={ikebanaStyles} value={styleId} onChange={setStyleId} />
       <div className="ikebana">
-        <div className="on-petal">
-          <Petal index={1} />
+        <div>
           <svg viewBox="-46 -60 92 72" role="img" aria-label={`${style.name}: ${stems.map(({ name, angle, lengthCm }) => `${name} ${lengthCm} cm at ${angle} degrees`).join(', ')}`}>
             <path d="M-40 6.4C-26 3.6 22 3 38 6C42 10 18 11.6 -2 11.4C-24 11.2 -44 10 -40 6.4Z" fill="var(--table)" />
             <path d={`M${PIN_X} 0V-58`} stroke="#16241c" strokeWidth={0.25} strokeDasharray="1.2 1" />

@@ -1,9 +1,8 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { catalog } from '../../domain/catalog';
 import { findStem } from '../builder/builderReducer';
 import { Bloom, Stalk } from '../drawing/Bloom';
 import { Paper } from '../drawing/Paper';
-import { Petal } from '../drawing/Petal';
 import { leaf } from '../drawing/paperShapes';
 import { VaseBack, VaseFront } from '../drawing/Vase';
 
@@ -65,34 +64,30 @@ export interface Skill {
   steps: readonly { picture: ReactNode; caption: string }[];
 }
 
-/** Each job is one flower with its own color. */
-const FLOWER_COLORS = ['rose', 'bluebell', 'poppy', 'lilac', 'buttercup', 'cosmos'];
-
-/** Turns a petal so its narrow end points at the heart above the middle of the row. */
-function hangFromHeart(place: number, count: number): CSSProperties {
-  const across = (place - (count - 1) / 2) / count;
-  return { '--turn': `${-Math.atan(across * 3.6) * 42}deg`, '--rise': Math.abs(across) } as CSSProperties;
-}
-
-/** One job, taught on a fan of petals. Each picture is 60 by 60. */
-export function SkillSteps({ title, text, steps, index }: Skill & { index: number }) {
+/** One job, taught with one big picture. Pick a step, or go through them in order. Each picture is 60 by 60. */
+export function SkillSteps({ title, text, steps }: Skill) {
+  const [at, setAt] = useState(0);
   return (
-    <section className={`skill ${FLOWER_COLORS[index % FLOWER_COLORS.length]}`}>
-      <div className="skill-heart">
+    <section className="skill">
+      <svg key={at} viewBox="0 0 60 60" aria-hidden="true">
+        {steps[at]!.picture}
+      </svg>
+      <div>
         <h2>{title}</h2>
         <p>{text}</p>
+        <ol>
+          {steps.map(({ caption }, i) => (
+            <li key={caption}>
+              <button type="button" aria-pressed={i === at} onClick={() => setAt(i)}>
+                {caption}
+              </button>
+            </li>
+          ))}
+        </ol>
+        <button type="button" className="button" onClick={() => setAt((at + 1) % steps.length)}>
+          {at === steps.length - 1 ? 'Watch again' : 'Next step'}
+        </button>
       </div>
-      <ol style={{ '--count': steps.length } as CSSProperties}>
-        {steps.map(({ picture, caption }, i) => (
-          <li key={caption} style={hangFromHeart(i, steps.length)}>
-            <Petal index={i + index} />
-            <svg viewBox="0 0 60 60" aria-hidden="true">
-              {picture}
-            </svg>
-            <p>{caption}</p>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }

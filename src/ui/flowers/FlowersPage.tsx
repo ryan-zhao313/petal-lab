@@ -6,7 +6,6 @@ import { openingTips } from '../../domain/openingTips';
 import type { StemAsset } from '../../domain/types';
 import { Chips } from '../Chips';
 import { Bloom, Leaves, Stalk } from '../drawing/Bloom';
-import { Petal } from '../drawing/Petal';
 import { stalkGapCm } from '../drawing/branchShapes';
 import { paperColor } from '../drawing/mixColor';
 import { StemPortrait } from '../drawing/StemPortrait';
@@ -18,11 +17,14 @@ import { PageHead } from '../PageHead';
 import { PictureGrid } from '../PictureGrid';
 import { stemGroups } from '../stemGroups';
 
+const mug = catalog.vases.find(({ id }) => id === 'mug')!;
+
 export function FlowersPage() {
   const [groupId, setGroupId] = useState('big');
   const [stemId, setStemId] = useState('peony');
   const group = stemGroups.find(({ id }) => id === groupId)!;
   const stems = catalog.stems.filter(group.holds);
+  const chosen = catalog.stems.find(({ id }) => id === stemId)!;
   const detail = useRef<HTMLDivElement>(null);
 
   function pick(id: string) {
@@ -37,12 +39,8 @@ export function FlowersPage() {
   }
 
   return (
-    <div className="page wide">
-      <PageHead title="Flowers">
-        <p className="lead">Pick one for care tips.</p>
-      </PageHead>
-      <div className="flower-book">
-        <div>
+    <div className="page flowers-page" style={{ background: wallFor([paperColor(chosen.colorHex), vaseHex(mug)!]) }}>
+      <PageHead title="Flowers" />
           <Chips label="Kind" options={stemGroups} value={groupId} onChange={openGroup} />
           <PictureGrid
             key={groupId}
@@ -55,24 +53,12 @@ export function FlowersPage() {
               onPick: () => pick(stem.id),
             }))}
           />
-          <p className="head-actions">
-            <a className="button" href="#/basics/fresh">
-              Keep flowers fresh
-            </a>
-            <a className="button" href="#/basics/open">
-              Help a bud open
-            </a>
-          </p>
-        </div>
-        <div ref={detail}>
-          <FlowerDetail stem={catalog.stems.find(({ id }) => id === stemId)!} />
-        </div>
+      <div ref={detail}>
+        <FlowerDetail stem={chosen} />
       </div>
     </div>
   );
 }
-
-const mug = catalog.vases.find(({ id }) => id === 'mug')!;
 
 /** The flower beside a mug, both at true size, because the picture above is zoomed in. */
 function SizePicture({ stem }: { stem: StemAsset }) {
@@ -101,11 +87,8 @@ function FlowerDetail({ stem }: { stem: StemAsset }) {
   const facts = flowerFacts[stem.id];
   return (
     <article className="flower-detail" aria-live="polite">
-      <div className="flower-stage on-petal">
-        <Petal index={2} color={wallFor([paperColor(stem.colorHex), vaseHex(mug)!])} />
-        <StemPortrait stem={stem} />
-        <SizePicture stem={stem} />
-      </div>
+      <StemPortrait key={stem.id} stem={stem} />
+      <div>
       <h2>{stem.name}</h2>
       <p>{guide.care}</p>
       {openingTips[stem.id] && <Hint key={`hint ${stem.id}`} label="How do I open it?" text={openingTips[stem.id]!} />}
@@ -148,6 +131,16 @@ function FlowerDetail({ stem }: { stem: StemAsset }) {
           </ul>
         </details>
       )}
+      <p className="head-actions">
+        <a className="button" href="#/basics/fresh">
+          Keep flowers fresh
+        </a>
+        <a className="button" href="#/basics/open">
+          Help a bud open
+        </a>
+      </p>
+      </div>
+      <SizePicture stem={stem} />
     </article>
   );
 }

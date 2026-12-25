@@ -4,62 +4,75 @@ import { challengePicture, surprisePicture } from '../../domain/pictures';
 import { challenges, findBunch } from '../../domain/store';
 import { newSurpriseId } from '../../domain/surprise';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
-import { Petal } from '../drawing/Petal';
+import { HeadPicture } from '../drawing/HeadPicture';
+import { Bow } from '../drawing/Wrapping';
+import { Icon } from '../Icon';
 import { PassedMark } from '../PassedMark';
 import { PageHead } from '../PageHead';
 import { useFinished, useSurprisesMade } from '../savedIds';
 
-const PETALS = 7;
-const flowers = [challenges.slice(0, PETALS), challenges.slice(PETALS)];
+/** The flower that stands for each challenge on the wreath, so neighbors differ in color. */
+const WREATH_FLOWERS = ['rose', 'sunflower', 'hydrangea', 'gerbera', 'tulip', 'lily', 'dahlia', 'anemone', 'ranunculus', 'garden-rose', 'amaryllis', 'zinnia', 'peony'];
 
-/** Where the picture sits on its petal, in percent of the flower. */
-function onPetal(place: number, count: number): CSSProperties {
-  const turn = (place * 360) / count;
-  const [x, y] = [Math.sin((turn * Math.PI) / 180), -Math.cos((turn * Math.PI) / 180)];
-  return { '--turn': `${turn}deg`, '--x': `${50 + x * 33}%`, '--y': `${50 + y * 33}%` } as CSSProperties;
+/** The bow sits at the bottom, and the flowers share the rest of the ring. */
+function onRing(place: number, count: number): CSSProperties {
+  const turn = ((place + 1) * 2 * Math.PI) / (count + 1) + Math.PI;
+  return { '--x': `${50 + Math.sin(turn) * 41}%`, '--y': `${50 - Math.cos(turn) * 41}%`, '--order': place } as CSSProperties;
 }
+
+const LEAVES = Array.from({ length: 42 }, (_, i) => i);
 
 export function ChallengeList() {
   const finished = useFinished();
   const madeCount = useSurprisesMade().size;
   const [surpriseHref] = useState(() => `#/store/${newSurpriseId()}`);
+  const [chosenId, setChosenId] = useState<string | null>(() => (challenges.find(({ id }) => !finished.has(id)) ?? challenges[0]!).id);
+  const chosen = challenges.find(({ id }) => id === chosenId);
+  const passedCount = challenges.filter(({ id }) => finished.has(id)).length;
   return (
     <div className="page challenge-list">
       <PageHead title="Challenges">
-        <p className="lead">Someone needs flowers. Pick a petal, then a few bunches, and make one good bouquet.</p>
+        <p className="lead">Someone needs flowers. Pick a bloom on the wreath, then make one good bouquet from a few bunches.</p>
+        <p>
+          {passedCount} of {challenges.length} passed
+        </p>
       </PageHead>
-      {flowers.map((petals, i) => (
-        <div key={petals[0]!.id} className={i === 0 ? 'big-flower rose' : 'big-flower bluebell'}>
-          {i === 0 ? (
-            <a className="flower-heart" href={surpriseHref}>
-              <BouquetDrawing bouquet={surprisePicture} className="bunch-picture" />
-              <strong>Surprise bunch</strong>
-              {madeCount > 0 ? `${madeCount} made` : 'Always new'}
-            </a>
-          ) : (
-            <p className="flower-heart">
-              <strong>
-                {challenges.filter(({ id }) => finished.has(id)).length} of {challenges.length}
-              </strong>
-              passed
-            </p>
-          )}
-          <ul>
-            {petals.map(({ id, title, maxBunches }, place) => (
-              <li key={id} style={onPetal(place, petals.length)}>
-                <a href={`#/store/${id}`}>
-                  <Petal index={place} kind="slim" />
-                  <span className="petal-text">
-                    <BouquetDrawing bouquet={challengePicture(id)} className="bunch-picture" />
-                    <strong>{title}</strong>
-                    {finished.has(id) ? <PassedMark /> : maxBunches === 1 ? '1 bunch' : `Up to ${maxBunches} bunches`}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+      <div className="wreath">
+        <svg className="wreath-leaves" viewBox="-50 -50 100 100" aria-hidden="true">
+          <circle r={41} />
+          {LEAVES.map((i) => (
+            <path key={i} className={`leaf-${i % 3}`} transform={`rotate(${(i * 360) / LEAVES.length}) translate(0 -41) rotate(${i % 2 ? 28 : -28 + 180})`} d="M0 0C2.6 -2.6 8 -3 11.6 -0.8C8.6 2.6 3 3 0 0Z" />
+          ))}
+        </svg>
+        <ul>
+          {challenges.map(({ id, title }, i) => (
+            <li key={id} style={onRing(i, challenges.length)}>
+              <button type="button" aria-label={finished.has(id) ? `${title}, passed` : title} aria-pressed={id === chosenId} onClick={() => setChosenId(id)}>
+                <HeadPicture id={WREATH_FLOWERS[i % WREATH_FLOWERS.length]!} />
+                {finished.has(id) && <Icon name="check" />}
+              </button>
+            </li>
+          ))}
+          <li className="wreath-bow" style={onRing(-1, challenges.length)}>
+            <button type="button" aria-label="Surprise bunch" aria-pressed={!chosen} onClick={() => setChosenId(null)}>
+              <svg viewBox="-9 -6 18 18" aria-hidden="true">
+                <Bow hex="#b23a63" isTwine={false} />
+              </svg>
+            </button>
+          </li>
+        </ul>
+        <div key={chosenId} className="wreath-middle" aria-live="polite">
+          <BouquetDrawing bouquet={chosen ? challengePicture(chosen.id) : surprisePicture} className="bunch-picture" />
+          <h2>{chosen ? chosen.title : 'Surprise bunch'}</h2>
         </div>
-      ))}
+        <div className="wreath-more">
+          <p>{chosen ? chosen.brief : 'A vase, three bunches and one rule. Never the same twice.'}</p>
+          {chosen ? finished.has(chosen.id) && <PassedMark /> : madeCount > 0 && <p>{madeCount} made</p>}
+          <a className="button primary" href={chosen ? `#/store/${chosen.id}` : surpriseHref}>
+            {chosen ? 'Pick the bunches' : 'Deal me one'}
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
-const PAGES = ['#/', '#/lessons', '#/lessons/right-height', '#/lessons/low-and-lush', '#/store', '#/store/corner-shop-trio', '#/designs', '#/flowers', '#/basics', '#/basics/tools', '#/basics/ideas', '#/basics/fresh', '#/basics/vases', '#/basics/ikebana', '#/basics/styles', '#/basics/open', '#/store/surprise-abc12', '#/lessons/take-some-away', '#/ikebana', '#/spot', '#g=broken'];
+const PAGES = ['#/', '#/bar', '#/lessons', '#/lessons/right-height', '#/lessons/low-and-lush', '#/store', '#/store/corner-shop-trio', '#/designs', '#/flowers', '#/basics', '#/basics/tools', '#/basics/ideas', '#/basics/fresh', '#/basics/vases', '#/basics/ikebana', '#/basics/styles', '#/basics/open', '#/store/surprise-abc12', '#/lessons/take-some-away', '#/ikebana', '#/spot', '#g=broken'];
 
 for (const path of PAGES) {
   test(`${path} has no accessibility problems and fits the screen`, async ({ page }) => {
@@ -12,6 +12,8 @@ for (const path of PAGES) {
     page.on('pageerror', ({ message }) => errors.push(message));
     await page.goto(`./${path}`);
     await expect(page.getByRole('heading', { level: 1 })).toBeAttached();
+    // Text that is still fading in has too little contrast for a moment.
+    await page.waitForFunction(() => document.getAnimations().every(({ playState, timeline }) => playState !== 'running' || timeline !== document.timeline));
 
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`)).toEqual([]);
@@ -23,7 +25,7 @@ for (const path of PAGES) {
 }
 
 test('the menu and the gift button fit at every width', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./#/bar');
   await page.getByRole('button', { name: 'Rose', exact: true }).click();
   for (const width of [320, 390, 840, 1000, 1160]) {
     await page.setViewportSize({ width, height: 760 });
@@ -33,7 +35,7 @@ test('the menu and the gift button fit at every width', async ({ page }) => {
 });
 
 test('a finished bouquet with the gift form open has no accessibility problems', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./#/bar');
   for (const name of ['Vases', 'No vase', 'Flowers', 'Rose', 'Medium', 'Carnation', 'Leaves', 'Italian ruscus']) {
     await page.locator('.shelf').getByText(name, { exact: true }).click();
   }
@@ -74,6 +76,15 @@ test('designs can be filtered by moment', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Opposites attract' })).toHaveCount(0);
 });
 
+test('walking along the counter reaches the last design', async ({ page }) => {
+  await page.goto('./#/designs');
+  const counter = page.locator('.counter');
+  await expect(async () => {
+    await counter.evaluate((row) => row.scrollTo(row.scrollWidth, 0));
+    await expect(counter.getByRole('listitem')).toHaveCount(38, { timeout: 100 });
+  }).toPass();
+});
+
 test('the color wheel turns by keyboard, by dragging and glides on after a flick', async ({ page }) => {
   await page.goto('./#/basics/ideas');
   const wheel = page.getByRole('slider', { name: 'Turn the color wheel' });
@@ -101,7 +112,7 @@ test('the color wheel turns by keyboard, by dragging and glides on after a flick
 });
 
 test('the flower shelf shows its pictures, not only names', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./#/bar');
   const picture = page.locator('.shelf .places .portrait').first();
   expect((await picture.boundingBox())!.height).toBeGreaterThan(30);
 });

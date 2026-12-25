@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./#/bar');
   await page.getByRole('button', { name: 'Rose', exact: true }).click();
   await page.getByText('Medium', { exact: true }).click();
   await page.getByRole('button', { name: 'Tulip', exact: true }).click();

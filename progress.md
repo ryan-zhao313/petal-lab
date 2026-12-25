@@ -4,7 +4,7 @@ Working branch: `feat/overnight-mvp`. The task list is in [PRD.md](PRD.md).
 
 ## Where things stand
 
-- Every page follows `DESIGN.md` (Warm Editorial Studio). Read it before touching the UI.
+- Every page follows `DESIGN.md`. Read it before touching the UI.
 - Still open in the PRD: 42 (name quiz), 43 (flower search), 56 (freshness game), and 70 to 74 (new ideas).
 - Before launch, a person needs to: have a florist check the scoring bands and care notes, have a vet check the pet warnings, have an ikebana teacher check `docs/ikebana.md`, and choose a web host.
 
@@ -319,3 +319,12 @@ None.
 - Assumption: designs are planted on the hill whose color shows them best, so their order on the page changes a little.
 
 - Lint, types, 449 unit tests, build and 101 browser runs pass (1 skipped).
+
+**2026-12-25, Task 84: One stem**
+- The owner did not like the petal look: it did not blend in, and placement mattered more than color. From new samples they chose the curvy font and the one-stem layout for the home page, with a different layout on every other page.
+- Home, Lessons, Challenges, Designs, Flowers and How to were laid out again. `DESIGN.md` describes each one.
+- Designs draws twelve bouquets at a time as you slide.
+- Cut: petals, hills, the scissor-cut font and its script.
+- Assumption: the bench moved from `#/` to `#/bar`, because the home page needs the first address. Gift links and lesson links are unchanged.
+- Assumption: with reduced motion on, only the big turns stop. The owner's own computer asks for less motion, and they asked for more of it.
+- Lint, types, unit tests, build and the browser tests on desktop and phone sizes pass.

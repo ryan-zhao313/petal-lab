@@ -182,8 +182,8 @@ const notes = [
 export function OpenTopic() {
   return (
     <>
-      {skills.map((skill, i) => (
-        <SkillSteps key={skill.title} index={i} {...skill} />
+      {skills.map((skill) => (
+        <SkillSteps key={skill.title} {...skill} />
       ))}
       <section className="advice" aria-labelledby="open-notes">
         <h2 id="open-notes">Good to know</h2>

@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { FreshTopic } from './FreshTopic';
 import { HandsTopic } from './HandsTopic';
 import { IdeasTopic } from './IdeasTopic';
 import { IkebanaTopic } from './IkebanaTopic';
 import { OpenTopic } from './OpenTopic';
+import { HeadPicture } from '../drawing/HeadPicture';
 import { PageHead } from '../PageHead';
 import { StylesTopic } from './StylesTopic';
 import { ToolsTopic } from './ToolsTopic';
@@ -20,13 +21,19 @@ const topics: readonly { id: string; name: string; title: string; lead: string; 
   { id: 'ikebana', name: 'Ikebana', title: 'Your first ikebana', lead: 'Three stems, one shallow basin and a lot of open space. Each Japanese school has its own measurements.', body: <IkebanaTopic /> },
 ];
 
+/** How far the big bloom turns from one topic to the next. */
+const TURN_DEGREES = 32;
+
 export function HowToPage({ topicId }: { topicId?: string }) {
   const topic = topics.find(({ id }) => id === topicId) ?? topics[0]!;
   return (
     <div className="page how-to">
       <nav className="topics" aria-label="How to">
-        {topics.map(({ id, name }) => (
-          <a key={id} href={`#/basics/${id}`} aria-current={id === topic.id ? 'page' : undefined}>
+        <span className="topics-bloom" style={{ rotate: `${topics.indexOf(topic) * -TURN_DEGREES}deg` }}>
+          <HeadPicture id="dahlia" />
+        </span>
+        {topics.map(({ id, name }, i) => (
+          <a key={id} style={{ '--at': i - (topics.length - 1) / 2 } as CSSProperties} href={`#/basics/${id}`} aria-current={id === topic.id ? 'page' : undefined}>
             {name}
           </a>
         ))}

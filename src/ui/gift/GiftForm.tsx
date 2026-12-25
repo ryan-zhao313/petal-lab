@@ -56,7 +56,7 @@ export function GiftForm({ bouquet, onClose }: { bouquet: Bouquet; onClose: () =
         <button type="submit" className="button primary">
           Copy link
         </button>
-        <a className="button quiet" href={hash} target="_blank" rel="noreferrer">
+        <a className="button" href={hash} target="_blank" rel="noreferrer">
           Preview
         </a>
       </div>

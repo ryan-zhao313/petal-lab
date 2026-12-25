@@ -4,8 +4,6 @@ import { careSteps } from '../../domain/flowerGuide';
 import { decodeGift } from '../../domain/gift';
 import { cutListOf } from '../../domain/recipe';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
-import { Petal } from '../drawing/Petal';
-import { wallForBouquet } from '../drawing/walls';
 import { GiftPage } from '../gift/GiftPage';
 import { savePicture } from './savePicture';
 
@@ -29,11 +27,8 @@ export function RecipePage({ link }: { link: string }) {
 
   return (
     <article className="page recipe">
-      <div className="on-petal">
-        <Petal index={0} color={wallForBouquet(bouquet)} />
-        <div ref={pictureRef}>
-          <BouquetDrawing bouquet={bouquet} />
-        </div>
+      <div ref={pictureRef}>
+        <BouquetDrawing bouquet={bouquet} />
       </div>
       <div>
         <h1>Bouquet recipe</h1>
@@ -71,7 +66,7 @@ export function RecipePage({ link }: { link: string }) {
           <button type="button" className="button" onClick={() => void save()}>
             Save as picture
           </button>
-          <a className="button quiet" href={`#/remix/${link}`}>
+          <a className="button" href={`#/remix/${link}`}>
             Rearrange
           </a>
         </div>

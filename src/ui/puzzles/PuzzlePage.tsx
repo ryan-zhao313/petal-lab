@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { PUZZLE_ANSWERS, puzzles, type Puzzle } from '../../domain/puzzles';
 import { TieCrossSection } from '../builder/ScorePanel';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
-import { Petal } from '../drawing/Petal';
 import { PageHead } from '../PageHead';
 
 const CHOICES: Record<Puzzle['answer'], string> = {
@@ -57,16 +56,14 @@ export function PuzzlePage() {
         </p>
       </PageHead>
       <div className="puzzle">
-        <div className="fan">
+        <div className="pair on-table">
           <figure>
-            <Petal index={index} />
             <BouquetDrawing bouquet={puzzle.broken} />
             {puzzle.broken.vaseId === null && <TieCrossSection bouquet={puzzle.broken} />}
             {guess && <figcaption>Before</figcaption>}
           </figure>
           {guess && (
             <figure>
-              <Petal index={index + 1} />
               <BouquetDrawing bouquet={puzzle.fixed} />
               {puzzle.fixed.vaseId === null && <TieCrossSection bouquet={puzzle.fixed} />}
               <figcaption>After</figcaption>

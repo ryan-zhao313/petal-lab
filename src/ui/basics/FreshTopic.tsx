@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { buyingTips, careSteps, rescues } from '../../domain/flowerGuide';
 import { findStem } from '../builder/builderReducer';
 import { Bloom } from '../drawing/Bloom';
-import { Petal } from '../drawing/Petal';
 import { Flower, Leaf, Table } from './stepParts';
 
 const CLEAR = '#a9cbe0';
@@ -78,12 +77,11 @@ export function FreshTopic() {
         <h2 id="checks">Fresh or tired?</h2>
         <p className="lead">Four quick looks before you pick a bunch. Tulips that bend are the exception. They do that when they are perfectly well.</p>
         <ul>
-          {checks.map(({ title, fresh, tired, freshText, tiredText }, i) => (
+          {checks.map(({ title, fresh, tired, freshText, tiredText }) => (
             <li key={title}>
               <h3>{title}</h3>
-              <div className="fan">
-                <figure className="fresh">
-                  <Petal index={i} />
+              <div className="pair">
+                <figure>
                   <svg viewBox="0 0 60 60" aria-hidden="true">
                     {fresh}
                   </svg>
@@ -91,8 +89,7 @@ export function FreshTopic() {
                     <strong>Fresh.</strong> {freshText}
                   </figcaption>
                 </figure>
-                <figure className="tired">
-                  <Petal index={i + 1} />
+                <figure>
                   <svg viewBox="0 0 60 60" aria-hidden="true">
                     {tired}
                   </svg>

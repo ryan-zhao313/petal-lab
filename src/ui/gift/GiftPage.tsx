@@ -1,6 +1,5 @@
 import { decodeGift } from '../../domain/gift';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
-import { Petal } from '../drawing/Petal';
 import { PageHead } from '../PageHead';
 
 export function GiftPage({ link }: { link: string }) {
@@ -13,7 +12,7 @@ export function GiftPage({ link }: { link: string }) {
           <p className="lead">Part of it may be missing. Ask the sender to copy it again.</p>
         </PageHead>
         <p className="page-next">
-          <a className="button primary" href="#/">
+          <a className="button primary" href="#/bar">
             Build your own
           </a>
         </p>
@@ -24,10 +23,7 @@ export function GiftPage({ link }: { link: string }) {
   const { bouquet, to, from, note } = gift;
   return (
     <article className="gift">
-      <div className="gift-flower rose">
-        <Petal index={0} kind="slim" />
-        <Petal index={1} kind="slim" />
-        <Petal index={2} kind="slim" />
+      <div className="gift-flower">
         <BouquetDrawing bouquet={bouquet} className="gift-bouquet" />
       </div>
       <div className="gift-card">
@@ -35,7 +31,7 @@ export function GiftPage({ link }: { link: string }) {
         {note && <p className="gift-note">{note}</p>}
         {from && <p>From {from}</p>}
         <div className="gift-actions">
-          <a className="button primary" href="#/">
+          <a className="button primary" href="#/bar">
             Build your own
           </a>
           <a className="button" href={`#/remix/${link}`}>

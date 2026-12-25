@@ -1,89 +1,67 @@
-import { levels, nextStop, pathStop, type PathStop } from '../../domain/lessons';
+import { useState, type CSSProperties } from 'react';
+import { levels, nextStop, pathStop } from '../../domain/lessons';
 import { lessonPicture } from '../../domain/pictures';
-import { puzzles } from '../../domain/puzzles';
-import { findStem } from '../builder/builderReducer';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
-import { Petal } from '../drawing/Petal';
-import { StemPortrait } from '../drawing/StemPortrait';
+import { HeadPicture } from '../drawing/HeadPicture';
 import { PageHead } from '../PageHead';
 import { PassedMark } from '../PassedMark';
 import { useFinished } from '../savedIds';
 
-/** Each level is a flower of its own. A petal takes its full color when the lesson is passed. */
-const FLOWER_COLORS = ['rose', 'buttercup', 'bluebell', 'poppy', 'lilac', 'cosmos'];
+/** One flower for each level. Later levels grow taller. */
+const LEVEL_FLOWERS = ['gerbera', 'anemone', 'dahlia', 'peony', 'sunflower', 'camellia'];
 
 export function LessonList() {
   const finished = useFinished();
   const next = nextStop(finished);
+  const [open, setOpen] = useState(() => Math.max(0, levels.findIndex(({ ids }) => next && ids.includes(next.id))));
+  const { title, promise, ids } = levels[open]!;
+  const countPassed = (stops: readonly string[]) => stops.filter((id) => finished.has(id)).length;
   return (
-    <div className="page">
+    <div className="page meadow">
       <PageHead title="Lessons">
-        <p className="lead">Six levels, from a first jar to ikebana.</p>
-      </PageHead>
-      <div className="fan two-ways">
-        {next && (
-          <a href={next.href}>
-            <Petal index={0} color="var(--marigold)" />
-            <span>
-              {finished.size > 0 ? 'Up next' : 'Start here'}
-              <strong>{next.title}</strong>
-              {next.firstStep ? `First step: ${next.firstStep}.` : next.goal}
-            </span>
-            <Portraits stop={next} />
+        <p className="lead">Six levels, from a first jar to ikebana. A flower grows as you pass its lessons.</p>
+        <div className="head-actions">
+          {next && (
+            <a className="button primary" href={next.href}>
+              {finished.size > 0 ? 'Up next' : 'Start here'}: {next.title}
+            </a>
+          )}
+          <a className="button" href="#/spot">
+            Spot the problem
           </a>
-        )}
-        <a href="#/spot">
-          <Petal index={1} color="var(--sky)" />
-          <span>
-            Ten bouquets, one fault each
-            <strong>Spot the problem</strong>
-          </span>
-          <BouquetDrawing bouquet={puzzles[0]!.broken} />
-        </a>
-      </div>
-      <div className="levels">
-        {levels.map(({ title, ids, promise }, i) => (
-          <section key={title} className={`level ${FLOWER_COLORS[i]}`} aria-labelledby={`level-${i}`}>
-            <h2 id={`level-${i}`}>
-              {i + 1}. {title}
-            </h2>
-            <p>{promise}</p>
-            <div className={`level-flower petals-${ids.length}`}>
-              <ul>
-                {ids.map(pathStop).map((stop, place) => (
-                  <li key={stop.id} className={finished.has(stop.id) ? 'passed-petal' : undefined}>
-                    <a href={stop.href}>
-                      <Petal index={i + place} kind={ids.length === 3 && place === 2 ? 'slim' : 'corner'} />
-                      <BouquetDrawing bouquet={lessonPicture(stop.id)} />
-                      <strong>{stop.title}</strong>
-                      {finished.has(stop.id) && <PassedMark />}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="flower-heart">
-                <span aria-hidden="true">
-                  {ids.filter((id) => finished.has(id)).length} of {ids.length}
-                </span>
-                <span className="visually-hidden">
-                  {ids.filter((id) => finished.has(id)).length} of {ids.length} passed
-                </span>
-              </p>
-            </div>
-          </section>
+        </div>
+      </PageHead>
+      <ul className="meadow-flowers" aria-label="Levels">
+        {levels.map((level, i) => (
+          <li key={level.title} style={{ '--grown': i / (levels.length - 1), '--open': countPassed(level.ids) / level.ids.length } as CSSProperties}>
+            <button type="button" aria-pressed={i === open} onClick={() => setOpen(i)}>
+              <HeadPicture id={LEVEL_FLOWERS[i]!} />
+              <i aria-hidden="true" />
+              <span>{level.title}</span>
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
+      <section key={open} className="meadow-ground" aria-labelledby="level">
+        <div>
+          <h2 id="level">{title}</h2>
+          <p>{promise}</p>
+          <p>
+            {countPassed(ids)} of {ids.length} passed
+          </p>
+        </div>
+        <ul>
+          {ids.map(pathStop).map((stop) => (
+            <li key={stop.id}>
+              <a href={stop.href}>
+                <BouquetDrawing bouquet={lessonPicture(stop.id)} />
+                <strong>{stop.title}</strong>
+                {finished.has(stop.id) && <PassedMark />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
-  );
-}
-
-function Portraits({ stop }: { stop: PathStop }) {
-  return (
-    <span className="stems">
-      {[...new Set(stop.stemIds)].slice(0, 3).map((id) => {
-        const stem = findStem(id);
-        return stem && <StemPortrait key={id} stem={stem} />;
-      })}
-    </span>
   );
 }

@@ -1,8 +1,8 @@
 # PetalLab design rules
 
-Direction: **the page is a flower.** Pictures sit on petals, a title or a count sits in the yellow heart, and every page is a sheet of colored paper. The layout comes from flowers, not from a grid of boxes. Every session that touches the UI follows this file. If a screen needs to break a rule, change the rule here first.
+Direction: **every page is laid out from a flower, and no two pages the same way.** The home page is one stem that you follow down. Lessons grow in a meadow, challenges sit on a wreath, designs stand along a counter. Where things stand matters more than their color. Every session that touches the UI follows this file. If a screen needs to break a rule, change the rule here first.
 
-It replaced a white shop with painted square walls, which felt boxy, regular and short of color. Before that came a cream-and-sage look that people said looked AI-made. Who it is for: young men and women who want to make something pretty and have never arranged flowers.
+Looks that were tried and dropped, so do not bring them back: cream and sage (looked AI-made), square painted walls (boxy), pictures on petals (did not blend in), and 3D. Who it is for: young men and women who want to make something pretty and have never arranged flowers.
 
 ## What it should feel like
 
@@ -14,59 +14,63 @@ It replaced a white shop with painted square walls, which felt boxy, regular and
 
 All of them live at the top of `src/styles.css`. Use the variable, never the raw value.
 
-| Variable | Value | Use |
-| --- | --- | --- |
-| `--ground` | one per page | The page itself. Never white, never cream |
-| `--paper` | `#ffffff` | Small labels and plain buttons |
-| `--shade`, `--line` | see-through white and ink | Hover, hairlines on any color |
-| `--ink`, `--ink-soft` | `#16241c`, `#3b4840` | Text, second-level text |
-| `--green`, `--green-deep` | `#16573a`, see file | The main button, a passed rule |
-| `--mark` | `#f6cf5e` | The chosen item and the current step |
-| `--red` | `#a62a10` | Only for a rule that needs work, a crossed stem and an error |
-| `--table` | `#dba873` | The table under anything that stands |
+| Variable | Use |
+| --- | --- |
+| `--ground` | The page itself, one color per page. Never white, never cream |
+| `--paper` | Small labels and plain buttons |
+| `--ink`, `--ink-soft` | Plum text, second-level text |
+| `--berry`, `--berry-deep` | The main button |
+| `--green` | A passed rule and guide lines, never decoration |
+| `--mark` | The chosen item and the current step |
+| `--red` | Only for a rule that needs work, a crossed stem and an error |
+| `--table`, `--stem`, `--leaf-green` | Wood, stems and leaves in a layout |
 
-**Flowers of color.** `.rose`, `.bluebell`, `.poppy`, `.lilac`, `.buttercup` and `.cosmos` each hold three shades of one hue and a full one. All petals of one flower share a set, so a page is colorful without being random.
-
-**Behind a bouquet** `src/ui/drawing/walls.ts` picks one of five papers that keeps clear of the blooms, the bow and the vase. Neighbors differ.
+**Behind a flower's portrait** `src/ui/drawing/walls.ts` picks a paper that keeps clear of its colors.
 
 **Spacing** is a 4px scale from `--s1` 4 to `--s16` 64. `--edge` is the one page margin. More space above a heading than below it.
 
-**Edges** are cut, never ruled. Pictures have no frame, no hard edge and no gap line between them. Buttons are leaves (`--leaf`: two round corners, two pointed). A chosen tile is a pebble (`--pebble`). **Shadows** are one soft shadow under each sheet of paper.
+**Edges.** Pictures stand straight on the page, with no frame, tile or backing. Buttons are leaves (`--leaf`: two round corners, two pointed). A chosen picture gets a pebble (`--pebble`). **Shadows** are one soft shadow under a sheet of paper.
 
-**Motion.** Petals open from their narrow end once when a page loads, and lift a little under the pointer. Both are off with reduced motion.
+**Motion** has a job: the home bloom turns and leaves fall as you scroll, the wreath turns to the challenge you pick, the How to flower turns to the topic, and the counter glides. Scroll motion is CSS only. With reduced motion on, the big turns stop and small moves stay.
 
 ## Type
 
-Both faces are open source (OFL) and served by the app. Nothing loads from another site.
+Both are open source (OFL) and served by the app. Nothing loads from another site.
 
-- **PetalLab Cut** for titles, names and the score. It is Alegreya Sans Black with every curve snipped straight, made by `scripts/cut-letters.py`. Repeated letters differ a little. Never for buttons or small text.
-- **Alegreya Sans** 400 and 700 for everything else, at 18px for reading.
-- Sizes are variables, from `--text-sm` to `--title-xl` 64px.
+- **Yeseva One** for titles, names and the score. The owner chose it for its curves. Never for buttons or small text.
+- **Figtree** 400 and 700 for everything else, at 18px for reading.
+- Sizes are variables, from `--text-sm` to `--title-xl`.
 - `font-variant-numeric: lining-nums tabular-nums` on scores, heights and counts, so numbers do not jump.
 - Lines of text stay under 65 characters.
 
 ## Layout
 
-- Things that repeat overlap, lean or hang at different heights. Never a row of equal boxes.
-- **The bench** is one sheet of paper with a round-cornered hole in it. The bouquet stands behind the hole.
+Page layouts live in `src/layouts.css`, one block per page. Shared pieces live in `src/styles.css`.
+
+- **Home** is one peony stem from top to bottom. Four designs stand on its leaves, the lower leaves fall off at the water line, and the stem ends in a vase the visitor can fill. "Keep arranging" opens those flowers at the bench. On phones the stem runs down the left side.
+- **Lessons** is a meadow. Six flowers, one per level, stand at rising heights and grow as lessons are passed. The chosen level's lessons are in the ground below.
+- **Challenges** is a wreath with one flower per challenge and a bow for Surprise bunch. The middle shows the chosen one.
+- **Designs** is one long counter that slides sideways, all at one scale. It draws twelve at a time.
+- **Flowers** is one giant portrait beside its facts, with a row of small pictures to pick from.
+- **How to** has a dahlia at the left edge with the topics around it. On phones the topics are two rows of words.
+- **The bench** is at `#/bar`: shelf, stage, coach.
 - **The studio** has a top bar (menu, stem count, Send as a gift), a shelf, the stage and one coach panel. Nothing else.
 - **The shelf** has four sections (Flowers, Leaves, Vases, Wrap), each with a row of chips. Nine pictures to a page. It never scrolls. Long lists get pages.
 - **The coach** shows the score as a potted peony that grows and opens fully at 90, with the number on the pot, one thing to do next, and one row per rule with a word and a mark. When every rule says Good, it says "Nothing to fix". Clicking a rule opens the reason. Under a lesson or the gift form the plant gets small. It always says what to add, never what to take out unless blooms are hidden. Pointing at a rule lights up its stems on the stage.
 - **Hand-tied stems** sweep one way below the tie. A crossed stem kicks out on the other side, and keeps its red ring while selected, so Flip always changes the picture.
-- **Lessons** follow one path of six numbered levels. "Up next" is the first stop not passed yet, and nothing is locked. Each level is a flower with one petal per lesson. A petal shows a finished bouquet and takes its full color when the lesson is passed. The heart counts them.
+- **Lessons** follow one path of six numbered levels. "Up next" is the first stop not passed yet, and nothing is locked. Each lesson shows a finished bouquet.
 - **A lesson about taking away** opens with a full vase and shows how many stems are left to take out.
 - **A lesson** opens one step at a time, in order. Each step says what to add, with a live count, and gives the only tip on the page. A finished step stays checked, whatever happens to the bouquet later. On phones the current step stays at the bottom of the screen.
-- **The challenge list** is two big flowers with a challenge on every petal and Surprise bunch in the heart. On phones the petals hang in two rows. Each shows one possible answer, from `src/domain/pictures.ts`. The challenge starts with the same vase. The bunches stand in named buckets on one long table, and the basket is at its front.
-- **A challenge** never ends by itself. From 70 points the player can press Finish challenge, and can keep arranging afterwards. The coach only asks for stems still left in the bunches, or points to Change bunches.
+- **A challenge** shows one possible answer, from `src/domain/pictures.ts`, and starts with the same vase. The bunches stand in named buckets on one long table, and the basket is at its front.
+- **It** never ends by itself. From 70 points the player can press Finish challenge, and can keep arranging afterwards. The coach only asks for stems still left in the bunches, or points to Change bunches.
 - **Actions are buttons.** Pages show no source links. The sources are in `docs/`.
-- **A picker page** (Flowers, Vases) puts chips and sixteen pictures straight on the page, with no panel around them, and one picture on a petal beside them.
-- **Designs** is a walk over hills: four bouquets stand on each crest (two on phones), all at one scale. Each hill is the sky of the next.
+- **A picker page** (Flowers, Vases) puts chips and sixteen pictures straight on the page, with no panel around them, and one big picture beside them.
 - **Flowers stand in three rows**, like a class photo: leaves and small flowers at the back, medium in the middle, big ones low in front. The back row is a little paler, and single blooms in front cast one soft shadow. A new flower goes to the roomiest spot in its row.
 - **Any flower can be reached.** Tap one again for the flower behind it, or show one row at a time. Flowers that cover the chosen one turn see-through.
 - **Surprise bunch** deals a vase, three bunches and one twist. Every set is checked to be passable first, and its link always gives the same set.
 - **The color wheel** follows the hand exactly. Its flowers hang on springs: they trail, swing past and settle, and make room for the pointer. Facing flowers match, so each color is spread evenly. It only moves when the player moves it, so it also moves with reduced motion on.
 - **Support me** sits at the right of the top bar on reading pages, never beside the bench or in a challenge.
-- **How to** shows one subject at a time, each on its own color, with a plain text menu at the side. Each job is a flower: the title is the heart and the steps hang from it. A comparison is a pair of petals.
+- **A job in How to** is one big picture with its steps beside it. Pressing a step, or Next step, changes the picture.
 - At 390px the stage stays on top, the shelf comes under it and the coach comes last.
 
 ## Words
@@ -93,14 +97,15 @@ Both faces are open source (OFL) and served by the app. Nothing loads from anoth
 | --- | --- | --- |
 | `PictureGrid` | `src/ui/PictureGrid.tsx` | Any set of flowers, vases or papers to pick from |
 | `PageHead` | `src/ui/PageHead.tsx` | The title, its lead line and Support me in the bar |
-| `Petal`, `.on-petal`, `.fan` | `src/ui/drawing/Petal.tsx`, `src/styles.css` | The ground behind one picture, or a few side by side |
-| `wallFor`, `wallsFor`, `plantHills` | `src/ui/drawing/walls.ts` | The paper color behind a bouquet |
+| `HeadPicture` | `src/ui/drawing/HeadPicture.tsx` | One bloom without its stem |
+| `useGlide` | `src/ui/useGlide.ts` | A row that slides sideways by wheel or buttons |
+| `wallFor` | `src/ui/drawing/walls.ts` | The paper color behind a flower's portrait |
 | `lessonPicture`, `challengePicture` | `src/domain/pictures.ts` | The finished bouquet for a lesson or challenge |
 | `Icon` | `src/ui/Icon.tsx` | Tool buttons and rule marks only. Menus and facts are plain words |
 | `Chips` | `src/ui/Chips.tsx` | One choice from a few. Used in place of a dropdown |
 | `.button`, `.button.primary` | `src/styles.css` | Actions. One primary button per screen |
 | `PassedMark` | `src/ui/PassedMark.tsx` | A finished lesson, bowl or challenge |
-| `SkillSteps` | `src/ui/basics/stepParts.tsx` | Teaching one job on the petals of a flower |
+| `SkillSteps` | `src/ui/basics/stepParts.tsx` | Teaching one job, one picture at a time |
 | `BouquetDrawing`, `StemPortrait`, `VasePortrait` | `src/ui/drawing/` | Every picture of a flower or vase |
 
 ## States every screen covers
@@ -110,7 +115,7 @@ Empty, in use, nothing to fix, needs work, not allowed (say why, such as "This v
 ## Never
 
 - Square picture tiles, white pages, or tiles that touch with a gap line.
-- `translate` on a petal's list item: it lifts the petal over its neighbor's words. Use `top` and `left`.
+- The same layout on two pages, or a petal, card or blob behind a picture.
 - What makes a site look AI-made: a cream page with a serif title, rounded cards in a grid, an icon beside every label, the same page head everywhere.
 - Praise that fits anything ("Beautiful work"). Say what is true.
 - Inter, Roboto, Open Sans, Arial or a bare system font.

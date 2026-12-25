@@ -309,4 +309,4 @@ const skills: readonly Skill[] = [
   },
 ];
 
-export const HandsTopic = () => skills.map((skill, i) => <SkillSteps key={skill.title} index={i} {...skill} />);
+export const HandsTopic = () => skills.map((skill) => <SkillSteps key={skill.title} {...skill} />);

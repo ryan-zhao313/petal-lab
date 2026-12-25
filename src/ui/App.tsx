@@ -11,6 +11,7 @@ import { DesignsPage } from './designs/DesignsPage';
 import { FlowersPage } from './flowers/FlowersPage';
 import { GiftPage } from './gift/GiftPage';
 import { RemixPage } from './gift/RemixPage';
+import { HomePage } from './home/HomePage';
 import { LessonList } from './lessons/LessonList';
 import { LessonPage } from './lessons/LessonPage';
 import { PageHead } from './PageHead';
@@ -28,7 +29,7 @@ const EMPTY_BASIN = { vaseId: basin.id, stems: [] };
 const GIFT_PREFIX = 'g=';
 
 const NAV: readonly { section: string; label: string }[] = [
-  { section: '', label: 'Bouquet bar' },
+  { section: 'bar', label: 'Bouquet bar' },
   { section: 'lessons', label: 'Lessons' },
   { section: 'store', label: 'Challenges' },
   { section: 'designs', label: 'Designs' },
@@ -54,7 +55,7 @@ export function App() {
   }, [route]);
 
   return (
-    <div className="site" data-section={isGift ? 'gift' : (current || 'bench')} data-topic={current === 'basics' ? id : undefined}>
+    <div className="site" data-section={isGift ? 'gift' : (current || 'home')} data-topic={current === 'basics' ? id : undefined}>
       <header className="site-header">
         <a className="brand" href="#/">
           PetalLab
@@ -78,6 +79,8 @@ export function App() {
 function Page({ section, id }: { section: string; id?: string }) {
   switch (section) {
     case '':
+      return <HomePage />;
+    case 'bar':
       return (
         <>
           <h1 className="visually-hidden">Bouquet bar</h1>
@@ -126,7 +129,7 @@ function NotFound() {
     <div className="page">
       <PageHead title="That page isn't here">
         <p className="lead">The link may be old.</p>
-        <a className="button primary" href="#/">
+        <a className="button primary" href="#/bar">
           Build a bouquet instead
         </a>
       </PageHead>

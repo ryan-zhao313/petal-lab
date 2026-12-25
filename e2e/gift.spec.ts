@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('a gift made in one browser opens in another', async ({ page, browser }) => {
-  await page.goto('./');
+  await page.goto('./#/bar');
   for (const name of ['Rose', 'Medium', 'Carnation', 'Leaves', 'Italian ruscus']) {
     await page.locator('.shelf').getByText(name, { exact: true }).click();
   }
@@ -25,7 +25,7 @@ test('a gift made in one browser opens in another', async ({ page, browser }) =>
 
 test('copying puts the link on the clipboard', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('./');
+  await page.goto('./#/bar');
   await page.getByText('Medium', { exact: true }).click();
   await page.getByRole('button', { name: 'Tulip', exact: true }).click();
   await page.getByRole('button', { name: 'Send as a gift' }).click();

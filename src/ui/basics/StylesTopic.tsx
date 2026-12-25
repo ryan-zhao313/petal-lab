@@ -3,8 +3,6 @@ import { designs } from '../../domain/designs';
 import { encodeGift } from '../../domain/gift';
 import type { Bouquet } from '../../domain/types';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
-import { Petal } from '../drawing/Petal';
-import { wallsFor } from '../drawing/walls';
 
 interface FlowerStyle {
   name: string;
@@ -59,25 +57,22 @@ const styles: readonly FlowerStyle[] = [
   },
 ];
 
-const walls = wallsFor(styles.map(({ bouquet }) => [bouquet]));
-
 export function StylesTopic() {
   return (
     <ul className="styles">
-      {styles.map(({ name, idea, tryIt, bouquet }, i) => (
+      {styles.map(({ name, idea, tryIt, bouquet }) => (
         <li key={name}>
-          <div className="on-petal">
-            <Petal index={i} color={walls[i]} />
-            <BouquetDrawing bouquet={bouquet} />
+          <BouquetDrawing bouquet={bouquet} />
+          <div>
+            <h2>{name}</h2>
+            <p>{idea}</p>
+            <p>
+              <strong>Try it.</strong> {tryIt}
+            </p>
+            <a className="button" href={`#/remix/${encodeGift({ bouquet, to: '', from: '', note: '' })}`}>
+              Open this bouquet
+            </a>
           </div>
-          <h2>{name}</h2>
-          <p>{idea}</p>
-          <p>
-            <strong>Try it.</strong> {tryIt}
-          </p>
-          <a className="button" href={`#/remix/${encodeGift({ bouquet, to: '', from: '', note: '' })}`}>
-            Open this bouquet
-          </a>
         </li>
       ))}
     </ul>

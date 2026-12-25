@@ -11,7 +11,7 @@ async function forEachShelf(page: Page, check: () => Promise<void>) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./#/bar');
 });
 
 test('build a bouquet by pointer and see the score change', async ({ page }) => {

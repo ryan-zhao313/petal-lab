@@ -1,0 +1,1797 @@
+/* One layout per page, each taken from flowers. DESIGN.md explains them. Shared pieces are in styles.css. */
+
+.site[data-section='bar'] {
+  --ground: #f9d5cc;
+}
+
+.site[data-section='lessons'] {
+  --ground: #fbe2a0;
+}
+
+.site[data-section='store'] {
+  --ground: #f9cfc6;
+}
+
+.site[data-section='designs'],
+.site[data-section='gift'] {
+  --ground: #b5d7e6;
+}
+
+.site[data-section='basics'] {
+  --ground: #dccff2;
+}
+
+.site[data-topic='tools'],
+.site[data-topic='styles'] {
+  --ground: #fbe2a0;
+}
+
+.site[data-topic='ideas'],
+.site[data-topic='vases'] {
+  --ground: #cfe2ec;
+}
+
+.site[data-topic='fresh'],
+.site[data-topic='ikebana'] {
+  --ground: #f9d5cc;
+}
+
+.site {
+  transition: background-color 500ms;
+}
+
+.site-header {
+  position: relative;
+  z-index: 2;
+}
+
+.head-picture {
+  overflow: visible;
+  filter: drop-shadow(0 0.2rem 0.15rem rgb(75 20 48 / 18%));
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@keyframes open-bloom {
+  from {
+    transform: scale(0.45) rotate(-50deg);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 70deg;
+  }
+}
+
+/* Home: one flower, followed from its bloom down into the vase. */
+
+.home {
+  /* Where the stem stands, and one unit of a 1280 wide drawing. */
+  --at: 63cqw;
+  --k: calc(min(100cqw, 100rem) / 1280);
+
+  position: relative;
+  margin-top: -4rem;
+  overflow: clip;
+}
+
+.site:has(.home) > main {
+  container-type: inline-size;
+}
+
+.home-stem {
+  position: absolute;
+  top: 20rem;
+  bottom: calc(130 * var(--k));
+  left: var(--at);
+  width: calc(20 * var(--k));
+  translate: -50% 0;
+  background: linear-gradient(90deg, #79b87f 55%, #5f9f69 0);
+}
+
+.home section {
+  position: relative;
+  padding: 0 calc(100cqw - var(--at)) 0 var(--edge);
+}
+
+.home h1 {
+  font-size: calc(92 * var(--k));
+}
+
+.home h2 {
+  font-size: calc(66 * var(--k));
+}
+
+.home p {
+  max-width: 24em;
+  margin-top: var(--s4);
+  font-size: var(--text-lg);
+}
+
+.home .button {
+  margin-top: var(--s6);
+}
+
+.home .head-actions {
+  margin-top: 0;
+}
+
+.home-start {
+  display: grid;
+  align-items: center;
+  min-height: max(100dvh, 54cqw);
+}
+
+.home-start > div {
+  position: relative;
+  z-index: 1;
+  max-width: calc(440 * var(--k));
+  padding-top: 4rem;
+  animation: rise 700ms var(--ease) backwards;
+}
+
+.home-bloom {
+  position: absolute;
+  top: calc(-10 * var(--k));
+  left: var(--at);
+  width: calc(620 * var(--k));
+  translate: -50% 0;
+  animation:
+    open-bloom 1400ms var(--ease) backwards,
+    turn linear both;
+  animation-timeline: auto, scroll();
+  animation-range: normal, 0 130vh;
+  will-change: transform, rotate;
+}
+
+.home .home-ideas {
+  display: grid;
+  grid-template-columns: var(--at) minmax(0, 1fr);
+  padding: calc(60 * var(--k)) 0 calc(160 * var(--k));
+}
+
+.home-ideas > .home-words {
+  padding-left: var(--edge);
+}
+
+/* A leaf that holds a bouquet. Leaves take turns on the two sides of the stem. */
+.home-idea {
+  position: relative;
+  width: calc(400 * var(--k));
+  text-align: center;
+  text-decoration: none;
+}
+
+.home-idea:nth-child(even) {
+  grid-column: 2;
+  margin-top: calc(60 * var(--k));
+}
+
+.home-idea:nth-child(odd) {
+  grid-column: 1;
+  justify-self: end;
+  margin-top: calc(-170 * var(--k));
+}
+
+.home-idea > svg:first-child {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: calc(420 * var(--k));
+  margin-bottom: calc(-88 * var(--k));
+  overflow: visible;
+  transition: transform 400ms var(--ease);
+}
+
+.home-idea:hover > svg:first-child {
+  transform: translateY(-0.6rem) rotate(-1.5deg);
+}
+
+.big-leaf {
+  width: 100%;
+  fill: var(--leaf-green);
+  filter: drop-shadow(0 0.2rem 0.15rem rgb(75 20 48 / 14%));
+}
+
+.home-idea:nth-child(odd) .big-leaf {
+  scale: -1 1;
+}
+
+.home-idea strong {
+  display: block;
+  margin-top: var(--s2);
+  font-family: var(--display);
+  font-size: calc(30 * var(--k));
+  font-weight: 400;
+}
+
+.home-idea:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.home-strip .home-words {
+  min-height: calc(430 * var(--k));
+}
+
+.home-strip .home-words > * {
+  max-width: calc(480 * var(--k));
+}
+
+.home-below {
+  position: relative;
+  padding: calc(60 * var(--k)) 0 calc(250 * var(--k));
+}
+
+/* The rim of the vase. */
+.home-below::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: calc(var(--at) - 100cqw);
+  left: calc(-1 * var(--edge));
+  border-top: calc(4 * var(--k)) dashed var(--ink);
+}
+
+.home-below p {
+  max-width: calc(320 * var(--k));
+}
+
+.home-leaves {
+  position: absolute;
+  top: calc(210 * var(--k));
+  left: var(--at);
+}
+
+.home-leaves svg {
+  --drop: 0;
+
+  position: absolute;
+  width: calc(190 * var(--k));
+  fill: var(--leaf-green);
+  transform-origin: 0 57%;
+  top: calc(var(--y) * var(--k));
+  scale: var(--side, 1) 1;
+}
+
+.home-leaves svg:nth-child(even) {
+  --side: -1;
+
+  left: calc(-190 * var(--k));
+  transform-origin: 100% 57%;
+}
+
+/* Two greens, so leaves that land together stay apart. */
+.home-leaves svg:nth-child(3n) {
+  fill: var(--stem);
+}
+
+.home-leaves svg:nth-child(1) {
+  --y: -40;
+}
+
+.home-leaves svg:nth-child(2) {
+  --y: 60;
+}
+
+.home-leaves svg:nth-child(3) {
+  --y: 260;
+}
+
+.home-leaves svg:nth-child(4) {
+  --y: 310;
+}
+
+.home-leaves svg:nth-child(5) {
+  --y: 390;
+}
+
+.home-leaves svg:nth-child(6) {
+  --y: 440;
+}
+
+@keyframes fall {
+  40% {
+    translate: calc(var(--dx) * 0.9 * var(--k)) calc(var(--dy) * 0.3 * var(--k));
+    rotate: calc(var(--spin) * -0.6);
+  }
+
+  to {
+    translate: calc(var(--dx) * var(--k)) calc(var(--dy) * var(--k));
+    rotate: var(--spin);
+  }
+}
+
+.home-leaves svg:nth-child(n + 3) {
+  animation: fall linear both;
+  animation-timeline: view();
+  animation-range: cover 38% cover 74%;
+}
+
+.home-leaves svg:nth-child(3) {
+  --dx: 30;
+  --dy: 330;
+  --spin: 48deg;
+}
+
+.home-leaves svg:nth-child(4) {
+  --dx: -50;
+  --dy: 270;
+  --spin: -34deg;
+}
+
+.home-leaves svg:nth-child(5) {
+  --dx: 270;
+  --dy: 90;
+  --spin: 74deg;
+}
+
+.home-leaves svg:nth-child(6) {
+  --dx: -190;
+  --dy: 160;
+  --spin: -70deg;
+}
+
+.home .home-vase {
+  display: grid;
+  grid-template-columns: var(--at) minmax(0, 1fr);
+  padding: 0;
+}
+
+.home-vase .home-words {
+  z-index: 2;
+  max-width: calc(430 * var(--k) + var(--edge));
+  min-height: calc(290 * var(--k));
+  padding-left: var(--edge);
+}
+
+.home-scene {
+  position: absolute;
+  top: calc(-60 * var(--k));
+  bottom: 0;
+  left: var(--at);
+  width: calc(1280 * var(--k));
+  height: calc(780 * var(--k));
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.home-stalks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--stem);
+}
+
+.home-stalks path {
+  stroke-width: calc(11 * var(--k));
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  animation: fade 500ms 350ms backwards;
+}
+
+.home-glass {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 31%;
+  height: 48%;
+  translate: -50% 0;
+  border: calc(5 * var(--k)) solid #6fb0cb;
+  border-bottom-width: calc(14 * var(--k));
+  background: linear-gradient(rgb(255 255 255 / 45%) 24%, rgb(143 205 228 / 50%) 0);
+}
+
+.home-added {
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(50% + var(--x) * 1%);
+  width: calc(var(--w) * 1%);
+  translate: -50% -50%;
+  animation: drop-in 800ms var(--ease) backwards;
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-9rem) scale(0.5) rotate(-60deg);
+  }
+}
+
+.home-flowers {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, calc(142 * var(--k)));
+  gap: var(--s6) var(--s2);
+  min-height: calc(480 * var(--k));
+  align-content: start;
+  padding: var(--s8) var(--edge) var(--s16);
+}
+
+.home-flowers button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.home-flowers button:disabled {
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.home-flowers .head-picture {
+  width: calc(112 * var(--k));
+  margin: 0 auto var(--s1);
+  transition: transform 400ms var(--ease);
+}
+
+.home-flowers button:hover:not(:disabled) .head-picture {
+  transform: scale(1.12) rotate(18deg);
+}
+
+.home-flowers button:active:not(:disabled) .head-picture {
+  transform: scale(0.94);
+}
+
+/* Lessons: six flowers in a meadow. The lessons of the chosen one are in the ground under it. */
+
+.meadow {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  min-height: calc(100dvh - 4rem);
+  padding-bottom: 0;
+}
+
+.meadow .page-head {
+  position: relative;
+  z-index: 1;
+  max-width: 33rem;
+}
+
+.meadow-flowers {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  height: 24.5rem;
+  margin: -12rem calc(-1 * var(--edge)) 0;
+  padding: 0 var(--edge);
+  background: linear-gradient(transparent calc(100% - 3.25rem), #b9d48f 0, #b9d48f calc(100% - 2.75rem), #c9dfa3 0);
+}
+
+.meadow-flowers button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* A bud with no lesson passed, and wide open with all of them. */
+.meadow-flowers .head-picture {
+  z-index: 1;
+  width: calc(5.5rem + var(--open) * 4rem);
+  margin-bottom: calc(-2.5rem - var(--open) * 2rem);
+  transition: transform 500ms var(--ease);
+}
+
+.meadow-flowers i {
+  width: 0.6rem;
+  height: calc(3rem + var(--grown) * var(--grown) * 14rem);
+  background: var(--stem);
+}
+
+.meadow-flowers i::before,
+.meadow-flowers i::after {
+  content: '';
+  position: absolute;
+  bottom: 3.2rem;
+  left: 50%;
+  width: 3.4rem;
+  height: 1.7rem;
+  border-radius: 0 100% 0 100%;
+  background: var(--leaf-green);
+  transform-origin: 0 100%;
+  rotate: -16deg;
+}
+
+.meadow-flowers i::after {
+  right: 50%;
+  bottom: 4.6rem;
+  left: auto;
+  border-radius: 100% 0;
+  transform-origin: 100% 100%;
+  rotate: 16deg;
+}
+
+.meadow-flowers span {
+  z-index: 1;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  padding-top: var(--s3);
+  font-weight: 700;
+}
+
+.meadow-flowers button:hover .head-picture {
+  transform: rotate(14deg) scale(1.06);
+}
+
+.meadow-flowers [aria-pressed='true'] .head-picture {
+  transform: rotate(40deg) scale(1.22);
+}
+
+.meadow-flowers [aria-pressed='true'] span {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+.meadow-ground {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: var(--s8);
+  margin: 0 calc(-1 * var(--edge));
+  padding: var(--s6) var(--edge) var(--s12);
+  background: #c9dfa3;
+}
+
+.meadow-ground h2 {
+  font-size: var(--title-lg);
+}
+
+.meadow-ground p {
+  margin-top: var(--s3);
+}
+
+.meadow-ground ul {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--s4);
+}
+
+.meadow-ground li {
+  animation: rise 500ms var(--ease) backwards;
+}
+
+.meadow-ground li:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.meadow-ground li:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.meadow-ground li:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.meadow-ground a {
+  display: grid;
+  justify-items: center;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.meadow-ground a svg:not(.icon) {
+  width: 100%;
+  height: 12rem;
+  margin-bottom: var(--s2);
+  transition: transform 400ms var(--ease);
+}
+
+.meadow-ground a:hover svg:not(.icon) {
+  transform: translateY(-0.4rem) rotate(-1.5deg);
+}
+
+.meadow-ground strong {
+  font-size: var(--text-lg);
+}
+
+/* Challenges: a wreath. The middle shows the one that is picked. */
+
+.challenge-list {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s8);
+  min-height: calc(100dvh - 4rem);
+  padding-block: 0 var(--s4);
+}
+
+.challenge-list .page-head p {
+  margin-top: var(--s4);
+}
+
+.wreath {
+  position: relative;
+  width: min(100%, 50rem, 100dvh - 5rem);
+  aspect-ratio: 1;
+  margin: 0 0 0 auto;
+}
+
+.wreath-leaves {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  animation: open-bloom 1100ms var(--ease) backwards;
+}
+
+.wreath-leaves circle {
+  fill: none;
+  stroke: #96713f;
+  stroke-width: 1.1;
+}
+
+.wreath-leaves path {
+  fill: var(--leaf-green);
+}
+
+.wreath-leaves .leaf-1 {
+  fill: var(--stem);
+}
+
+.wreath-leaves .leaf-2 {
+  fill: #a5cf9c;
+}
+
+.wreath li {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 14.5%;
+  translate: -50% -50%;
+}
+
+.wreath li:nth-child(even) {
+  width: 17%;
+}
+
+.wreath li button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  animation: grow 600ms var(--ease) backwards;
+  animation-delay: calc(200ms + var(--order) * 55ms);
+}
+
+.wreath li svg:not(.icon) {
+  display: block;
+  width: 100%;
+  transition: transform 500ms var(--ease);
+}
+
+.wreath li button:hover svg:not(.icon) {
+  transform: scale(1.1) rotate(16deg);
+}
+
+.wreath li [aria-pressed='true'] svg:not(.icon) {
+  transform: scale(1.3) rotate(45deg);
+}
+
+.wreath li:has([aria-pressed='true']) {
+  z-index: 1;
+}
+
+.wreath .wreath-bow {
+  width: 27%;
+}
+
+.wreath .wreath-bow button:hover svg,
+.wreath .wreath-bow [aria-pressed='true'] svg {
+  transform: scale(1.14);
+}
+
+.wreath li .icon {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0.25rem;
+  border-radius: 50%;
+  background: var(--green);
+  color: #ffffff;
+  stroke-width: 3.5;
+}
+
+.wreath-middle,
+.wreath-more {
+  position: absolute;
+  left: 25%;
+  width: 50%;
+  text-align: center;
+  animation: rise 450ms var(--ease) backwards;
+}
+
+.wreath-middle {
+  top: 18%;
+}
+
+.wreath-middle .bunch-picture {
+  width: 62%;
+  aspect-ratio: 1;
+  margin: 0 auto var(--s2);
+}
+
+.wreath-more {
+  top: 59%;
+  display: grid;
+  justify-items: center;
+  gap: var(--s2);
+}
+
+.wreath-more p {
+  max-width: 21rem;
+  line-height: 1.3;
+}
+
+/* Designs: a shop counter. Everything stands on one line, at one scale. */
+
+.counter-page {
+  --tall: clamp(17rem, 100dvh - 27rem, 30rem);
+
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 4rem);
+  padding-bottom: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s8);
+  margin-top: var(--s2);
+}
+
+.counter-walk {
+  display: flex;
+  margin-left: auto;
+}
+
+.counter-walk .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.counter {
+  flex: 1;
+  display: flex;
+  margin: 0 calc(-1 * var(--edge));
+  padding: var(--s4) calc(var(--edge) - 2rem) 0;
+  overflow: auto hidden;
+  background: linear-gradient(transparent calc(var(--tall) + 0.7rem), #e6bb8b 0, #e6bb8b calc(var(--tall) + 1.4rem), var(--table) 0);
+  scrollbar-color: var(--berry) transparent;
+}
+
+.counter li {
+  flex: none;
+  width: calc(var(--tall) * 0.66);
+  text-align: center;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 17rem auto 30rem;
+}
+
+.counter a {
+  display: block;
+  outline-offset: -4px;
+}
+
+.counter a svg {
+  width: 100%;
+  height: var(--tall);
+  overflow: visible;
+  transform-origin: 50% 100%;
+  transition: transform 400ms var(--ease);
+}
+
+.counter a:hover svg {
+  transform: scale(1.04) rotate(-1.2deg);
+}
+
+.counter h2 {
+  margin: var(--s8) var(--s2) var(--s2);
+  font-size: var(--title-sm);
+}
+
+.counter p {
+  max-width: 14rem;
+  margin: 0 auto;
+  padding: 0 var(--s2) var(--s6);
+  line-height: 1.3;
+}
+
+.counter .designs-empty {
+  width: auto;
+  margin: calc(var(--tall) + 3rem) 2rem 0;
+}
+
+/* Flowers: one flower at a time, bigger than the page. */
+
+.flowers-page {
+  margin-top: -4rem;
+  padding-top: 5rem;
+  overflow: clip;
+  transition: background-color 500ms;
+}
+
+.flowers-page .page-head,
+.flowers-page .chips {
+  display: inline-block;
+}
+
+.flowers-page .page-head {
+  margin-right: var(--s8);
+}
+
+.flowers-page .page-head h1 {
+  font-size: var(--title-lg);
+}
+
+.flowers-page .chips {
+  display: inline-flex;
+}
+
+.flowers-page .places {
+  display: flex;
+  flex-wrap: wrap;
+  height: auto;
+  margin: var(--s2) calc(-1 * var(--s2)) 0;
+}
+
+.flowers-page .places li {
+  flex: 0 0 6.25%;
+  height: 6.75rem;
+  padding: 0;
+}
+
+.flowers-page .places li[aria-hidden],
+.flowers-page .places-foot {
+  display: none;
+}
+
+.flowers-page .tray-stem {
+  font-size: var(--text-xs);
+}
+
+.flowers-page .tray-stem .portrait {
+  transition: transform 300ms var(--ease);
+}
+
+.flowers-page .tray-stem:hover .portrait {
+  transform: scale(1.15) rotate(8deg);
+}
+
+.flowers-page .flower-detail {
+  position: relative;
+  min-height: 36rem;
+  margin-top: var(--s6);
+  padding-right: 50%;
+}
+
+.flowers-page .flower-detail > .portrait {
+  position: absolute;
+  z-index: 0;
+  top: -1rem;
+  right: -9rem;
+  width: 48rem;
+  height: 48rem;
+  transform-origin: 50% 90%;
+  animation: rise 600ms var(--ease) backwards;
+}
+
+.flowers-page .flower-detail > div {
+  position: relative;
+  z-index: 1;
+}
+
+.flowers-page .flower-detail h2 {
+  margin: 0;
+  font-size: clamp(3rem, 6.4vw, 6rem);
+  line-height: 0.95;
+}
+
+.flower-detail h2 {
+  margin-top: var(--s6);
+  font-size: var(--title-lg);
+}
+
+.flower-detail h2 ~ p {
+  margin-top: var(--s4);
+  font-size: var(--text-lg);
+}
+
+.flower-detail dl {
+  margin-top: var(--s6);
+}
+
+.flower-detail dl > div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  padding: var(--s1) 0;
+}
+
+.flower-detail dt {
+  font-weight: 700;
+}
+
+.flower-detail details {
+  margin-top: var(--s4);
+}
+
+.size-picture {
+  position: absolute;
+  z-index: 1;
+  right: 50%;
+  bottom: 0;
+  width: 10rem;
+  text-align: center;
+}
+
+.size-picture svg {
+  width: 100%;
+  height: auto;
+}
+
+.size-picture figcaption {
+  font-size: var(--text-sm);
+}
+
+/* How to: the topics curve around a bloom at the edge of the page, and it turns to the next one. */
+
+.how-to {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: var(--s12);
+}
+
+.topics {
+  position: sticky;
+  top: 0;
+  height: min(44rem, 100dvh);
+  margin: calc(-1 * var(--s8)) 0 0 calc(-1 * var(--edge));
+}
+
+.topics-bloom {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 26rem;
+  height: 26rem;
+  margin: -13rem 0 0 -14.5rem;
+  transition: rotate 800ms var(--ease);
+}
+
+.topics a {
+  --angle: calc(var(--at) * 17deg);
+
+  position: absolute;
+  top: 50%;
+  left: -1.5rem;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: -1.375rem;
+  transform: translate(calc(cos(var(--angle)) * 14.5rem), calc(sin(var(--angle)) * 18.5rem));
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.topics a:hover {
+  text-decoration: underline;
+}
+
+.topics a[aria-current] {
+  font-family: var(--display);
+  font-size: var(--title);
+  font-weight: 400;
+}
+
+.skill {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--s8);
+  margin-top: var(--s12);
+}
+
+.skill:nth-of-type(even) > svg {
+  order: 1;
+}
+
+.skill > svg {
+  width: 100%;
+  overflow: visible;
+  animation: rise 450ms var(--ease) backwards;
+}
+
+.skill h2 {
+  font-size: 3.25rem;
+}
+
+.skill h2 + p {
+  margin-top: var(--s3);
+  font-size: var(--text-lg);
+}
+
+.skill ol {
+  margin: var(--s4) calc(-1 * var(--s4));
+}
+
+.skill ol button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--s2) var(--s4);
+  border: 0;
+  border-radius: var(--pebble);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 250ms;
+}
+
+.skill ol button:hover {
+  background: var(--shade);
+}
+
+.skill ol [aria-pressed='true'] {
+  background: var(--shade);
+  font-weight: 700;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s8) var(--s6);
+  margin-top: var(--s6);
+  text-align: center;
+}
+
+.tools li:nth-child(even) {
+  translate: 0 2.5rem;
+}
+
+.tools svg {
+  width: 100%;
+}
+
+.tools h2 {
+  margin: var(--s2) 0;
+  font-size: var(--title);
+}
+
+/* Two pictures to compare, standing on the same table. */
+.pair {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  text-align: center;
+}
+
+.pair > figure > svg {
+  width: 100%;
+}
+
+.pair figcaption {
+  line-height: 1.25;
+}
+
+.on-table {
+  border-radius: 0 0 1.9rem 1.4rem;
+  background: linear-gradient(transparent calc(100% - 3.9rem), #e6bb8b 0, #e6bb8b calc(100% - 3.4rem), var(--table) 0);
+}
+
+.on-table > figure > svg:first-child {
+  height: 20rem;
+}
+
+.on-table figcaption {
+  display: grid;
+  place-content: center;
+  height: 3.4rem;
+  padding: 0 var(--s2);
+  font-weight: 700;
+}
+
+.idea {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: var(--s8);
+  margin-top: var(--s12);
+}
+
+.idea:nth-of-type(even) {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.idea:nth-of-type(even) > div:first-child {
+  order: 1;
+}
+
+.idea h2 {
+  font-size: var(--title-lg);
+}
+
+.idea-rule {
+  margin: var(--s2) 0 var(--s3);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.checks {
+  margin-top: var(--s8);
+}
+
+.checks ul {
+  display: grid;
+  gap: var(--s8);
+  margin-top: var(--s8);
+}
+
+.checks li {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: center;
+}
+
+.checks h3 {
+  font-family: var(--display);
+  font-size: var(--title);
+  font-weight: 400;
+}
+
+.checks .pair svg {
+  height: 15rem;
+}
+
+.checks figcaption {
+  margin-top: var(--s2);
+}
+
+.styles {
+  display: grid;
+  gap: var(--s12);
+  margin-top: var(--s6);
+}
+
+.styles li {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  gap: var(--s6);
+}
+
+.styles li:nth-child(even) {
+  grid-template-columns: 2fr 3fr;
+}
+
+.styles li:nth-child(even) > svg {
+  order: 1;
+}
+
+.styles li > svg {
+  width: 100%;
+  height: 27rem;
+}
+
+.styles h2 {
+  font-size: var(--title-lg);
+}
+
+.styles p,
+.styles .button {
+  margin-top: var(--s3);
+}
+
+.flower-book {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s8);
+  margin-top: var(--s4);
+}
+
+.flower-book .places {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: 7.5rem;
+}
+
+.flower-book .flower-detail > svg {
+  width: 100%;
+  height: 24rem;
+}
+
+.ikebana {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s6);
+}
+
+.ikebana text {
+  fill: var(--ink);
+  font-size: 3px;
+  font-weight: 700;
+}
+
+.ikebana th,
+.ikebana td {
+  padding: var(--s1) var(--s4) var(--s1) 0;
+  text-align: left;
+}
+
+.ikebana p,
+.ikebana .button {
+  margin-top: var(--s4);
+}
+
+/* Smaller pages */
+
+.puzzle {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  align-items: center;
+  gap: var(--s6) var(--s12);
+  margin-top: var(--s4);
+}
+
+.puzzle .on-table > figure > svg:first-child {
+  height: 25rem;
+}
+
+.puzzle .on-table > figure {
+  position: relative;
+  padding-bottom: 3.4rem;
+}
+
+.puzzle .on-table figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.puzzle .tie {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.recipe > div:first-child svg {
+  width: 100%;
+}
+
+.gift {
+  display: grid;
+  grid-template: 100% / minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  height: calc(100dvh - 4rem);
+  min-height: 34rem;
+  background: linear-gradient(transparent 86%, #e6bb8b 0, #e6bb8b 87.2%, var(--table) 0);
+}
+
+.gift-flower {
+  align-self: end;
+  height: 100%;
+}
+
+.gift-bouquet {
+  position: relative;
+  width: 100%;
+  height: 91%;
+}
+
+.gift-card {
+  max-width: 34rem;
+  padding: 0 var(--s8) 14vh;
+}
+
+.gift-card h1 {
+  overflow-wrap: anywhere;
+}
+
+.gift-actions {
+  margin-top: var(--s6);
+}
+
+@media (max-width: 72rem) {
+  .how-to {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s4);
+  }
+
+  .topics {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s4);
+    height: auto;
+    margin: 0;
+  }
+
+  .topics-bloom {
+    display: none;
+  }
+
+  .topics a {
+    position: static;
+    margin: 0;
+    transform: none;
+  }
+
+  .topics a[aria-current] {
+    font-size: var(--title-sm);
+  }
+
+  .flowers-page .places li {
+    flex-basis: 12.5%;
+  }
+}
+
+@media (max-width: 62rem) {
+  .meadow-flowers {
+    margin-top: -5rem;
+  }
+
+  .challenge-list {
+    display: block;
+    padding-block: var(--s6) var(--s12);
+  }
+
+  .wreath {
+    width: calc(100% + 1rem);
+    max-width: 34rem;
+    aspect-ratio: auto;
+    margin: var(--s2) max(-0.5rem, (100% - 34rem) / 2) 0;
+    padding-top: min(100% + 1rem, 34rem);
+  }
+
+  .wreath-leaves {
+    inset: 0 0 auto;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .wreath ul {
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 1;
+  }
+
+  .wreath-middle {
+    top: 17%;
+    left: 22%;
+    width: 56%;
+  }
+
+  .wreath-more {
+    position: static;
+    width: auto;
+    margin-top: var(--s6);
+  }
+
+  .wreath-middle h2 {
+    font-size: min(var(--title-sm), 5vw);
+  }
+}
+
+@media (max-width: 52rem) {
+  /* The stem moves to the left edge, and every leaf grows to the right of it. */
+  .home {
+    --at: 13cqw;
+    --k: calc(min(100cqw, 34rem) / 390);
+  }
+
+  .home-stem {
+    width: calc(13 * var(--k));
+    bottom: calc(90 * var(--k));
+  }
+
+  .home section {
+    padding: 0 1rem 0 calc(var(--at) + 2.25rem);
+  }
+
+  .home h1 {
+    font-size: calc(48 * var(--k));
+  }
+
+  .home h2 {
+    font-size: calc(42 * var(--k));
+  }
+
+  .home-start {
+    align-content: start;
+    min-height: 0;
+    padding-bottom: 4rem !important;
+  }
+
+  .home-start > div {
+    max-width: none;
+    padding-top: calc(440 * var(--k));
+  }
+
+  .home-bloom {
+    top: calc(80 * var(--k));
+    left: calc(var(--at) + 75 * var(--k));
+    width: calc(350 * var(--k));
+  }
+
+  .home .home-ideas {
+    display: block;
+    padding: 0 1rem 5rem calc(var(--at) + 2.25rem);
+  }
+
+  .home-ideas > .home-words {
+    padding-left: 0;
+  }
+
+  .home-idea:nth-child(n) {
+    display: block;
+    width: calc(300 * var(--k));
+    margin: calc(30 * var(--k)) 0 0 -2.25rem;
+  }
+
+  .home-idea > svg:first-child {
+    height: calc(300 * var(--k));
+    margin-bottom: calc(-66 * var(--k));
+  }
+
+  .home-idea:nth-child(odd) .big-leaf {
+    scale: none;
+  }
+
+  .home-idea strong {
+    font-size: calc(24 * var(--k));
+  }
+
+  .home-strip .home-words {
+    min-height: calc(330 * var(--k));
+  }
+
+  .home-strip .home-words > * {
+    max-width: none;
+  }
+
+  .home-below {
+    padding: calc(240 * var(--k)) 0 4rem;
+  }
+
+  .home-below::before {
+    right: -1rem;
+    left: -10rem;
+  }
+
+  .home-leaves {
+    top: calc(190 * var(--k));
+  }
+
+  .home-leaves svg {
+    width: calc(110 * var(--k));
+  }
+
+  .home-leaves svg:nth-child(even) {
+    left: calc(-110 * var(--k));
+  }
+
+  .home-leaves svg:nth-child(1) {
+    --y: 10;
+  }
+
+  .home-leaves svg:nth-child(2) {
+    --y: 50;
+  }
+
+  .home-leaves svg:nth-child(3) {
+    --y: 155;
+    --dx: 120;
+    --dy: 130;
+  }
+
+  .home-leaves svg:nth-child(4) {
+    --y: 190;
+    --dx: 150;
+    --dy: 40;
+  }
+
+  .home-leaves svg:nth-child(5) {
+    --y: 230;
+    --dx: 210;
+    --dy: 30;
+  }
+
+  .home-leaves svg:nth-child(6) {
+    --y: 270;
+    --dx: 160;
+    --dy: 50;
+  }
+
+  .home .home-vase {
+    display: block;
+    min-height: calc(940 * var(--k));
+    padding: 0 1rem 0 calc(var(--at) + 2.25rem);
+  }
+
+  .home-vase .home-words {
+    min-height: calc(310 * var(--k));
+    max-width: none;
+    padding-left: 0;
+  }
+
+  .home-scene {
+    top: auto;
+    bottom: 0;
+    width: calc(620 * var(--k));
+    height: calc(640 * var(--k));
+  }
+
+  .home-stalks path {
+    stroke-width: calc(6 * var(--k));
+  }
+
+  .home-glass {
+    left: 58%;
+    width: 24%;
+  }
+
+  /* The stem is near the left edge, so the flowers stand closer together and to the right of it. */
+  .home-stalks {
+    translate: 8%;
+    scale: 0.5 1;
+  }
+
+  .home-added {
+    left: calc(58% + var(--x) * 0.5%);
+  }
+
+  .home-flowers {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s4) 0;
+    width: calc(170 * var(--k));
+    margin-left: auto;
+    padding: 0;
+  }
+
+  .home-flowers .head-picture {
+    width: calc(72 * var(--k));
+  }
+
+  .meadow {
+    display: block;
+  }
+
+  .meadow-flowers {
+    height: 17rem;
+    margin-top: var(--s4);
+    padding: 0 0.5rem;
+    background: linear-gradient(transparent calc(100% - 3.75rem), #b9d48f 0, #b9d48f calc(100% - 3.25rem), #c9dfa3 0);
+  }
+
+  .meadow-flowers .head-picture {
+    width: calc(3.2rem + var(--open) * 1.2rem);
+    margin-bottom: calc(-1.5rem - var(--open) * 0.6rem);
+  }
+
+  .meadow-flowers i {
+    width: 0.4rem;
+    height: calc(3.5rem + var(--grown) * var(--grown) * 7rem);
+  }
+
+  .meadow-flowers i::before,
+  .meadow-flowers i::after {
+    width: 1.6rem;
+    height: 0.9rem;
+  }
+
+  .meadow-flowers span {
+    min-height: 3.25rem;
+    padding-inline: 0.125rem;
+    font-size: var(--text-xs);
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .meadow-flowers [aria-pressed='true'] span {
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
+  }
+
+  .meadow-ground {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .meadow-ground ul {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s6) var(--s4);
+  }
+
+  .counter-page {
+    --tall: clamp(15rem, 100dvh - 33rem, 24rem);
+  }
+
+  .counter-walk {
+    display: none;
+  }
+
+  .counter {
+    padding-inline: 0;
+  }
+
+  .filters .chips {
+    flex-wrap: nowrap;
+    width: calc(100% + 2rem);
+    margin: 0 -1rem;
+    padding: 0 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .flowers-page {
+    margin-top: -7rem;
+    padding-top: 8rem;
+  }
+
+  .flowers-page .places li {
+    flex-basis: 25%;
+    height: 6rem;
+  }
+
+  .flowers-page .flower-detail {
+    display: flow-root;
+    margin-top: 0;
+    padding: 25.5rem 0 0;
+  }
+
+  .flowers-page .flower-detail > .portrait {
+    top: 1rem;
+    right: -4rem;
+    width: 26rem;
+    height: 26rem;
+  }
+
+  .size-picture {
+    position: static;
+    margin: var(--s6) auto 0;
+  }
+
+  .topics {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+
+  .topics a {
+    font-size: var(--text-sm);
+  }
+
+  .topics a[aria-current] {
+    font-size: var(--text-lg);
+  }
+
+  .skill,
+  .idea:nth-of-type(n),
+  .styles li:nth-child(n),
+  .flower-book,
+  .ikebana,
+  .puzzle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skill:nth-of-type(even) > svg,
+  .styles li:nth-child(even) > svg,
+  .idea:nth-of-type(even) > div:first-child {
+    order: 0;
+  }
+
+  .skill > svg {
+    max-width: 16rem;
+    margin: 0 auto;
+  }
+
+  .skill h2 {
+    font-size: var(--title-lg);
+  }
+
+  .tools {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .checks li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s2);
+  }
+
+  .checks .pair svg {
+    height: 10rem;
+  }
+
+  .on-table > figure > svg:first-child,
+  .puzzle .on-table > figure > svg:first-child {
+    height: 15rem;
+  }
+
+  .styles li > svg {
+    height: 20rem;
+  }
+
+  .flower-book .places {
+    grid-auto-rows: 6.5rem;
+  }
+
+  .gift {
+    display: block;
+    height: auto;
+    background: none;
+  }
+
+  .gift-flower {
+    height: min(110vw, 60dvh);
+    background: linear-gradient(transparent 86%, #e6bb8b 0, #e6bb8b 87.2%, var(--table) 0);
+  }
+
+  .gift-card {
+    padding: var(--s6) var(--s4);
+  }
+}
+
+/* The page still answers with small moves. Only the ones as wide as the screen stop. */
+@media (max-width: 22rem) {
+  .meadow .button {
+    padding-inline: var(--s4);
+    font-size: var(--text-sm);
+  }
+
+  .meadow-flowers span {
+    padding: 0;
+    font-size: 0.6875rem;
+  }
+
+  .topics a {
+    font-size: 0.8125rem;
+  }
+
+  .topics a[aria-current] {
+    font-size: var(--text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-bloom,
+  .wreath-leaves {
+    animation: none;
+  }
+}
