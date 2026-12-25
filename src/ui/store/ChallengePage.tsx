@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { catalog } from '../../domain/catalog';
+import { challengePicture } from '../../domain/pictures';
 import { findBunch, stockFrom, type Challenge } from '../../domain/store';
 import { Builder } from '../builder/Builder';
 import { PageHead } from '../PageHead';
 import { markFinished } from '../savedIds';
-import { BunchPicture } from './ChallengeList';
+import { BucketPicture, BunchPicture } from './ChallengeList';
 import { describeContents } from './describeContents';
 import { FinishGuide } from './FinishGuide';
 
 const rubric = catalog.rubrics[0]!;
-const EMPTY_BOUQUET = { vaseId: 'classic-cylinder', stems: [] };
 
 export function ChallengePage({ challenge }: { challenge: Challenge }) {
   const [basket, setBasket] = useState<string[]>([]);
@@ -26,7 +26,7 @@ export function ChallengePage({ challenge }: { challenge: Challenge }) {
     <Builder
       slot={`store:${challenge.id}:${[...basket].sort().join('+')}`}
       rubric={rubric}
-      start={EMPTY_BOUQUET}
+      start={{ vaseId: challengePicture(challenge.id).vaseId, stems: [] }}
       stock={stockFrom(basket)}
       renderGuide={({ total }) => (
         <FinishGuide
@@ -60,12 +60,13 @@ function Buckets({ challenge: { title, brief, bunchIds, maxBunches }, basket, on
         {bunchIds.map((id) => {
           const { name, contents } = findBunch(id)!;
           const inside = describeContents(contents);
+          const picked = basket.filter((other) => other === id).length;
           return (
-            <li key={id}>
+            <li key={id} className={picked > 0 ? 'picked' : undefined}>
               <button type="button" aria-label={`Add ${name} ${inside}`} disabled={isFull} onClick={() => onChange([...basket, id])}>
-                <BunchPicture bunchId={id} />
-                <strong>{name}</strong>{' '}
+                <BucketPicture bunchId={id} name={name} />{' '}
                 <span>{inside}</span>
+                {picked > 0 && <strong className="picked-count">{picked} picked</strong>}
               </button>
             </li>
           );

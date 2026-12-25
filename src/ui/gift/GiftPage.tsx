@@ -8,7 +8,7 @@ export function GiftPage({ link }: { link: string }) {
   if (!gift) {
     return (
       <div className="page">
-        <PageHead title="This gift link doesn't work" stemIds={['daffodil']}>
+        <PageHead title="This gift link doesn't work">
           <p className="lead">Part of it may be missing. Ask the sender to copy it again.</p>
         </PageHead>
         <p className="page-next">

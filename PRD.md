@@ -342,6 +342,7 @@ Tasks are in dependency order. Each should fit in one sitting. A task is done on
 - [x] **Task 79: Color wheel.** *Done when:* it can be dragged, flicked and turned by keyboard, and the flowers follow it.
 - [x] **Task 80: Donation link.** Support me opens the owner's Ko-fi page.
 - [x] **Task 81: Rows in the vase.** *Done when:* new flowers take the roomiest spot, and every flower can be chosen.
+- [x] **Task 82: A look of its own.** *Done when:* no page shares a template it does not need, pictures match their words, and every page has been seen at phone and desktop size.
 
 ## 6. Price and distribution
 

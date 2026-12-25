@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { HAND_TIED_HANDLE } from '../../domain/scoreBouquet';
+import { challengePicture, surprisePicture } from '../../domain/pictures';
 import { challenges, findBunch } from '../../domain/store';
 import { newSurpriseId } from '../../domain/surprise';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
@@ -13,32 +14,29 @@ export function ChallengeList() {
   const [surpriseHref] = useState(() => `#/store/${newSurpriseId()}`);
   return (
     <div className="page">
-      <PageHead title="Challenges" stemIds={['sunflower', 'peony', 'thistle']}>
+      <PageHead title="Challenges">
         <p className="lead">Someone needs flowers. Pick a few bunches and make one good bouquet.</p>
       </PageHead>
-      <div className="feature-cards single">
-        <a className="feature-card water" href={surpriseHref}>
-          <span className="tile-picture">
-            <BunchPicture bunchId="garden-mix" />
-            <BunchPicture bunchId="irises" />
-          </span>
-          <span>
-            <strong>Surprise bunch</strong>
-            <span>A random vase, three random bunches and one small twist. Different every time.</span>
-            {madeCount > 0 && <span className="row-note">{madeCount} made so far</span>}
-          </span>
-        </a>
-      </div>
-      <ul className="tiles">
-        {challenges.map(({ id, title, brief, maxBunches, bunchIds }) => (
+      <ul className="orders">
+        <li>
+          <a href={surpriseHref}>
+            <BouquetDrawing bouquet={surprisePicture} className="bunch-picture" />
+            <span>
+              <strong>Surprise bunch</strong>
+              A random vase, three bunches and one extra rule.
+              <span className="row-note">{madeCount > 0 ? `${madeCount} made so far` : 'Different every time'}</span>
+            </span>
+          </a>
+        </li>
+        {challenges.map(({ id, title, brief, maxBunches }) => (
           <li key={id}>
             <a href={`#/store/${id}`}>
-              <span className="tile-picture">
-                <BunchPicture bunchId={bunchIds[0]!} />
+              <BouquetDrawing bouquet={challengePicture(id)} className="bunch-picture" />
+              <span>
+                <strong>{title}</strong>
+                {brief}
+                {finished.has(id) ? <PassedMark /> : <span className="row-note">{maxBunches === 1 ? '1 bunch' : `Up to ${maxBunches} bunches`}</span>}
               </span>
-              <strong>{title}</strong>
-              <span>{brief}</span>
-              {finished.has(id) ? <PassedMark /> : <span className="row-note">{maxBunches === 1 ? '1 bunch' : `Up to ${maxBunches} bunches`}</span>}
             </a>
           </li>
         ))}
@@ -62,3 +60,13 @@ export function BunchPicture({ bunchId }: { bunchId: string }) {
   });
   return <BouquetDrawing bouquet={{ vaseId: null, stems }} className="bunch-picture" />;
 }
+
+/** The bunch in a florist's bucket with its name on the front. */
+export const BucketPicture = ({ bunchId, name }: { bunchId: string; name: string }) => (
+  <span className="wall">
+    <BunchPicture bunchId={bunchId} />
+    <span className="bucket">
+      <strong>{name}</strong>
+    </span>
+  </span>
+);

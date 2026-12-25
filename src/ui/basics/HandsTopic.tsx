@@ -74,7 +74,7 @@ const skills: readonly Skill[] = [
   },
   {
     title: 'Sort',
-    text: 'Two minutes of sorting shows you what you have before you cut anything.',
+    text: 'Sort before you cut, so you know what you have.',
     steps: [
       {
         caption: 'Untie the bunch and lay everything flat.',
@@ -152,9 +152,9 @@ const skills: readonly Skill[] = [
             <path d="M14 4H22V44L14 51Z" fill="#6c9a68" />
             <path d="M38 4H46V51.4H38Z" fill="#6c9a68" />
             <Arrow d="M27 40C24 40.5 21.5 43 20 46.5" head="M20 43.6L19.8 46.8L22.6 45.4" />
-            <circle cx={18} cy={33} r={3.6} fill="#3f5e4d" />
+            <circle cx={18} cy={33} r={3.6} fill="#16573a" />
             <path d="M16.3 33l1.3 1.4l2.3 -2.8" fill="none" stroke="#fff" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx={42} cy={33} r={3.6} fill="#a14a32" />
+            <circle cx={42} cy={33} r={3.6} fill="#c8371b" />
             <path d="M40.6 31.6l2.8 2.8M43.4 31.6l-2.8 2.8" stroke="#fff" strokeWidth={0.8} strokeLinecap="round" />
           </>
         ),
@@ -176,7 +176,7 @@ const skills: readonly Skill[] = [
   },
   {
     title: 'Tie',
-    text: 'The spiral is a florist’s secret. Every stem leans the same way, so the bunch stands by itself.',
+    text: 'Lean every stem the same way and the bunch stands by itself.',
     steps: [
       {
         caption: 'Hold one stem straight. Lay the next one across it at a slant.',
@@ -201,7 +201,7 @@ const skills: readonly Skill[] = [
         ),
       },
       {
-        caption: 'Knot it and trim the ends level. Now let go. It stands!',
+        caption: 'Knot it, trim the ends level and stand it up.',
         picture: (
           <>
             <Table y={51} />

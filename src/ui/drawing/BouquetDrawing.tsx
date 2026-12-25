@@ -137,10 +137,17 @@ export function BouquetScene({ bouquet, row = null, renderHead = (head) => head 
   );
 }
 
-export function BouquetDrawing({ bouquet, className }: { bouquet: Bouquet; className?: string }) {
+interface DrawingProps {
+  bouquet: Bouquet;
+  className?: string;
+  /** Shows this many centimeters from top to bottom, so bouquets beside each other keep their real sizes. Left out to fill the picture. */
+  heightCm?: number;
+}
+
+export function BouquetDrawing({ bouquet, className, heightCm }: DrawingProps) {
   const base = catalog.vases.find(({ id }) => id === bouquet.vaseId) ?? HAND_TIED_HANDLE;
   return (
-    <svg className={className} viewBox={croppedViewBox(bouquet, base.heightCm)} role="img" aria-label={describeBouquet(bouquet)}>
+    <svg className={className} viewBox={heightCm ? `-15 ${base.heightCm + 0.6 - heightCm} 30 ${heightCm}` : croppedViewBox(bouquet, base.heightCm)} role="img" aria-label={describeBouquet(bouquet)}>
       <BouquetScene bouquet={bouquet} />
     </svg>
   );

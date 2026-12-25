@@ -1,4 +1,4 @@
-import { arrangeDome } from './arrange';
+import { arrangeDome, BY_HAND } from './arrange';
 import type { Bouquet } from './types';
 
 export const MOMENTS = ['Birthday', 'Thank you', 'Romance', 'Sympathy', 'Dinner table', 'At home', 'Holiday'] as const;
@@ -29,12 +29,12 @@ const design = (id: string, name: string, occasion: string, moments: Moment[], v
   occasion,
   moments,
   lesson,
-  bouquet: arrangeDome(vaseId, stemIds),
+  bouquet: arrangeDome(vaseId, stemIds, BY_HAND),
 });
 
 export const designs: readonly Design[] = [
   design(
-    'first-dates', 'Soft pinks', 'A first date, or no reason at all', ['Romance', 'Birthday'], 'classic-cylinder',
+    'first-dates', 'Soft pinks', 'A first date', ['Romance', 'Birthday'], 'classic-cylinder',
     ['rose', 'rose', 'rose', 'carnation', 'carnation', 'waxflower', 'waxflower', 'carnation', 'ruscus', 'ruscus', 'silver-dollar-eucalyptus'],
     'One color in three sizes.',
   ),
@@ -55,12 +55,12 @@ export const designs: readonly Design[] = [
   ),
   design(
     'white-linen', 'White linen', 'A calm dinner, or a hard week', ['Sympathy', 'Dinner table'], 'classic-cylinder',
-    ['chrysanthemum', 'chrysanthemum', 'chrysanthemum', 'babys-breath', 'babys-breath', 'rose', 'rose', 'rose', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'ruscus'],
-    'White flowers calm the pink ones down.',
+    ['rose:white', 'rose:white', 'chrysanthemum', 'chrysanthemum', 'lisianthus:white', 'lisianthus:white', 'chrysanthemum', 'babys-breath', 'babys-breath', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'olive'],
+    'Gray leaves, so nothing is louder than the white.',
   ),
   design(
     'harvest', 'Harvest table', 'Autumn dinners', ['Dinner table'], 'low-bowl',
-    ['dahlia', 'dahlia', 'carnation', 'carnation', 'carnation', 'waxflower', 'waxflower', 'carnation', 'salal', 'salal'],
+    ['dahlia', 'dahlia', 'dahlia', 'carnation', 'carnation', 'waxflower', 'waxflower', 'salal', 'salal'],
     'Dark flowers in the middle, lighter ones outside.',
   ),
   design(
@@ -70,13 +70,13 @@ export const designs: readonly Design[] = [
   ),
   design(
     'blue-hour', 'Blue hour', 'An evening by the window', ['At home', 'Sympathy'], 'classic-cylinder',
-    ['hydrangea', 'anemone', 'anemone', 'lavender', 'lavender', 'thistle', 'thistle', 'anemone', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'olive', 'olive'],
-    'Blue looks best against a pale wall.',
+    ['hydrangea', 'anemone', 'anemone', 'lavender', 'thistle', 'thistle', 'anemone', 'silver-dollar-eucalyptus', 'silver-dollar-eucalyptus', 'olive', 'olive'],
+    'All blue, from pale to dark.',
   ),
   design(
-    'opposites', 'Opposites attract', 'A birthday with some noise', ['Birthday'], 'classic-cylinder',
+    'opposites', 'Opposites attract', 'A loud birthday', ['Birthday'], 'classic-cylinder',
     ['sunflower', 'tulip', 'tulip', 'statice', 'statice', 'tulip', 'tulip', 'leatherleaf-fern', 'leatherleaf-fern', 'ruscus'],
-    'Yellow and purple are opposites. Let one lead.',
+    'Yellow and purple. Use more of one.',
   ),
   design(
     'hand-tied-romance', 'Hand-tied romance', 'An anniversary', ['Romance'], null,
@@ -111,7 +111,7 @@ export const designs: readonly Design[] = [
   design(
     'three-stems', 'Three stems', 'A desk, a shelf or a bedside', ['At home'], 'bud-vase',
     ['chrysanthemum', 'silver-dollar-eucalyptus', 'gerbera'],
-    'One star, one small flower and one leaf.',
+    'One big flower, one small one and one leaf.',
   ),
   design(
     'winter-berries', 'Winter berries', 'A holiday table', ['Dinner table', 'At home', 'Holiday'], 'classic-cylinder',
@@ -121,7 +121,7 @@ export const designs: readonly Design[] = [
   design(
     'amaryllis-blaze', 'Amaryllis blaze', 'A gift in the darkest week', ['Birthday', 'Thank you'], 'classic-cylinder',
     ['amaryllis', 'carnation:red', 'carnation:red', 'carnation:red', 'hypericum', 'hypericum', 'hypericum', 'noble-fir', 'noble-fir', 'salal', 'carnation:red'],
-    'One huge flower needs no rivals.',
+    'Keep other big flowers out.',
   ),
   design(
     'lakeside', 'Lakeside', 'A long lunch by the water', ['Birthday', 'At home'], 'classic-cylinder',
@@ -151,7 +151,7 @@ export const designs: readonly Design[] = [
   design(
     'stocking-morning', 'Stocking morning', 'The table on Christmas morning', ['Holiday', 'Dinner table'], 'ginger-jar',
     ['rose:red', 'amaryllis', 'carnation:red', 'carnation:white', 'carnation:red', 'carnation:white', 'hypericum', 'babys-breath', 'hypericum', 'salal', 'noble-fir', 'salal'],
-    'Red and white take turns.',
+    'Alternate red and white.',
   ),
   design(
     'front-hall', 'Front hall', 'Where guests hang their coats', ['Holiday'], 'urn',
@@ -206,7 +206,7 @@ export const designs: readonly Design[] = [
   design(
     'cottage-gate', 'Cottage gate', 'Flowers picked on a walk', ['At home', 'Thank you'], 'jam-jar',
     ['garden-rose', 'sweet-pea', 'sweet-pea', 'astilbe', 'astilbe', 'sweet-pea', 'sweet-pea', 'olive', 'silver-dollar-eucalyptus'],
-    'Nothing matches exactly, and everything looks picked today.',
+    'Mixed shapes look freshly picked.',
   ),
   design(
     'old-master', 'Old master', 'A big evening', ['Dinner table', 'Romance'], 'urn',

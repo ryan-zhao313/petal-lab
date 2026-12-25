@@ -27,8 +27,8 @@ export const PART_NAMES: Record<Part, string> = {
 
 /** Why each rule exists, in one or two sentences. */
 const WHY: Record<Part, string> = {
-  proportion: 'Flowers look settled at about one and a half times the height of the vase. Much taller and they look ready to tip.',
-  balance: 'Every stem has a job. Stars catch the eye, support repeats their color, filler softens the gaps and leaves give an edge.',
+  proportion: 'Flowers look settled when they rise about one and a half vase heights above the rim. Much taller and they look ready to tip.',
+  balance: 'Big flowers lead, medium ones repeat their color, small ones fill gaps and leaves go around the edge.',
   color: 'Colors that sit together on the wheel feel calm, and opposites feel lively. White and green go with everything.',
   silhouette: 'Squint at it. The outline should be even, with no holes, and the flowers should stand at different heights.',
   spiral: 'When every stem leans the same way, the bunch stands by itself and no stem gets crushed at the tie.',
@@ -46,9 +46,9 @@ const STATES: Record<RuleState | 'todo', { word: string; icon: 'check' | 'nudge'
 };
 
 function verdict({ total, parts }: ScoreReport, passScore: number, isIkebana: boolean, isEarly: boolean): string {
-  if (parts.length === 0) return 'Ready when you are';
-  if (isEarly) return 'A lovely start';
-  if (total >= 90) return 'Beautiful work';
+  if (parts.length === 0) return 'No stems yet';
+  if (isEarly) return 'Just started';
+  if (total >= 90) return 'Very good';
   if (total >= passScore) return isIkebana ? 'Good bowl' : 'Good bouquet';
   return 'Getting there';
 }
@@ -76,16 +76,21 @@ export function ScorePanel({ bouquet, report, passScore, hasTip, onPoint }: Prop
     const state = ruleState(score);
     return isEarly && state !== 'pass' && NEEDS_MORE_STEMS.includes(part) ? 'todo' : state;
   };
-  const summary = `Score ${total} out of 100. ${topTip ?? 'Nothing to fix.'}`;
+  // A fault named beside four rows that all say Good would contradict them.
+  const isAllGood = parts.every((part) => stateOf(part) === 'pass');
+  const coachTip = (!isAllGood && shownTip) || 'Nothing to fix.';
+  const summary = `Score ${total} out of 100. ${parts.length === 0 ? topTip : coachTip}`;
 
   return (
     <section className="score" aria-label="Coach">
       <div className="score-total">
         <ScorePlant total={total} />
-        <p>{verdict(report, passScore, isIkebana, isEarly)}</p>
-        <p className="score-note">Score out of 100</p>
+        <p>
+          {verdict(report, passScore, isIkebana, isEarly)}
+          <span className="score-note">out of 100</span>
+        </p>
       </div>
-      {hasTip && <p className="score-tip">{parts.length === 0 ? (isIkebana ? 'Start with one long branch. The rest will follow it.' : 'Start with one big flower you love. The rest will follow it.') : (shownTip ?? 'Nothing to fix. Send it to someone!')}</p>}
+      {hasTip && <p className="score-tip">{parts.length === 0 ? (isIkebana ? 'Start with the longest branch.' : 'Start with one big flower.') : coachTip}</p>}
       <ul className="rules">
         {parts.map((report) => {
           const { part } = report;
@@ -101,20 +106,18 @@ export function ScorePanel({ bouquet, report, passScore, hasTip, onPoint }: Prop
                 onFocus={() => onPoint(part)}
                 onBlur={() => onPoint(null)}
               >
-                <span className="rule-badge">
-                  <Icon name={part} />
-                  <span className="rule-mark">
-                    <Icon name={STATES[state].icon} />
-                  </span>
-                </span>
                 {PART_NAMES[part]}
                 <span className="visually-hidden">: {STATES[state].word}</span>
+                <span className="rule-state" aria-hidden="true">
+                  {STATES[state].word}
+                  <Icon name={STATES[state].icon} />
+                </span>
               </button>
             </li>
           );
         })}
       </ul>
-      {opened ? (
+      {opened && (
         <div className="rule-why">
           <h2>
             {PART_NAMES[opened.part]}: {STATES[stateOf(opened)].word.toLowerCase()}
@@ -126,8 +129,6 @@ export function ScorePanel({ bouquet, report, passScore, hasTip, onPoint }: Prop
           </a>
           {opened.part === 'spiral' && <TieCrossSection bouquet={bouquet} />}
         </div>
-      ) : (
-        parts.length > 0 && <p className="rules-hint">A check means good. Tap one to see why.</p>
       )}
       <DelayedAnnouncement text={summary} />
     </section>

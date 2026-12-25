@@ -21,7 +21,7 @@ interface FlowerFacts {
 
 const dahliaKinds: readonly Kind[] = [
   { name: 'Giant', acrossCm: [25, 30], text: 'Wider than a dinner plate. One is a whole arrangement.' },
-  { name: 'Medium', acrossCm: [15, 20], text: 'Big enough to be the only star in a vase.' },
+  { name: 'Medium', acrossCm: [15, 20], text: 'Big enough to stand alone in a vase.' },
   { name: 'Small', acrossCm: [10, 15], text: 'The most useful size for bouquets.' },
   { name: 'Ball', acrossCm: [5, 9], text: 'Tight, rolled petals in a neat globe.' },
   { name: 'Pompon', acrossCm: [3, 5], text: 'A perfect little sphere, no wider than a golf ball or two.' },

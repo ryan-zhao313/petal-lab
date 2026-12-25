@@ -55,14 +55,14 @@ function canPass({ vaseId, bunchIds, twist }: Surprise): boolean {
   return findPassingBouquet(stock, vaseId, ({ total }, stemIds) => total >= passScore && twistProblem(twist, bunchIds, stemIds) === null, maxStems) !== null;
 }
 
-export function twistText(twist: Twist): { title: string; text: string } {
+export function twistText(twist: Twist): { title: string; text?: string } {
   switch (twist.kind) {
     case 'few':
-      return { title: `Use ${twist.count} stems or fewer`, text: 'Give each one some room.' };
+      return { title: `Use ${twist.count} stems or fewer` };
     case 'many':
-      return { title: `Use at least ${twist.count} stems`, text: 'Make it generous.' };
+      return { title: `Use at least ${twist.count} stems` };
     case 'every-bunch':
-      return { title: 'Use something from every bunch', text: 'Find a way to make them all get along.' };
+      return { title: 'Use something from every bunch' };
     case 'season':
       return { title: `It is ${MONTHS[twist.month - 1]} in New York`, text: 'Use only what is in season there. Leaves count too.' };
   }

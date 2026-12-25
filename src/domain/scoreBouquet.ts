@@ -33,8 +33,13 @@ const STARTING_STEMS = 5;
 
 /** With only a few stems in, the mix and the outline are unfinished rather than wrong. */
 export function isJustStarted({ stems, vaseId }: Bouquet, catalog: Catalog): boolean {
+  return stems.length < stemsToStart(vaseId, catalog);
+}
+
+/** A bottle for four stems looks finished with three. */
+function stemsToStart(vaseId: string | null, catalog: Catalog): number {
   const room = catalog.vases.find(({ id }) => id === vaseId)?.maxStems ?? Infinity;
-  return stems.length < Math.min(STARTING_STEMS, room);
+  return Math.min(STARTING_STEMS, Math.round(room * 0.7));
 }
 
 const roundToTenth = (value: number) => Math.round(value * 10) / 10;
@@ -68,7 +73,10 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
   };
   if (bouquet.vaseId === null) results.spiral = gradeSpiral();
 
-  return buildReport(results, rubric.weights);
+  const report = buildReport(results, rubric.weights);
+  // Two good stems are not a bouquet yet, so the score grows with each of the first few.
+  const started = Math.min(1, heads.length / stemsToStart(bouquet.vaseId, catalog));
+  return { ...report, total: Math.round(report.total * started) };
 
   function indexesWhere(isMatch: (head: PlacedHead, index: number) => boolean): number[] {
     return heads.flatMap((head, index) => (isMatch(head, index) ? [index] : []));
@@ -109,7 +117,7 @@ export function scoreBouquet(bouquet: Bouquet, catalog: Catalog, rubric: Grading
     if (ownedRoles.length === 1) return `Your bunches hold only ${ROLE_WORDS[ownedRoles[0]!]}. Tap Change bunches to mix in something else.`;
     if (!rolesLeft.includes(needed)) return `That was the last of your ${ROLE_WORDS[needed]}. For more, tap Change bunches.`;
     if (vase && heads.length >= vase.maxStems) return `The vase is full. Swap one or two ${ROLE_WORDS[largest]} for ${ROLE_WORDS[needed]}.`;
-    if (needed === 'focal' && hasNone) return 'Add one big flower to be the star.';
+    if (needed === 'focal' && hasNone) return 'Add one big flower.';
     if (heads.length <= 2) return `Now add a few ${ROLE_WORDS[needed]} around ${heads.length === 1 ? 'it' : 'them'}.`;
     return hasNone ? `Next, add a few ${ROLE_WORDS[needed]}. There are none yet.` : `Add a few more ${ROLE_WORDS[needed]} to go with the ${ROLE_WORDS[largest]}.`;
   }

@@ -18,8 +18,8 @@ export function IkebanaTopic() {
       <Chips label="Style" options={ikebanaStyles} value={styleId} onChange={setStyleId} />
       <div className="ikebana">
         <svg viewBox="-46 -60 92 72" role="img" aria-label={`${style.name}: ${stems.map(({ name, angle, lengthCm }) => `${name} ${lengthCm} cm at ${angle} degrees`).join(', ')}`}>
-          <rect x={-46} y={6} width={92} height={6} fill="#eae3d6" />
-          <path d={`M${PIN_X} 0V-58`} stroke="#645d53" strokeWidth={0.25} strokeDasharray="1.2 1" />
+          <rect x={-46} y={6} width={92} height={6} fill="var(--table)" />
+          <path d={`M${PIN_X} 0V-58`} stroke="#16241c" strokeWidth={0.25} strokeDasharray="1.2 1" />
           {stems.map(({ name, angle, lengthCm, stemId }, i) => {
             const stem = findStem(stemId)!;
             const turn = angle * SIDES[i]!;

@@ -53,16 +53,16 @@ export const levels: readonly Level[] = [
   { title: 'Color', promise: 'Choose flowers that look like they belong together.', ids: ['color-neighbours', 'one-color-three-sizes', 'opposites-attract', 'one-bright-note'] },
   { title: 'Shape and line', promise: 'Use tall stems and leaves to give a bouquet its shape.', ids: ['let-the-leaves-work', 'spikes-and-rounds', 'tall-and-slim', 'winter-greens'] },
   { title: 'Occasions', promise: 'Make something for a table, a gift or a hard week.', ids: ['low-and-lush', 'jam-jar-row', 'autumn-gift-wrap', 'calm-in-white'] },
-  { title: 'Less is more', promise: 'Say the same thing with fewer flowers.', ids: ['spring-jar', 'take-some-away', 'three-stems-only'] },
+  { title: 'Less is more', promise: 'Make a bouquet with fewer flowers.', ids: ['spring-jar', 'take-some-away', 'three-stems-only'] },
   { title: 'Ikebana', promise: 'Build with three lines and open space.', ids: ikebanaStyles.map(({ id }) => id) },
 ];
 
 /** One stop on the path, with what its tile and links need. */
 export function pathStop(id: string) {
   const lesson = lessons.find((item) => item.id === id);
-  if (lesson) return { id, title: lesson.title, goal: lesson.goal, stemIds: lesson.stemIds, href: `#/lessons/${id}` };
+  if (lesson) return { id, title: lesson.title, goal: lesson.goal, firstStep: lesson.steps[0]!.title.toLowerCase(), stemIds: lesson.stemIds, href: `#/lessons/${id}` };
   const style = ikebanaStyles.find((item) => item.id === id)!;
-  return { id, title: style.name, goal: style.goal, stemIds: style.stems.map(({ stemId }) => stemId), href: `#/ikebana/${id}` };
+  return { id, title: style.name, goal: style.goal, firstStep: undefined, stemIds: style.stems.map(({ stemId }) => stemId), href: `#/ikebana/${id}` };
 }
 export type PathStop = ReturnType<typeof pathStop>;
 

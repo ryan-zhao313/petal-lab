@@ -14,7 +14,6 @@ import { RemixPage } from './gift/RemixPage';
 import { LessonList } from './lessons/LessonList';
 import { LessonPage } from './lessons/LessonPage';
 import { PageHead } from './PageHead';
-import { PaperIcon, type PaperIconName } from './PaperIcon';
 import { PuzzlePage } from './puzzles/PuzzlePage';
 import { RecipePage } from './recipe/RecipePage';
 import { ChallengeList } from './store/ChallengeList';
@@ -28,13 +27,13 @@ const EMPTY_BASIN = { vaseId: basin.id, stems: [] };
 
 const GIFT_PREFIX = 'g=';
 
-const NAV: readonly { section: string; label: string; icon: PaperIconName }[] = [
-  { section: '', label: 'Bouquet bar', icon: 'vase' },
-  { section: 'lessons', label: 'Lessons', icon: 'book' },
-  { section: 'store', label: 'Challenges', icon: 'basket' },
-  { section: 'designs', label: 'Designs', icon: 'frame' },
-  { section: 'flowers', label: 'Flowers', icon: 'tulip' },
-  { section: 'basics', label: 'How to', icon: 'snips' },
+const NAV: readonly { section: string; label: string }[] = [
+  { section: '', label: 'Bouquet bar' },
+  { section: 'lessons', label: 'Lessons' },
+  { section: 'store', label: 'Challenges' },
+  { section: 'designs', label: 'Designs' },
+  { section: 'flowers', label: 'Flowers' },
+  { section: 'basics', label: 'How to' },
 ];
 
 /** Pages without a menu link of their own belong to the menu item that leads to them. */
@@ -56,21 +55,20 @@ export function App() {
 
   return (
     <>
-      <header className="site-header" data-section={current}>
+      <header className="site-header">
         <a className="brand" href="#/">
           PetalLab
         </a>
         <nav aria-label="Main">
-          {NAV.map(({ section: id, label, icon }) => (
+          {NAV.map(({ section: id, label }) => (
             <a key={id} href={`#/${id}`} aria-current={id === current ? 'page' : undefined}>
-              <PaperIcon name={icon} />
               {label}
             </a>
           ))}
         </nav>
         <div className="bar-end" ref={setBarEnd} />
       </header>
-      <main data-section={current}>
+      <main>
         <BarEnd value={barEnd}>{isGift ? <GiftPage link={route.slice(GIFT_PREFIX.length)} /> : <Page section={section} id={id} />}</BarEnd>
       </main>
     </>
@@ -126,7 +124,7 @@ function Page({ section, id }: { section: string; id?: string }) {
 function NotFound() {
   return (
     <div className="page">
-      <PageHead title="That page isn't here" stemIds={['daffodil']}>
+      <PageHead title="That page isn't here">
         <p className="lead">The link may be old.</p>
         <a className="button primary" href="#/">
           Build a bouquet instead

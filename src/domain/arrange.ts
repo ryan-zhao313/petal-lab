@@ -9,6 +9,16 @@ const TILTS = Array.from({ length: 27 }, (_, i) => (i - 13) * 4);
 /** Layers of the dome, from the outer edge inwards. */
 const DEPTHS = [1, 0.84, 0.68, 0.54, 0.4];
 
+/** How far a bouquet strays from a perfect dome: the lean of the first stem, and how much shorter or longer each next one is cut. */
+export interface Looseness {
+  firstTilt: number;
+  cuts: readonly number[];
+}
+
+const EXACT: Looseness = { firstTilt: 0, cuts: [1] };
+/** Nobody cuts every stem to a perfect curve or stands the first one dead center. */
+export const BY_HAND: Looseness = { firstTilt: -7, cuts: [1, 0.95, 0.99, 0.92, 1.02] };
+
 /** Leaves frame the bouquet best a little in from the edge. 0 is the middle and 1 is the widest lean. */
 const LEAF_SPREAD = 0.8;
 
@@ -16,7 +26,7 @@ const LEAF_SPREAD = 0.8;
  * Arranges stems in a rounded dome at a good height for the vase. Each stem takes the spot with the most room that also
  * keeps the two sides even. Flowers prefer the middle and leaves the edge. An id can name a color, such as `rose:white`.
  */
-export function arrangeDome(vaseId: string | null, stemIds: readonly string[]): Bouquet {
+export function arrangeDome(vaseId: string | null, stemIds: readonly string[], { firstTilt, cuts }: Looseness = EXACT): Bouquet {
   const vase = catalog.vases.find(({ id }) => id === vaseId) ?? null;
   const { heightCm, idealHeightRatio, idealWidthRatio } = vase ?? HAND_TIED_HANDLE;
   const domeHeight = heightCm * middle(idealHeightRatio);
@@ -30,9 +40,10 @@ export function arrangeDome(vaseId: string | null, stemIds: readonly string[]): 
     if (!stem || (colorId && !stem.otherColors?.some(({ id }) => id === colorId))) throw new Error(`Unknown stem: ${idWithColor}`);
 
     let best = { cost: Infinity, target: { x: 0, y: domeHeight } };
-    for (const tilt of TILTS) {
+    const cut = cuts[heads.length % cuts.length]!;
+    for (const tilt of heads.length === 0 ? [firstTilt] : TILTS) {
       for (const depth of heads.length === 0 ? [1] : DEPTHS) {
-        const target = domePoint(tilt, depth, dome, stem);
+        const target = domePoint(tilt, depth * cut, dome, stem);
         const cost = placementCost(target, tilt, depth, stem, heads);
         if (cost < best.cost - 1e-9) best = { cost, target };
       }
@@ -42,6 +53,17 @@ export function arrangeDome(vaseId: string | null, stemIds: readonly string[]): 
     stems.push(vase ? placed : { ...placed, lean: 'cw' });
     heads.push({ stem, ...headPosition(placed, heightCm) });
   }
+  return { vaseId, stems };
+}
+
+/** Puts each bloom at its own spot, in cm from the middle of the rim, for shapes that are not a dome. */
+export function arrangeAt(vaseId: string, spots: readonly (readonly [idWithColor: string, x: number, y: number])[]): Bouquet {
+  const vase = catalog.vases.find(({ id }) => id === vaseId)!;
+  const stems = spots.map(([idWithColor, x, y]) => {
+    const [stemId, colorId] = idWithColor.split(':');
+    const stem = catalog.stems.find(({ id }) => id === stemId)!;
+    return { ...aimStem(nextStem([], stem, vase), stem, { x, y }, vase), colorId };
+  });
   return { vaseId, stems };
 }
 
@@ -63,6 +85,11 @@ function bloomsOf(head: PlacedHead, tiltDeg: number): PlacedHead[] {
 /** Keeps blooms from hanging over the rim. */
 const overRim = ({ y, stem }: PlacedHead) => Math.max(0, stem.headDiameterCm / 2 - y);
 
+/** Blooms in one straight column look stacked by a machine. Wider than this and a full vase gets crowded. */
+const COLUMN_CM = 1;
+const isInColumn = (x: number, stem: StemAsset, heads: readonly PlacedHead[]) =>
+  stem.role !== 'greenery' && heads.some((other) => other.stem.role === stem.role && Math.abs(other.x - x) < COLUMN_CM);
+
 /** A new stem for the player, in the roomiest spot of its row. */
 export function addStem(stems: readonly PlacedStem[], stem: StemAsset, vase: VasePreset | null, row?: Row): PlacedStem {
   const fresh: PlacedStem = { ...nextStem(stems, stem, vase), ...(row && { row }) };
@@ -77,7 +104,8 @@ export function addStem(stems: readonly PlacedStem[], stem: StemAsset, vase: Vas
     for (const share of ROW_HEIGHTS[rowOf(fresh, stem)]) {
       const angle = (tilt * Math.PI) / 180;
       const placed = aimStem(fresh, stem, { x: Math.sin(angle) * top * share, y: Math.cos(angle) * top * share }, vase);
-      const cost = Math.max(...bloomsOf({ stem, ...headPosition(placed, depthCm) }, placed.tiltDeg).map((bloom) => placementCost(bloom, tilt, 1, stem, blooms) + overRim(bloom)));
+      const head = { stem, ...headPosition(placed, depthCm) };
+      const cost = Math.max(...bloomsOf(head, placed.tiltDeg).map((bloom) => placementCost(bloom, tilt, 1, stem, blooms) + overRim(bloom))) + (isInColumn(head.x, stem, heads) ? 1 : 0);
       if (cost < best.cost - 1e-9) best = { cost, placed };
     }
   }

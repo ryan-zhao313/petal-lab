@@ -10,10 +10,10 @@ export const ROLE_NAMES: Record<StemRole, string> = {
 };
 
 const ROLE_HINTS: Record<StemRole, string> = {
-  focal: 'The stars',
-  secondary: 'Support the stars',
-  filler: 'Soft and airy',
-  greenery: 'The frame',
+  focal: 'Place these first',
+  secondary: 'Go around the big ones',
+  filler: 'Fill the gaps',
+  greenery: 'Go around the edge',
 };
 
 interface Props {

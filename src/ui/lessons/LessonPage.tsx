@@ -102,7 +102,7 @@ function LessonGuide({ lesson, report, bouquet, onRestart }: GuideProps) {
       </p>
       {isPassed && (
         <div className="passed" role="status">
-          <p>Lesson passed. Lovely work!</p>
+          <p>Lesson passed.</p>
           {next && (
             <a className="button primary" href={next.href}>
               Next: {next.title}

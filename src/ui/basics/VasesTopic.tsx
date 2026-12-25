@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { arrangeDome } from '../../domain/arrange';
+import { arrangeDome, BY_HAND } from '../../domain/arrange';
 import { catalog } from '../../domain/catalog';
 import { vaseAdvice } from '../../domain/vaseAdvice';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
 import { VasePortrait } from '../drawing/FinishPortraits';
+import { wallForBouquet } from '../drawing/walls';
 import { PictureGrid } from '../PictureGrid';
 
 export function VasesTopic() {
@@ -11,10 +12,12 @@ export function VasesTopic() {
   const { name, heightCm, idealHeightRatio, maxStems } = catalog.vases.find(({ id }) => id === vaseId)!;
   const [low, high] = idealHeightRatio.map((ratio) => Math.round(ratio * heightCm));
   const { bestFor, tip, exampleStemIds } = vaseAdvice[vaseId]!;
+  const bouquet = arrangeDome(vaseId, exampleStemIds, BY_HAND);
   return (
     <div className="flower-book">
       <div>
         <PictureGrid
+          places={16}
           items={catalog.vases.filter(({ pins }) => !pins).map((vase) => ({
             key: vase.id,
             name: vase.name,
@@ -25,7 +28,9 @@ export function VasesTopic() {
         />
       </div>
       <article className="flower-detail" aria-live="polite">
-        <BouquetDrawing bouquet={arrangeDome(vaseId, exampleStemIds)} />
+        <div className="wall" style={{ background: wallForBouquet(bouquet) }}>
+          <BouquetDrawing bouquet={bouquet} />
+        </div>
         <h2>{name}</h2>
         <p>{bestFor}</p>
         <p>{tip}</p>

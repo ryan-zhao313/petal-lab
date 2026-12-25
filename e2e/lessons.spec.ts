@@ -16,13 +16,13 @@ test('a lesson can be played to the end, and its checks stay', async ({ page }) 
   await press("Baby's breath");
   await press('Italian ruscus');
   await press('Italian ruscus');
-  await expect(page.getByText('Lesson passed. Lovely work!')).toBeAttached();
+  await expect(page.getByText('Lesson passed.')).toBeAttached();
 
   await press('Remove');
   await page.reload();
   await expect(done).toHaveCount(4);
-  await page.getByRole('link', { name: 'Next: Every stem has a job' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Every stem has a job' })).toBeVisible();
+  await page.getByRole('link', { name: 'Next: The four stem types' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'The four stem types' })).toBeVisible();
   await expect(done).toHaveCount(0);
 });
 

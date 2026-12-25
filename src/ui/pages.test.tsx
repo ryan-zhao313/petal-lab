@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
+import { levels, pathStop } from '../domain/lessons';
 import { App } from './App';
 import { markFinished } from './savedIds';
 
@@ -54,10 +55,10 @@ test('passing a lesson raises the count of its level', () => {
   expect(screen.getByText(/1 of 4 passed/)).toBeTruthy();
 });
 
-test('lessons open on the first level that is not finished', () => {
+test('the lessons page offers the first lesson not finished yet', () => {
   for (const id of ['right-height', 'every-stem-has-a-job', 'round-and-even', 'spiral-hand-tie']) markFinished(id);
   open('/lessons');
-  expect(screen.getByRole<HTMLInputElement>('radio', { name: '2. Color' }).checked).toBe(true);
+  expect(screen.getByRole('link', { name: /^Up next/ }).getAttribute('href')).toBe(pathStop(levels[1]!.ids[0]!).href);
 });
 
 test('a finished lesson step stays checked when the bouquet changes, and after coming back', async () => {

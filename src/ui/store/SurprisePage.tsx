@@ -7,7 +7,7 @@ import { findVase } from '../builder/builderReducer';
 import { VasePortrait } from '../drawing/FinishPortraits';
 import { PageHead } from '../PageHead';
 import { addSurpriseMade } from '../savedIds';
-import { BunchPicture } from './ChallengeList';
+import { BucketPicture } from './ChallengeList';
 import { describeContents } from './describeContents';
 import { FinishGuide } from './FinishGuide';
 
@@ -27,20 +27,20 @@ export function SurprisePage({ surprise }: { surprise: Surprise }) {
     return (
       <div className="page">
         <PageHead title="Surprise bunch">
-          <p className="lead">Here is what you have today. Make it lovely.</p>
+          <p className="lead">Your vase, three bunches and one rule.</p>
         </PageHead>
         <ul className="surprise">
           <li>
-            <VasePortrait vase={vase} />
-            <strong>{vase.name}</strong>
-            <span>Your vase</span>
+            <span className="wall">
+              <VasePortrait vase={vase} />
+            </span>
+            <span>{vase.name}</span>
           </li>
           {bunchIds.map((bunchId) => {
             const { name, contents } = findBunch(bunchId)!;
             return (
               <li key={bunchId}>
-                <BunchPicture bunchId={bunchId} />
-                <strong>{name}</strong>
+                <BucketPicture bunchId={bunchId} name={name} />
                 <span>{describeContents(contents)}</span>
               </li>
             );
@@ -48,7 +48,7 @@ export function SurprisePage({ surprise }: { surprise: Surprise }) {
         </ul>
         <section className="twist">
           <h2>{title}</h2>
-          <p>{text}</p>
+          {text && <p>{text}</p>}
         </section>
         <div className="surprise-actions">
           <button type="button" className="button primary" onClick={() => setIsArranging(true)}>

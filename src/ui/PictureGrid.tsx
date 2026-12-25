@@ -1,9 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
 
-/** Every page has the same number of places, so the grid never changes size and never scrolls. */
-const PLACES = 9;
-
 export interface PictureItem {
   key: string;
   name: string;
@@ -15,11 +12,17 @@ export interface PictureItem {
   onPick: () => void;
 }
 
+interface Props {
+  items: readonly PictureItem[];
+  /** Pictures to a page. Every page keeps this many places, so the grid never changes size and never scrolls. */
+  places?: number;
+}
+
 /** Give it a `key` that changes with the set of items, so it opens on the first page. */
-export function PictureGrid({ items }: { items: readonly PictureItem[] }) {
+export function PictureGrid({ items, places = 9 }: Props) {
   const [page, setPage] = useState(0);
-  const pageCount = Math.max(1, Math.ceil(items.length / PLACES));
-  const shown = items.slice(page * PLACES, (page + 1) * PLACES);
+  const pageCount = Math.max(1, Math.ceil(items.length / places));
+  const shown = items.slice(page * places, (page + 1) * places);
   return (
     <>
       <ul className="places">
@@ -36,7 +39,7 @@ export function PictureGrid({ items }: { items: readonly PictureItem[] }) {
             </button>
           </li>
         ))}
-        {Array.from({ length: PLACES - shown.length }, (_, i) => (
+        {Array.from({ length: places - shown.length }, (_, i) => (
           <li key={i} aria-hidden="true" />
         ))}
       </ul>

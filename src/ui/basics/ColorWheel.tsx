@@ -10,10 +10,10 @@ import { leaf } from '../drawing/paperShapes';
 import { cqw, useWheelMotion } from './useWheelMotion';
 
 const PLANS: Record<PlanName, { name: string; why: string }> = {
-  monochrome: { name: 'One color', why: 'Calm and sure of itself. Mix light and deep shades, or it can look flat.' },
-  analogous: { name: 'Neighbors', why: 'Colors that sit side by side blend softly, like a sunset. The easiest plan to get right.' },
+  monochrome: { name: 'One color', why: 'Mix light and dark shades, or it looks flat.' },
+  analogous: { name: 'Neighbors', why: 'Side-by-side colors blend well. The easiest plan.' },
   complementary: { name: 'Opposites', why: 'Each one makes the other look brighter. Use a lot of one and a little of the other.' },
-  triadic: { name: 'Three apart', why: 'Lively, like a market stall. Let one color lead and keep the other two small.' },
+  triadic: { name: 'Three apart', why: 'Use mostly one color and a little of the other two.' },
 };
 
 const PAPER_SHADES = {
@@ -94,15 +94,15 @@ function Cover({ planName }: { planName: PlanName }) {
 
   return (
     <g pointerEvents="none">
-      <path ref={path} fill="#fbf9f5" fillOpacity={0.7} />
+      <path ref={path} fill="#ffffff" fillOpacity={0.7} />
       <g ref={marks} fill="#8d8579">
         <circle cy={-50.6} r={1.3} />
         <circle cy={-50.6} r={1.3} />
       </g>
       {/* A still rim and middle hide the edges of the turning disc, which look jagged on some screens. */}
-      <circle r={49} fill="none" stroke="#fbf9f5" strokeWidth={2} />
-      <circle r={27} fill="#fbf9f5" />
-      <circle className="wheel-focus" r={48.6} fill="none" stroke="#3f5e4d" strokeWidth={0.8} />
+      <circle r={49} fill="none" stroke="#ffffff" strokeWidth={2} />
+      <circle r={27} fill="#ffffff" />
+      <circle className="wheel-focus" r={48.6} fill="none" stroke="#16573a" strokeWidth={0.8} />
     </g>
   );
 }
@@ -196,7 +196,7 @@ export function ColorWheel() {
             <Leaves />
           </div>
           <svg data-moves className="wheel-marker" viewBox="-54 -54 108 108">
-            <path d="M-2.6 -53.2H2.6L0 -47Z" fill="#1f1d1a" />
+            <path d="M-2.6 -53.2H2.6L0 -47Z" fill="#16241c" />
           </svg>
           {shown
             .map((flower, place) => (
@@ -207,7 +207,7 @@ export function ColorWheel() {
             .toReversed()}
         </div>
         <div>
-          <h2 id="wheel">Play with color</h2>
+          <h2 id="wheel">Color wheel</h2>
           <p>Drag the wheel, or give it a spin. The bunch in the middle changes with it.</p>
           <Chips label="Plan" options={HARMONIES.map(({ name }) => ({ id: name, name: PLANS[name].name }))} value={planName} onChange={setPlanName} />
           <p className="wheel-why">{PLANS[planName].why}</p>
@@ -258,8 +258,8 @@ export function ColorWheel() {
               <i key={each} style={{ background: each }} />
             ))}
           </span>
-          <h3>White gives a rest</h3>
-          <p>White, cream and green go with every plan. When two colors argue, put white between them.</p>
+          <h3>Use white</h3>
+          <p>White, cream and green go with every plan. If two colors clash, put white between them.</p>
         </li>
       </ul>
     </section>

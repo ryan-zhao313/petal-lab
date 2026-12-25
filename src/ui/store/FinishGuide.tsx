@@ -34,7 +34,7 @@ export function FinishGuide({ title, brief, total, problem = null, onFinish, nex
         {isDone ? (
           <>
             <p className="passed" role="status">
-              All done. You finished with {total} points!
+              Done, with {total} points.
             </p>
             <a className="button primary" href={next.href}>
               {next.label}
@@ -46,7 +46,7 @@ export function FinishGuide({ title, brief, total, problem = null, onFinish, nex
         ) : (
           <>
             <p className="guide-note">
-              {!isGoodEnough ? `You can finish from ${passScore} points.` : problem ? 'Now sort out the twist.' : "Finish whenever you're happy with it."} You don't have to use every stem.
+              {!isGoodEnough ? `You can finish from ${passScore} points.` : problem ? 'You still need to meet the extra rule.' : "Finish whenever you're happy with it."} You don't have to use every stem.
             </p>
             <button type="button" className="button primary" disabled={!isGoodEnough || problem !== null} onClick={finish}>
               Finish challenge

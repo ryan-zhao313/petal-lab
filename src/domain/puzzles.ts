@@ -28,7 +28,7 @@ export const puzzles: readonly Puzzle[] = [
   {
     id: 'straight-from-the-shop',
     answer: 'proportion',
-    why: 'The stems were never cut, so the flowers tower over the vase. Aim for about one and a half times its height.',
+    why: 'The stems were never cut, so the flowers tower over the vase. Above the rim, aim for about one and a half times its height.',
     broken: changeEach(pinks, ({ cutLengthCm }) => ({ cutLengthCm: Math.min(cutLengthCm + 17, 60) })),
     fixed: pinks,
   },
@@ -49,7 +49,7 @@ export const puzzles: readonly Puzzle[] = [
   {
     id: 'one-loud-guest',
     answer: 'color',
-    why: 'Orange, blue, purple and yellow all shout at once. Pick one plan, such as pink with white.',
+    why: 'Orange, blue, purple and yellow clash. Try pink with white.',
     broken: arrangeDome('classic-cylinder', ['gerbera', 'tulip', 'anemone', 'alstroemeria', 'snapdragon', 'statice', 'goldenrod', 'ruscus', 'ruscus', 'olive', 'gerbera']),
     fixed: pinks,
   },

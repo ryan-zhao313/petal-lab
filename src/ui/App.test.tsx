@@ -1,11 +1,14 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
+import { designs } from '../domain/designs';
+import { encodeGift } from '../domain/gift';
 import { App } from './App';
 
 afterEach(() => {
   cleanup();
   localStorage.clear();
   vi.useRealTimers();
+  window.location.hash = '';
 });
 
 const addStem = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
@@ -23,10 +26,10 @@ test('adding a flower puts it in the vase and changes the score', () => {
   expect(total()).toBeGreaterThan(0);
 });
 
-test('one flower is a lovely start, and the mix is not judged yet', () => {
+test('one flower is only a start, and the mix is not judged yet', () => {
   render(<App />);
   addStem('Sunflower');
-  expect(screen.getByText('A lovely start')).toBeTruthy();
+  expect(screen.getByText('Just started')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Variety: Not yet' })).toBeTruthy();
 });
 
@@ -103,4 +106,12 @@ test('picking a paper lifts the flowers out of the vase, and one undo puts them 
 
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
   expect(screen.getByRole('group', { name: 'Bouquet in a classic cylinder: Rose (1)' })).toBeTruthy();
+});
+
+test('the coach finds no fault when every rule is good', () => {
+  const bouquet = designs.find(({ id }) => id === 'first-dates')!.bouquet;
+  window.location.hash = `#/remix/${encodeGift({ bouquet, to: '', from: '', note: '' })}`;
+  render(<App />);
+  expect(screen.getAllByText('Good', { selector: '.rule-state' })).toHaveLength(4);
+  expect(screen.getByText('Nothing to fix.')).toBeTruthy();
 });

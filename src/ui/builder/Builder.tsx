@@ -75,7 +75,7 @@ export function Builder({ slot, rubric, start, stemIds, stock, hasShelf = false,
               {bouquet.stems.length} of {limit} stems
             </p>
             {!isEmpty && (
-              <button type="button" className="button primary" onClick={() => setIsGifting(true)}>
+              <button type="button" className={renderGuide ? 'button' : 'button primary'} onClick={() => setIsGifting(true)}>
                 Send as a gift
               </button>
             )}

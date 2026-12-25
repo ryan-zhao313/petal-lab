@@ -89,7 +89,7 @@ const skills: readonly Skill[] = [
     ],
   },
   {
-    title: 'Give lilies a little greenhouse',
+    title: 'Open lilies under a bag',
     text: 'They like it warm and a bit damp.',
     steps: [
       {
@@ -174,7 +174,7 @@ const skills: readonly Skill[] = [
 
 const notes = [
   { title: 'Not ready yet?', text: 'Keep the vase cool and away from fruit. Ripe fruit gives off a gas that ages flowers.' },
-  { title: 'Opened early, gone early', text: 'Warmth hurries a flower along. Start a day or two before you need it, not a week.' },
+  { title: 'Don’t start too early', text: 'Warmth hurries a flower along. Start a day or two before you need it, not a week.' },
   { title: 'Some buds stay shut', text: 'A dahlia cut in bud will not open. A peony bud as hard as a marble may not either.' },
   { title: 'Skip the penny', text: 'Pennies and aspirin do not help. Clean water and a fresh cut do.' },
 ];

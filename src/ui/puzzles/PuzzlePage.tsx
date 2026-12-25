@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { PUZZLE_ANSWERS, puzzles, type Puzzle } from '../../domain/puzzles';
 import { TieCrossSection } from '../builder/ScorePanel';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
-import { Icon } from '../Icon';
 import { PageHead } from '../PageHead';
 
 const CHOICES: Record<Puzzle['answer'], string> = {
@@ -22,7 +21,7 @@ export function PuzzlePage() {
   if (!puzzle) {
     return (
       <div className="page">
-        <PageHead title={`You spotted ${correctCount} of ${puzzles.length}`} stemIds={['gerbera', 'tulip']}>
+        <PageHead title={`You spotted ${correctCount} of ${puzzles.length}`}>
           <p className="lead">Now try it on your own bouquets. What one change would help most?</p>
         </PageHead>
         <div className="puzzle-choices">
@@ -53,7 +52,7 @@ export function PuzzlePage() {
     <div className="page">
       <PageHead title="Spot the problem">
         <p className="lead">
-          One thing is wrong. What would you change? {index + 1} of {puzzles.length}
+          One thing is wrong. What would you change? <span className="nowrap">({index + 1} of {puzzles.length})</span>
         </p>
       </PageHead>
       <div className="puzzle">
@@ -95,9 +94,6 @@ export function PuzzlePage() {
             ) : (
               PUZZLE_ANSWERS.filter((choice) => choice !== 'spiral' || puzzle.broken.vaseId === null).map((choice) => (
                 <button key={choice} type="button" className="button" onClick={() => answer(choice)}>
-                  <span className="rule-badge">
-                    <Icon name={choice} />
-                  </span>
                   {CHOICES[choice]}
                 </button>
               ))

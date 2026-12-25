@@ -11,7 +11,6 @@ export interface Challenge {
   title: string;
   brief: string;
   maxBunches: number;
-  /** The first one is the challenge's picture in the list. */
   bunchIds: readonly string[];
 }
 
@@ -125,7 +124,7 @@ export const challenges: readonly Challenge[] = [
   {
     id: 'spring-market',
     title: 'Spring market',
-    brief: 'Everything is in season and nothing lasts long. Make the most of today.',
+    brief: 'All in season, and none of it lasts long.',
     maxBunches: 3,
     bunchIds: ['peonies', 'ranunculus', 'tulips', 'anemones', 'spring-green', 'greens'],
   },
@@ -160,7 +159,7 @@ export const challenges: readonly Challenge[] = [
   {
     id: 'anniversary-bouquet',
     title: 'Anniversary bouquet',
-    brief: 'Five bunches for two people. The hard part is knowing when to stop.',
+    brief: 'For two people. You don’t need every stem.',
     maxBunches: 5,
     bunchIds: ['ranunculus', 'peonies', 'roses', 'spray-roses', 'carnations', 'babys-breath', 'spring-green', 'greens', 'hedgerow'],
   },
@@ -181,7 +180,7 @@ export const challenges: readonly Challenge[] = [
   {
     id: 'one-big-bloom',
     title: 'One big bloom',
-    brief: 'Start with the amaryllis. Then choose only what helps it shine.',
+    brief: 'Start with the amaryllis. Keep the rest simple.',
     maxBunches: 3,
     bunchIds: ['amaryllis', 'carnations', 'mums', 'babys-breath', 'holiday-greens', 'greens', 'hedgerow'],
   },

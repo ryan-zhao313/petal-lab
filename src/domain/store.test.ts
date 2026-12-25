@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { arrangeDome } from './arrange';
 import { catalog } from './catalog';
+import { challengePicture } from './pictures';
 import { scoreBouquet } from './scoreBouquet';
 import { bunches, challenges, stockFrom, type Challenge } from './store';
 import { findPassingBouquet } from './findPassingBouquet';
@@ -22,11 +23,7 @@ function possibleBaskets(target: Challenge, basket: string[] = []): string[][] {
 test.each(challenges.map((c) => [c.id, c] as const))('%s can be passed with the bunches it allows', (_id, target) => {
   const passes = possibleBaskets(target)
     .sort((a, b) => b.length - a.length)
-    .some((basket) =>
-      ['classic-cylinder', 'jam-jar'].some((vaseId) =>
-        findPassingBouquet(stockFrom(basket), vaseId, ({ total }) => total >= catalog.rubrics[0]!.passScore),
-      ),
-    );
+    .some((basket) => findPassingBouquet(stockFrom(basket), challengePicture(target.id).vaseId, ({ total }) => total >= catalog.rubrics[0]!.passScore));
   expect(passes).toBe(true);
 });
 

@@ -12,3 +12,10 @@ test('a new flower never lands on the middle of another, even in a full vase', (
   const gaps = heads.flatMap((a, i) => heads.slice(i + 1).map((b) => Math.hypot(a.x - b.x, a.y - b.y) / Math.max(a.stem.headDiameterCm, b.stem.headDiameterCm)));
   expect(Math.min(...gaps)).toBeGreaterThan(0.35);
 });
+
+test('the second big flower stands beside the first, not straight under it', () => {
+  const vase = catalog.vases.find(({ id }) => id === 'classic-cylinder')!;
+  const peony = catalog.stems.find(({ id }) => id === 'peony')!;
+  const first = addStem([], peony, vase);
+  expect(addStem([first], peony, vase).tiltDeg).not.toBe(first.tiltDeg);
+});

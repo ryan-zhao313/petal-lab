@@ -36,7 +36,7 @@ const tools: readonly { name: string; text: string; picture: ReactNode }[] = [
   },
   {
     name: 'A paper bag',
-    text: 'Cut it open along the seam and lay it flat. The plain inside makes lovely wrapping.',
+    text: 'Cut it open along the seam and lay it flat. The plain inside makes good wrapping.',
     picture: (
       <>
         <Table y={50} />

@@ -35,10 +35,10 @@ export const Snips = ({ x, y, turn = 0, size = 1 }: { x: number; y: number; turn
     {[-1, 1].map((side) => (
       <g key={side} transform={`rotate(${side * 13} -7 0)`}>
         <path d={`M-9 ${side * 0.2}L2.5 ${-side * 0.4}L-7 ${side * 1.7}Z`} fill={STEEL} />
-        <path d={`M-8 ${side * 0.6}C-12 ${side * 1.4} -13 ${side * 3.6} -18 ${side * 3.4}C-22 ${side * 3.2} -22 ${side * 0.4} -17 ${side * 0.7}C-13 ${side * 1} -11 ${side * 0.2} -8 ${side * 0.6}Z`} fill="#3f5e4d" />
+        <path d={`M-8 ${side * 0.6}C-12 ${side * 1.4} -13 ${side * 3.6} -18 ${side * 3.4}C-22 ${side * 3.2} -22 ${side * 0.4} -17 ${side * 0.7}C-13 ${side * 1} -11 ${side * 0.2} -8 ${side * 0.6}Z`} fill="#c8371b" />
       </g>
     ))}
-    <circle cx={-7} r={0.8} fill="#1f1d1a" />
+    <circle cx={-7} r={0.8} fill="#16241c" />
   </g>
 );
 
@@ -53,9 +53,9 @@ export const Vase = ({ x, y, vaseId = 'classic-cylinder', children }: { x: numbe
   );
 };
 
-export const Guide = ({ d }: { d: string }) => <path d={d} fill="none" stroke="#645d53" strokeWidth={0.45} strokeDasharray="1.4 1.2" />;
-export const Arrow = ({ d, head }: { d: string; head: string }) => <path d={`${d}${head}`} fill="none" stroke="#3f5e4d" strokeWidth={0.7} strokeLinecap="round" strokeLinejoin="round" />;
-export const Table = ({ y }: { y: number }) => <rect x={0} y={y} width={60} height={60 - y} fill="#eae3d6" />;
+export const Guide = ({ d }: { d: string }) => <path d={d} fill="none" stroke="#16241c" strokeWidth={0.45} strokeDasharray="1.4 1.2" />;
+export const Arrow = ({ d, head }: { d: string; head: string }) => <path d={`${d}${head}`} fill="none" stroke="#16241c" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" />;
+export const Table = ({ y }: { y: number }) => <rect x={0} y={y} width={60} height={60 - y} fill="var(--table)" />;
 
 export interface Skill {
   title: string;

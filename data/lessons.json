@@ -5,7 +5,7 @@
       "title": "Cut to the right height",
       "goal": "Know how long to cut stems for any vase.",
       "steps": [
-        {"title": "Trim one rose", "text": "Shop flowers come much too long. Aim for one and a half times the height of the vase.", "needs": {"rose": 1}, "rule": "height"},
+        {"title": "Trim one rose", "text": "Shop flowers come much too long. Above the rim, aim for one and a half times the height of the vase.", "needs": {"rose": 1}, "rule": "height"},
         {"title": "Add carnations around it", "text": "Cut each one a little shorter than the rose, and put some on each side.", "needs": {"rose": 1, "carnation": 2}, "rule": "height"},
         {"title": "Fill in with small flowers and leaves", "text": "They hide the gaps and the rim.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"}
       ],
@@ -14,11 +14,11 @@
     },
     {
       "id": "every-stem-has-a-job",
-      "title": "Every stem has a job",
-      "goal": "Mix star flowers, supporting flowers, filler and leaves.",
+      "title": "The four stem types",
+      "goal": "Mix big, medium and small flowers with leaves.",
       "steps": [
-        {"title": "Pick the stars", "text": "Two gerberas catch the eye first. Trim them to suit the vase.", "needs": {"gerbera": 2}, "rule": "height"},
-        {"title": "Add support", "text": "Medium flowers repeat the color and make the stars look bigger.", "needs": {"secondary": 2}},
+        {"title": "Pick the big flowers", "text": "Trim them to suit the vase.", "needs": {"gerbera": 2}, "rule": "height"},
+        {"title": "Add medium flowers", "text": "They repeat the color and make the big ones look bigger.", "needs": {"secondary": 2}},
         {"title": "Fill and frame", "text": "Small flowers soften the gaps. Leaves draw the edge.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"}
       ],
       "stemIds": ["gerbera", "spray-rose", "carnation", "babys-breath", "leatherleaf-fern", "silver-dollar-eucalyptus"],
@@ -63,11 +63,11 @@
     {
       "id": "opposites-attract",
       "title": "Opposites attract",
-      "goal": "Use two opposite colors without a fight.",
+      "goal": "Use two opposite colors without clashes.",
       "steps": [
         {"title": "Lead with purple", "text": "Let one color lead. Purple tulips and statice do it here.", "needs": {"tulip": 3, "statice": 1}, "rule": "color"},
-        {"title": "Add one yellow visitor", "text": "Yellow sits across the wheel, so each color makes the other look brighter. One sunflower is enough.", "needs": {"sunflower": 1}, "rule": "color"},
-        {"title": "Calm it with leaves", "text": "Green gives two strong colors room to breathe.", "needs": {"greenery": 2}, "rule": "balance"}
+        {"title": "Add one yellow flower", "text": "Yellow sits across the wheel, so each color makes the other look brighter. One sunflower is enough.", "needs": {"sunflower": 1}, "rule": "color"},
+        {"title": "Calm it with leaves", "text": "Green separates the two strong colors.", "needs": {"greenery": 2}, "rule": "balance"}
       ],
       "stemIds": ["sunflower", "tulip", "snapdragon", "carnation", "statice", "goldenrod", "leatherleaf-fern", "ruscus"],
       "vaseId": "classic-cylinder"
@@ -87,7 +87,7 @@
     {
       "id": "spikes-and-rounds",
       "title": "Spikes and rounds",
-      "goal": "Mix flower shapes so the eye keeps moving.",
+      "goal": "Mix spiky and round flowers.",
       "steps": [
         {"title": "Stand up the spikes", "text": "Only round flowers would look flat. Let the snapdragon tips be the highest point.", "needs": {"snapdragon": 2}, "rule": "height"},
         {"title": "Put a round flower between them", "text": "A sunflower low in the middle gives the eye a place to rest.", "needs": {"sunflower": 1}},
@@ -127,7 +127,7 @@
       "goal": "Make a festive bouquet from very few flowers and a lot of texture.",
       "steps": [
         {"title": "Fan out the greens", "text": "Fir and salal are cheap and last for weeks. Fill both sides.", "needs": {"greenery": 3}, "rule": "silhouette"},
-        {"title": "Add one amaryllis", "text": "It is the star. Trim it to suit the vase.", "needs": {"amaryllis": 1}, "rule": "height"},
+        {"title": "Add one amaryllis", "text": "Trim it to suit the vase.", "needs": {"amaryllis": 1}, "rule": "height"},
         {"title": "Surround it with white and berries", "text": "White chrysanthemums calm it. Berries repeat the red.", "needs": {"chrysanthemum": 2, "filler": 1}, "rule": "balance"}
       ],
       "stemIds": ["amaryllis", "chrysanthemum", "hypericum", "babys-breath", "noble-fir", "salal"],
@@ -138,7 +138,7 @@
       "title": "Tall and slim",
       "goal": "Use long spikes without making the vase look top-heavy.",
       "steps": [
-        {"title": "Cut the delphiniums hard", "text": "They come very long. Bring the tips down to one and a half times the vase.", "needs": {"delphinium": 2}, "rule": "height"},
+        {"title": "Cut the delphiniums hard", "text": "They come very long. Bring the tips down to one and a half vase heights above the rim.", "needs": {"delphinium": 2}, "rule": "height"},
         {"title": "Put a hydrangea at their feet", "text": "Tall flowers need something round and heavy, low in the middle.", "needs": {"hydrangea": 1}},
         {"title": "Soften the gaps", "text": "Use small flowers and leaves.", "needs": {"filler": 1, "greenery": 2}, "rule": "balance"},
         {"title": "Spread the spikes", "text": "Keep the tall stems apart, like fingers on an open hand.", "rule": "silhouette"}
@@ -151,7 +151,7 @@
       "title": "One bright note",
       "goal": "Make a small amount of color count.",
       "steps": [
-        {"title": "Fill the vase with white", "text": "White is a rest for the eye. Trim the stems and spread them to both sides.", "needs": {"chrysanthemum": 2, "babys-breath": 1}, "rule": "height"},
+        {"title": "Fill the vase with white", "text": "Trim the white stems and spread them to both sides.", "needs": {"chrysanthemum": 2, "babys-breath": 1}, "rule": "height"},
         {"title": "Add one bright color", "text": "Choose one, and only one. A little looks brighter than a lot.", "needs": {"focal": 1}, "rule": "color"},
         {"title": "Finish with leaves", "text": "Top up whatever is still missing.", "needs": {"greenery": 2}, "rule": "balance"}
       ],
@@ -164,7 +164,7 @@
       "goal": "Make a busy bouquet calmer without adding a single flower.",
       "steps": [
         {"title": "Pick one color to keep", "text": "A bit of everything went in here. Keep the pinks. Click any other flower, then press Remove.", "atMost": {"sunflower": 0, "anemone": 0, "gerbera": 0, "statice": 0}, "rule": "color"},
-        {"title": "Now lose some leaves", "text": "Keep three. Leaves are the frame, not the picture.", "atMost": {"greenery": 3}, "rule": "balance"},
+        {"title": "Now lose some leaves", "text": "Keep three, so the flowers show.", "atMost": {"greenery": 3}, "rule": "balance"},
         {"title": "Stop at ten stems", "text": "Take out whatever hides something better. Then even up the sides.", "atMost": {"any": 10}, "rule": "silhouette"}
       ],
       "stemIds": ["rose", "carnation", "waxflower", "ruscus"],
@@ -176,9 +176,9 @@
       "title": "Three stems, that's all",
       "goal": "Give one flower the room to be looked at.",
       "steps": [
-        {"title": "Choose one star", "text": "With this little in the vase, every part shows. Pick a bloom you want to look at.", "needs": {"focal": 1}, "atMost": {"any": 3}, "rule": "height"},
-        {"title": "Add one quiet friend", "text": "Set it lower and to one side.", "needs": {"focal": 1, "secondary": 1}, "atMost": {"any": 3}},
-        {"title": "Finish with one leaf", "text": "Then stop, even if your hands want to add more. The empty space is doing work.", "needs": {"greenery": 1}, "atMost": {"any": 3}, "rule": "balance"}
+        {"title": "Choose one big flower", "text": "With this little in the vase, every part shows. Pick a bloom you want to look at.", "needs": {"focal": 1}, "atMost": {"any": 3}, "rule": "height"},
+        {"title": "Add a second flower", "text": "Set it lower and to one side.", "needs": {"focal": 1, "secondary": 1}, "atMost": {"any": 3}},
+        {"title": "Finish with one leaf", "text": "Then stop. Leave the empty space.", "needs": {"greenery": 1}, "atMost": {"any": 3}, "rule": "balance"}
       ],
       "stemIds": ["gerbera", "rose", "chrysanthemum", "lisianthus", "silver-dollar-eucalyptus", "olive"],
       "vaseId": "bud-vase"

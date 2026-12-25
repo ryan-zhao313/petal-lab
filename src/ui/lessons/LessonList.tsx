@@ -1,77 +1,75 @@
-import { useState } from 'react';
 import { levels, nextStop, pathStop, type PathStop } from '../../domain/lessons';
+import { lessonPicture } from '../../domain/pictures';
 import { puzzles } from '../../domain/puzzles';
 import { findStem } from '../builder/builderReducer';
-import { Chips } from '../Chips';
 import { BouquetDrawing } from '../drawing/BouquetDrawing';
 import { StemPortrait } from '../drawing/StemPortrait';
 import { PageHead } from '../PageHead';
 import { PassedMark } from '../PassedMark';
 import { useFinished } from '../savedIds';
 
-const levelChoices = levels.map(({ title }, i) => ({ id: title, name: `${i + 1}. ${title}` }));
-
 export function LessonList() {
   const finished = useFinished();
   const next = nextStop(finished);
-  const [levelTitle, setLevelTitle] = useState(() => (levels.find(({ ids }) => next && ids.includes(next.id)) ?? levels[0]!).title);
-  const { ids, promise } = levels.find(({ title }) => title === levelTitle)!;
-
   return (
     <div className="page">
-      <PageHead title="Lessons" stemIds={['tulip', 'gerbera', 'anemone']}>
-        <p className="lead">Six small levels, from your first jar to ikebana.</p>
+      <PageHead title="Lessons">
+        <p className="lead">Six levels, from a first jar to ikebana.</p>
       </PageHead>
-      <div className="feature-cards">
+      <div className="window">
         {next && (
-          <a className="feature-card rose" href={next.href}>
-            <Portraits stop={next} />
-            <span>
+          <a className="wall marigold" href={next.href}>
+            <span className="window-text">
+              {finished.size > 0 ? 'Up next' : 'Start here'}
               <strong>{next.title}</strong>
-              <span>{finished.size > 0 ? 'Up next for you' : 'Start here'}</span>
+              {next.firstStep ? `First step: ${next.firstStep}.` : next.goal}
             </span>
+            <Portraits stop={next} />
           </a>
         )}
-        <a className="feature-card water" href="#/spot">
-          <BouquetDrawing bouquet={puzzles[0]!.broken} />
-          <span>
+        <a className="wall sky" href="#/spot">
+          <span className="window-text">
+            Ten bouquets, one fault each
             <strong>Spot the problem</strong>
-            <span>What would you change?</span>
           </span>
+          <BouquetDrawing bouquet={puzzles[0]!.broken} />
         </a>
       </div>
-      <section className="lesson-group">
-        <Chips label="Levels" options={levelChoices} value={levelTitle} onChange={setLevelTitle} />
-        <p className="row-note">
-          {promise} {ids.filter((id) => finished.has(id)).length} of {ids.length} passed.
-        </p>
-        <LessonTiles items={ids.map(pathStop)} finished={finished} />
-      </section>
-    </div>
-  );
-}
-
-function LessonTiles({ items, finished }: { items: readonly PathStop[]; finished: ReadonlySet<string> }) {
-  return (
-    <ul className="tiles">
-      {items.map((stop) => (
-        <li key={stop.id}>
-          <a href={stop.href}>
-            <Portraits stop={stop} />
-            <strong>{stop.title}</strong>
-            <span>{stop.goal}</span>
-            {finished.has(stop.id) && <PassedMark />}
-          </a>
-        </li>
+      {levels.map(({ title, ids, promise }, i) => (
+        <section key={title} className="level" aria-labelledby={`level-${i}`}>
+          <div>
+            <h2 id={`level-${i}`}>
+              {i + 1}. {title}
+            </h2>
+            <p>{promise}</p>
+            <p className="row-note">
+              {ids.filter((id) => finished.has(id)).length} of {ids.length} passed
+            </p>
+          </div>
+          <ul>
+            {ids.map(pathStop).map((stop) => (
+              <li key={stop.id}>
+                <a href={stop.href}>
+                  <BouquetDrawing bouquet={lessonPicture(stop.id)} />
+                  <span>
+                    <strong>{stop.title}</strong>
+                    {stop.goal}
+                  </span>
+                  {finished.has(stop.id) && <PassedMark />}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       ))}
-    </ul>
+    </div>
   );
 }
 
 function Portraits({ stop }: { stop: PathStop }) {
   return (
-    <span className="tile-picture">
-      {[...new Set(stop.stemIds)].slice(0, 2).map((id) => {
+    <span className="stems">
+      {[...new Set(stop.stemIds)].slice(0, 3).map((id) => {
         const stem = findStem(id);
         return stem && <StemPortrait key={id} stem={stem} />;
       })}

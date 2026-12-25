@@ -1,3 +1,4 @@
+import { arrangeDome } from './arrange';
 import { expect, test } from 'vitest';
 import { catalog } from './catalog';
 import { scoreBouquet } from './scoreBouquet';
@@ -46,7 +47,7 @@ test('hand-tied bouquets are scored on the spiral', () => {
 });
 
 test('the total is the weighted average of the parts', () => {
-  const { total, parts } = scoreBouquet({ ...pinkBouquet, stems: pinkBouquet.stems.slice(0, 4) }, catalog, rubric);
+  const { total, parts } = scoreBouquet({ ...pinkBouquet, stems: pinkBouquet.stems.slice(0, 5) }, catalog, rubric);
   expect(total).toBe(Math.round(parts.reduce((sum, { score, weight }) => sum + score * weight, 0)));
 });
 
@@ -122,4 +123,11 @@ test.each([
 
 test('pointing at Height lights up the flowers that spread too far, not the leaves', () => {
   expect(partOf(framed(50, 55, 60, 65), 'proportion')?.stems).toEqual([1, 2]);
+});
+
+test('two well-placed stems cannot pass yet', () => {
+  const pair = arrangeDome('classic-cylinder', ['rose', 'ruscus']);
+  const { total } = scoreBouquet(pair, catalog, catalog.rubrics[0]!);
+  expect(total).toBeGreaterThan(0);
+  expect(total).toBeLessThan(catalog.rubrics[0]!.passScore / 2);
 });

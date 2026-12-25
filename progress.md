@@ -297,3 +297,15 @@ None.
 - Back and Front move the chosen flower. Tapping again picks the one behind, and the row buttons show one row at a time.
 - The bench view zooms to fit the bouquet, but never while a flower is held.
 - Assumption: the row is saved in the bouquet and in gift links. Old links still open.
+
+**2026-12-24, Task 82: A look of its own**
+- The owner heard that the site looked AI-made. The cream pages, serif titles, pastel bands, rounded cards and menu icons are gone. The new look is a flower shop: white pages, painted walls, a wooden table and scissor-cut lettering made for this app. `DESIGN.md` has the rules.
+- Three outside reviews of the screenshots, each followed by fixes. The first review listed what gave the old look away. The next two scored the new one 4 and then 3 out of 10, where 10 is obviously AI.
+- Every lesson and challenge now shows a bouquet that fits its words and uses only flowers the player can get. A challenge starts with the vase in its picture.
+- Ready-made bouquets and new stems on the bench are slightly uneven instead of mirrored.
+- The height rule now says "above the rim". Before, the text could be read as half of what the drawings and the score use.
+- The score grows with the first five stems (fewer in tiny vases). Two stems used to be able to finish a challenge.
+- Assumption: menu icons were asked for earlier, but they were among the main reasons the site looked generated, so the menus are plain words now. The flower shelves keep their pictures.
+- Assumption: the five-stem start and the wall colors are our own choices, not from a source.
+- When every rule is good, the coach says there is nothing to fix.
+- Lint, types, 448 unit tests, build and 101 browser runs pass (1 skipped).
